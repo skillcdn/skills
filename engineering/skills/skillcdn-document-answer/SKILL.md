@@ -31,7 +31,7 @@ A question goes in, with a pack of documents served through SkillCDN; an answer 
 
 | What | Used for |
 |---|---|
-| The SkillCDN connection to the pack, or the `skillcdn` command (`skillcdn browse`, `skillcdn find`, `skillcdn file` with the pack's address or directory) | Reading the maps, searching, reading sections by offset and limit, re-reading a cited section. The connection's instructions name the pack and its language. |
+| The SkillCDN connection to the pack, or the `skillcdn` command (`skillcdn browse`, `skillcdn find`, `skillcdn file` with the pack's address, or its directory written as a path, `./<name>`) | Reading the maps, searching, reading sections by offset and limit, re-reading a cited section. The connection's instructions name the pack and its language. |
 | A pack token, where a deployment reads its own directory with a token only | The operator's token, presented as `Authorization: Bearer <token>`; without it the pack answers as absent. |
 
 Check it before the first message. Without a connection or the command, stop and say what to connect: the pack's address at a deployment, or the command on a directory. Links that start with `/` are files of the pack this skill is from, which is not the pack the question is put to: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`, never through the connection to the pack under question.

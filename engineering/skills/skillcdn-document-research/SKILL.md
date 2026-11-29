@@ -31,7 +31,7 @@ What goes in: a question, a reference to compile or a claim to check, and a pack
 
 | What | Used for |
 |---|---|
-| The SkillCDN connection to the pack, or the `skillcdn` command (`skillcdn browse`, `skillcdn find`, `skillcdn file` with the pack's address or directory) | Reading the maps, searching, reading sections, outlining a document. The connection's instructions name the pack and its language. |
+| The SkillCDN connection to the pack, or the `skillcdn` command (`skillcdn browse`, `skillcdn find`, `skillcdn file` with the pack's address, or its directory written as a path, `./<name>`) | Reading the maps, searching, reading sections, outlining a document. The connection's instructions name the pack and its language. |
 | Optional: a shell with git in a checkout of the pack's repository | Keeping the note ([notes.md](references/notes.md)). Without it, the note is text in the delivery. |
 | A pack token, where a deployment reads its own directory with a token only | The operator's token, presented as `Authorization: Bearer <token>`; without it the pack answers as absent. |
 
