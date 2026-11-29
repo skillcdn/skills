@@ -146,6 +146,7 @@ Apps put live with payments, ads and an admin; repositories and studios set up; 
 | [cloudflare-admin-dashboard](engineering/skills/cloudflare-admin-dashboard/SKILL.md) | Builds the operator's admin dashboard as a separate Cloudflare Worker that only the operator can open, bound to the project's own database, protected by Cloudflare Access with a one-time email code a… |
 | [cloudflare-deploy](engineering/skills/cloudflare-deploy/SKILL.md) | Puts a web project live on Cloudflare Workers and makes it deploy itself from then on. |
 | [cloudflare-new-app](engineering/skills/cloudflare-new-app/SKILL.md) | Builds a new web app from an idea and puts it live on Cloudflare. |
+| [folder-ongoing-work-setup](engineering/skills/folder-ongoing-work-setup/SKILL.md) | Sets up a working folder in which one person and an AI app keep a long piece of work going from session to session: a start page, the person's profile, a plan, a log and the work's own records. |
 | [git-desk-setup](engineering/skills/git-desk-setup/SKILL.md) | Sets up a member's own desk as a private git repository: the folder that console desk writes for a person of a SkillCDN Console, or that an agent account is set up with, committed and pushed to their… |
 | [git-repo-setup](engineering/skills/git-repo-setup/SKILL.md) | Sets up a new git repository so a team and its agents keep developing in it: the working agreement (AGENTS.md, CLAUDE.md), a README in the team's language, the documents under docs/, one check with t… |
 | [git-studio-setup](engineering/skills/git-studio-setup/SKILL.md) | Sets up a studio, the shared git repository in which a team and its agents keep producing one kind of thing (card news for an account, ad creatives, the episodes of a series) or keep running one kind… |
@@ -157,7 +158,7 @@ Apps put live with payments, ads and an admin; repositories and studios set up; 
 | [skillcdn-skill-verification](engineering/skills/skillcdn-skill-verification/SKILL.md) | Verifies a skill in a repository of the SkillCDN Format the way a user's agent will meet it. |
 | [stripe-payments](engineering/skills/stripe-payments/SKILL.md) | Takes payments on a web project with Stripe, from a sandbox to live money, with the agent doing every setup step a key allows. |
 
-13 skills.
+14 skills.
 <!-- /skillcdn:catalog -->
 
 ### Media
@@ -213,6 +214,7 @@ What the skills of one tool family share is written once, as documents an agent 
 | [`docs/meta-ad-library/`](docs/meta-ad-library/) | What the public ad library is evidence of, its routes and parameters, counting by age, manners. |
 | [`docs/market-research/`](docs/market-research/) | The grades of a number, the watch list a market is measured on again, the public sources by country. |
 | [`docs/higgsfield/`](docs/higgsfield/) | The sandbox, models and credits, first frames, decoding a take, the sounds of each language. |
+| [`docs/folder/`](docs/folder/) | A working folder for work that goes on across sessions: its layout, where it lives so that a later session opens it, a session's routine. |
 | [`engineering/docs/cloudflare/`](engineering/docs/cloudflare/) | Accounts and tokens, the platform's parts, deploys, domains, mail, as the app skills use them. |
 | [`engineering/docs/stripe/`](engineering/docs/stripe/) | Sandboxes and keys, the Checkout flow and its webhooks, the balance ledger. |
 | [`engineering/docs/meta-marketing-api/`](engineering/docs/meta-marketing-api/) | Tokens, datasets and the Conversions API, campaigns, insights. |
@@ -249,6 +251,7 @@ The same folders work without SkillCDN. Copy `<area>/skills/<name>/` into any ag
 | Stripe | Checkout, products and prices, webhooks, refunds, subscriptions, the balance ledger. | A Stripe account and a restricted key, sandbox first. |
 | Meta Marketing API | Datasets and the Conversions API, campaigns, ad sets, creatives, insights. | A business portfolio with an ad account and a Page, and a system user token. |
 | Git | git, a git host, and the console's board where a repository's work is tracked. | git and the host's command signed in; the `console` command where there is a console. |
+| Folder | A folder an AI app writes to and a later session opens again: on your computer, in a cloud drive, or carried as a file. | Nothing where the app works in a folder you choose; the app's connection to your drive for a folder there. |
 | SkillCDN | A pack in the SkillCDN Format, this one or a fork, with its check. | A checkout with git and Node.js, and the pack's connection for a fresh agent. |
 
 Each skill says what is missing and stops; none substitutes a tool that changes the result or the cost.

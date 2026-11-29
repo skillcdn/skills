@@ -15,6 +15,7 @@ Skills for software development and for the tooling an agent works with: writing
 | [cloudflare-admin-dashboard](skills/cloudflare-admin-dashboard/SKILL.md) | Builds the operator's admin dashboard as a separate Cloudflare Worker that only the operator can open, bound to the project's own database, protected by Cloudflare Access with a one-time email code a… |
 | [cloudflare-deploy](skills/cloudflare-deploy/SKILL.md) | Puts a web project live on Cloudflare Workers and makes it deploy itself from then on. |
 | [cloudflare-new-app](skills/cloudflare-new-app/SKILL.md) | Builds a new web app from an idea and puts it live on Cloudflare. |
+| [folder-ongoing-work-setup](skills/folder-ongoing-work-setup/SKILL.md) | Sets up a working folder in which one person and an AI app keep a long piece of work going from session to session: a start page, the person's profile, a plan, a log and the work's own records. |
 | [git-desk-setup](skills/git-desk-setup/SKILL.md) | Sets up a member's own desk as a private git repository: the folder that console desk writes for a person of a SkillCDN Console, or that an agent account is set up with, committed and pushed to their… |
 | [git-repo-setup](skills/git-repo-setup/SKILL.md) | Sets up a new git repository so a team and its agents keep developing in it: the working agreement (AGENTS.md, CLAUDE.md), a README in the team's language, the documents under docs/, one check with t… |
 | [git-studio-setup](skills/git-studio-setup/SKILL.md) | Sets up a studio, the shared git repository in which a team and its agents keep producing one kind of thing (card news for an account, ad creatives, the episodes of a series) or keep running one kind… |
@@ -26,9 +27,9 @@ Skills for software development and for the tooling an agent works with: writing
 | [skillcdn-skill-verification](skills/skillcdn-skill-verification/SKILL.md) | Verifies a skill in a repository of the SkillCDN Format the way a user's agent will meet it. |
 | [stripe-payments](skills/stripe-payments/SKILL.md) | Takes payments on a web project with Stripe, from a sandbox to live money, with the agent doing every setup step a key allows. |
 
-13 skills.
+14 skills.
 <!-- /skillcdn:catalog -->
 
-Documents for this area are in [`docs/`](docs/README.md) next to this file, where SkillCDN discovers them by default: [`docs/skillcdn/`](docs/skillcdn/README.md) holds what the SkillCDN skills share, [`docs/git/`](docs/git/README.md) the layout every repository of the pack shares, [`docs/cloudflare/`](docs/cloudflare/README.md) what the Cloudflare skills share, [`docs/stripe/`](docs/stripe/README.md) what the skills that take payments share, and [`docs/meta-marketing-api/`](docs/meta-marketing-api/README.md) what the skills that run Meta ads share.
+Documents for this area are in [`docs/`](docs/README.md) next to this file, where SkillCDN discovers them by default: [`docs/skillcdn/`](docs/skillcdn/README.md) holds what the SkillCDN skills share, [`docs/git/`](docs/git/README.md) the layout every repository of the pack shares, [`docs/cloudflare/`](docs/cloudflare/README.md) what the Cloudflare skills share, [`docs/stripe/`](docs/stripe/README.md) what the skills that take payments share, and [`docs/meta-marketing-api/`](docs/meta-marketing-api/README.md) what the skills that run Meta ads share. What every working folder shares is at the root, in [`docs/folder/`](../docs/folder/README.md), since the work kept in one belongs to no one area.
 
 How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md). How to add one here: [guide/adding.md](../guide/adding.md), or the authoring skill above, which does those steps from the work already done; the verification skill tries a skill again from a fresh session after it changed. The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.
