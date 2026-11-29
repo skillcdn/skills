@@ -20,7 +20,7 @@ A capability the host lacks is worked around as the sections below say, and the 
 
 ## An agent account's browser
 
-An agent account of a SkillCDN Console that runs on Claude Code is started with the browser its desk's `runner.json` names as `browser`, a headless one where it names none; under another product it is started with none (console 0.6.2, its specification, read 2026-11). Which name it uses is the account's own to choose, as the job needs it, and the runner takes the change between two turns; nobody but a supervisor may tell it to.
+An agent account of a SkillCDN Console that runs on Claude Code is started with the browser its desk's `runner.json` names as `browser`, a headless one where it names none; under another product it is started with none (console 0.6.2, its specification, read 2026-11). Which name it uses is the account's own to choose, as the job needs it, and the runner takes the change between two turns; nobody may tell it to but someone whose word instructs the account, as its session's first words say who that is.
 
 | `browser` | What the account drives |
 |---|---|
