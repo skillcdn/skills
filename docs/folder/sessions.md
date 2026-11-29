@@ -53,9 +53,10 @@ A lesson replaces or sharpens the sentence it bears on. It is never added under 
 Where the app has scheduled tasks and the work has a rhythm, a task can open the folder at a set hour: the day's due rows prepared as a quiz, a weekly look at the plan, a reminder that the review day came.
 
 - **It reads the folder as any session does**, and it can only where the place is reachable with nobody at the app: a folder on a computer needs that computer on and its app open, a drive needs a connection that does not ask before each use, and a carried file cannot be read at all ([places.md](places.md)).
-- **It is set on the person's word**, with what it will do and when written in the start page. It makes something in their account, so it is asked on its own, never as part of a plan's "OK".
-- **It decides nothing.** It prepares, reminds and writes its log line, which keeps the `next:` of the line before it, since the task moved nothing. It changes neither the profile nor the plan's stages, and it sends nothing to anyone but the person.
-- **Nothing depends on it having run.** A task that did not run leaves the same due rows for the next session, which does them first.
+- **Where the place cannot be read, it only reminds.** A task that sends one line at a set hour reads nothing and works with any place, a carried file among them. Its wording changes from time to time, since a reminder that always reads the same stops being read.
+- **It is set on the person's word**, with what it will do and when written in the start page. It makes something in their account, so it is asked on its own, never as part of a plan's "OK". Where the session has no tool that makes one, the person is given the line to say to their own app.
+- **It decides nothing.** It prepares and reminds, or sends the first message of a session and waits: what follows the person's answer there is a session like any other. It changes neither the profile nor the plan's stages, and it sends nothing to anyone but the person. A task that made or changed something writes its log line, which keeps the `next:` of the line before it, since the task moved nothing; one that only prepares what the next session does again, or only reminds, writes nothing.
+- **Nothing depends on it having run.** A task that did not run leaves the same due rows for the next session, which does them first. An app pauses a task it takes for inactive and skips a run at a usage limit, so a person whose reminders stopped looks at the app's list of scheduled tasks.
 
 ## Looking at the whole
 

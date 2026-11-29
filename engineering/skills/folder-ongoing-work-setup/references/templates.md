@@ -16,7 +16,7 @@ The start page of this folder, for every session and for the person whose work t
 ## This folder
 
 <One paragraph: what the work is and whom it is for. The goal and its day are in profile.md.>
-<Only where a skill runs the sessions: Sessions here follow the skill `<name>` of the pack at <address>; this page holds for what it does not say.>
+<Only where a skill set the folder up or runs its sessions: the sentence that skill handed over, else: Sessions here follow the skill `<name>` of the pack at <address>; this page holds for what it does not say.>
 
 ## Every session
 
@@ -24,6 +24,8 @@ The start page of this folder, for every session and for the person whose work t
 2. Say in two lines where the work stands and what today's step is: the log's last line, and "Next" in the plan. Do first what is due: <only where a record has a `due`: rows whose `due` is today or earlier, and> the plan's review day once it has come. Where the log's last line and the plan disagree, say so, take the records as they are and mend the plan.
 3. Write each step's result into its file when the step ends, not at the end of the session. A file the map names that is not there yet is made with its first content, a record with its columns as the header row.
 4. To close: rewrite "Next" in `plan.md`, put what was learned where the table below says, add one line to `log.md`, then read back from this folder what was written. A write that cannot be read back is said as not saved. <Only for a carried folder: Then pack the folder into a new file and hand it over, as "Where this folder lives" says.>
+
+<Only where a skill that runs this work handed over what its sessions do: its lines, as handed.>
 
 On the review day, before any step: <where the profile holds a measurement: measure it again in the same way and set the two side by side; where it holds none: count what "Review" in the plan names>, read the log since the last review for what was planned and not done, and rewrite the plan with the person. <Only where a thing is measured: The way a thing is measured is written in a note the first time it is measured, and the profile's line points there.>
 
@@ -185,7 +187,13 @@ The work on <name> is carried as a file named <the folder's name>-<YYYY-MM-DD>.z
 ## A scheduled task's prompt
 
 ```text
-Open the working folder at <place> and read AGENTS.md, then follow its routine for every session ("<that heading, as the page writes it>") for this one step only: <the step: list the rows of records/<name>.csv whose due day is today or earlier and prepare <what>>. Change nothing in profile.md and nothing in plan.md. Add one line to log.md in the log's own format that says what you prepared, with the same "next:" as the line before it. If the folder cannot be opened, say so and stop.
+Open the working folder at <place> and read AGENTS.md, then follow its routine for every session ("<that heading, as the page writes it>") for this one step only: <the step: list the rows of records/<name>.csv whose due day is today or earlier and prepare <what>>. Change nothing in profile.md and nothing in plan.md. <Only where the task makes or changes a file: Add one line to log.md in the log's own format that says what you did, with the same "next:" as the line before it.> If the folder cannot be opened, say so and stop.
+```
+
+Where the place cannot be read with nobody at the app, the task only reminds:
+
+```text
+Every <days> at <time>, send me one short line that it is time for <the work>, in different words each time, and nothing else.
 ```
 
 ## A carried folder as one file

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs an agent that can write files where a later session opens them again, which is a folder on the person's computer, a cloud drive through the app's connection, or a file the person saves and brings back. A shell or a code sandbox helps to measure a page and filter a record and is not required. Works in a chat app, a desktop app or a coding agent.
 metadata:
   author: skillcdn
-  version: "1.3"
+  version: "1.4"
   tools: folder
 skillcdn:
   translations:
@@ -76,7 +76,7 @@ Produces the **plan**. Read layout.md and places.md. Recognize the place as plac
 - the profile as heard, with what is still open;
 - the plan: the stages, the first one, the next session's first step, the review day;
 - how a session starts next time: the words, and the pointer where the app needs one;
-- a schedule, named as a separate question to come, only where the session has a tool that makes one, the work has a rhythm, and the place is reached with nobody at the app: a folder on a computer needs it on with the app open, and a carried file cannot be read at all.
+- a schedule, named as a separate question to come, only where the session has a tool that makes one and the work has a rhythm: a task that prepares where the place is reached with nobody at the app (a folder on a computer needs it on with the app open), and one that only reminds where it is not, as with a carried file.
 
 Checkpoint: "Here is the folder. I will:", then each line that holds on a line of its own: write these files in `<place>`, or create the folder `<name>` there for them; ask the app to remember where it is, or give you that line to paste. "OK?" One word proceeds.
 
@@ -103,7 +103,7 @@ Produces the **checked folder**.
 
 ### Phase 5: Schedule
 
-Only where the plan named one. Ask on its own: "Shall I set a task that <does what> every <when>? It reads <which files> and writes <what>, and it runs only while <what the place needs>." On a yes, make it with the app's tool from the prompt in templates.md, write what it does and when under "Where this folder lives", and read that line back. A task the place cannot serve unattended (sessions.md "A session on a schedule") is not proposed.
+Only where the plan named one. Ask on its own: "Shall I set a task that <does what> every <when>? It reads <which files> and writes <what>, and it runs only while <what the place needs>." On a yes, make it with the app's tool from the prompt in templates.md, write what it does and when under "Where this folder lives", and read that line back. Where the place cannot be read unattended (sessions.md "A session on a schedule"), the task only reminds, in a line that reads nothing.
 
 ### Phase 6: Hand over
 
@@ -111,7 +111,7 @@ Produces the **delivery**, one message: where the folder is, the tree in a few l
 
 ## Run by another skill
 
-A skill that runs one kind of ongoing work runs this one for its folder and hands it what its own run settled: the work and its goal, the profile's facts as it heard or measured them, its records with their columns, the plan's stage and review day, the words that start a session, and its own name and address for the start page's first section. Nothing handed is asked again. The plan here shows only the place and the pointer; a schedule is the caller's to propose, and this skill ends after phase 4 and gives the caller the folder's place.
+A skill that runs one kind of ongoing work runs this one for its folder and hands it what its own run settled: the work and its goal, the profile's facts as it heard or measured them, its records with their columns, the plan's stage and review day, the words that start a session, its own sentence for the start page's first section, the lines its sessions add under "Every session", and the notes it brings with their lines of the map. Nothing handed is asked again, and what is handed is written as handed. The plan here is the place and the pointer, shown in the caller's own plan message where it has one, so that one word answers both; a schedule is the caller's to propose, and this skill ends after phase 4, whose cold read covers the caller's lines and notes, and gives the caller the folder's place.
 
 ## Verdicts
 
