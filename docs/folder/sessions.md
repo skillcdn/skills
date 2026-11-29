@@ -4,7 +4,7 @@ How a session goes on with work that an earlier session left in a working folder
 
 ## Picking up
 
-1. **Find the folder.** The working directory where the app opened in it, else the place the app's pointer names, else the file the person attached ([places.md](places.md)). No folder found where the person says there is one: say so and ask for it, and never start a new one beside it.
+1. **Find the folder.** The working directory where the app opened in it, else the place the app's pointer names or the link this conversation already holds, else the conversation's own space where the folder is carried and still there, else the file the person attached ([places.md](places.md)). No folder found where the person says there is one: say so and ask for it, and never start a new one beside it. What the app remembers of the work by itself, in its memory or from a search of earlier conversations, is a pointer at most: it says that a folder exists and where, and the state of the work is read from the folder, never from there.
 2. **Read the start.** `AGENTS.md`, then `profile.md`, `plan.md` and the last ten lines of `log.md`. Nothing else is read until a step needs it.
 3. **Say where the work stands**, in two lines: the last session's line of the log, and the plan's "next". Then begin that step. What is due (rows whose `due` is today or earlier, a review day that has come) is said in the same message and done first.
 4. **Ask nothing the files answer.** The goal, the level, the pace and the standing answers are in the profile; a session that asks for them again has not read it.

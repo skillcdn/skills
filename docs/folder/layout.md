@@ -62,7 +62,7 @@ A record is a table of the things the work comes back to: the words to remember,
 - **A table of what was done** (a practice log) begins with `day`, has no `due`, and is only added to.
 - **A row is changed in place** when the thing's state changes; a table grows by rows, never by copies of itself.
 - **It is read by a question**: the rows due today, the rows that hold a name, the count of a kind. A session with a shell or a code sandbox filters the file; a spreadsheet is filtered by its own ranges; a session with neither keeps the table to what it can read whole and moves finished rows to a second file.
-- **The form follows the place**: a CSV file in UTF-8 with a header row in a folder of files, one tab per record in a single spreadsheet in a cloud drive ([places.md](places.md)).
+- **The form follows the place**: a CSV file in UTF-8 with a header row in a folder of files, one tab per record in a single spreadsheet in a cloud drive, a table under the record's name in a document the app keeps ([places.md](places.md)).
 
 What is made is a file of its own under a folder named for it (`writing/`, `drafts/`), `YYYY-MM-DD-<words-in-kebab-case>`, and a record's row points to it by that name where the two belong together.
 

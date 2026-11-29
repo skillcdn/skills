@@ -213,7 +213,7 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - You get: a working folder for work that takes many sessions (a course of study, a research question, a book, a search), in a place a later session opens again: `AGENTS.md` as its start page with the session's routine and the map, `profile.md` for you as far as the work needs, `plan.md` for the stages and what comes next, `log.md` with a line a session, and the work's own records, each read back from where it was written. A later session with no skill goes on from the start page alone.
 - Skill: [`engineering/skills/folder-ongoing-work-setup/`](/engineering/skills/folder-ongoing-work-setup/SKILL.md)
 - Also asked as: "keep track of where we left off", "remember my progress between chats", "make a folder for my study plan", "I want to pick this up tomorrow where we stopped", "set up a workspace for my research".
-- Not this one when: the work is a team's or is code (the new repository above); the folder is your desk on a console (the desk above); one answer finishes the work, which then needs no folder.
+- Not this one when: the work is studying English (the course under Learning, which makes its folder with this skill and adds the level check and the daily sittings); the work is a team's or is code (the new repository above); the folder is your desk on a console (the desk above); one answer finishes the work, which then needs no folder.
 
 ### "Build me an app for this and put it online."
 
