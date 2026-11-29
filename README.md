@@ -11,7 +11,7 @@
   </p>
 </div>
 
-Give an AI agent the job, not the instructions. This pack holds the skills of a marketer, a designer, a developer and a market researcher: each one takes a request in your own words, drives the real tool from the first question to the finished result, stops where a person must decide, and checks its work before you see it.
+Give an AI agent the job, not the instructions. This pack holds the skills of a marketer, a designer, a developer and a market researcher: each one takes a request in your own words, drives the real tool from the first question to the finished result, stops where a person must decide, and checks its work before you see it. One more is a tutor's: a course you study yourself, English first, in a short sitting on most days that the next chat goes on with.
 
 It works in the AI you already use, and it is what an **agent account** on a [SkillCDN Console](https://github.com/skillcdn/console) starts work with: a member of your team with a name, a role and a manager, who takes a task from the board and finds the skill for it here.
 
@@ -141,7 +141,7 @@ What is worth building before anything is built: markets, signals, a sourced bri
 
 ### Engineering
 
-Apps put live with payments, ads and an admin; repositories and studios set up; documents made searchable; skills made from work done. [`engineering/`](engineering/)
+Apps put live with payments, ads and an admin; repositories, studios and working folders set up; documents made searchable; skills made from work done. [`engineering/`](engineering/)
 
 <!-- skillcdn:catalog folder=engineering -->
 | Skill | What it does |
@@ -230,7 +230,7 @@ What the skills of one tool family share is written once, as documents an agent 
 | [`docs/market-research/`](docs/market-research/) | The grades of a number, the watch list a market is measured on again, the public sources by country. |
 | [`docs/higgsfield/`](docs/higgsfield/) | The sandbox, models and credits, first frames, decoding a take, the sounds of each language. |
 | [`docs/folder/`](docs/folder/) | A working folder for work that goes on across sessions: its layout, where it lives so that a later session opens it, a session's routine. |
-| [`learning/docs/study/`](learning/docs/study/) | A course of self-study, whatever the subject: the stages, the round of sittings, one sitting's frame, recall over time, the level check. |
+| [`learning/docs/study/`](learning/docs/study/) | A course of self-study, whatever the subject: the stages, the round of sittings and the level check, one sitting's frame, recall over time, what a sitting looks like in the app. |
 | [`engineering/docs/cloudflare/`](engineering/docs/cloudflare/) | Accounts and tokens, the platform's parts, deploys, domains, mail, as the app skills use them. |
 | [`engineering/docs/stripe/`](engineering/docs/stripe/) | Sandboxes and keys, the Checkout flow and its webhooks, the balance ledger. |
 | [`engineering/docs/meta-marketing-api/`](engineering/docs/meta-marketing-api/) | Tokens, datasets and the Conversions API, campaigns, insights. |
