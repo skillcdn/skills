@@ -19,9 +19,9 @@ What the learner did not answer is not asked again that day: it takes the defaul
 
 ## The plan, as the learner sees it
 
-Six lines or so, each short and in plain words: where they stand, as what they can do now; the first stage with its day; what comes after, in one line; how a sitting goes; the day the level is measured again; that it is all kept in this folder. Then "OK?".
+Six lines or so in plain words, none longer than a phone shows in two lines (some eighty characters of English, forty of Korean): where they stand, as what they can do now; the first stage with its day; what comes after, in one line; how a sitting goes; the day the level is measured again; where it is kept and how tomorrow's sitting starts. Then "OK?".
 
-Not in that message: a file's name or a path, how the method works, the later stages in detail, hours and guidelines, a measure's number unless the learner asked for it, and a word of the course's own (a step, a round, a pattern) that was not said plainly first. The whole plan is in `plan.md`, where a learner who wants it reads it. A message the learner approves without reading has told them nothing.
+Not in that message: a question about where to keep the course, a device or a tool by name, a second place it could be kept, a file's name or a path, how the method works, the later stages in detail, hours and guidelines, a measure's number unless the learner asked for it, and a word of the course's own (a step, a round, a pattern) that was not said plainly first. The whole plan is in `plan.md`, where a learner who wants it reads it. A message the learner approves without reading has told them nothing.
 
 ## The pace, said honestly
 
@@ -74,9 +74,9 @@ Sittings done, as a count since the last check of a round ("nine since the 3rd")
 
 The anchor is an event in the learner's day that the sitting follows ("after lunch", "on the train home"). An event holds a habit better than a clock time does. It is asked once, at the end of the first session, and written in the profile; it is asked again on a review day where fewer than half the planned sittings happened.
 
-A reminder from the app is a suggestion on top of the anchor, never a condition, and the course loses nothing where there is none ([`/docs/folder/sessions.md`](/docs/folder/sessions.md) "A session on a schedule"). It is offered in the same message as the anchor, as one question that also asks the time: "After what in your day will you sit down to it? And do you want a short reminder then: at what time?" Their answer is written in the profile. A no ends the matter; a learner who gave no answer is offered it once more on such a review day.
+A reminder from the app is a suggestion on top of the anchor, never a condition, and the course loses nothing where there is none ([`/docs/folder/sessions.md`](/docs/folder/sessions.md) "A session on a schedule"). Where the session can set one, it is offered in the same message as the anchor, as one question that also asks the time: "After what in your day will you sit down to it? And do you want a short reminder then: at what time?" Where it cannot, the anchor alone is asked, and the close says in a line how the learner sets one themselves. Their answer is written in the profile. A no ends the matter; a learner who gave no answer is offered it once more on such a review day.
 
 - **Where the folder is read with nobody at the app and no computer left on** (a cloud drive through a connection that does not ask each time), the task opens the sitting: it sends the sitting's first message, writes nothing and waits. What follows the learner's answer in that chat is that day's sitting, a session like any other.
 - **Anywhere else**, the task sends one line and reads nothing.
 
-Only what the learner said goes into it: their time, their days, else every day. Where the session has no tool that makes one, the learner is given the line to say in a new chat of the app, and told that an alarm on their phone at that time does the same where the app has no such feature.
+Only what the learner said goes into it: their time, their days, else every day. Where the session has no tool that makes one, the close names an alarm on their phone at that moment, and the line to say to the app only where the app is known to make scheduled tasks.

@@ -23,7 +23,7 @@ The first measurement sets the step ([level-check.md](level-check.md)); after it
 
 1. A text at the step, on the round's thread: the next episode of the story, an article in a series on one theme, an everyday text (a message, a review, a notice), or a text of the kind the learner wants to write. About 200 words for a ten-minute sitting, 300 for fifteen, 400 for twenty; a longer sitting takes a second task of the same kind, not a longer text. Where the sitting has a choice: the next episode, or something new.
 2. The learner reads it once without a dictionary and lists the words and phrases they were not sure of, or says there were none.
-3. Two questions, answered in English in a sentence each: one on what the text says, one on what the learner thinks. The tutor replies to what they said in a line; these answers are not marked.
+3. Two questions, answered in English in a sentence each: one on what the text says, one on what the learner thinks. The tutor replies to what they said in a line; these answers are not marked, and what is wrong in their English there moves no row of `errors`.
 4. Up to five of the listed words become cards ("New words", below).
 5. A sentence the learner could not follow is shown again in its sense groups, in the order English has them, then whole. For the lower steps, and only for that sentence.
 
@@ -55,16 +55,16 @@ An explanation alone is lost within weeks, most of all for articles, so the patt
 
 ## Speed
 
-Easy material only: a step below, or a text from `reading/`. Nothing new is taught and nothing is corrected.
+Easy material only: a new text a step below, or a text from `reading/` read again. Nothing new is taught and nothing is corrected: what goes wrong in a speed text is neither marked nor counted, and no row of `errors` moves for it. A speed text is a story of its own and carries the thread nowhere.
 
-- **Reading:** the learner times a text of about 300 words and says the seconds, then answers three plain questions. Words a minute counts when two of three are right. Where the session can open a small page beside the chat, the text comes in one with a start and a done button that shows the seconds.
+- **Reading:** the learner times a text of about 300 words and says the seconds, then answers three plain questions. Words a minute counts when two of three are right, and it is a number to keep only for a text read for the first time: a text read again is practice, and its time is said and not written beside the others. Where the session can open a small page beside the chat, the text comes in one with a start and a done button that shows the seconds.
 - **Writing:** five minutes on something they wrote about before, without stopping to fix. The words are counted.
 
-The number is set beside their own last one. Reading and writing take turns unless the goal is one of them. The first speed sitting of each kind is a measurement: its way goes into `notes/measuring.md` and its number into the profile.
+The number is set beside their own last one. Reading and writing take turns, one a sitting, unless the goal is one of them. The first speed sitting of each kind is a measurement: its way goes into `notes/measuring.md` and its number into the profile.
 
 ## Check
 
-The last sitting of a round, in place of the recall and the task: about ten mixed items from the round's cards and patterns and a question on the thread, in one list; the score beside the last check's and the sittings done since then; then the learner's pick of the next thread from two offered. The items of a check move no `box` and no `due`: a check only counts. At the first check of a course only, one line offers "Aloud": listening to a read text with the app's read-aloud and saying it along, unscored.
+The last sitting of a round, in place of the recall and the task. First the round's texts in `writing/` are read once for a mistake that shows in two of them and has no row: it gets its row, with `count` 2. Then one list: an item for each card the round met, which gives the meaning or a gap and never the expression itself, two or three for each pattern in sentences of their own, mixed, ten at most and fewer where the round met less, and a question on the thread. No item gives another's answer, and an item asks for the card's own words: another word that fits is said to fit and is not counted as the item. The score stands beside the last check's and the sittings done since then; then the learner picks the next thread from two offered. The items of a check move no `box` and no `due`: a check only counts. A check that leaves more than half the sitting is followed by the first task of the next round, said as that. At the first check of a course only, one line offers "Aloud": listening to a read text with the app's read-aloud and saying it along, unscored.
 
 ## New words
 
@@ -75,7 +75,7 @@ The learner guesses each listed word from its sentence, all of them in one reply
 - **Three marks at most, and a mark is one place.** A place that shows a pattern already in `errors` is marked before anything else, then what blocks the meaning. Where a pattern shows more than once, its mark names the first place and says that it shows again, and the learner finds the others. Only what is wrong is marked; a phrase that is right but could be more natural is never a mark.
 - **A mark quotes the place and names the kind of mistake**, without the fix. The learner corrects all the marks in one reply. Where they miss, the tutor gives the right form with one line of why, and the learner writes that sentence again.
 - **Then one model version** of the whole text, shown in the chat, as a fluent writer at the learner's step would put the same meaning, keeping every phrase of theirs that is right, to read and not to copy. One or two phrases of it may become cards.
-- **Nothing is said of the rest** unless the learner asks to see everything; then what else is wrong, and only that, is listed once, each as their words and the right ones with the change in bold, and the three marks stay the ones that are practised.
+- **Nothing is said of the rest** unless the learner asks to see everything; then, once the marks are corrected and not before, what else is wrong, and only that, is listed once, each as their words and the right ones with the change in bold, and the three marks stay the ones that are practised. A learner who wants that list every time has it written under their standing answers and gets it after each text's marks.
 - **A mistake made twice**, here or across texts, is a pattern and gets its row, with `count` 2. A pattern met again in a text has its `count` raised by one for that text, however often it shows there.
 - **A learner who says a mark is a matter of style** is answered in a line: wrong, with the reason, or taken back.
 

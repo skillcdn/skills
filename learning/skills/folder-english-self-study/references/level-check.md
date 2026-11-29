@@ -37,7 +37,7 @@ On the day the learner is told, in a line, what the text does for its reader (th
 
 ## Speed
 
-In the first speed sitting of each kind, as [practice.md](practice.md) "Speed" says. Reading: a text a step below, the learner's own seconds, three questions; it is a measurement only when two of three are right. Writing: the words of five minutes on something written about before.
+In the first speed sitting of each kind, as [practice.md](practice.md) "Speed" says. Reading: a text a step below that the learner has not read before, their own seconds, three questions; it is a measurement only when two of three are right. Writing: the words of five minutes on something written about before.
 
 ## Where the first session cannot fit it all
 

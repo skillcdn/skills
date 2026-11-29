@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs an agent that can write files where a later session opens them again, which is a folder on the learner's computer, a cloud drive through the app's connection, or a file the learner keeps. A tool that makes a scheduled task, a way to run code, richer output than Markdown and a voice mode are optional. Works in a chat app, a desktop app or a coding agent.
 metadata:
   author: skillcdn
-  version: "1.1"
+  version: "1.2"
   tools: folder
 skillcdn:
   translations:
@@ -28,7 +28,7 @@ What goes in: a person who wants to get better at English by themselves, in an a
 
 | Need | How it is seen | When missing |
 |---|---|---|
-| [folder-ongoing-work-setup](/engineering/skills/folder-ongoing-work-setup/SKILL.md), and a place for the folder | That skill finds and tests the place | Its own fallback: the folder is carried as a file the learner keeps |
+| [folder-ongoing-work-setup](/engineering/skills/folder-ongoing-work-setup/SKILL.md), and a place for the folder | That skill takes and tests the place, and the learner is not asked where | Its own order of places: in a chat app the folder is carried, kept in the conversation's own space with a file handed over at each close |
 | A way to count words | The session can run a command | Count sentence by sentence and write "about" before the number |
 | The web, for a goal that is an exam | The session can search and read pages | The learner is asked for their test's sections, the tutor writes every task in the test's form, and the note says nothing was checked |
 | A tool that makes a scheduled task | Named among the session's tools | The learner is given the line to say to their own app |
@@ -64,6 +64,7 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 ### Phase 1: Frame
 
 - A folder of this course with an `AGENTS.md` exists: this is a sitting, not a setup. Read the start page and go on as it says; on its review day, do "The level check" below.
+- The app's memory or an earlier conversation shows a course that this session does not reach (no folder here, no file attached): no second course is started and no sitting is run from what is remembered. Say in a line that the course goes on in the chat that holds it; its latest file is asked for only where the learner wants to go on here, and nothing is said of that chat beyond what was shown.
 - One text to translate or correct, or a question about English: do it. It is no course.
 - Otherwise a new course begins.
 
@@ -75,7 +76,7 @@ Produces the **first measure**. Read level-check.md and display.md, and where th
 
 Produces the **course plan**. Read course.md and practice.md. Run the folder setup as far as it recognizes the place, writing nothing. Work the whole plan out for `plan.md`: three to five stages, the first within eight weeks, each with the measurement that shows it is done; the round; the review day, four weeks on.
 
-Then show it as course.md "The plan, as the learner sees it" says, in six lines or so of plain words: what they can read and write now; the first stage and its day; what comes after, in a line; how a sitting goes; the day the level is measured again; where it is kept, named as the learner knows it ("this folder", "a folder in your drive") and never by a full path, with the line the app is asked to remember where the place needs one. No file name, no method, no later stage in detail, no number of the measures unless they asked. The pace is said, in one line, only where the goal's day asks for more than their minutes give, and the plan then ends by asking which they take, more minutes or the nearer goal it names: about two hundred guided hours lie between two levels of the common European scale (Cambridge English, guided learning hours, checked 2026-11), which is a fact for this page and is never quoted to the learner or written into their folder.
+Then show it as course.md "The plan, as the learner sees it" says, in six lines or so of plain words: what they can read and write now; the first stage and its day; what comes after, in a line; how a sitting goes; the day the level is measured again; where it is kept and how tomorrow's sitting starts, in the one line of [places.md](/docs/folder/places.md) "Saying it to the person": the place as the learner knows it ("this chat", "this folder", "your drive"), with the line the app is asked to remember where the place needs one. The learner is never asked where to keep it. No file name, no method, no later stage in detail, no number of the measures unless they asked. The pace is said, in one line, only where the goal's day asks for more than their minutes give, and the plan then ends by asking which they take, more minutes or the nearer goal it names: about two hundred guided hours lie between two levels of the common European scale (Cambridge English, guided learning hours, checked 2026-11), which is a fact for this page and is never quoted to the learner or written into their folder.
 
 Checkpoint: "OK?" One word writes the folder. An "OK" that comes with "too long" or "did not read it" is answered with the plan again in three lines before anything is written.
 
@@ -93,7 +94,7 @@ Where the first task is not the cards, the words they listed wait: "Next" names 
 
 Then run [folder-ongoing-work-setup](/engineering/skills/folder-ongoing-work-setup/SKILL.md) as its "Run by another skill" says, handing it what this run settled, so that it asks nothing again: the work and the goal, the profile's lines, the records with their columns and rules, the stages, the round and the review day, the words that start a session, and from folder-notes.md the lines for the start page, the map's lines and the notes `notes/sittings.md` and `notes/measuring.md`, with `notes/exam.md` where the goal is an exam. The text of the reading step is the first file of `reading/`, the writing sample the first of `writing/`, and the first row of `practice` has the kind `level-check`.
 
-Then the cold read, on top of that skill's own: with the start page and `notes/sittings.md` alone, say how tomorrow's sitting goes: what is recalled and in which form, which kind the task is and its steps, what is written at the close. What they do not answer is added to the note.
+Then the cold read, on top of that skill's own: with the start page and `notes/sittings.md` alone, say how tomorrow's sitting goes: what is recalled and in which form, which kind the task is and its steps, what is written at the close. What they do not answer is added to the note, which is then held against its template (folder-notes.md).
 
 ### Phase 5: Close the first task
 
@@ -101,7 +102,7 @@ The learner's answer to the first task is finished as its section says (the mean
 
 ### Phase 6: Hand over
 
-After the answer, the close in two lines: the words that start tomorrow's sitting and what it begins with, and what to say if the app does not begin from the folder's start page by itself. The anchor is written into the profile, and a reminder is set, or given as a line to say, only from what the learner said. What the apps offered when last read is in [places.md](/docs/folder/places.md); what this session's tools show wins.
+After the answer, the close in two lines: where tomorrow's sitting starts and with which words, and what it begins with. Only where the app opens in a folder, also what to say if it does not begin from the start page; only for a carried folder, its file, handed over here once after the last write, with the line that it is attached in a new chat and not otherwise. The anchor is written into the profile, and a reminder is set, or given as a line to say, only from what the learner said. What the apps offered when last read is in [places.md](/docs/folder/places.md); what this session's tools show wins.
 
 ## A sitting
 
@@ -121,6 +122,7 @@ On the plan's review day: read the folder's `notes/measuring.md` and level-check
 | Marks on a text: three or fewer, only what is wrong, each corrected by the learner | Accepted |
 | A mark on style, a fourth mark, a fix given before the learner tried | Taken back before it is sent |
 | The first message asks more than four things, or the plan message runs past eight lines or names a file | Cut before it is sent |
+| A message asks the learner where to keep the course, or names a device, a tool or a second place for it, unasked | Cut before it is sent |
 | A stage with no measurement that shows it done, or a first stage further than eight weeks | The plan is not shown: fixed first |
 | A fact about an exam that was not read on the test maker's pages, or a score predicted for a text | Not sent: the fact is read or marked as not checked, the score is answered by the published criteria |
 | Something in the folder that the learner did not say and no task measured (a time, a day, a level) | Removed before the delivery |

@@ -27,7 +27,7 @@ For the map:
 | File | Holds | Changes |
 |---|---|---|
 | `records/cards.csv` | A word or phrase to keep, a row each. `item` (as it was met, with the words next to it; never edited), `meaning` (in <first language>, in the sense it was met in), `own_example` (the learner's own sentence from the first time the card was recalled, put right where it needed it; empty until then, not replaced later), `source` (the file of the text it came from), `box` (from 1), `due`. New: `box` 1, due the next day. Recalled: `box` up one, due after that box's days (1, 3, 7, 16, 35); recalled in box 5: `due` emptied, the card is known. Missed: `box` 1, due the next day | A row when a word is kept; `box` and `due` at every recall |
-| `records/errors.csv` | A mistake that came back, a row each. `pattern` (a short slug; never edited), `kind` (article, verb form, preposition, word order, word choice), `own_example` (the learner's wrong line), `corrected`, `count`, `last`, `box` (from 1), `due`. New: `count` 2, `box` 1, due in 3 days. Right when due: `box` up one, due after that box's days (3, 7, 30); right in box 3: `due` emptied, the pattern is settled. Missed, or met again in a text: `count` up one, `box` 1, due in 3 days | A row the second time a mistake is met; changed when it is met or recalled |
+| `records/errors.csv` | A mistake that came back, a row each. `pattern` (a short slug; never edited), `kind` (article, verb form, preposition, word order, word choice), `own_example` (the learner's wrong line), `corrected`, `count`, `last`, `box` (from 1), `due`. New: `count` 2, `box` 1, due in 3 days. Right when due: `box` up one, due after that box's days (3, 7, 30); right in box 3: `due` emptied, the pattern is settled. Missed, or met again in a text of a write sitting: `count` up one, `box` 1, due in 3 days | A row the second time a mistake is met; changed when it is met or recalled |
 | `records/practice.csv` | What a sitting did, a row for each kind done, only added to. `day`, `kind` (read, write, build, speed, check, recall for a sitting of the recall alone, level-check), `what` (the text or the task), `measure` (what was counted) | A row at every close |
 | `reading/` | The texts read, a file each, `YYYY-MM-DD-<words-in-kebab-case>.md` | When a text is read |
 | `writing/` | What the learner wrote, a file each, named the same way: the first version, the marks, the revision, the model version | When a text is written |
@@ -55,7 +55,7 @@ The headings of the folder's template, with these under them:
 
 ## notes/sittings.md
 
-"Every sitting" is written whole, in the folder's language. Every other section is written from the section of the same name in [practice.md](practice.md), whole and without its reasons: what is done in order, what is written, every limit and rule it states. "Exam" is written only where the goal is one, from "A goal that is an exam": the task types of the test, that a task is said to be real or written for today, that no score is predicted, what the model version shows. "Aloud" is written only once the learner chose it.
+"Every sitting" is written whole, in the folder's language. Every other section is written from the section of the same name in [practice.md](practice.md), whole and without its reasons: what is done in order, what is written, every limit and rule it states. "Exam" is written only where the goal is one, from "A goal that is an exam": the task types of the test, that a task is said to be real or written for today, that no score is predicted, what the model version shows. "Aloud" is written only once the learner chose it. A note that says less than its template has dropped a rule no later session will hear: once written, the note is held against the template, each line of "Every sitting" and each rule of a kind's section, and what is missing is written in.
 
 ```markdown
 # Sittings
@@ -142,13 +142,15 @@ The whole sitting, with no recall and no task. The first message is one line tha
 
 ## The anchor and a reminder
 
-One question, at the end of the first session:
+One question, at the end of the first session. Where the session has a tool that makes a scheduled task:
 
 ```text
 After what in your day will you sit down to this: after lunch, on the way home? And do you want a short reminder then? If so, at what time?
 ```
 
-The anchor goes into the profile, and so does their answer on a reminder, a no included, which is then not asked again. A reminder is made only from what the learner said: their time, their days, else every day. Where the session has a tool that makes a scheduled task, it is set with that tool; where it has none, the learner is given the line to say in a new chat of the app, and told in the same sentence that an alarm on their phone does the same where the app has no such feature. What was set is written under "Where this folder lives" in the start page, with when it runs.
+Where it has none, only the first sentence is asked: a reminder the session cannot set is never offered as if it could. The close then says once, in a line, how the learner sets one themselves: an alarm on their phone at that moment, and the line below only where their app is known to make scheduled tasks ([places.md](/docs/folder/places.md)).
+
+The anchor goes into the profile, and so does their answer on a reminder, a no included, which is then not asked again. A reminder is made only from what the learner said: their time, their days, else every day. Where the session has a tool that makes a scheduled task, it is set with that tool; where it has none, the close names the alarm on their phone, and the line to say to the app only where the app is known to make scheduled tasks. What was set is written under "Where this folder lives" in the start page, with when it runs.
 
 The line, for any place:
 
