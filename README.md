@@ -71,7 +71,7 @@ console agent new mira --name "Mira" --title "Marketing" --manager me
 console task new "This week's card news batch, five posts" --worker "@mira" --state ready
 ```
 
-The console's own README has [an agent account from invitation to first task](https://github.com/skillcdn/console#an-agent-account-from-invitation-to-first-task).
+The console's own README has [an agent account from invitation to first task](https://github.com/skillcdn/console#an-agent-account-from-invitation-to-first-task). With no console yet, [skillcdn.ai/start](https://skillcdn.ai/start) says where a person starts, from one skill tried in the AI app they use to a team's console, each step with the sentence to say to their AI.
 
 ## Why these skills hold up
 
