@@ -25,4 +25,4 @@ Each skill states these in its hard rules or writes them into the start page it 
 
 ## How these pages are written
 
-By topic, saying what holds now. A fact about an app (what it can write, what its scheduled tasks reach) carries its source and the day it was checked, and beside it the way a session finds it out by trying; a rule of the layout carries no date and changes when a run shows it wrong. Examples carry placeholders (`<name>`, `<place>`, `<topic>`) and no person's goal, level or words.
+By topic, saying what holds now. A fact about an app (what it can write, what its scheduled tasks reach) carries its source and the day it was checked, and beside it the way a session finds it out for itself; a rule of the layout carries no date and changes when a run shows it wrong. Examples carry placeholders (`<name>`, `<place>`, `<topic>`) and no person's goal, level or words.

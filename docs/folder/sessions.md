@@ -36,7 +36,7 @@ Each thing a session met goes to one place, in the sentence it bears on:
 
 | What the session met | Goes to |
 |---|---|
-| A fact about the person: a goal moved, a level measured, a limit, a preference | Its line of `profile.md`, edited in place, a measurement with its day |
+| A fact about the person: the goal moved, a level measured, a limit, a preference | Its line of `profile.md`, edited in place, a measurement with its day |
 | A rule of the person's for how the work is done, or a correction given twice | A line under Rules in `AGENTS.md`, their words kept where the wording is the rule |
 | Something about the subject or the method that the next session would learn again | The sentence it bears on in `notes/<topic>.md`; a new page only for a new topic |
 | A choice someone might undo: a method dropped, a goal narrowed, a tool changed | One line of `decisions.md` |
@@ -54,7 +54,7 @@ Where the app has scheduled tasks and the work has a rhythm, a task can open the
 
 - **It reads the folder as any session does**, and it can only where the place is reachable with nobody at the app: a folder on a computer needs that computer on and its app open, a drive needs a connection that does not ask before each use, and a carried file cannot be read at all ([places.md](places.md)).
 - **It is set on the person's word**, with what it will do and when written in the start page. It makes something in their account, so it is asked on its own, never as part of a plan's "OK".
-- **It decides nothing.** It prepares, reminds and writes its log line. It changes neither the profile nor the plan's stages, and it sends nothing to anyone but the person.
+- **It decides nothing.** It prepares, reminds and writes its log line, which keeps the `next:` of the line before it, since the task moved nothing. It changes neither the profile nor the plan's stages, and it sends nothing to anyone but the person.
 - **Nothing depends on it having run.** A task that did not run leaves the same due rows for the next session, which does them first.
 
 ## Looking at the whole

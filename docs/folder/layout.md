@@ -16,7 +16,7 @@ records/<name>.csv  the work's own tables: what is kept of each thing, so that i
 <made>/             what the work makes, one file each, named by its day
 ```
 
-`decisions.md`, `notes/`, a record and the folder of what is made appear with their first content; the map of the start page names each of them before that, since its line is where a session learns a record's columns, a file's naming and where a note or a decision goes. The folder is written in one language, the person's, since they read it and correct it; file names and the column names of a record stay in English.
+`decisions.md`, `notes/`, a record and the folder of what is made appear with their first content; the map of the start page names each of them before that, since its line is where a session learns a record's columns, a file's naming and where a note or a decision goes. The folder is written in one language, the person's, since they read it and correct it; the names of files and folders and the column names of a record stay in English.
 
 ## Who reads what
 
@@ -90,15 +90,18 @@ Each addition gets its line in the map in the same session. Nothing is added as 
 
 The plan of a setup starts from the row that fits and changes it with the person. The first two rows are shapes a fresh run set up and a later session went on from, the second as a carried folder; none has yet run for weeks, and the last two rows are derived from them.
 
-| Work | The profile holds | The plan's stage | Records, with their columns | Made |
+| Work | The profile holds | "Now" in the plan holds | Records, with their columns | Made |
 |---|---|---|---|---|
-| A course of self-study (a language, an exam, a subject) | The goal and its day, the time a sitting, the interests, the level with the day and the way it was measured | A cycle of a few weeks: the kinds of practice and their share of a week, the day the level is measured again | `cards`: `item`, `meaning`, `own_example`, `source`, `box`, `due`. `errors`: `pattern`, `kind`, `own_example`, `corrected`, `count`, `last`, `due`. `practice`: `day`, `what`, `minutes`, `measure` | `writing/` |
-| Research toward a report or a decision | The question, who it is for, the day it is needed, what counts as an answer | The sub-questions, each open, in reading or answered | `sources`: `name`, `address`, `read`, `gives`, `trust`, `options`. Where the work ends in a choice, `options`: `name`, `question`, `gap`, `status`, `last`, and a source names the options it bears on. Neither has a `due` | `drafts/` |
-| A long piece of writing | The reader, the voice, the length and the day | The outline, each part planned, drafted or revised | `facts`: `name`, `kind`, `value`, `first_said` | `chapters/` |
-| A search among candidates (a job, a home, a supplier) | What is wanted and what rules a candidate out | The stages a candidate moves through | `candidates`: `name`, `stage`, `last`, `next_step`, `due` | `letters/` |
+| A course of self-study (a language, an exam, a subject) | The goal and its day, the time a sitting, the interests, the level with the day and the way it was measured | The cycle of a few weeks: the kinds of practice and their share of a week | `cards`: `item`, `meaning`, `own_example`, `source`, `box`, `due`. `errors`: `pattern`, `kind`, `own_example`, `corrected`, `count`, `last`, `due`. `practice`: `day`, `what`, `minutes`, `measure` | `writing/` |
+| Research toward a report or a decision | The question, who it is for, the day it is needed, what counts as an answer | The sub-questions this stage answers | `sources`: `name`, `address`, `read`, `gives`, `trust`, `options`. Where the work ends in a choice, `options`: `name`, `question`, `gap`, `status`, `last`, and a source names the options it bears on. Neither has a `due` | `drafts/` |
+| A long piece of writing | The reader, the voice, the length and the day | The parts being drafted or revised this stage | `parts`: `name`, `state`, `words`, `last`. `facts`: `name`, `kind`, `value`, `first_said`. Neither has a `due` | `chapters/` |
+| A search among candidates (a job, a home, a supplier) | What is wanted and what rules a candidate out | How many candidates are looked for and met in a week | `candidates`: `name`, `stage`, `last`, `next_step`, `due` | `letters/` |
 
-What the less plain columns of the first row hold, and the rules of its `due`, as the plan proposes them:
+Whatever the kind, the stages of the plan are the person's road from where they stand to the goal; the states of the things the work handles (a part drafted, a candidate met) are a column of a record. What the less plain columns hold, and the rules of `due`, as the plan proposes them:
 
 - `cards`: `item` is written as it was met, `meaning` in the sense it was met in, and `own_example` is the person's own sentence, empty until they write one. `box` counts how many times in a row the item was recalled, from 1. A card recalled moves up a box and is due again after that box's days (1, 3, 7, 16, 35); a card missed goes back to box 1 and is due tomorrow.
 - `errors`: `pattern` is a short slug of a mistake that comes back, `kind` its class (an article, a verb form, a preposition), `count` how often it was met, `last` the day it was last met. A pattern met again is due in three days; one written right when it came due moves to seven days, then to thirty.
 - `practice`: `minutes` as the person says, and `measure` what the sitting counted (words read, a share of unknown words, a score).
+- `sources`: `gives` is what the source gives and the gap it leaves, in a sentence, `trust` where it appeared or why it is believed, `options` the options it bears on. `options`: `status` is one of idea, reading, kept, dropped.
+- `parts`: `state` is one of planned, drafted, revised. `facts`: a name, a date or a term that must stay the same through the text, `kind` which of these, `first_said` the part that first states it.
+- `candidates`: `stage` is one of the stages the map names for this search, `last` the day of the last contact, and `due` the day the next step is to be taken, set when the step is agreed and moved when it is done.

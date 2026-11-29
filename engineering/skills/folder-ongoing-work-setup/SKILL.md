@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs an agent that can write files where a later session opens them again, which is a folder on the person's computer, a cloud drive through the app's connection, or a file the person saves and brings back. A shell or a code sandbox helps to measure a page and filter a record and is not required. Works in a chat app, a desktop app or a coding agent.
 metadata:
   author: skillcdn
-  version: "1.2"
+  version: "1.3"
   tools: folder
 skillcdn:
   translations:
@@ -21,7 +21,7 @@ What goes in: a sentence on work that will take many sessions (a course of study
 
 - **Questions:** one message, only what the request leaves open (Inputs). Everything else is derived and shown in the plan.
 - **Checkpoints:** the plan (phase 2), whose message lists what is made outside the conversation; a scheduled task, asked on its own; the delivery.
-- **Go-ahead:** the questions are not asked: what the request does not say is written as not said yet and stands under the plan's "open". The plan still waits, since it writes into a place the person keeps, and a scheduled task always waits.
+- **Go-ahead:** the questions are not asked: what the request does not say is written as not said yet and stands under the plan's "open". The plan is then shown and not waited for where the folder is one the app is open in or a carried file; it still waits where it makes a folder in a drive or a line in the app's memory or instructions, and a scheduled task always waits.
 - **Changes mid-run:** a change before the files are written rewrites the plan; after, it changes the files it touches and the map in the start page. Another place after the files exist is a move ([places.md](/docs/folder/places.md) "Moving a folder").
 
 ## Requirements
@@ -48,11 +48,11 @@ A page of the set that cannot be read is said to the user; the files are then wr
 | Input | Source |
 |---|---|
 | The work, and where it should get to | The request; what it leaves open is asked: "Where should this have got to, and by when? A sentence is enough; 'not sure yet' is an answer too.", with "What is the work?" before it only where the request does not say |
-| The person, as far as the work needs | Asked with it: "How often will you sit down to it, and how long at a sitting? Is there anything I should know about where you start from?", and in a few words more what the kind's row puts in the profile where the plan's first step depends on it (a learner's interests, before a first book). What is not said is written as "Not said yet." under its heading of the profile and as a question under the plan's "open", never guessed; what the person reports of themselves is written as reported, with the day they said it. No name is asked: the files say "the person" unless they gave one |
+| The person, as far as the work needs | Asked with it: "How often will you sit down to it, and how long at a sitting? Is there anything I should know about where you start from?", and, as one plain question more, what the kind's row puts in the profile where the plan's first step depends on it ("What do you like to read about?" of a learner, before a first book). What is not said is written as "Not said yet." under its heading of the profile and as a question under the plan's "open", never guessed; what the person reports of themselves is written as reported, with the day they said it. No name is asked: the files say "the person" unless they gave one |
 | What is kept | Derived from the kind of work (layout.md "Starting values by kind") and shown in the plan: each record with what its columns hold and, where it has a `due`, the rule that sets it. Asked only where no row fits: "What do you want to find again later of each <thing>?" |
 | A folder or material that is there | The request and the place: notes, a sheet, an earlier folder. It is mapped onto the layout in the plan and nothing is moved before it |
 | The place | Found as places.md "Finding out what this app has" says; asked only where it cannot be seen, with that page's question |
-| The folder | Where the app is open in an empty folder the person chose, that folder: the files go at its root. Where its folder holds other things, or the place is a drive, a new folder named by a short slug of the work |
+| The folder | Where the app is open in an empty folder the person chose, that folder: the files go at its root. Where its folder holds other things, or the place is a drive or a carried file, a new folder named by a short slug of the work in English |
 | Everything else | Derived and shown in the plan as a proposal: the words that start a session (the person's own from the request, else proposed), the stages (three to five, from where the person stands to the goal; one, to find the goal, where it is not known), the next session's first step (one step that fits a sitting; a measurement the work needs and the profile lacks comes first), the review day (four weeks on, or halfway to the goal's day where that is sooner, on a day the person works where their days are known), whether a schedule is proposed. Approved, a proposal is what the person said |
 
 ## Workflow
@@ -85,7 +85,7 @@ Checkpoint: "Here is the folder. I will:", then each line that holds on a line o
 Produces the **folder**. Read sessions.md and templates.md. Write in this order, each file from what was said or the plan approved, and nothing else:
 
 1. `profile.md`, which is also the place's test: read it back from the place by its path or its address before anything else is written. Where that fails, stop, say so, and offer the next place of places.md. A carried folder has no place to test before it is packed: its test is the archive opened again in phase 4. Then `plan.md`.
-2. A record's file only where its first row exists, and a folder of what is made with its first file; until then the map's line holds its columns or its naming.
+2. A record's file only where its first row of data exists, and a folder of what is made with its first file; until then the map's line holds its columns or its naming.
 3. `log.md`, with this session's line.
 4. `AGENTS.md` last, so that its map lists what is there, in the sections of layout.md "The start page"; and `CLAUDE.md` where the app reads that name.
 
@@ -98,26 +98,26 @@ Produces the **checked folder**.
 1. Read every file back from the place, not from the conversation. A carried folder is packed first, and what is read back is the archive opened again.
 2. The map and the folder agree: every file there is in the map, every file the work will use has its line, and `profile.md`, `plan.md` and `log.md`, which the routine reads, are there.
 3. Nothing of a template's angle brackets is left but a format the page states, no fact nobody gave, no secret, and each page is within its bound.
-4. The cold read: take `AGENTS.md` alone, as a session that knows nothing, and answer from it what the work is, which files are read at the start, where the next step is found, what each record's columns hold and how its `due` is set, where a thing made goes, and how a session closes. What it does not answer is added to it, as a pointer where the answer lives in the profile or the plan.
+4. The cold read: take `AGENTS.md` alone, as a session that knows nothing, and answer from it what the work is, which files are read at the start, where the next step is found, what each record's columns hold and how its `due` is set, where a thing made goes, and how a session closes. What it does not answer is added to it, as a line that says where the answer lives where that is the profile or the plan.
 5. The pointer, as the plan approved it. A carried folder is handed over as its file.
 
 ### Phase 5: Schedule
 
-Only where the plan named one. Ask on its own: "Shall I set a task that <does what> every <when>? It reads <which files> and writes <what>, and it runs only while <what the place needs>." On a yes, make it with the app's tool from the prompt in templates.md, and write what it does and when under "Where this folder lives". A task the place cannot serve unattended (sessions.md "A session on a schedule") is not proposed.
+Only where the plan named one. Ask on its own: "Shall I set a task that <does what> every <when>? It reads <which files> and writes <what>, and it runs only while <what the place needs>." On a yes, make it with the app's tool from the prompt in templates.md, write what it does and when under "Where this folder lives", and read that line back. A task the place cannot serve unattended (sessions.md "A session on a schedule") is not proposed.
 
 ### Phase 6: Hand over
 
-Produces the **delivery**, one message: where the folder is, the tree in a few lines, how the next session starts (the app opened in the folder, or the carried file attached, then the words), what is open, and what was not verified, said so: that the app reads the start page by itself shows only at the next session, so the message gives the line to say if it does not, "read AGENTS.md first"; and a place only the app sees is proven when the next session finds the folder, until when the carried file is the copy that counts. Then offer the plan's first step: on a yes the first session begins, by the start page's routine and with a log line of its own.
+Produces the **delivery**, one message: where the folder is, the tree in a few lines, how the next session starts (the app opened in the folder, or the carried file attached, then the words), what is open, and what was not verified, said so: that the app reads the start page by itself shows only at the next session, so the message gives the line to say if it does not, "read AGENTS.md first", or for a carried folder "unpack the file and read AGENTS.md in it first"; and a place only the app sees is proven when the next session finds the folder, until when the carried file is the copy that counts. Then offer the plan's first step: on a yes the first session begins, by the start page's routine and with a log line of its own.
 
 ## Run by another skill
 
-A skill that runs one kind of ongoing work runs this one for its folder and hands it what its own run settled: the work and its goal, the profile's facts as it heard or measured them, its records with their columns, the plan's stage and review day, the words that start a session, and its own name and address for the start page's first section. Nothing handed is asked again. The plan here shows only the place, the pointer and the schedule; this skill ends after phase 4 and gives the caller the folder's place.
+A skill that runs one kind of ongoing work runs this one for its folder and hands it what its own run settled: the work and its goal, the profile's facts as it heard or measured them, its records with their columns, the plan's stage and review day, the words that start a session, and its own name and address for the start page's first section. Nothing handed is asked again. The plan here shows only the place and the pointer; a schedule is the caller's to propose, and this skill ends after phase 4 and gives the caller the folder's place.
 
 ## Verdicts
 
 | Result | Verdict |
 |---|---|
-| Every file read back from a place that passes the three tests, the map and the folder agree, the cold read is answered | Delivered |
+| Every file read back from a place the person can open themselves, the map and the folder agree, the cold read is answered | Delivered; that a later session opens it shows at the next session, said so |
 | The place is one only the app sees | Delivered with a carried file beside it, and the next session's finding named as the proof |
 | No place but a carried file | Delivered, with what that lacks and how the folder moves later |
 | A file cannot be read back, the cold read leaves a question, or a file holds a fact nobody gave | Not delivered: fixed first |
@@ -128,7 +128,7 @@ A skill that runs one kind of ongoing work runs this one for its folder and hand
 1. The start page is enough to go on: a session handed only the folder knows from `AGENTS.md` what to read, what to do next and how to close. The next session may have no skill and no memory of this one.
 2. Nothing about the person is written that they did not say or a session did not measure with them, and what is not known is written as open. A guessed line in a profile is read as fact by every later session.
 3. A place is the folder's home only where the agent writes a file, a later session can read and change it, and the person can open it themselves; where none passes, the folder is carried as a file the person keeps, and the delivery says so. A file counts as written when it was read back from the place: a chat's scratch space keeps nothing.
-4. Nothing is written into a place the person keeps, and nothing made in their drive or in the app's memory or instructions, before the checkpoint listed it and the user said yes; the place is tested with the first file, not before. A scheduled task has a yes of its own.
+4. Nothing is written into a place the person keeps before the plan was shown, and the place is tested with the first file, not before. What is made in their drive or in the app's memory or instructions waits for a yes to that plan, a go-ahead or not, and a scheduled task has a yes of its own.
 5. No secret goes into the folder, and the records never into the app's memory or a project's uploaded files: the first travels with a sync or a share, the second cannot be rewritten or carried away.
 6. The folder is the person's: a change they make to the layout is followed, and the map says so in the same session.
 
@@ -138,6 +138,7 @@ A skill that runs one kind of ongoing work runs this one for its folder and hand
 |---|---|
 | Working folder | The folder that holds one piece of ongoing work: its start page, profile, plan, log, records and what is made. |
 | Start page | `AGENTS.md` at the folder's root, the one file a session needs to go on. |
+| Map | The table of the start page with a line per file the work uses: what it holds and when it changes. |
 | Place | Where the folder lives so that a later session opens it again. |
 | Pointer | The one line the app's own memory or instructions hold: where the folder is, and to read the start page first. |
 | Record | A table of the things the work comes back to, one row each. |

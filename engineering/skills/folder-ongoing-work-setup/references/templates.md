@@ -2,9 +2,9 @@
 
 The files phase 3 writes, each as a template to fill from the plan. What each file is for is [layout.md](/docs/folder/layout.md), and the routine the start page carries is [sessions.md](/docs/folder/sessions.md); this page is their text.
 
-- **Angle brackets** mark what is replaced or removed. Nothing in them stays in a file, except a format the page itself states: the log's line, a note's path, a file's naming.
+- **Angle brackets** mark what is replaced or removed. Nothing in them stays in a file, except a format the page itself states for a line or a name still to be written: the log's line, a decision's line, a note's path, a file's naming by its day.
 - **The language** is the folder's, for every heading and sentence of a template, the pointer among them. Where the routine names a heading of another file (the plan's "Next"), it names it as that file writes it. File names, column names and the word `next:` of a log line stay as they are here.
-- **"The person"** is written as it stands, or as the name they gave. No name is asked.
+- **"The person"** is a plain word for them in the folder's language, or the name they gave. No name is asked.
 
 ## AGENTS.md
 
@@ -22,7 +22,7 @@ The start page of this folder, for every session and for the person whose work t
 
 1. Read `profile.md`, `plan.md` and the last ten lines of `log.md`. Read nothing else until a step needs it.
 2. Say in two lines where the work stands and what today's step is: the log's last line, and "Next" in the plan. Do first what is due: <only where a record has a `due`: rows whose `due` is today or earlier, and> the plan's review day once it has come. Where the log's last line and the plan disagree, say so, take the records as they are and mend the plan.
-3. Write each step's result into its file when the step ends, not at the end of the session. A file the map names that is not there yet is made with its first row or its first text, a record with its columns as the first row.
+3. Write each step's result into its file when the step ends, not at the end of the session. A file the map names that is not there yet is made with its first content, a record with its columns as the header row.
 4. To close: rewrite "Next" in `plan.md`, put what was learned where the table below says, add one line to `log.md`, then read back from this folder what was written. A write that cannot be read back is said as not saved. <Only for a carried folder: Then pack the folder into a new file and hand it over, as "Where this folder lives" says.>
 
 On the review day, before any step: <where the profile holds a measurement: measure it again in the same way and set the two side by side; where it holds none: count what "Review" in the plan names>, read the log since the last review for what was planned and not done, and rewrite the plan with the person. <Only where a thing is measured: The way a thing is measured is written in a note the first time it is measured, and the profile's line points there.>
@@ -38,7 +38,7 @@ Ask nothing these files answer. Write nothing about the person that they did not
 | `profile.md` | The person: the goal, where they stand, what limits the work, their standing answers | When they change, edited in place |
 | `plan.md` | The stages, the one in progress, next, open, the review day | Every session: rewritten, never added to; a stage that ended leaves it |
 | `log.md` | One line a session, newest last: `<day> · <done> · next: <next>` | Every session, at its end |
-| `records/<name>.csv` | <What a row is.> Columns: `<column>` (<what it holds>; the row is found by it, so it is not edited once written), `<column>` (<what it holds>), `due` (the day the row is next worked on). <How `due` is set, in one sentence.> | <When a row is added, and when one is changed in place> |
+| `records/<name>.csv` | <What a row is.> Columns: `<column>` (<what it holds>; the row is found by it, so it is not edited once written), `<column>` (<what it holds>)<only where the work returns to a row on a day: , `due` (the day the row is next worked on). How `due` is set, in one sentence.> | <When a row is added, and when one is changed in place> |
 | `<made>/` | <What is made>, a file each, named `<YYYY-MM-DD>-<words-in-kebab-case>` | When one is made or revised |
 | `notes/<topic>.md` | What the work has taught, one page a topic, as it holds now: a way that worked, how a thing is measured | When a session learned what the next would learn again |
 | `decisions.md` | One line per choice someone might undo: `<day> · <decision> · <why>` | When such a choice is made |
@@ -51,21 +51,23 @@ None yet.
 
 | What a session met | Goes to |
 |---|---|
-| A fact about the person: the goal moved, a level measured, a limit | Its line of `profile.md`, a measurement with its day |
+| A fact about the person: the goal moved, a level measured, a limit, a preference | Its line of `profile.md`, edited in place, a measurement with its day |
 | A rule for how the work is done, or a correction given twice | Rules, above, with its reason |
 | Something the next session would otherwise learn again | `notes/<topic>.md`, in the sentence it bears on |
 | A choice someone might undo | One line of `decisions.md`: `<day> · <decision> · <why>` |
 | A thing the work comes back to | A row of its record, with the day it is due |
 | A way of writing a record: how a key is formed, how a value not yet sure is written | That record's line in the map |
 | A new kind of file | The file, and its line in the map |
+| What was done today, and what comes next | The log's line, and "Next" in the plan |
+| A slip of one session | The last message, nowhere else |
 
 ## Where this folder lives
 
 - Place: <the place, with its path or address>.
-- To start a session: open the AI app in this folder, then say "<the words that start a session>". If the session does not begin from this page by itself, say "read AGENTS.md first".
-- The app remembers: <the pointer line, and where it is kept; or "nothing: the app opens in this folder">.
+- To start a session: <for a folder the app opens in: open the AI app in this folder, then say "<the words that start a session>". If the session does not begin from this page by itself, say "read AGENTS.md first".> <for a carried folder: attach the latest file, the one with the latest day in its name, and say "<the words>". If the session does not unpack it and begin from this page, say "unpack the file and read AGENTS.md in it first".>
+- The app remembers: <the pointer line, and where it is kept; or "nothing: the app opens in this folder"; or "nothing: the words above are said at each start">.
 - <Only where there is one: Scheduled: <what the task does>, <when>; it runs only while <what the place needs>.>
-- <Only for a carried folder, in place of the two lines above: This folder is carried as one file, `<folder>-<YYYY-MM-DD>.zip`, the latest by the day in its name. To start a session: attach it and say "<the words>". A session unpacks it, checks that the log's last line is the session the person remembers, and hands a new file at its end and after any step the person would not want to do again. A new file is the whole folder packed under its own name with what the session has (an archive command, or a few lines of code), named by the day, a letter after the day for a second of one day, and opened again to see that what was written is in it before it is handed over; where no archive can be made, one Markdown file with each file under `## file: <path>`.>
+- <Only for a carried folder: Carried: this folder travels as one file, `<the folder's name>-<YYYY-MM-DD>.zip`. A session unpacks it, checks that the log's last line is the session the person remembers, and hands a new file at its end and after any step the person would not want to do again. A new file is the whole folder packed under its own name with what the session has (an archive command, or a few lines of code), named by the day, a letter after the day for a second of one day, and opened again to see that what was written is in it before it is handed over; where no archive can be made, one Markdown file with each file under `## file: <path>`.>
 ```
 
 Which lines the map holds: one for each file the work uses, there or not yet, since a line is where a session learns a record's columns, a file's naming and where a note or a decision goes; a file that is not there yet is made with its first content. `CLAUDE.md` has its line only where it was written. The table under "When something changes" keeps its rows, less one whose file this work will never have. A rule, when the first comes, replaces "None yet." with a line of its own and its reason.
@@ -106,7 +108,7 @@ Write rules there, not here.
 <What they decided once for every session, a line each.>
 ```
 
-A heading nobody answered holds "Not said yet.", and its question stands under "Open" in the plan. What the kind of work adds to a profile (a learner's interests, a book's reader) goes under the heading it fits, or under one more heading named for it.
+A heading the person was asked about and did not answer holds "Not said yet.", and its question stands under "Open" in the plan; a heading nobody asked about at the setup (the standing answers) holds "None yet.". What the kind of work adds to a profile (a learner's interests, a book's reader) goes under the heading it fits, or under one more heading named for it.
 
 ## plan.md
 
@@ -133,7 +135,7 @@ A heading nobody answered holds "Not said yet.", and its question stands under "
 
 ## Review
 
-<The day the plan is looked at whole, what is measured then, and the note that says how.>
+<The day the plan is looked at whole, and what is measured or counted then; where a thing is measured, the note that says how.>
 ```
 
 ## log.md and decisions.md
@@ -141,7 +143,7 @@ A heading nobody answered holds "Not said yet.", and its question stands under "
 ```markdown
 # Log
 
-<YYYY-MM-DD> · Set the folder up: the profile, the plan, <the records>. · next: <the plan's "Next">
+<YYYY-MM-DD> · Set the folder up: the profile and the plan<, and the records that have rows>. · next: <the plan's "Next">
 ```
 
 ```markdown
@@ -154,7 +156,7 @@ A heading nobody answered holds "Not said yet.", and its question stands under "
 
 ## A record
 
-A CSV file in UTF-8 whose first row is the columns the map names, in snake case (`own_example`), one row per thing, a day as `YYYY-MM-DD` or the month alone (`YYYY-MM`) where the day is not known, a cell that holds a comma in double quotes, and a cell nobody can fill yet left empty. A table of things the work returns to begins with the thing's name and ends with `due`; a table of what was done begins with `day` and has no `due`:
+A CSV file in UTF-8 whose first row is the columns the map names, in snake case (`own_example`), one row per thing, a day as `YYYY-MM-DD` or the month alone (`YYYY-MM`) where the day is not known, a cell that holds a comma in double quotes, and a cell nobody can fill yet left empty. A table of things the work returns to on a day begins with the thing's name and ends with `due`; a table of things kept and looked up (sources, facts) begins with the name and has no `due`; a table of what was done begins with `day` and has none:
 
 ```csv
 <name>,<column>,<column>,due
@@ -177,13 +179,13 @@ The work on <name> is kept in <place>. Begin a session by reading AGENTS.md ther
 For a carried folder:
 
 ```text
-The work on <name> is carried as a file named <folder>-<day>.zip, which I attach. Unpack it and begin by reading AGENTS.md in it.
+The work on <name> is carried as a file named <the folder's name>-<YYYY-MM-DD>.zip, which I attach. Unpack it and begin by reading AGENTS.md in it.
 ```
 
 ## A scheduled task's prompt
 
 ```text
-Open the working folder at <place> and read AGENTS.md, then follow "Every session" there for this one step only: <the step: list the rows of records/<name> whose due day is today or earlier and prepare <what>>. Change nothing in profile.md and nothing in the plan's stages. Add one line to log.md that says what you prepared. If the folder cannot be opened, say so and stop.
+Open the working folder at <place> and read AGENTS.md, then follow its routine for every session ("<that heading, as the page writes it>") for this one step only: <the step: list the rows of records/<name>.csv whose due day is today or earlier and prepare <what>>. Change nothing in profile.md and nothing in plan.md. Add one line to log.md in the log's own format that says what you prepared, with the same "next:" as the line before it. If the folder cannot be opened, say so and stop.
 ```
 
 ## A carried folder as one file

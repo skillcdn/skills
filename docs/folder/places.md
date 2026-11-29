@@ -25,7 +25,7 @@ A place is offered in this order and the first that is open is taken. A lower on
 
 ### A folder the person keeps
 
-The agent works in the folder with its file tools and a session begins by opening the app in it. Where the app is open in an empty folder the person chose, that folder is the working folder and the files go at its root, so that the app finds the start page by itself; where its folder holds other things, the working folder is a new folder inside it, named for the work, and the app is opened there from then on. Where the session's context does not say whose the working directory is, ask once: "Is `<path>` a folder on your computer that you chose, and will it still be there next time?" A temporary directory, a session's scratch folder and a path under the app's own data are not the person's folder, whatever they hold now.
+The agent works in the folder with its file tools and a session begins by opening the app in it. Where the app is open in an empty folder the person chose, that folder is the working folder and the files go at its root, so that the app finds the start page by itself; where its folder holds other things, the working folder is a new folder inside it, named for the work, and the app is opened there from then on: the delivery says so, since nothing in the folder above points to it. Where the session's context does not say whose the working directory is, ask once: "Is `<path>` a folder on your computer that you chose, and will it still be there next time?" A temporary directory, a session's scratch folder and a path under the app's own data are not the person's folder, whatever they hold now.
 
 ### A folder in a cloud drive
 
@@ -47,7 +47,7 @@ The start page says, under "Where this folder lives", that the folder is carried
 
 ## Finding out what this app has
 
-Look, then try, then ask, and decide before the plan is shown:
+Look, then ask, and decide before the plan is shown; the test comes after it:
 
 1. Read the session's own tools and context: a working directory or a connected folder; tools that create and edit files in a drive; a project the session is in; a tool that makes a scheduled task.
 2. Ask only what cannot be seen, in one question: "Where should this folder live so that we can open it again next time: a folder on your computer, your cloud drive, or shall I give you a file to keep after each session?", with the places this session can reach named first. Where the person names a place this session cannot reach, say what would reach it (the app opened in that folder on their computer, the drive connected to the app), and offer the carried file until then: the folder moves later.
@@ -61,7 +61,7 @@ The app's own memory, a project's instructions or its custom instructions hold o
 
 ## What the apps did when last checked
 
-These change without notice. Each line names its source, and the way to find it again is the app's own help: its pages on working in a folder, on the files it creates and on scheduled tasks. What a session can try, it tries, and the trial wins over this section.
+These change without notice. Each line names its source, and the way to find it again is the app's own help: its pages on working in a folder, on the files it creates and on scheduled tasks. What a session meets when it tests its place wins over this section.
 
 - **Claude, a folder on the computer.** On the desktop app Claude reads and writes files in the folders the person connected, and in no other (Get started with Claude Cowork, support.claude.com, checked 2026-11-29).
 - **Claude, its own files.** A session runs in an isolated environment on the service's side and its files are saved to the person's account; a project keeps its own files, instructions and memory. A file made in a chat stays downloadable through that conversation, and the help page says nothing of a later one (the same page, and Create and edit files with Claude, checked 2026-11-29).
