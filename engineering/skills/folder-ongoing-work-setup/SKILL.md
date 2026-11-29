@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs an agent that can write files where a later session opens them again, which is a folder on the person's computer, a cloud drive through the app's connection, or a file the person saves and brings back. A shell or a code sandbox helps to measure a page and filter a record and is not required. Works in a chat app, a desktop app or a coding agent.
 metadata:
   author: skillcdn
-  version: "1.1"
+  version: "1.2"
   tools: folder
 skillcdn:
   translations:
@@ -53,7 +53,7 @@ A page of the set that cannot be read is said to the user; the files are then wr
 | A folder or material that is there | The request and the place: notes, a sheet, an earlier folder. It is mapped onto the layout in the plan and nothing is moved before it |
 | The place | Found as places.md "Finding out what this app has" says; asked only where it cannot be seen, with that page's question |
 | The folder | Where the app is open in an empty folder the person chose, that folder: the files go at its root. Where its folder holds other things, or the place is a drive, a new folder named by a short slug of the work |
-| Everything else | Derived and shown in the plan as a proposal: the words that start a session (the person's own from the request, else proposed), the stages (three to five, from where the person stands to the goal; one, to find the goal, where it is not known), the next session's first step (one step that fits a sitting; a measurement the work needs and the profile lacks comes first), the review day (four weeks on, moved to the next day the person works, unless the work has a date of its own), whether a schedule is proposed. Approved, a proposal is what the person said |
+| Everything else | Derived and shown in the plan as a proposal: the words that start a session (the person's own from the request, else proposed), the stages (three to five, from where the person stands to the goal; one, to find the goal, where it is not known), the next session's first step (one step that fits a sitting; a measurement the work needs and the profile lacks comes first), the review day (four weeks on, or halfway to the goal's day where that is sooner, on a day the person works where their days are known), whether a schedule is proposed. Approved, a proposal is what the person said |
 
 ## Workflow
 
@@ -69,7 +69,7 @@ Produces the **frame**: what the request settles, the kind of work, what this se
 
 ### Phase 2: Plan
 
-Produces the **plan**. Read layout.md and places.md. Recognize the place as places.md "Finding out what this app has" says, writing nothing yet. Ask the questions of Inputs that remain, in one message, and wait for the answers. Then show, a line each:
+Produces the **plan**. Read layout.md and places.md. Recognize the place as places.md "Finding out what this app has" says, writing nothing yet. Ask the questions of Inputs that remain, in one message, and wait for the answers. Then show, briefly, an item each:
 
 - the folder: the place with its path or address, how it was recognized and what it lacks;
 - the tree: the files this run writes, each record with what its columns hold and the rule of its `due`, the folder of what will be made with how its files are named, and what appears later;
@@ -84,7 +84,7 @@ Checkpoint: "Here is the folder. I will:", then each line that holds on a line o
 
 Produces the **folder**. Read sessions.md and templates.md. Write in this order, each file from what was said or the plan approved, and nothing else:
 
-1. `profile.md`, which is also the place's test: read it back from the place by its path or its address before anything else is written. Where that fails, stop, say so, and offer the next place of places.md. Then `plan.md`.
+1. `profile.md`, which is also the place's test: read it back from the place by its path or its address before anything else is written. Where that fails, stop, say so, and offer the next place of places.md. A carried folder has no place to test before it is packed: its test is the archive opened again in phase 4. Then `plan.md`.
 2. A record's file only where its first row exists, and a folder of what is made with its first file; until then the map's line holds its columns or its naming.
 3. `log.md`, with this session's line.
 4. `AGENTS.md` last, so that its map lists what is there, in the sections of layout.md "The start page"; and `CLAUDE.md` where the app reads that name.

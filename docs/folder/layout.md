@@ -57,7 +57,7 @@ What a session reads at its start stays small, because it is paid at every sessi
 A record is a table of the things the work comes back to: the words to remember, the sources read, the candidates met, the measurements taken.
 
 - **One table per kind of thing**, named in the plural (`cards`, `sources`). Its columns, in snake case, are said once with what each holds, in the start page's map, before the first row, so that every session writes the same row.
-- **A row has a name that never changes** (the thing itself or a short slug) in its first column, which a later session finds the row by and never edits; a day written `2026-11-29`; and one fact a cell, left empty where nobody can fill it yet.
+- **A row has a name that never changes** (the thing itself or a short slug) in its first column, which a later session finds the row by and never edits, so it is formed from what is sure (a slug of the subject) and a fact that may yet be corrected goes in another column; a day written `2026-11-29`, or the month alone (`2026-11`) where the day is not known, never a day made up; and one fact a cell, left empty where nobody can fill it yet.
 - **A row the work returns to carries the day it is next due** (`due`), set by a rule the map states in a sentence, so that every session spaces the work the same way. What a session does today is then a filter on that column: the rows due today or earlier, and no others.
 - **A table of what was done** (a practice log) begins with `day`, has no `due`, and is only added to.
 - **A row is changed in place** when the thing's state changes; a table grows by rows, never by copies of itself.
@@ -88,12 +88,12 @@ Each addition gets its line in the map in the same session. Nothing is added as 
 
 ## Starting values by kind
 
-The plan of a setup starts from the row that fits and changes it with the person. The first row is the shape a fresh run set up and a later session went on from; none has yet run for weeks, and the other rows are derived from it.
+The plan of a setup starts from the row that fits and changes it with the person. The first two rows are shapes a fresh run set up and a later session went on from, the second as a carried folder; none has yet run for weeks, and the last two rows are derived from them.
 
 | Work | The profile holds | The plan's stage | Records, with their columns | Made |
 |---|---|---|---|---|
 | A course of self-study (a language, an exam, a subject) | The goal and its day, the time a sitting, the interests, the level with the day and the way it was measured | A cycle of a few weeks: the kinds of practice and their share of a week, the day the level is measured again | `cards`: `item`, `meaning`, `own_example`, `source`, `box`, `due`. `errors`: `pattern`, `kind`, `own_example`, `corrected`, `count`, `last`, `due`. `practice`: `day`, `what`, `minutes`, `measure` | `writing/` |
-| Research toward a report or a decision | The question, who it is for, the day it is needed, what counts as an answer | The sub-questions, each open, in reading or answered | `sources`: `name`, `address`, `read`, `gives`, `trust` | `drafts/` |
+| Research toward a report or a decision | The question, who it is for, the day it is needed, what counts as an answer | The sub-questions, each open, in reading or answered | `sources`: `name`, `address`, `read`, `gives`, `trust`, `options`. Where the work ends in a choice, `options`: `name`, `question`, `gap`, `status`, `last`, and a source names the options it bears on. Neither has a `due` | `drafts/` |
 | A long piece of writing | The reader, the voice, the length and the day | The outline, each part planned, drafted or revised | `facts`: `name`, `kind`, `value`, `first_said` | `chapters/` |
 | A search among candidates (a job, a home, a supplier) | What is wanted and what rules a candidate out | The stages a candidate moves through | `candidates`: `name`, `stage`, `last`, `next_step`, `due` | `letters/` |
 

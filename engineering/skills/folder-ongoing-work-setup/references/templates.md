@@ -3,7 +3,7 @@
 The files phase 3 writes, each as a template to fill from the plan. What each file is for is [layout.md](/docs/folder/layout.md), and the routine the start page carries is [sessions.md](/docs/folder/sessions.md); this page is their text.
 
 - **Angle brackets** mark what is replaced or removed. Nothing in them stays in a file, except a format the page itself states: the log's line, a note's path, a file's naming.
-- **The language** is the folder's, for every heading and sentence of a template. Where the routine names a heading of another file (the plan's "Next"), it names it as that file writes it. File names, column names and the word `next:` of a log line stay as they are here.
+- **The language** is the folder's, for every heading and sentence of a template, the pointer among them. Where the routine names a heading of another file (the plan's "Next"), it names it as that file writes it. File names, column names and the word `next:` of a log line stay as they are here.
 - **"The person"** is written as it stands, or as the name they gave. No name is asked.
 
 ## AGENTS.md
@@ -21,11 +21,11 @@ The start page of this folder, for every session and for the person whose work t
 ## Every session
 
 1. Read `profile.md`, `plan.md` and the last ten lines of `log.md`. Read nothing else until a step needs it.
-2. Say in two lines where the work stands and what today's step is: the log's last line, and "Next" in the plan. Do first what is due: rows whose `due` is today or earlier, and the plan's review day once it has come. Where the log's last line and the plan disagree, say so, take the records as they are and mend the plan.
+2. Say in two lines where the work stands and what today's step is: the log's last line, and "Next" in the plan. Do first what is due: <only where a record has a `due`: rows whose `due` is today or earlier, and> the plan's review day once it has come. Where the log's last line and the plan disagree, say so, take the records as they are and mend the plan.
 3. Write each step's result into its file when the step ends, not at the end of the session. A file the map names that is not there yet is made with its first row or its first text, a record with its columns as the first row.
-4. To close: rewrite "Next" in `plan.md`, put what was learned where the table below says, add one line to `log.md`, then read back from this folder what was written. A write that cannot be read back is said as not saved.
+4. To close: rewrite "Next" in `plan.md`, put what was learned where the table below says, add one line to `log.md`, then read back from this folder what was written. A write that cannot be read back is said as not saved. <Only for a carried folder: Then pack the folder into a new file and hand it over, as "Where this folder lives" says.>
 
-On the review day, before any step: measure again what the profile holds a measurement of, in the same way, set the two side by side, and rewrite the plan with the person. The way a thing is measured is written in a note the first time it is measured, and the profile's line points there.
+On the review day, before any step: <where the profile holds a measurement: measure it again in the same way and set the two side by side; where it holds none: count what "Review" in the plan names>, read the log since the last review for what was planned and not done, and rewrite the plan with the person. <Only where a thing is measured: The way a thing is measured is written in a note the first time it is measured, and the profile's line points there.>
 
 Ask nothing these files answer. Write nothing about the person that they did not say or the work did not measure. Read a record by a question (the rows due, the rows with a name), never whole once it is long. This page, the profile and the plan are read every session: keep them short.
 
@@ -56,6 +56,7 @@ None yet.
 | Something the next session would otherwise learn again | `notes/<topic>.md`, in the sentence it bears on |
 | A choice someone might undo | One line of `decisions.md`: `<day> · <decision> · <why>` |
 | A thing the work comes back to | A row of its record, with the day it is due |
+| A way of writing a record: how a key is formed, how a value not yet sure is written | That record's line in the map |
 | A new kind of file | The file, and its line in the map |
 
 ## Where this folder lives
@@ -64,10 +65,10 @@ None yet.
 - To start a session: open the AI app in this folder, then say "<the words that start a session>". If the session does not begin from this page by itself, say "read AGENTS.md first".
 - The app remembers: <the pointer line, and where it is kept; or "nothing: the app opens in this folder">.
 - <Only where there is one: Scheduled: <what the task does>, <when>; it runs only while <what the place needs>.>
-- <Only for a carried folder, in place of the two lines above: This folder is carried as one file, `<folder>-<YYYY-MM-DD>.zip`, the latest by the day in its name. To start a session: attach it and say "<the words>". A session unpacks it, checks that the log's last line is the session the person remembers, hands a new file after a long step and another at its end.>
+- <Only for a carried folder, in place of the two lines above: This folder is carried as one file, `<folder>-<YYYY-MM-DD>.zip`, the latest by the day in its name. To start a session: attach it and say "<the words>". A session unpacks it, checks that the log's last line is the session the person remembers, and hands a new file at its end and after any step the person would not want to do again. A new file is the whole folder packed under its own name with what the session has (an archive command, or a few lines of code), named by the day, a letter after the day for a second of one day, and opened again to see that what was written is in it before it is handed over; where no archive can be made, one Markdown file with each file under `## file: <path>`.>
 ```
 
-Which lines the map holds: one for each file the work uses, there or not yet, since a line is where a session learns a record's columns, a file's naming and where a note or a decision goes; a file that is not there yet is made with its first content. `CLAUDE.md` has its line only where it was written. The table under "When something changes" keeps the six rows, less one whose file this work will never have. A rule, when the first comes, replaces "None yet." with a line of its own and its reason.
+Which lines the map holds: one for each file the work uses, there or not yet, since a line is where a session learns a record's columns, a file's naming and where a note or a decision goes; a file that is not there yet is made with its first content. `CLAUDE.md` has its line only where it was written. The table under "When something changes" keeps its rows, less one whose file this work will never have. A rule, when the first comes, replaces "None yet." with a line of its own and its reason.
 
 ## CLAUDE.md
 
@@ -153,7 +154,7 @@ A heading nobody answered holds "Not said yet.", and its question stands under "
 
 ## A record
 
-A CSV file in UTF-8 whose first row is the columns the map names, in snake case (`own_example`), one row per thing, a day as `YYYY-MM-DD`, a cell that holds a comma in double quotes, and a cell nobody can fill yet left empty. A table of things the work returns to begins with the thing's name and ends with `due`; a table of what was done begins with `day` and has no `due`:
+A CSV file in UTF-8 whose first row is the columns the map names, in snake case (`own_example`), one row per thing, a day as `YYYY-MM-DD` or the month alone (`YYYY-MM`) where the day is not known, a cell that holds a comma in double quotes, and a cell nobody can fill yet left empty. A table of things the work returns to begins with the thing's name and ends with `due`; a table of what was done begins with `day` and has no `due`:
 
 ```csv
 <name>,<column>,<column>,due

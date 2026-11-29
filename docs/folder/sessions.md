@@ -41,6 +41,7 @@ Each thing a session met goes to one place, in the sentence it bears on:
 | Something about the subject or the method that the next session would learn again | The sentence it bears on in `notes/<topic>.md`; a new page only for a new topic |
 | A choice someone might undo: a method dropped, a goal narrowed, a tool changed | One line of `decisions.md` |
 | A thing the work will come back to | A row of its record, with the day it is due |
+| A way of writing a record: how a key is formed, how a value not yet sure is written | That record's line in the map of the start page |
 | A kind of thing kept for the first time, a new file or folder | The record or the file, and its line in the map |
 | What was done today, and what comes next | The log's line, and the plan's "next" |
 | A slip of one session | The last message, nowhere else |
@@ -58,7 +59,7 @@ Where the app has scheduled tasks and the work has a rhythm, a task can open the
 
 ## Looking at the whole
 
-On the plan's review day the session does one thing before any step: it measures again whatever the profile holds a measurement of, in the way its note has held since the first time, and sets the two side by side; it reads the log's lines since the last review for what was planned and not done; and it rewrites the plan with the person, the stage first. What changed and why is a line of `decisions.md`. A plan nobody looked at for two review periods is said so at the next pick-up.
+On the plan's review day the session does one thing before any step: it measures again whatever the profile holds a measurement of, in the way its note has held since the first time, and sets the two side by side, or counts what the plan's review names where the work measures nothing; it reads the log's lines since the last review for what was planned and not done; and it rewrites the plan with the person, the stage first. What changed and why is a line of `decisions.md`. A plan nobody looked at for two review periods is said so at the next pick-up.
 
 ## Keeping it small
 

@@ -19,7 +19,7 @@ A chat's own scratch space passes the first test alone. An app's memory passes t
 | A folder the person keeps, on their computer or in a folder their computer syncs | The session has file tools on a path the person chose: a working directory, a folder they connected or opened | Write the file, read it back by its path, and ask the person to look for it where it is not plain that the path is theirs | The app must be the one on that computer; a session on a phone or on the web does not reach it unless the folder is synced to a drive that session reaches |
 | A folder in a cloud drive, through the app's connection to it | The tool list has tools that create and edit documents and spreadsheets in the drive, not only search and read | Create the folder and the document in it, then find it again by a search of the drive and read it | Every write is a tool call; Markdown becomes the drive's documents and a record a spreadsheet's tab; a connection that asks before each use stops a session nobody watches |
 | The app's own files, where they outlast a conversation | The app says so: a project the session is in whose files the agent may write, files kept in the person's account | Write a file; only a later session that reads it back and changes it proves the place | The person may not be able to open or export it; another app cannot read it |
-| A carried file | Nothing above passes | None: the person holds the file | The person carries it; a session that ends before its close loses what it did; a scheduled task cannot read it |
+| A carried file | Nothing above passes | The archive opened again before it is handed over: the person then holds the file | The person carries it; a session that ends before its close loses what it did; a scheduled task cannot read it |
 
 A place is offered in this order and the first that is open is taken. A lower one is taken while a higher one is open only where the person picks it, said so. Nothing is written to find a place out: it is recognized by what the session has, and tested by the first file of the folder after the person agreed to the plan. A test that fails stops the writing, and the next place is offered.
 
@@ -39,9 +39,9 @@ Taken only where the app itself says a later session can write to them. Until a 
 
 The folder lives in the session's scratch space while the session runs, and leaves as one file when it ends.
 
-1. At the close, pack the whole folder into one archive named `<folder>-<YYYY-MM-DD>.zip`, a letter after the day for a second file of one day, open it again to read back what the session wrote, and give it to the person to save. Where the session cannot make an archive, write one Markdown file that holds each file under a heading of its path, `## file: <path>`, in the tree's order.
+1. At the close, pack the whole folder into one archive named `<folder>-<YYYY-MM-DD>.zip`, a letter after the day for a second file of one day, with what the sandbox has (an archive command, or a few lines of code where there is none); open it again to read back what the session wrote; and give it to the person to save. Where the session cannot make an archive, write one Markdown file that holds each file under a heading of its path, `## file: <path>`, in the tree's order.
 2. At the start of the next session the person attaches the latest file. Unpack it, check that the last line of `log.md` is the session the person remembers, and go on.
-3. After a long step, hand a new file without waiting for the close, since nothing else outlasts the session.
+3. After a step the person would not want to do again, hand a new file without waiting for the close, since nothing else outlasts the session.
 
 The start page says, under "Where this folder lives", that the folder is carried, that the latest file is the one with the latest day in its name, and these three steps in a line. The pointer, where the app keeps one, says to unpack the attached file and read `AGENTS.md` in it.
 
