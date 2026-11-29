@@ -268,6 +268,15 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - Also asked as: "a news script for an anchor to read", "뉴스 앵커 리포트 써줘", "뉴스 대본 써줘", "tell this week's story as broadcast news", "a news report script for a video".
 - Not this one when: you want the story as a card news post (the brief under Product, then the build under Design), the facts alone (the brief under Product, which this skill runs first when you bring none), or the spoken lines of a story or an ad that is not news (the drama under Media, the ad under Marketing). The video itself is not made here.
 
+## Learning
+
+### "Help me study English on my own, at my level."
+
+- You get: a course you keep up in the AI app you already use. A first session that measures what you read and write with ease, a plan toward your goal in stages you can finish, and a working folder; then a sitting of ten to twenty minutes on most days through a round of reading, writing, work on words and patterns, speed and a check, with what you missed brought back on its day; and every four weeks the same measurement again, beside your own earlier result. For an exam it reads the test as it is today on its maker's pages, finds practice tests and sample questions on the web, and works on the reading and writing sections. The folder carries the routine, so "let's study English" goes on in a later chat with no skill at hand.
+- Skill: [`learning/skills/folder-english-self-study/`](/learning/skills/folder-english-self-study/SKILL.md)
+- Also asked as: "I want to get back into English", "check my English level and make me a study plan", "let's study English", "today's English session", "영어 공부 혼자 꾸준히 하고 싶어", "오늘 영어 공부하자", "correct my writing and keep track of my mistakes", "a vocabulary plan with review", "get my TOEFL reading and writing up by March", "토플 리딩이랑 라이팅 매일 공부하게 도와줘".
+- Not this one when: you want one text translated or corrected once, which needs no skill; you want a folder for another kind of ongoing work (the working folder under Engineering, which this skill runs for its own); you want a conversation partner to speak with, which this course does not replace.
+
 ## Jobs with no skill yet
 
 What the pack plans next is kept in its guide on the git host, which the mount does not serve. For a job no section above covers, the agent says so and names the nearest one above. A text asked for as the result itself that no section above covers (an article, a self-introduction, a briefing, a press release, a written report that is neither a deck nor the research a section above delivers) has no skill yet: say so, and where the user wants it written all the same, write it by the pages of [`/docs/writing/`](/docs/writing/README.md), which hold what every text of this pack shares.

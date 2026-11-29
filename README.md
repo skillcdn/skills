@@ -53,6 +53,8 @@ Say it in your own words. Each line is a job the pack does end to end.
 | "Make episode one of a short drama from this premise." | A vertical episode, every line spoken by the video model and checked by two plain decodes. |
 | "Write up today's client meeting from my notes." | The minutes as a PDF to send the same day: what was decided, what is open, who does what by when. |
 | "Write an anchor report on this." | A news script from a sourced story, written to be heard once. |
+| **Learning** | |
+| "Help me study English on my own, at my level." | A course you keep up: a level check, a plan toward your goal, and a short daily sitting of reading, writing and vocabulary that the next chat goes on with. |
 
 Every job, with the other ways it is asked for and the skill that does it, is one page: [docs/pack/jobs.md](docs/pack/jobs.md).
 
@@ -198,6 +200,18 @@ Text that is the result itself, read or heard as it is. [`writing/`](writing/)
 1 skill.
 <!-- /skillcdn:catalog -->
 
+### Learning
+
+Learning something yourself over weeks and months, a short sitting on most days. [`learning/`](learning/)
+
+<!-- skillcdn:catalog folder=learning -->
+| Skill | What it does |
+|---|---|
+| [folder-english-self-study](learning/skills/folder-english-self-study/SKILL.md) | Runs a daily course of English self-study in the AI app a learner already uses, from a level check and a plan toward their goal to short sittings of reading, writing and vocabulary kept in a folder. |
+
+1 skill.
+<!-- /skillcdn:catalog -->
+
 Areas to come, each with its first skill: sales, support, data, finance, legal, people. What is planned is in [guide/roadmap.md](guide/roadmap.md).
 
 ## Document sets
@@ -216,6 +230,7 @@ What the skills of one tool family share is written once, as documents an agent 
 | [`docs/market-research/`](docs/market-research/) | The grades of a number, the watch list a market is measured on again, the public sources by country. |
 | [`docs/higgsfield/`](docs/higgsfield/) | The sandbox, models and credits, first frames, decoding a take, the sounds of each language. |
 | [`docs/folder/`](docs/folder/) | A working folder for work that goes on across sessions: its layout, where it lives so that a later session opens it, a session's routine. |
+| [`learning/docs/study/`](learning/docs/study/) | A course of self-study, whatever the subject: the stages, the round of sittings, one sitting's frame, recall over time, the level check. |
 | [`engineering/docs/cloudflare/`](engineering/docs/cloudflare/) | Accounts and tokens, the platform's parts, deploys, domains, mail, as the app skills use them. |
 | [`engineering/docs/stripe/`](engineering/docs/stripe/) | Sandboxes and keys, the Checkout flow and its webhooks, the balance ledger. |
 | [`engineering/docs/meta-marketing-api/`](engineering/docs/meta-marketing-api/) | Tokens, datasets and the Conversions API, campaigns, insights. |
