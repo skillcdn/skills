@@ -47,6 +47,7 @@ Say it in your own words. Each line is a job the pack does end to end.
 | "Build me an app for this and put it online." | A web app live on your own domain, then payments, ads and an admin to watch them, each a skill that takes over from the last. |
 | "Make these documents searchable for our agents." | A handbook or a body of specifications as a pack an agent searches and answers from, with checked citations. |
 | "Set up a repository for this project." | A repository laid out the way every agent expects, with its agreement, its check and its board; or a studio that keeps producing, with its know-how kept where the next session reads it. |
+| "Set up a folder so we can keep working on this next time." | A working folder your AI app opens again, for a course of study, a research question or a book: a start page, your profile, a plan, a log and the work's records, so that the next session goes on where this one stopped with no memory of the chat. |
 | "Make what we just did into a skill." | A skill written from the work already done, then run again by a fresh agent before it ships. |
 | **Media, operations, writing** | |
 | "Make episode one of a short drama from this premise." | A vertical episode, every line spoken by the video model and checked by two plain decodes. |

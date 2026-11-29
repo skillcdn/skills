@@ -58,7 +58,7 @@ Where the app has scheduled tasks and the work has a rhythm, a task can open the
 
 ## Looking at the whole
 
-On the plan's review day the session does one thing before any step: it measures again whatever the profile holds a measurement of, in the same way as before, and sets the two side by side; it reads the log's lines since the last review for what was planned and not done; and it rewrites the plan with the person, the stage first. What changed and why is a line of `decisions.md`. A plan nobody looked at for two review periods is said so at the next pick-up.
+On the plan's review day the session does one thing before any step: it measures again whatever the profile holds a measurement of, in the way its note has held since the first time, and sets the two side by side; it reads the log's lines since the last review for what was planned and not done; and it rewrites the plan with the person, the stage first. What changed and why is a line of `decisions.md`. A plan nobody looked at for two review periods is said so at the next pick-up.
 
 ## Keeping it small
 

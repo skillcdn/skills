@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs an agent that can write files where a later session opens them again, which is a folder on the person's computer, a cloud drive through the app's connection, or a file the person saves and brings back. A shell or a code sandbox helps to measure a page and filter a record and is not required. Works in a chat app, a desktop app or a coding agent.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: folder
 skillcdn:
   translations:
@@ -48,12 +48,12 @@ A page of the set that cannot be read is said to the user; the files are then wr
 | Input | Source |
 |---|---|
 | The work, and where it should get to | The request; what it leaves open is asked: "Where should this have got to, and by when? A sentence is enough; 'not sure yet' is an answer too.", with "What is the work?" before it only where the request does not say |
-| The person, as far as the work needs | Asked with it: "How often will you sit down to it, and how long at a sitting? Is there anything I should know about where you start from?" What is not said is written as "Not said yet." under its heading of the profile and as a question under the plan's "open", never guessed. No name is asked: the files say "the person" unless they gave one |
+| The person, as far as the work needs | Asked with it: "How often will you sit down to it, and how long at a sitting? Is there anything I should know about where you start from?", and in a few words more what the kind's row puts in the profile where the plan's first step depends on it (a learner's interests, before a first book). What is not said is written as "Not said yet." under its heading of the profile and as a question under the plan's "open", never guessed; what the person reports of themselves is written as reported, with the day they said it. No name is asked: the files say "the person" unless they gave one |
 | What is kept | Derived from the kind of work (layout.md "Starting values by kind") and shown in the plan: each record with what its columns hold and, where it has a `due`, the rule that sets it. Asked only where no row fits: "What do you want to find again later of each <thing>?" |
 | A folder or material that is there | The request and the place: notes, a sheet, an earlier folder. It is mapped onto the layout in the plan and nothing is moved before it |
 | The place | Found as places.md "Finding out what this app has" says; asked only where it cannot be seen, with that page's question |
 | The folder | Where the app is open in an empty folder the person chose, that folder: the files go at its root. Where its folder holds other things, or the place is a drive, a new folder named by a short slug of the work |
-| Everything else | Derived and shown in the plan as a proposal: the words that start a session (the person's own from the request, else proposed), the stages (three to five, from where the person stands to the goal; one, to find the goal, where it is not known), the next session's first step (a measurement the work needs and the profile lacks comes first), the review day (four weeks on, unless the work has a date of its own), whether a schedule is proposed. Approved, a proposal is what the person said |
+| Everything else | Derived and shown in the plan as a proposal: the words that start a session (the person's own from the request, else proposed), the stages (three to five, from where the person stands to the goal; one, to find the goal, where it is not known), the next session's first step (one step that fits a sitting; a measurement the work needs and the profile lacks comes first), the review day (four weeks on, moved to the next day the person works, unless the work has a date of its own), whether a schedule is proposed. Approved, a proposal is what the person said |
 
 ## Workflow
 
@@ -69,7 +69,7 @@ Produces the **frame**: what the request settles, the kind of work, what this se
 
 ### Phase 2: Plan
 
-Produces the **plan**. Read layout.md and places.md. Recognize the place as places.md "Finding out what this app has" says, writing nothing yet. Ask the questions of Inputs that remain, in one message. Then show, a line each:
+Produces the **plan**. Read layout.md and places.md. Recognize the place as places.md "Finding out what this app has" says, writing nothing yet. Ask the questions of Inputs that remain, in one message, and wait for the answers. Then show, a line each:
 
 - the folder: the place with its path or address, how it was recognized and what it lacks;
 - the tree: the files this run writes, each record with what its columns hold and the rule of its `due`, the folder of what will be made with how its files are named, and what appears later;
@@ -96,7 +96,7 @@ In a cloud drive the files are the drive's documents and one spreadsheet, as pla
 Produces the **checked folder**.
 
 1. Read every file back from the place, not from the conversation. A carried folder is packed first, and what is read back is the archive opened again.
-2. The map and the folder agree: every file there is in the map, and `profile.md`, `plan.md` and `log.md`, which the routine reads, are there.
+2. The map and the folder agree: every file there is in the map, every file the work will use has its line, and `profile.md`, `plan.md` and `log.md`, which the routine reads, are there.
 3. Nothing of a template's angle brackets is left but a format the page states, no fact nobody gave, no secret, and each page is within its bound.
 4. The cold read: take `AGENTS.md` alone, as a session that knows nothing, and answer from it what the work is, which files are read at the start, where the next step is found, what each record's columns hold and how its `due` is set, where a thing made goes, and how a session closes. What it does not answer is added to it, as a pointer where the answer lives in the profile or the plan.
 5. The pointer, as the plan approved it. A carried folder is handed over as its file.

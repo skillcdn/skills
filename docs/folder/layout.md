@@ -16,7 +16,7 @@ records/<name>.csv  the work's own tables: what is kept of each thing, so that i
 <made>/             what the work makes, one file each, named by its day
 ```
 
-`decisions.md`, `notes/`, a record and the folder of what is made appear with their first content; the map of the start page names a record and a folder of what is made before that, since its line is where a session learns the columns and the naming. The folder is written in one language, the person's, since they read it and correct it; file names and the column names of a record stay in English.
+`decisions.md`, `notes/`, a record and the folder of what is made appear with their first content; the map of the start page names each of them before that, since its line is where a session learns a record's columns, a file's naming and where a note or a decision goes. The folder is written in one language, the person's, since they read it and correct it; file names and the column names of a record stay in English.
 
 ## Who reads what
 
@@ -39,7 +39,7 @@ What a session reads at its start stays small, because it is paid at every sessi
 
 1. **This folder.** One paragraph: the work and whom it is for; the goal is the profile's. Where a skill of a pack runs the sessions, its name and where it is read.
 2. **Every session.** The routine of [sessions.md](sessions.md) in a few lines: what is read at the start, what is due first, that each step's result is written when the step ends, what the close writes, what the review day does.
-3. **The map.** One line per file and folder: what it holds and when it changes. A record's line says what a row is, what each column holds and, where it has a `due`, the rule that sets it; the line of what is made says how its files are named.
+3. **The map.** One line per file and folder the work uses, there or not yet: what it holds and when it changes. A record's line says what a row is, what each column holds and, where it has a `due`, the rule that sets it; the line of what is made says how its files are named.
 4. **Rules.** The person's rules for how the work is done here, a line each with its reason, in their words where the wording is the rule. A rule enters when the person gives one or corrects the same thing twice, never in advance.
 5. **When something changes.** The table of sessions.md "Folding back", less a row whose file this work will never have.
 6. **Where this folder lives.** The place, the words that start a session, what the app's own memory or instructions hold, and what a scheduled task does where there is one.
@@ -48,7 +48,7 @@ What a session reads at its start stays small, because it is paid at every sessi
 
 ## The profile and the plan
 
-- **`profile.md` is the person, edited in place.** A fact that was measured carries the day and the way it was measured (a level, a baseline), so that a later session knows how old it is. A standing answer is something the person decided once for every session: how long a session is, how blunt a correction may be, what they do not want. Nothing is written that the person did not say or a session did not measure with them, and nothing the work does not need.
+- **`profile.md` is the person, edited in place.** A fact that was measured carries the day and the way it was measured (a level, a baseline), so that a later session knows how old it is; one the person reported is written as reported, with the day they said it, and is not a measurement. How a thing is measured is written in a note the first time it is measured, since the review repeats it, and the profile's line points there. A standing answer is something the person decided once for every session: how long a session is, how blunt a correction may be, what they do not want. Nothing is written that the person did not say or a session did not measure with them, and nothing the work does not need.
 - **`plan.md` is rewritten, never added to.** It has five headings: where this is going (the stages, the one in progress marked), now (what this stage does and how often), next (the first step of the next session, one line), open (what is undecided and who decides it), review (the day the plan is looked at whole, and what is measured then). A stage that ended leaves the plan; the log and a line of `decisions.md` keep it.
 - **The two answer different questions.** The profile says who the work is for and changes when they do; the plan says what happens next and changes every session.
 
@@ -57,7 +57,7 @@ What a session reads at its start stays small, because it is paid at every sessi
 A record is a table of the things the work comes back to: the words to remember, the sources read, the candidates met, the measurements taken.
 
 - **One table per kind of thing**, named in the plural (`cards`, `sources`). Its columns, in snake case, are said once with what each holds, in the start page's map, before the first row, so that every session writes the same row.
-- **A row has a name that never changes** (the thing itself or a short slug) in its first column, a day written `2026-11-29`, and one fact a cell.
+- **A row has a name that never changes** (the thing itself or a short slug) in its first column, which a later session finds the row by and never edits; a day written `2026-11-29`; and one fact a cell, left empty where nobody can fill it yet.
 - **A row the work returns to carries the day it is next due** (`due`), set by a rule the map states in a sentence, so that every session spaces the work the same way. What a session does today is then a filter on that column: the rows due today or earlier, and no others.
 - **A table of what was done** (a practice log) begins with `day`, has no `due`, and is only added to.
 - **A row is changed in place** when the thing's state changes; a table grows by rows, never by copies of itself.
@@ -99,6 +99,6 @@ The plan of a setup starts from the row that fits and changes it with the person
 
 What the less plain columns of the first row hold, and the rules of its `due`, as the plan proposes them:
 
-- `cards`: `box` counts how many times in a row the item was recalled, from 1. A card recalled moves up a box and is due again after that box's days (1, 3, 7, 16, 35); a card missed goes back to box 1 and is due tomorrow.
+- `cards`: `item` is written as it was met, `meaning` in the sense it was met in, and `own_example` is the person's own sentence, empty until they write one. `box` counts how many times in a row the item was recalled, from 1. A card recalled moves up a box and is due again after that box's days (1, 3, 7, 16, 35); a card missed goes back to box 1 and is due tomorrow.
 - `errors`: `pattern` is a short slug of a mistake that comes back, `kind` its class (an article, a verb form, a preposition), `count` how often it was met, `last` the day it was last met. A pattern met again is due in three days; one written right when it came due moves to seven days, then to thirty.
-- `practice`: `measure` is what the sitting counted (words read, a share of unknown words, a score).
+- `practice`: `minutes` as the person says, and `measure` what the sitting counted (words read, a share of unknown words, a score).

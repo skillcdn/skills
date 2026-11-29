@@ -25,7 +25,7 @@ The start page of this folder, for every session and for the person whose work t
 3. Write each step's result into its file when the step ends, not at the end of the session. A file the map names that is not there yet is made with its first row or its first text, a record with its columns as the first row.
 4. To close: rewrite "Next" in `plan.md`, put what was learned where the table below says, add one line to `log.md`, then read back from this folder what was written. A write that cannot be read back is said as not saved.
 
-On the review day, before any step: measure again what the profile holds a measurement of, in the same way, set the two side by side, and rewrite the plan with the person.
+On the review day, before any step: measure again what the profile holds a measurement of, in the same way, set the two side by side, and rewrite the plan with the person. The way a thing is measured is written in a note the first time it is measured, and the profile's line points there.
 
 Ask nothing these files answer. Write nothing about the person that they did not say or the work did not measure. Read a record by a question (the rows due, the rows with a name), never whole once it is long. This page, the profile and the plan are read every session: keep them short.
 
@@ -38,8 +38,10 @@ Ask nothing these files answer. Write nothing about the person that they did not
 | `profile.md` | The person: the goal, where they stand, what limits the work, their standing answers | When they change, edited in place |
 | `plan.md` | The stages, the one in progress, next, open, the review day | Every session: rewritten, never added to; a stage that ended leaves it |
 | `log.md` | One line a session, newest last: `<day> · <done> · next: <next>` | Every session, at its end |
-| `records/<name>.csv` | <What a row is.> Columns: `<column>` (<what it holds>), `<column>` (<what it holds>), `due` (the day the row is next worked on). <How `due` is set, in one sentence.> | <When a row is added, and when one is changed in place> |
+| `records/<name>.csv` | <What a row is.> Columns: `<column>` (<what it holds>; the row is found by it, so it is not edited once written), `<column>` (<what it holds>), `due` (the day the row is next worked on). <How `due` is set, in one sentence.> | <When a row is added, and when one is changed in place> |
 | `<made>/` | <What is made>, a file each, named `<YYYY-MM-DD>-<words-in-kebab-case>` | When one is made or revised |
+| `notes/<topic>.md` | What the work has taught, one page a topic, as it holds now: a way that worked, how a thing is measured | When a session learned what the next would learn again |
+| `decisions.md` | One line per choice someone might undo: `<day> · <decision> · <why>` | When such a choice is made |
 
 ## Rules
 
@@ -65,7 +67,7 @@ None yet.
 - <Only for a carried folder, in place of the two lines above: This folder is carried as one file, `<folder>-<YYYY-MM-DD>.zip`, the latest by the day in its name. To start a session: attach it and say "<the words>". A session unpacks it, checks that the log's last line is the session the person remembers, hands a new file after a long step and another at its end.>
 ```
 
-Which lines the map holds: one for each file that exists; one for a record or a folder of what is made that waits for its first content, since its line is where a session learns its columns or its naming; `CLAUDE.md` only where it was written. The table under "When something changes" keeps the six rows, less one whose file this work will never have. A rule, when the first comes, replaces "None yet." with a line of its own and its reason.
+Which lines the map holds: one for each file the work uses, there or not yet, since a line is where a session learns a record's columns, a file's naming and where a note or a decision goes; a file that is not there yet is made with its first content. `CLAUDE.md` has its line only where it was written. The table under "When something changes" keeps the six rows, less one whose file this work will never have. A rule, when the first comes, replaces "None yet." with a line of its own and its reason.
 
 ## CLAUDE.md
 
@@ -92,7 +94,7 @@ Write rules there, not here.
 
 ## Where they stand
 
-<What they said of their starting point. A measurement: what was measured, how, and the day.>
+<What they said of their starting point, as reported, with the day they said it. A measurement: what was measured, the day, and how, or the note that says how.>
 
 ## What limits the work
 
@@ -122,15 +124,15 @@ A heading nobody answered holds "Not said yet.", and its question stands under "
 
 ## Next
 
-<The first step of the next session, in one line.>
+<The first step of the next session, in one line: one step that fits a sitting.>
 
 ## Open
 
-- <What is undecided or not said yet, and who decides it.>
+- <What is undecided or not said yet, who decides it, and when it is asked.>
 
 ## Review
 
-<The day the plan is looked at whole, and what is measured then.>
+<The day the plan is looked at whole, what is measured then, and the note that says how.>
 ```
 
 ## log.md and decisions.md
@@ -151,7 +153,7 @@ A heading nobody answered holds "Not said yet.", and its question stands under "
 
 ## A record
 
-A CSV file in UTF-8 whose first row is the columns the map names, in snake case (`own_example`), one row per thing, a day as `YYYY-MM-DD`. A table of things the work returns to begins with the thing's name and ends with `due`; a table of what was done begins with `day` and has no `due`:
+A CSV file in UTF-8 whose first row is the columns the map names, in snake case (`own_example`), one row per thing, a day as `YYYY-MM-DD`, a cell that holds a comma in double quotes, and a cell nobody can fill yet left empty. A table of things the work returns to begins with the thing's name and ends with `due`; a table of what was done begins with `day` and has no `due`:
 
 ```csv
 <name>,<column>,<column>,due
