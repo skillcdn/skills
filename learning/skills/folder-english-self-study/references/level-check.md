@@ -54,7 +54,7 @@ In `profile.md` under "Where they stand", one line a measure, with the day and "
 The whole sitting that day, with no recall and no task. The first message is one line that today is the level check, then the first text; what is measured and why is not explained.
 
 1. Read `notes/measuring.md` and take each measure again that way, on fresh texts of the same kind: the reading at the step in use, the writing on a new prompt of the same kind.
-2. In one message, show a table of the learner's own values, the earlier and today's, with the days, and two lines: what moved and what did not. Add what the records count: cards known, patterns settled, texts written, sittings done, each as a plain count (rows less the header) and never as a share of the days planned or missed.
+2. In one message, show a table of the learner's own values, the earlier and today's, with the days, and two lines: what moved and what did not. Add what the records count: cards known, patterns settled, texts written, sittings done, each as a plain count (rows less the header; sittings as the days in `practice`, each day once) and never as a share of the days planned or missed.
 3. Decide with the learner as course.md says: the stage, the round's mix, the step, proposed in three lines and asked as one question.
 4. Where fewer than half the planned sittings happened since the last review day, ask once after what in their day the sitting should come, and offer the reminder once unless the profile holds their no. The question is asked without the number that prompted it.
 

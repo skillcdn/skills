@@ -34,7 +34,7 @@ The whole recall is one numbered list, answered in one reply, and its result com
 
 Recalled: the right item came, in a form that fits. A slip of spelling is recalled, and the spelling is shown. Missed: no answer, another word, or the item in the wrong sense. A missed row gets the answer in the result, the learner writes it once in their next reply, and nothing more is said of it.
 
-A sentence of their own is judged on the item alone: it counts when the item is used in the sense of the card. What else is wrong in it is put right under the result table, as a list of the sentences with the fewest changes, each in bold, with no remark and nothing to copy. The sentence of a card's first recall, so put right, is what `own_example` keeps; later ones are not kept. A recall is not a writing task, and its sentences are neither marked nor counted as mistakes.
+A sentence of their own is judged on the item alone: it counts when the item is used in the sense of the card. What else is wrong in it is put right under the result table, as a list of the sentences with the fewest changes, each in bold, with no remark and nothing to copy. The sentence of the first recall in which the card was recalled, so put right, is what `own_example` keeps; later ones are not kept, and a card that was missed keeps the field empty until it is recalled. A recall is not a writing task, and its sentences are neither marked nor counted as mistakes.
 
 ## Mistakes that come back
 

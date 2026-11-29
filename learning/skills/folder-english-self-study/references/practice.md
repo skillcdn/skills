@@ -49,7 +49,7 @@ One pattern: the row of `errors` with the highest `count`, else one the step nee
 2. Six items in one list, in which the learner produces the form: a line of their own language put into English, a sentence completed, the words of a sentence put in English order, a wrong line put right. The last two mix in an older pattern.
 3. One sentence of the learner's own, about their life, that uses it.
 
-Written: the pattern's row of `errors`, new or with its `box` and `due` moved; the row of `practice` with the items right of six.
+Written: the pattern's row of `errors`, new or moved: all six right at the first try counts as produced right (`box` up one), anything less as missed (`box` 1, due in three days), with `last` set to the day; `count` rises only when the pattern shows again in a text. And the row of `practice` with the items right of six.
 
 An explanation alone is lost within weeks, most of all for articles, so the pattern returns through the recall. A word that goes with another in English and not in the learner's language (a verb with its noun, a word with its preposition) is practised as a pair of its own.
 

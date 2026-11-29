@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs an agent that can write files where a later session opens them again, which is a folder on the learner's computer, a cloud drive through the app's connection, or a file the learner keeps. A tool that makes a scheduled task, a way to run code, richer output than Markdown and a voice mode are optional. Works in a chat app, a desktop app or a coding agent.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: folder
 skillcdn:
   translations:
