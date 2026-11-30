@@ -36,7 +36,7 @@ assets/           banner.webp, the pack's own picture: the root manifest's image
   docs/           the area's document sets, Markdown only, discovered by default next to the manifest
 docs/             document sets that serve every area, declared in the root manifest: handbooks, and       (served)
                   docs/<family>/ for what the skills of one tool family share
-guide/            skill-authoring, adding, finding, roadmap, tools/<family>.md                         (git host)
+guide/            skill-authoring, adding, finding, keeping, roadmap, tools/<family>.md                (git host)
 scripts/          check.mjs (validation; CI runs it, then the indexer's own check and its check of the READMEs' tables)        (git host)
 .claude-plugin/   marketplace.json: one Claude Code plugin per area with skills                        (hidden)
 .github/          CI (validation, the indexer's check, secret scan), the pull request notice, dependabot                    (hidden)
@@ -82,6 +82,8 @@ Node.js 24. No install step; the script has no dependencies. Name `@latest` for 
 - A pull request of the maintainers' own agent accounts names its task by number; any other is closed as the notice says. It is reviewed as any change is and lands with its commits as they are (`git merge --ff-only`, a merge commit where `main` went on), what the review changes as commits on top in the same push, so that the host marks it merged; stacked ones land together. One whose commits hold what rule 2 keeps out goes back to its author first; where they cannot be rewritten, its content lands in commits of the maintainer's own, and one that says so closes it (`Closes #<number>`), on the person's word.
 - Never force-push or rewrite `main`. Keep the `Co-Authored-By` trailer your agent's own product adds; where it adds none, write none.
 
+**Kept by a keeper.** What the people and agents who use the skills found is folded in by the pack's keeper, in rounds ([guide/keeping.md](guide/keeping.md)): the member an organization names for it at its console, here the maintainers and their agent accounts. A keeper changes what exists on a standing word, a skill or a page of a set, one a round, dry-read by a fresh agent before the push. A new skill, one retired, renamed or moved, a new area or set, a manifest's rules, this file, the check and any spend wait for a person each time. With no keeper, every change waits for its user's word, as the skills say.
+
 ## Documentation protocol
 
 | When you change... | Update in the same change |
@@ -98,6 +100,7 @@ Node.js 24. No install step; the script has no dependencies. Name `@latest` for 
 | A skill you add, change in what it does, or retire | Its row in `guide/roadmap.md`: the status, and the name once it is built |
 | A new tool family | Root `README.md` table; `docs/<family>/` once two skills share knowledge or a second skill of the family is planned, and `guide/tools/<family>.md` for how authors keep the skills and the set in step |
 | What a run taught about a tool, where every skill of its family meets it | The sentence it bears on in `docs/<family>/<topic>.md`, with the model and the month where the fact can go stale, as behavior and never as the run's words (`guide/skill-authoring.md` "Knowledge pages"); an edge of one skill's own phase in that skill's `references/tool-notes.md`, in the same shape |
+| What a user of a skill reported of it (a note at a console, a line of a delivery) | The sentence it bears on, in a round ([guide/keeping.md](guide/keeping.md)); the note's own words, its subject and its people stay out |
 | A durable gotcha you learned the hard way | "Gotchas" below |
 
 One topic, one file. Link instead of restating.

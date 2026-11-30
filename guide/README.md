@@ -7,6 +7,7 @@ How skills in this layout are written, for whoever maintains this repository or 
 | [`skill-authoring.md`](skill-authoring.md) | What this layout asks on top of the SkillCDN Format, the body skeleton of a `SKILL.md`, and the style. |
 | [`adding.md`](adding.md) | Step by step: a new skill, a new area, a new tool family, a new document set, and changing an existing skill. |
 | [`finding.md`](finding.md) | How an agent that has just connected finds the skill for a request, what bounds that as the pack grows (the connection's 2,000 characters, the page every session reads whole), and how it is checked: the search examples and the fresh-agent round, with their latest results. |
+| [`keeping.md`](keeping.md) | How what the skills' users found reaches the skills: where notes come from with a console and without, who keeps the pack, what a keeper changes on a standing word and what waits for a person, what a round spends, and what was weighed. |
 | [`roadmap.md`](roadmap.md) | What the repository plans to add, stage by stage of a product's life: one row per job, with its area, its likely tool family and its status. |
 | [`variation.md`](variation.md) | The variation skills: where the method of `docs/variation/` came from, what is duplicated with the ad skill on purpose and until when, what stays in a skill, what the first runs taught, testing. |
 | `tools/<family>.md` | Conventions shared by every skill of one tool family. Created when a second skill for a family appears or is planned. |
