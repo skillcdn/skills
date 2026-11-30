@@ -1,11 +1,11 @@
 ---
 name: skillcdn-skill-verification
-description: Verifies a skill in a repository of the SkillCDN Format the way a user's agent will meet it. Use when the user says to verify, test, dry-read or try a skill from a fresh session, to review what changed in a skill pack for gaps and unsafe steps, to check that a skill still works after a change or that a fix holds, or to bring the skills up to date after a release of SkillCDN or the console. To make a new skill from work already done, use skillcdn-skill-authoring, which verifies its own draft. A fresh agent dry-reads its files for every place it would have to guess, another runs the served skill with its checkpoints answered as the user would, and what both find is folded into the sentences it bears on. Reads what is served, or a local change before it is pushed; compares old and new text after a change, and a release's changelog with every sentence about the service; checks every quote; keeps the run's material out of the repository; pushes only on the user's word and reruns at most once unasked.
+description: Verifies a skill in a repository of the SkillCDN Format the way a user's agent will meet it. Use when the user says to verify, test, dry-read or try a skill from a fresh session, to review what changed in a skill pack for gaps and unsafe steps, to check that a skill still works after a change or that a fix holds, to bring the skills up to date after a release of SkillCDN or the console, or to work through the notes left on the skills in use. To make a skill from work already done, use skillcdn-skill-authoring, which verifies its own draft. A fresh agent dry-reads its files for every place it would guess, another runs the served skill with its checkpoints answered as the user would, and what both find is folded into the sentences it bears on. Reads what is served, or a local change before its push; compares a change's old and new text, and a release's changelog with every sentence about the service; keeps the run's material out of the repository; pushes only on a person's word, given then or standing.
 license: MIT
 compatibility: Needs a checkout of the repository the skill lives in, with git and Node.js, the SkillCDN connection to that repository, and a way to start a fresh agent (a subagent tool, or a second session the user starts). The run of the skill under test needs that skill's own tools. Works in any agent that can read files, run a shell and call MCP tools.
 metadata:
   author: skillcdn
-  version: "1.8"
+  version: "1.9"
   tools: skillcdn
 skillcdn:
   include:
@@ -14,7 +14,7 @@ skillcdn:
   translations:
     ko:
       title: 새 세션으로 하는 스킬 검증
-      description: SkillCDN 포맷 저장소의 스킬을 사용자의 에이전트가 만나는 그대로 검증합니다. 새 에이전트가 파일만 읽고 추측해야 할 곳을 찾고, 새 에이전트가 서빙된 스킬을 실제로 실행하며 체크포인트는 사용자처럼 한 줄로 답하고, 둘에서 나온 발견을 해당 문장에 반영합니다. 서빙된 버전도, 푸시 전의 로컬 변경도, 도구, 모델, 공유 문서가 바뀐 뒤의 변경 전후도 확인하고, SkillCDN이나 콘솔의 새 릴리스는 체인지로그와 명세를 서비스의 동작을 적은 모든 문장과 대조하며, 인용은 원문과 대조하고, 실행의 대상, 대사, 결과물은 저장소에 넣지 않고, 푸시는 사용자 승인 뒤에만 하며, 요청 없는 재실행은 한 번까지만 합니다. 스킬을 검증, 테스트, 드라이 리드하거나 새 세션으로 돌려 볼 때, 변경 뒤에도 스킬이 잘 되는지 확인할 때, 수정이 먹혔는지 볼 때, 릴리스 뒤에 스킬들을 최신으로 맞출 때, 그동안 바뀐 팩의 스킬들을 한 번에 훑어 빈틈과 위험한 단계를 찾을 때 쓰세요. 이미 한 일로 새 스킬을 만들 때는 skillcdn-skill-authoring을 쓰세요.
+      description: SkillCDN 포맷 저장소의 스킬을 사용자의 에이전트가 만나는 그대로 검증합니다. 새 에이전트가 파일만 읽고 추측해야 할 곳을 찾고, 새 에이전트가 서빙된 스킬을 실제로 실행하며 체크포인트는 사용자처럼 한 줄로 답하고, 둘에서 나온 발견을 해당 문장에 반영합니다. 서빙된 버전도, 푸시 전의 로컬 변경도, 도구, 모델, 공유 문서가 바뀐 뒤의 변경 전후도 확인하고, SkillCDN이나 콘솔의 새 릴리스는 체인지로그와 명세를 서비스의 동작을 적은 모든 문장과 대조하며, 인용은 원문과 대조하고, 실행의 대상, 대사, 결과물은 저장소에 넣지 않고, 푸시는 그때 받은 승인이나 미리 맡겨 둔 범위 안에서만 하며, 요청 없는 재실행은 한 번까지만 합니다. 스킬을 검증, 테스트, 드라이 리드하거나 새 세션으로 돌려 볼 때, 변경 뒤에도 스킬이 잘 되는지 확인할 때, 수정이 먹혔는지 볼 때, 릴리스 뒤에 스킬들을 최신으로 맞출 때, 그동안 바뀐 팩의 스킬들을 한 번에 훑어 빈틈과 위험한 단계를 찾을 때, 사람과 에이전트가 스킬을 쓰다 남긴 메모를 모아 스킬에 반영할 때 쓰세요. 이미 한 일로 새 스킬을 만들 때는 skillcdn-skill-authoring을 쓰세요.
 ---
 # Verifying a skill from a fresh session
 
@@ -22,10 +22,11 @@ A skill of a repository in the SkillCDN Format goes in; a verdict on it comes ou
 
 ## How the user is involved
 
-- **Question:** only which skill, when the request names none or names one ambiguously; for a pack review, since when, and which of the skills where many changed.
+- **Question:** only which skill, when the request names none or names one ambiguously; for a pack review, since when, and which of the skills where many changed; for a round of notes, where the notes are, when no console lists them.
 - **Checkpoints:** the plan, with the dry read's findings, the run's time and spend and any rerun, before any run or push; the fold-in, with its push; the delivery. One short message each in plain words; one word continues.
 - **Go-ahead:** when the user says to go on without stopping, the fold-in is made without being shown first; the plan, every push and any spend are still confirmed. Asking for the fold-in ("fold in what comes out") is the full mode, not a go-ahead.
 - **Dry read only, or a pack review:** the report is the delivery, and nothing is changed or run.
+- **A round of notes:** the pack's keeper works what the skills' users reported. With the user in the conversation every stop is theirs; a keeper that works under a standing word answers the stops [notes-round.md](references/notes-round.md) says it may, and no other.
 - **The run's own stops:** the fresh agent's checkpoints are answered by this agent, one line each, with the answers the user approved in the plan. Each stop and its answer are reported in a line as the run goes.
 
 ## Requirements
@@ -49,7 +50,7 @@ The checkout's own conventions decide how a fix is written and where it goes: it
 | Input | Source |
 |---|---|
 | The skill | Required, except for a pack review, and a release review, which finds its own: a path (`<area>/skills/<name>`), a name, or "this skill" in a session that has just worked on one. Asked only when missing or ambiguous: "Which skill should I verify? A path like `<area>/skills/<name>`, or its name." |
-| The mode | Derived from the request: a dry read alone when only that is asked; a pack review when it is about the repository's skills together, or what changed in them ("review our skill pack", "is anything we changed this week unsafe?"), for which [pack-review.md](references/pack-review.md) is the run, and says what it takes from the phases below; otherwise a full verification (dry read, fresh run, fold-in). A full one is also a change review when the checkout holds an unpushed change to the skill or to a page it reads, or the user says a tool, a model or a shared page changed under it; and a release review when the user says SkillCDN, the console or another service the skills state facts about shipped a version. |
+| The mode | Derived from the request: a dry read alone when only that is asked; a pack review when it is about the repository's skills together, or what changed in them ("review our skill pack", "is anything we changed this week unsafe?"), for which [pack-review.md](references/pack-review.md) is the run, and says what it takes from the phases below; a round of notes when it is about what the people and agents who used the skills reported of them ("work through the notes on our skills", a keeper woken for its round), for which [notes-round.md](references/notes-round.md) is the run up to the findings, and says how the phases below go on from them; otherwise a full verification (dry read, fresh run, fold-in). A full one is also a change review when the checkout holds an unpushed change to the skill or to a page it reads, or the user says a tool, a model or a shared page changed under it; and a release review when the user says SkillCDN, the console or another service the skills state facts about shipped a version. |
 | The request for the run | Optional: the user's own words for what the skill under test should be asked. Derived otherwise in phase 1. |
 | Everything else | Derived and shown at the plan checkpoint: the order, the answers, how far the run goes, the runner, the outputs folder, the time and the spend, any rerun. |
 
@@ -118,7 +119,7 @@ Deliver in one message: the skill's address and the served commit; what the dry 
 1. The fresh agent is given only its brief, the request and the facts of its environment; nothing of this session, not a finding, not an expected answer, not a hint. What its host hands every agent (a memory index, a working agreement) is named in the brief as not to be used. This session's context hides exactly the gaps a user's agent meets.
 2. The fresh run loads the skill through the SkillCDN connection at the served commit, never from the checkout: what is served, with its rules and its included pages, is what users get.
 3. Each stop of the run is answered in one line with the answer the user approved. A stop nobody foresaw, and an estimate above the approved one, go to the user: the approval covered only what the plan showed.
-4. The fresh run is a spend of its own, a model's time and the skill's own costs: it is estimated and confirmed at the plan in every mode, a rerun with it, and every push is confirmed, one at a time.
+4. The fresh run is a spend of its own, a model's time and the skill's own costs: it is estimated and confirmed at the plan in every mode, a rerun with it, and every push is confirmed, one at a time. In a round of notes a keeper's standing word confirms what notes-round.md says it may, a run that costs a model's time alone and a push of a change that was dry-read, and nothing else.
 5. A finding changes the sentence it bears on. A one-time slip goes to the maintainer list; no rule is made from one slip, and nothing is fitted to the run's subject, because every later run of the skill would carry it.
 6. Nothing of a run enters the repository: its subject, its people, its lines, the references and the sites it used, local paths, its outputs. Behavior goes in and words stay out; the diff is read for it before every commit, because a push is public.
 7. At most one rerun, and only as the plan approved it; then say what the last change was not exercised on, and offer another round without starting it. Each run costs the user time and money, and the user decides on the next.
@@ -135,6 +136,8 @@ Deliver in one message: the skill's address and the served commit; what the dry 
 | Change review | A dry read that also compares the old text of a change with the new. |
 | Pack review | The skills that changed since the last review, each read for gaps and for unsafe steps; nothing run or changed. |
 | Release review | A verification after a service shipped a version: its findings are the sentences the release made stale. |
+| Round of notes | What the skills' users reported, read together by the pack's keeper: a verdict for each note, one skill changed, every note closed with what became of it. |
+| Standing word | What a keeper may do without asking again, said once by whoever named it: by a console for an agent account that keeps a pack, or by the checkout's agreement. |
 | Findings | The dry read's numbered list: each quoted sentence with its file and line, its phase and its tag, and from phase 5 its verdict. |
 | Request for the run | What a user would say to the skill under test, on a subject that is neither a customer's nor this session's. |
 | Fresh run | A fresh agent running the served skill through SkillCDN, its stops answered as the user would. |
