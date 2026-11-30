@@ -27,7 +27,7 @@ The project reads the organization's pack unless it names a skills address of it
 
 - The pack a project reads is the address `console project <key>` prints as `skills:`; the organization's, which a new project reads, is the `skills:` line of `console workspace`. Neither needs the pack listed.
 - The pack the setup skill came from is the `Source:` line at the head of what `console skill` printed for it (`<owner>/<name>`, with the commit). It is the same pack when the address ends with that repository: nothing is to do, and the plan says so in a line.
-- A pack may name the page an agent reads first (`start` in its manifest, SkillCDN 0.6): `console skills` then prints `Start here, before a task: console skill --file <path>` among its first lines. The plan's line on the pack names that page, and the agreement's Skills section gains its command (agreement.md "The skills section").
+- A pack may name the page an agent reads first (`start` in its manifest, SkillCDN 0.6): `console skills` then prints `Start here, before a task: console skill --file <path>` among its first lines. The plan's line on the pack names that page; the agreement's Skills section does not send every session to it (agreement.md "The skills section").
 - Another pack (the skill was loaded with `--project` of another project, through a connection of the host's, from a plugin or a copy): the skills the agreement names by path would be missing from the project's pack. The plan shows the row that holds, done on the user's word:
 
   | The project | What the setup does |
