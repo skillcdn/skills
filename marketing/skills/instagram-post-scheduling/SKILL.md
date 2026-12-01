@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a browser the agent drives that is signed in to the account (an extension in the person's browser, a pane they opened, or an agent account's own), or an agent account's own browser and the account's sign-in in its secret store, with a tool that hands files to a page's file input, and a shell on the same machine for the clipboard and the records. Signing in from a headless browser is untried on this site.
 metadata:
   author: skillcdn
-  version: "1.5"
+  version: "1.6"
   tools: instagram
 skillcdn:
   include:
@@ -128,7 +128,7 @@ One message: each booking with its time as the scheduled list shows it; each pos
 ## Hard rules
 
 1. **Only a post the person approved is booked, and the schedule is shown first.** The approval recorded on a post is that post's confirmation; the schedule, a swap and a moved time are each shown before they are made, without a stop only where the policy's Approval line or the person's go-ahead says so; a changed caption and an account no policy names wait for the person's word every time. What leaves the account is the person's.
-2. **A signed-in session, else an agent account's own sign-in, else a person's.** A session already signed in to the account is worked in. An agent account whose secret store holds the sign-in signs in itself, in its own `headless` or `window` browser and only with [signing-in.md](/docs/browser/signing-in.md) read; the password and every code go from where it keeps them to the field, never into the conversation, a message, a record, a file the run keeps or the delivery, but for a code a person gives it. A password written in the conversation is not used. Any other agent, one that cannot read that page and one at a screen that is a person's to answer presses nothing there and asks a person. The account is its owner's to answer for.
+2. **A signed-in session, else an agent account's own sign-in, else a person's.** A session already signed in to the account is worked in. An agent account whose secret store holds the sign-in signs in itself, in its own `headless` or `window` browser and only with [signing-in.md](/docs/browser/signing-in.md) read; the password and every code go from where it keeps them to the field, never into the conversation, a message, a record, a file the run keeps or the delivery, but for a code a person gives it. A password written in the conversation is used only on its owner's word, and from the store, as signing-in.md says. Any other agent, one that cannot read that page and one at a screen that is a person's to answer presses nothing there and asks a person. The account is its owner's to answer for.
 3. **The control that shares at once is never pressed**, in the create dialog or on an opened booking: a booking posts by the platform's clock.
 4. **Real clicks and pastes, one post at a time, a pause between two, one day's posts a sitting, one session on the browser.** Nothing is requested from inside the page and no script presses a control. This is what keeps the account from being read as automated ([signed-in.md](/docs/instagram/signed-in.md)).
 5. **The record follows the site.** `scheduled` is written after the booking was read back on the scheduled list, `published` after the post's own page was read; never from the dialog's last message alone.
