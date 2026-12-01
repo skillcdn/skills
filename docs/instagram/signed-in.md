@@ -16,7 +16,7 @@ A headless browser a script of the run launches keeps no session and is not used
 
 The agent account signs in as [signing-in.md](/docs/browser/signing-in.md) says, read before the first secret is taken from where it is kept, as a sitting begins; then which account is signed in is read again.
 
-Signing in to this site from `headless` or `window` is untried (2026-11); the way of that page was used on others. The `headless` browser says it is headless and driven ([driven-browser.md](/docs/browser/driven-browser.md) "What a site sees"), and whether the site lets it sign in, or reads it as automation, is not known: a sign-in the site stops in `headless` goes on in `window`, and a check that the account is a person is carried through, as signing-in.md says, never gone around; a sign-in that neither browser gets through stops the run, and a person signs in as "Whose session" says: the account does not sign itself in here in `chrome`. The first run that signs in from either says in its delivery what the site showed.
+Signing in to this site from `headless` or `window` is untried (2026-11); the way of that page was used on others. The `headless` browser says it is headless and driven ([driven-browser.md](/docs/browser/driven-browser.md) "What a site sees"), and whether the site lets it sign in, or reads it as automation, is not known: a sign-in the site stops in `headless` goes on in `window`, and a check that the account is a person is carried through, as signing-in.md says; a sign-in that neither browser gets through stops the run, and a person signs in as "Whose session" says: the account does not sign itself in here in `chrome`. The first run that signs in from either says in its delivery what the site showed.
 
 ## What the browser must do
 
