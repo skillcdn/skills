@@ -16,7 +16,7 @@ A headless browser a script of the run launches keeps no session and is not used
 
 The agent account signs in as [signing-in.md](/docs/browser/signing-in.md) says, read before the first secret is taken from where it is kept, as a sitting begins; then which account is signed in is read again.
 
-Signing in to this site from `headless` or `window` is untried (2026-11); the way of that page was used on others. The `headless` browser says it is headless and driven ([driven-browser.md](/docs/browser/driven-browser.md) "What a site sees"), and whether the site lets it sign in, or reads it as automation, is not known: a refusal or a check that does not pass is a wall, never worked around, and the run stops and asks a person. The first run that signs in from either says in its delivery what the site showed.
+Signing in to this site from `headless` or `window` is untried (2026-11); the way of that page was used on others. The `headless` browser says it is headless and driven ([driven-browser.md](/docs/browser/driven-browser.md) "What a site sees"), and whether the site lets it sign in, or reads it as automation, is not known: a sign-in the site stops in `headless` goes on in `window`, and a check that the account is a person is carried through, as signing-in.md says, never gone around; a sign-in that neither browser gets through stops the run, and a person signs in as "Whose session" says: the account does not sign itself in here in `chrome`. The first run that signs in from either says in its delivery what the site showed.
 
 ## What the browser must do
 
@@ -30,7 +30,7 @@ The capabilities of [driven-browser.md](/docs/browser/driven-browser.md), and th
 
 ## Screens that stop the work
 
-A login form in the middle of a sitting, after pages that read as signed in, is the site asking for a pause ([walls.md](/docs/browser/walls.md) "A site's pause"): it is not signed in again, the run stops, and the next sitting begins on a person's word. While an agent account signs in, a request to confirm who is signing in is answered only with a code it holds the source of or a person gives. Anything else such a request asks (an approval on another device, a photo, a document), a notice about automated behavior, a notice that the account is restricted or suspended: nothing on such a screen is pressed. The run stops, says what the screen says, and a person deals with it in their own time.
+A login form in the middle of a sitting, after pages that read as signed in, is the site asking for a pause ([walls.md](/docs/browser/walls.md) "A site's pause"): it is not signed in again, the run stops, and the next sitting begins on a person's word. While an agent account signs in, a request to confirm who is signing in is answered only with a code it holds the source of or a person gives. A step that asks only whether a person is there (a CAPTCHA) is no such request and is carried through ("Signing in"); one that asks who (a code, an approval, a photo, a document, a phone number) is one. Anything else such a request asks (an approval on another device, a photo, a document), a notice about automated behavior, a notice that the account is restricted or suspended: nothing on such a screen is pressed. The run stops, says what the screen says, and a person deals with it in their own time.
 
 ## Pace, and what reads as automation
 

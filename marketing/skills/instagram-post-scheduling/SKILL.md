@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a browser the agent drives that is signed in to the account (an extension in the person's browser, a pane they opened, or an agent account's own), or an agent account's own browser and the account's sign-in in its secret store, with a tool that hands files to a page's file input, and a shell on the same machine for the clipboard and the records. Signing in from a headless browser is untried on this site.
 metadata:
   author: skillcdn
-  version: "1.4"
+  version: "1.5"
   tools: instagram
 skillcdn:
   include:
@@ -119,8 +119,8 @@ One message: each booking with its time as the scheduled list shows it; each pos
 | A video slide shows black at the edit step | Wait with the tab in front until it is painted; never go on with it black |
 | The booking read back shows another time, a black, cropped or tinted cover, a wrong number of slides or another caption | Delete that booking and make it again; a second failure stops the run with what was seen |
 | The site says the post could not be scheduled | See that the list does not hold it and start that post again; a second failure stops the run |
-| Nobody signed in as the sitting begins, and an agent account holds the sign-in | Sign in as signed-in.md "Signing in" says, once; a sign-in the site refuses stops the run |
-| A login form later in the sitting, a check not answered by a code the account holds or a person gives, a notice about automated behavior, a restricted or suspended account | Stop at once, press nothing, say what the screen says; a person deals with it |
+| Nobody signed in as the sitting begins, and an agent account holds the sign-in | Sign in as signed-in.md "Signing in" says, once: a sign-in stopped in `headless` goes on in `window`, and a check that the account is a person is carried through; one that neither `headless` nor `window` gets through stops the run, and a person signs in |
+| A login form later in the sitting, a request to confirm who signs in that no code the account holds or a person gives answers, a notice about automated behavior, a restricted or suspended account | Stop at once, press nothing, say what the screen says; a person deals with it |
 | A slot has passed and the post is not on the grid | The record stays `scheduled`; say so with what the scheduled list shows; the person decides, and the sharing control is not the remedy |
 | A post is live but its moment is more than a minute off the slot, or its caption begins otherwise | No record written; say what differs. Off by whole or half hours points to the zone: say so, with the bookings still waiting; the person decides |
 | Booked, read back and recorded; or live, read and filed | Delivered |
