@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a real browser engine to load facebook.com/ads/library, either a shell with a Chromium-family browser on the same machine or a browser the agent can drive (a built-in browser, a browser extension, a Playwright or Chrome DevTools server). Plain fetch and search tools cannot load the site. Any agent with one of the two can run it, whatever its vendor.
 metadata:
   author: skillcdn
-  version: "1.11"
+  version: "1.12"
   tools: meta-ad-library
 skillcdn:
   include:
@@ -87,7 +87,7 @@ With topics given, read [watch-mode.md](references/watch-mode.md) at phase 1 and
 ## Hard rules
 
 1. The sector is asked for at most once. Everything else is derived, stated at the checkpoint and changed on request.
-2. The library is read with a real browser engine, one page at a time, at least two seconds apart, inside the budget, every browser run or navigation counted, the first check and the retries included; bulk or continuous collection is outside this skill. No sign-in, and no way around a browser check, a login wall or a block: at the signs of being slowed down, stop and tell the user.
+2. The library is read with a real browser engine, one page at a time, at least two seconds apart, inside the budget, every browser run or navigation counted, the first check and the retries included; bulk or continuous collection is outside this skill. No sign-in; at the signs of being slowed down, stop and tell the user.
 3. Every number is a count the library showed on the day it was read, or is computed from such counts: a difference, a share, a ratio. Never state or imply sales, revenue, spend or return. "Probably selling", with the reason, is the strongest claim.
 4. An item or a theme is called rising only as a Breakout that is not slowing, by measured growth against a snapshot, or by a rising weekly series in the EU or the UK. Anything else carries the name of its class and pace. A store's numbers are never given as one product's, nor a theme's as one seller's.
 5. Every reported item or theme links the ads it was read from by Library ID, all read in this run. Nothing comes from memory, a search engine or a third-party listing.
