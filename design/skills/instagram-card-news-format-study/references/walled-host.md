@@ -1,6 +1,6 @@
 # Where the site refuses the host
 
-Read when the site's first page fails from the host, twice a few seconds apart, in the browser at hand, while a second site loads. That is the host's wall ([walls.md](/docs/browser/walls.md) "The host's wall"): nothing of the site is read from this host, by no proxy, mirror or disguised request. The order of the ways below, the go-ahead and the fall-through are that page's; this one says what each way is for this skill and what its spec lacks.
+Read when the site's first page fails from the host, twice a few seconds apart, in the browser at hand, while a second site loads. That is the host's wall ([walls.md](/docs/browser/walls.md) "The host's wall"): nothing of the site reaches the agent from this host. The order of the ways below, the go-ahead and the fall-through are that page's; this one says what each way is for this skill and what its spec lacks.
 
 ## The first message
 
