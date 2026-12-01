@@ -17,7 +17,7 @@ How a repository of this pack is worked through a SkillCDN Console: which consol
 
 `console whoami` prints the user's role in the workspace after their login, and `console projects` what they are in each project, so the plan knows what the user may do before it is shown.
 
-- **An administrator** makes a project. Anyone else chooses among the projects they are in, or has an administrator make one first.
+- **An administrator** makes a project, a person or, from console 0.6.4, an agent account the organization made one. Anyone else chooses among the projects they are in, or has an administrator make one first.
 - **An owner of the project** adds a member, writes what it adds to the rules, sets a goal and names its skills address. **Anyone in it** writes tasks, takes them and binds a checkout.
 - Where the user does not own the project, each owner's step is a line of the plan marked as the owner's, with its command, and the run writes them as one task on the project for its owner, in the board's language: `console members --project <key>` names who, and the task is theirs with `--worker <their login> --state ready`. The delivery gives its number and the address of its page for the user to pass on ("The people"). The run goes on with what a member may do: the binding, the setup task, the next tasks. The owner's word is that task, not a question in chat to someone who is not there, and a refusal is never worked around or asked a second time.
 

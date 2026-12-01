@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the SkillCDN connection to the pack (the MCP tools browse_repo, search_repo and read_repo_file) or the skillcdn command with the pack's address or directory; a shell with git in a checkout of the pack's repository to keep notes. Works in any agent that can call MCP tools or run a shell.
 metadata:
   author: skillcdn
-  version: "1.7"
+  version: "1.8"
   tools: skillcdn
 skillcdn:
   include:
@@ -42,7 +42,7 @@ Check these before the first message. Without a connection or the command, stop 
 | Input | Source |
 |---|---|
 | The question | The user's words. A reference to compile (everything the pack says about one subject) and a claim to check (is this true according to the pack) are questions too. |
-| The pack | The connection the request names, or the only one connected; the mounted folder when the connection is to a folder. Where the agent is connected to a deployment's root rather than to a pack, its one tool, `search_packs`, searches every public pack the deployment serves and names the address of each pack that matched; the pack is the one whose address the user then connects, for the four tools. It finds the pack and the document, and the search inside the pack the passage; a result ending `Ranked by meaning alone this time` is asked again. Without a connection, `npx @skillcdn/cli@latest search <words>` does the same. |
+| The pack | The connection the request names, or the only one connected; the mounted folder when the connection is to a folder. Where the agent is connected to a deployment's root rather than to a pack, its one tool, `search_packs`, searches every public pack the deployment serves and names the address of each pack that matched; the pack is the one whose address the user then connects, for the four tools. It finds the pack and the document, and the search inside the pack the passage; a result ending `Ranked by meaning alone this time` is asked again. One that opens `No close match for "…" across <n> packs` (SkillCDN 0.6.4) found no pack that speaks of the thing: say so rather than connect the nearest. Without a connection, `npx @skillcdn/cli@latest search <words>` does the same. |
 | The language | What the connection's instructions say the pack is written in (`Written in ko`), else the language of the maps; the search is in that language. |
 | Everything else | Derived: which document sets the question concerns, how many results to read, what the note is called. |
 

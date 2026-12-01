@@ -10,7 +10,7 @@ A skill is improved from a run ([skill-authoring.md](skill-authoring.md), and th
 
 | The skills are used | What a user's agent does with a finding |
 |---|---|
-| Through a SkillCDN Console that takes notes on a pack (from its release after 0.6.3; seen built from its repository, 2026-12) | Leaves a note with the console, `console skill note <path> "<what the run showed>"`, or `--none` for a job no skill fit. The load of a skill ends with that command, so the pack's pages say nothing of it. The console keeps the notes and lists them to the pack's keeper |
+| Through a SkillCDN Console that takes notes on a pack (from console 0.6.4 on) | Leaves a note with the console, `console skill note <path> "<what the run showed>"`, or `--none` for a job no skill fit. The load of a skill ends with that command, so the pack's pages say nothing of it. The console keeps the notes and lists them to the pack's keeper |
 | Any other way | Says it in the delivery, as every skill's delivery says what was left out, and the user passes it on to whoever maintains the pack |
 
 This repository holds no note and names no place for one. It is public, and a note is of someone's work: its subject, its numbers and its people stay where it was left, and only the behavior reaches a skill ([AGENTS.md](../AGENTS.md), rule 2 and the gotcha on notes from real runs). A fork that is private may collect them in its issues; the round reads them from wherever its keeper says.
@@ -23,7 +23,7 @@ With nobody named, nothing changes from before: a skill is changed in the sessio
 
 ## What a keeper changes on a standing word here, and what waits for a person
 
-A console that names a keeper gives its agent account a standing word for changes to what exists. This is what that word covers in this repository; where it and the console's page for a keeper differ, this page holds here.
+A console that names a keeper gives its agent account a standing word for changes to what exists. This is what that word covers in this repository; where it and the console's skill for a keeper, `keeping-the-pack`, differ, this page holds here.
 
 | On a standing word | On a person's word, each time |
 |---|---|

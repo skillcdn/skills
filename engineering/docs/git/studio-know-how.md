@@ -31,7 +31,7 @@ A job that uses one phase of a pack skill (a round reads `meta-ads-setup` for it
 | The states of the unit this job writes, and the ledger | |
 | A table of its phases with the page of `docs/guides/` each reads, and at most two filed units to open as examples | |
 
-Where the two disagree, the studio skill holds for what it states and the pack skill for everything else. An extension narrows and adds; it never loosens what the pack's rules say of spending, of what leaves, of what a person confirms, and a step it wants skipped is written as a difference with its reason, never left out in silence. Where the pack skill changed under an answer (an input renamed, a phase gone), the run says so and the extension is mended in the same session. A difference that would serve every user of the pack skill is a task for the pack's maintainers, not a local patch that the next release contradicts.
+Where the two disagree, the studio skill holds for what it states and the pack skill for everything else. An extension narrows and adds; it never loosens what the pack's rules say of spending, of what leaves, of what a person confirms, and a step it wants skipped is written as a difference with its reason, never left out in silence. Where the pack skill changed under an answer (an input renamed, a phase gone), the run says so and the extension is mended in the same session. A difference that would serve every user of the pack skill is a word for whoever keeps the pack, not a local patch that the next release contradicts.
 
 A job no pack skill covers gets a skill written whole, in the format's shape, and stays as small: its method in the body, its detail in the pages.
 
@@ -66,7 +66,7 @@ After a unit, a batch or a round, before the run finishes, each thing learned go
 | A correction of the person's that holds from now on | The policy's line, or the difference of the job's skill it changes, their words kept as the reason |
 | What had to be said in chat for the job to go right, what the agent had to guess, a stop that was answered the same way again | The studio skill: a standing answer or a difference. The pack's `skillcdn-skill-authoring` does this from the work done ("Improving a skill from a run"); in a studio the shapes are this page's |
 | A rule that runs broke more than once and a script can test | The kind's own check (`scripts/check-<unit>.mjs`), and its sentence shrinks to what the check asks: words a worker keeps missing are not said louder |
-| Something every user of the pack skill would gain (how a site behaves, what a tool does) | The studio's guide page as well, so that the studio has it now, and a task for the pack's maintainers: on the board of the project that keeps the pack where the person's console has one, else a line of the run's report that names the pack page it belongs to |
+| Something every user of the pack skill would gain (how a site behaves, what a tool does) | The studio's guide page as well, so that the studio has it now, and a word for whoever keeps the pack: through a console, a note on the pack skill or page it bears on (`console skill note <path> "<what the run showed>"`, console 0.6.4), which the console keeps for the pack's keeper; else a line of the run's report that names the pack page it belongs to |
 | A slip of one run | The run's report, nowhere else |
 
 The fold is part of the job's end, in the same commit as the unit where the push goes straight to the main branch. The check then holds the bounds: a page that outgrew its limit is split by topic, not trimmed of what is true.

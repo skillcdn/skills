@@ -6,7 +6,7 @@ For a pack that someone keeps. The people and agents who work with a skill are t
 
 | The pack is read | The notes |
 |---|---|
-| Through a SkillCDN Console that takes notes on a pack (from its release after 0.6.3; seen built from its repository, 2026-12) | `console skills --notes`, whole, every page of it: under each skill or page its notes, the oldest first, then the jobs no skill fit. To whoever keeps the pack the list ends with the console's own page for a keeper; read it before the first verdict, since it says what the keeper answers alone there. |
+| Through a SkillCDN Console that takes notes on a pack (from console 0.6.4 on) | `console skills --notes`, whole, every page of it: under each skill or page its notes, the oldest first, then the jobs no skill fit. To whoever keeps the pack the list ends with the console's skill for a keeper, [`keeping-the-pack`](skill://gh/skillcdn/console/skills/keeping-the-pack/SKILL.md); read it before the first verdict, since it says what the keeper answers alone there. |
 | Any other way | Where the keeper collected them: the maintainer lists of deliveries, the git host's issues, a file. Asked when the request does not say: "Where are the notes on the skills: issues of the repository, a file, or shall I take only what you tell me now?" |
 
 A note is a pointer to a run, never the run. Where the run is at hand, its reports on a board or a transcript its author points to ([transcripts.md](/engineering/docs/skillcdn/transcripts.md)), read it as a run is read ([fresh-run.md](fresh-run.md) "Reading the run"); where it is not, the note says only what it says, and nothing is filled in.
