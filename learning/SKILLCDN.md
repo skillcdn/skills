@@ -1,11 +1,11 @@
 ---
 name: Learning
-description: "English studied a little every day at your level, reading, writing and vocabulary, kept going from session to session toward your goal; more subjects are to come. Use when a person wants to learn something themselves over weeks or months, with a level check, a plan and daily practice, not to have a text written or a question answered once."
+description: English studied a little every day at your level, reading, writing and vocabulary, kept going from session to session toward your goal. Use when a person wants to learn something themselves over weeks or months, with a level check, a plan and daily practice, not to have a text written or a question answered once.
 license: MIT
 translations:
   ko:
     name: 학습
-    description: "내 수준에 맞춰 매일 조금씩 하는 영어 공부(읽기, 쓰기, 어휘). 목표를 향해 세션이 바뀌어도 이어 갑니다. 다른 과목은 준비 중입니다. 글을 대신 써 주거나 한 번 답해 주는 일이 아니라, 수준 점검과 계획, 매일의 연습으로 몇 주, 몇 달에 걸쳐 스스로 배우려 할 때 쓰세요."
+    description: 내 수준에 맞춰 매일 조금씩 하는 영어 공부(읽기, 쓰기, 어휘). 목표를 향해 세션이 바뀌어도 이어 갑니다. 글을 대신 써 주거나 한 번 답해 주는 일이 아니라, 수준 점검과 계획, 매일의 연습으로 몇 주, 몇 달에 걸쳐 스스로 배우려 할 때 쓰세요.
 metadata:
   author: skillcdn
 ---
