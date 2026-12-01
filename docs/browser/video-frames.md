@@ -11,7 +11,7 @@ How stills of a public video (a broadcaster's clip of a report, footage an artic
 | A driven browser | The video's own address or its watch page in a tab ([driven-browser.md](driven-browser.md)); a script in the page, or pause and screenshot | Frames drawn side by side over the page and read from one screenshot, or screenshots at chosen seconds; kept as files only where the host saves screenshots |
 | None | | The clip listed as a source by its address; the delivery says the frames were not taken |
 
-The watch page of a public video platform answers a headless browser and a driven browser; a direct media address (a file behind a signed URL, as some libraries give) answers ffmpeg and a plain request. Nothing is signed in to, and a clip that needs a consent, an age gate or a check that does not pass by itself is listed, not captured.
+The watch page of a public video platform answers a headless browser and a driven browser; a direct media address (a file behind a signed URL, as some libraries give) answers ffmpeg and a plain request. Nothing is signed in to, and a clip that needs a consent or an age gate is listed, not captured; a check that the visitor is a person is carried through ([walls.md](walls.md) "A check that the visitor is a person").
 
 ## A watch page in a headless browser
 
@@ -21,7 +21,7 @@ The watch page of a public video platform answers a headless browser and a drive
 - Play at normal speed. A stall (no progress for fifteen seconds while no advertisement shows) is met by one reload of the watch page at the time reached (its `t=<seconds>s` parameter), as a viewer would reload; a clip that stalls again is listed as a source with the frames taken so far. A raised rate stalled after about a minute (checked 2026-10).
 - Choose the highest quality the player's own menu offers (its API sets the same) and record what was served: 1080p asked, 720p served on a short clip (checked 2026-10). The served width by height, read from the element, is the frame's size for any judgement of legibility, not the file's.
 - Name each frame by its time in tenths of a second (`t00120.jpg` is 12.0 seconds, so `t=12s` in the citation) and append one line per frame (seconds, served size, file) to a table beside them; a rerun gets an empty folder.
-- "frames 0" with no other output means the player never readied: a consent page, a check, an age gate. List the clip as a source and stop.
+- "frames 0" with no other output means the player never readied: a consent page, a check, an age gate. The script's browser keeps no profile, so a check passed elsewhere does not reach its next run: a check that the visitor is a person is carried through in a driven browser ([walls.md](walls.md) "A check that the visitor is a person") and the frames are taken there, as "A driven browser" below says; otherwise, or where that fails, list the clip as a source and stop.
 - The card-news research skill carries all of this, written against the largest video platform's watch page, as [`video-frames.example.mjs`](/product/skills/web-card-news-topic-brief/scripts/video-frames.example.mjs); for another platform's player, port its logic (pin, capture, reload on a stall) and not its selectors.
 
 ## A direct media address with ffmpeg
