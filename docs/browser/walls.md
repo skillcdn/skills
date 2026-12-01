@@ -1,6 +1,6 @@
 # Walls: a page's, a site's and the host's
 
-What stops a reading and what the skill does then: a page that gates its content, a site that asks for a pause, and a site that refuses the host's network from its first page; and what never stops it, a check that the visitor is a person. The first two are never passed; a check is carried through; the host's wall is the one a skill works around, by the ways below in their order, each with what its result then lacks. How a prompt is closed in a driven browser is in [driven-browser.md](driven-browser.md) "Prompts and walls"; what one site does when it walls a host (where else its material is published, which way read it) stays with the family that reads that site, and each skill names its own rungs in its own words.
+What stops a reading and what the skill does then: a page that gates its content, a site that asks for a pause, and a site that refuses the host's network from its first page; and what never stops it, a check that the visitor is a person. The first two stop the reading; a check is carried through; the host's wall is the one a skill works around, by the ways below in their order, each with what its result then lacks. How a prompt is closed in a driven browser is in [driven-browser.md](driven-browser.md) "Prompts and walls"; what one site does when it walls a host (where else its material is published, which way read it) stays with the family that reads that site, and each skill names its own rungs in its own words.
 
 ## A page's wall
 
