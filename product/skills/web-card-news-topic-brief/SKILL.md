@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a web search tool, a way to read a page's full text and its image elements (a fetch tool, a driven browser, or a shell with curl), and a shell with Node.js for downloading images and reading their pixel size. Optional, for the story's video, the tools docs/browser/video-clips.md names for a clip and a Chromium-family browser that playwright-core can launch for frames. Without a shell, image URLs are listed instead of downloaded.
 metadata:
   author: skillcdn
-  version: "1.16"
+  version: "1.17"
   tools: web
 skillcdn:
   translations:
@@ -123,7 +123,7 @@ One message: the brief folder and its files; the angle in a line with its outlet
 4. The pick is the user's, made at the candidate checkpoint or given in the request, and a rule that excludes a story is a reason to show it with the rule, not to hide it: the week's most talked-about story, kept off a list by three rules and noted in one line, was the next day's biggest news.
 5. Images show the story. They come from where the story's own video and the articles point, in the order images.md gives, and from an image search only for what those leave unshown; none is generated or taken from a stock library unless the user asks for that; all are collected only after the pick. A brief whose photos showed nothing of the story sent the build to the clip the articles cited, and that is where the images were.
 6. Every image is judged legible at phone size, at about a third of the canvas width, before it is kept for a slide that has to be read. Slides built on frames that were blur alone were sent back with "this cannot be seen".
-7. No paywall, no login, no bypass: what cannot be read in full is not used. A site that refuses this host is not read from it: one source among several gives way to the next, and the run stops only where the pick's own articles cannot be read ([tool-notes.md](references/tool-notes.md) "A site this host cannot read").
+7. No paywall, no login: what cannot be read in full is not used. A site that refuses this host gives nothing from it: one source among several gives way to the next, and the run stops only where the pick's own articles cannot be read ([tool-notes.md](references/tool-notes.md) "A site this host cannot read").
 8. Nothing is spent and nothing is posted.
 
 ## Terminology
