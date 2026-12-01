@@ -24,7 +24,7 @@ The card-news build skill carries the commands of this page as [`video.example.m
 | A file the user gave | ffmpeg | |
 | What a site does on screen (an app's flow, a page that animates) | A recording by the headless browser: a context made with `recordVideo: { dir, size }`, the `size` equal to the viewport, since it is otherwise scaled down to fit 800 by 800 | The WebM is written when the context closes, and its length is not the time waited: a wait of two and a half seconds gave a file of one second (playwright-core, checked 2026-11), so record longer than the range and read the length from the file. Another visitor's name on the page is hidden with CSS before the recording starts |
 
-What cannot be fetched is not worked around: the run goes on with the stills of [video-frames.md](video-frames.md) or with photographs, and says which video it could not reach. The downloaded file is a working file of the run, removed when the run ends; the clip and its poster are what is kept.
+Where a video cannot be fetched, the run goes on with the stills of [video-frames.md](video-frames.md) or with photographs, and says which video it could not reach. The downloaded file is a working file of the run, removed when the run ends; the clip and its poster are what is kept.
 
 ## Seeing the video before cutting
 
