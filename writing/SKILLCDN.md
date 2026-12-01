@@ -1,11 +1,11 @@
 ---
 name: Writing
-description: A news anchor report script from a sourced story, heard once by a listener who has only the script before you see it; an article, a report and a briefing are to come, written by docs/writing at the root until then. Use when the task is the text itself, read or heard as it is, not a slide, a post or a page.
+description: A news anchor report script from a sourced story, heard once by a listener who has only the script before you see it. Use when the task is the text itself, read or heard as it is, not a slide, a post or a page.
 license: MIT
 translations:
   ko:
     name: 글쓰기
-    description: 출처가 확인된 이야기로 쓰는 뉴스 앵커 리포트 대본. 대본만 받은 청자가 한 번 들어 본 뒤에 보여 드립니다. 기사, 리포트, 브리핑은 준비 중이고, 그때까지는 루트의 docs/writing에 따라 씁니다. 슬라이드나 게시물, 웹 페이지가 아니라 읽거나 듣는 글 자체가 결과물일 때 쓰세요.
+    description: 출처가 확인된 이야기로 쓰는 뉴스 앵커 리포트 대본. 대본만 받은 청자가 한 번 들어 본 뒤에 보여 드립니다. 슬라이드나 게시물, 웹 페이지가 아니라 읽거나 듣는 글 자체가 결과물일 때 쓰세요.
 metadata:
   author: skillcdn
 ---
