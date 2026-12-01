@@ -16,7 +16,7 @@ The skills that read the Meta Ad Library (`meta-ad-library-…`) share how the l
 ## What every Meta Ad Library skill does the same way
 
 - **The tool is a website.** No MCP server, no account. A skill names capabilities (a shell with a Chromium-family browser on the same machine, a browser the agent drives) and how to recognize them, never a product's tool names.
-- **One page at a time, inside a budget, at a person's pace.** Two seconds between loads, never in parallel, every load counted; no sign-in, and no way around a browser check, a login wall or a block.
+- **One page at a time, inside a budget, at a person's pace.** Two seconds between loads, never in parallel, every load counted; no sign-in.
 - **Proof is what the library shows**: the order, the dates, the reuse, the ad counts, and reach in the EU and the UK. Never spend, impressions, clicks, sales or revenue.
 - **Every ad in a report was read in the run and carries its Library ID link.** Nothing comes from memory, a search engine or a third-party listing.
 - **Other advertisers' creatives are studied, not reused.** A report links and describes; nothing is copied.
