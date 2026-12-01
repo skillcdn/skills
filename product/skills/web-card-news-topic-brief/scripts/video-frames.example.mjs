@@ -14,8 +14,9 @@
 // frames.tsv beside them holds, per frame, the seconds, the served width by height (the entry's px)
 // and the file, appended on every run. File names are tenths of a second: t00120.jpg is 12.0 s.
 // A clip of several minutes runs for minutes: run it in the background. "frames 0" with no other line
-// means the player never readied (a consent page, a bot check, an age gate): the clip is then listed
-// as a source and the frames are not taken. The install hint below downloads a browser; ask first.
+// means the player never readied (a consent page, a bot check, an age gate). This browser keeps no
+// profile, so a bot check is carried through in a driven browser, as the browser set's walls.md says,
+// and the frames are taken there; otherwise the clip is listed as a source and the frames are not taken. The install hint below downloads a browser; ask first.
 import { createRequire } from "node:module";
 import { appendFileSync, mkdirSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a web search tool, a way to read a page's full text and its image elements (a fetch tool, a driven browser, or a shell with curl), and a shell with Node.js for downloading images and reading their pixel size. Optional, for the story's video, the tools docs/browser/video-clips.md names for a clip and a Chromium-family browser that playwright-core can launch for frames. Without a shell, image URLs are listed instead of downloaded.
 metadata:
   author: skillcdn
-  version: "1.15"
+  version: "1.16"
   tools: web
 skillcdn:
   translations:
