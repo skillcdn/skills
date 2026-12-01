@@ -14,12 +14,12 @@ Skills for design work: slides and decks, card news posts and the formats they a
 |---|---|
 | [figma-slides-from-content](skills/figma-slides-from-content/SKILL.md) | Moves a document (a proposal, a report, any PDF) into an existing Figma Slides deck as new slides, one per page, built in the deck's own design system rather than a generic one. |
 | [html-card-news-batch](skills/html-card-news-batch/SKILL.md) | Makes several card news posts at once from picked topics and one format. |
-| [html-card-news-from-brief](skills/html-card-news-from-brief/SKILL.md) | Builds an Instagram card news carousel from a sourced topic brief in a format spec's format, as HTML rendered to PNG, with an mp4 for a slide whose picture is a clip of the brief's; with no spec or b… |
-| [html-deck-from-outline](skills/html-deck-from-outline/SKILL.md) | Drafts a slide deck as one HTML file and a PDF from notes, a meeting plan or an idea, as a corporate report (a business plan, a plan for investors, a company presentation, an internal report) or an e… |
-| [html-design-variations](skills/html-design-variations/SKILL.md) | Shows four looks for one design (a page's first screen, a deck's cover, a card news format) as HTML rendered in a browser and tiled on one contact sheet, from a reference, a concept or the thing as i… |
-| [html-market-report-deck](skills/html-market-report-deck/SKILL.md) | Makes one issue of a market report a brand hands out, as a slide deck in one HTML file and a PDF, from market research already done: every slide one message carried by a chart or a picture composed f… |
-| [html-product-deck](skills/html-product-deck/SKILL.md) | Makes a product deck that sells a product or one of its features to buyers, as one HTML file and a PDF, every slide one message in a scene composed for it (a real screen, a scene drawn in the product… |
-| [instagram-card-news-format-study](skills/instagram-card-news-format-study/SKILL.md) | Studies the card news of a reference Instagram account, of one reference post, or of a few accounts of a genre, and writes the format as a spec a new post can be built in, from the posts visible with… |
+| [html-card-news-from-brief](skills/html-card-news-from-brief/SKILL.md) | Builds an Instagram card news carousel from a sourced topic brief in a format spec's format, as HTML rendered to PNG, with an mp4 for a slide whose picture is a clip of the brief's. |
+| [html-deck-from-outline](skills/html-deck-from-outline/SKILL.md) | Drafts a slide deck as one HTML file and a PDF from notes, a meeting plan or an idea, as a corporate report or an external proposal, each register with its own cover, page frame and blocks. |
+| [html-design-variations](skills/html-design-variations/SKILL.md) | Shows four looks for one design (a page's first screen, a deck's cover, a card news format) as HTML tiled on one contact sheet, from a reference, a concept or the thing as it is. |
+| [html-market-report-deck](skills/html-market-report-deck/SKILL.md) | Makes one issue of a market report a brand hands out, as a slide deck in one HTML file and a PDF, from market research already done. |
+| [html-product-deck](skills/html-product-deck/SKILL.md) | Makes a product deck that sells a product or one of its features to buyers, as one HTML file and a PDF, every slide one message under a title that hooks in the buyer's words. |
+| [instagram-card-news-format-study](skills/instagram-card-news-format-study/SKILL.md) | Studies the card news of a reference Instagram account, of one reference post, or of a few accounts of a genre, and writes the format as a spec a new post can be built in. |
 
 8 skills.
 <!-- /skillcdn:catalog -->

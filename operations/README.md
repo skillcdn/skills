@@ -12,7 +12,7 @@ Skills for running the company's and its clients' work day to day: the minutes o
 <!-- skillcdn:catalog -->
 | Skill | What it does |
 |---|---|
-| [html-meeting-minutes-from-notes](skills/html-meeting-minutes-from-notes/SKILL.md) | Writes the minutes of a client meeting as one HTML file and an A4 PDF from the notes a person brings back (what was decided, what is still to be confirmed, who does what by when, the next meeting), f… |
+| [html-meeting-minutes-from-notes](skills/html-meeting-minutes-from-notes/SKILL.md) | Writes the minutes of a client meeting as one HTML file and an A4 PDF from the notes a person brings back, for sending the same day. |
 
 1 skill.
 <!-- /skillcdn:catalog -->

@@ -12,16 +12,16 @@ Skills for software development and for the tooling an agent works with: writing
 <!-- skillcdn:catalog -->
 | Skill | What it does |
 |---|---|
-| [cloudflare-admin-dashboard](skills/cloudflare-admin-dashboard/SKILL.md) | Builds the operator's admin dashboard as a separate Cloudflare Worker that only the operator can open, bound to the project's own database, protected by Cloudflare Access with a one-time email code a… |
+| [cloudflare-admin-dashboard](skills/cloudflare-admin-dashboard/SKILL.md) | Builds the operator's admin dashboard as a separate Cloudflare Worker that only the operator can open, bound to the project's own database. |
 | [cloudflare-deploy](skills/cloudflare-deploy/SKILL.md) | Puts a web project live on Cloudflare Workers and makes it deploy itself from then on. |
 | [cloudflare-new-app](skills/cloudflare-new-app/SKILL.md) | Builds a new web app from an idea and puts it live on Cloudflare. |
 | [folder-ongoing-work-setup](skills/folder-ongoing-work-setup/SKILL.md) | Sets up a working folder in which one person and an AI app keep a long piece of work going from session to session: a start page, the person's profile, a plan, a log and the work's own records. |
-| [git-desk-setup](skills/git-desk-setup/SKILL.md) | Sets up a member's own desk as a private git repository: the folder that console desk writes for a person of a SkillCDN Console, or that an agent account is set up with, committed and pushed to their… |
-| [git-repo-setup](skills/git-repo-setup/SKILL.md) | Sets up a new git repository so a team and its agents keep developing in it: the working agreement (AGENTS.md, CLAUDE.md), a README in the team's language, the documents under docs/, one check with t… |
-| [git-studio-setup](skills/git-studio-setup/SKILL.md) | Sets up a studio, the shared git repository in which a team and its agents keep producing one kind of thing (card news for an account, ad creatives, the episodes of a series) or keep running one kind… |
+| [git-desk-setup](skills/git-desk-setup/SKILL.md) | Sets up a member's own desk as a private git repository, committed and pushed to their own git account as <account>/desk. |
+| [git-repo-setup](skills/git-repo-setup/SKILL.md) | Sets up a new git repository so a team and its agents keep developing in it, with its working agreement, README, documents, one check and a SkillCDN console project. |
+| [git-studio-setup](skills/git-studio-setup/SKILL.md) | Sets up a studio, the shared git repository in which a team and its agents keep producing one kind of thing or running one kind of round, with what it learns kept for the next session. |
 | [meta-ads-setup](skills/meta-ads-setup/SKILL.md) | Connects a web project to Meta ads and runs them end to end, with the agent doing every step a token allows. |
-| [skillcdn-document-answer](skills/skillcdn-document-answer/SKILL.md) | Answers a question from a pack of documents served through SkillCDN (a handbook, a manual, a policy set, an archive), with every citation verified against the section it quotes, and says plainly what… |
-| [skillcdn-document-pack](skills/skillcdn-document-pack/SKILL.md) | Turns documents a person has (PDF, Word, slides, spreadsheets, HTML, wiki and chat exports, plain text) into a pack of documents in the SkillCDN Format, in a repository they own, so that agents brows… |
+| [skillcdn-document-answer](skills/skillcdn-document-answer/SKILL.md) | Answers a question from a pack of documents served through SkillCDN (a handbook, a manual, a policy set, an archive), with every citation verified against the section it quotes. |
+| [skillcdn-document-pack](skills/skillcdn-document-pack/SKILL.md) | Turns documents a person has (PDF, Word, slides, spreadsheets, HTML, wiki and chat exports, plain text) into a pack in the SkillCDN Format that agents browse, search and read. |
 | [skillcdn-document-research](skills/skillcdn-document-research/SKILL.md) | Answers a question from a large pack of documents (a handbook, a manual, an archive) through SkillCDN, compiles a reference or checks a claim, and keeps what it learned for the next time. |
 | [skillcdn-skill-authoring](skills/skillcdn-skill-authoring/SKILL.md) | Turns work a person and an agent have already done together into a skill in the SkillCDN Format, in a checkout of this repository or a fork of it. |
 | [skillcdn-skill-verification](skills/skillcdn-skill-verification/SKILL.md) | Verifies a skill in a repository of the SkillCDN Format the way a user's agent will meet it. |

@@ -165,7 +165,7 @@ const commands = {
     const html = await open(`/report/viewer.do?${query}`, { referer: `${BASE}/dsaf001/main.do?rcpNo=${rcpNo}` });
     const pick = wordList(words);
     const lines = sectionText(html);
-    for (const line of lines) if (holds(line, pick) || /단위\s*[:：]/.test(line) || /^제\s*\d+\s*\(?(당|전)?\)?\s*기/.test(line)) console.log(line);
+    for (const line of lines) if (holds(line, pick) || /단위\s*[:\uFF1A]/.test(line) || /^제\s*\d+\s*\(?(당|전)?\)?\s*기/.test(line)) console.log(line);
     console.log(`${lines.length} lines in the section`);
   },
 };

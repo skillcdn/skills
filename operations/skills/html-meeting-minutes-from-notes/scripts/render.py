@@ -37,7 +37,7 @@ import sys
 # set and the same keys as the deck skill's helper.
 USUAL_FORBIDDEN = {
     "·": "middle dot", "•": "bullet", "‧": "hyphenation point", "∙": "bullet operator",
-    "ㆍ": "Hangul middle dot", "—": "em dash", "–": "en dash", "―": "horizontal bar",
+    "\u318d": "Hangul middle dot", "—": "em dash", "–": "en dash", "―": "horizontal bar",
 }
 for _i in range(20):
     USUAL_FORBIDDEN[chr(0x2460 + _i)] = "circled number"

@@ -31,7 +31,7 @@ if not segs:
 else:
     speech = sum(s.end - s.start for s in segs)
     text = "".join(s.text for s in segs)
-    units = len(re.findall(r"[가-힣぀-ヿ一-鿿]", text)) or len(text.split())
+    units = len(re.findall(r"[\uac00-\ud7a3\u3040-\u30ff\u4e00-\u9fff]", text)) or len(text.split())
     gaps = [b.start - a.end for a, b in zip(segs, segs[1:])]
     print(f"delivery: speech {speech:.1f}s of {info.duration:.1f}s ({speech / info.duration:.0%}), units {units}, rate {units / speech:.1f}/s, lines/10s {len(segs) / info.duration * 10:.1f}, longest gap {max(gaps) if gaps else 0:.2f}s, hook window {segs[0].end:.1f}s")
 PY

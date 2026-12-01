@@ -16,13 +16,15 @@
 //      its workflow and rules stay inside. A served document links only to what an agent can reach through the mount:
 //      skills, manifests, document directories, and the README of a served folder. A link or an include that
 //      starts with `/` is resolved from the repository root, as the indexer resolves it.
-//   5. No rendered media or binaries; JSON parses; text carries no control or invisible characters.
+//   5. No rendered media or binaries; JSON parses; text carries no control or invisible characters, and a
+//      character that NFKC normalization turns into another names its code point (Markdown) or is an escape.
 //   6. Every area, skill and document set is listed in its catalog README and in the root README, every
 //      area with skills is one plugin in .claude-plugin/marketplace.json, and, where docs/pack/jobs.md
 //      exists, every skill has a section in it (the jobs index an agent searches first).
-//   7. An area with skills says what they do in the first sentence of its description, within the length
-//      of one line of a listing. That the sentence names only jobs a skill of the area does today is read
-//      in review (AGENTS.md, "Gotchas"): no script can tell a job that is planned from one that is done.
+//   7. An area with skills says what they do in the first sentence of its description, and a skill what comes
+//      out from what in its own, each within the length of one row of a listing. That an area's sentence names
+//      only jobs a skill of the area does today is read in review (AGENTS.md, "Gotchas"): no script can tell a
+//      job that is planned from one that is done.
 // Hidden entries (any path segment starting with a dot) are ignored, as the indexer ignores them; the
 // marketplace is the one hidden file this repository maintains by hand, so it is checked on its own.
 //
@@ -61,12 +63,13 @@ const README_RE = /^readme\.(md|markdown|mdx)$/i;
 const FRONT_MATTER_MAX = 16_384;
 const MANIFEST_MAX = 262_144;
 const DESCRIPTION_MAX = 1024;
-// The first sentence of an area's description is the area's whole line wherever the pack's kinds of work are
-// listed a line an area, and an agent decides from it whether a job has a skill there. Its bound is the one
-// the format already gives a first sentence: `skillcdn catalog` holds a skill's row, the first sentence of
-// its description, to 200 characters and cuts what is longer. A sentence that lost its end and ran on into
-// "Use when" is over it as well, wherever the two sentences together are.
-const AREA_JOBS_MAX = 200;
+// The first sentence of a description is what is read of it alone: an area's is the area's whole line wherever
+// the pack's kinds of work are listed, and an agent decides from it whether a job has a skill there; a skill's is
+// its row in the READMEs' tables, and the most of it a search result shows. Its bound is the one the format
+// already gives it: `skillcdn catalog` holds a row to 200 characters and cuts what is longer (a search result
+// keeps 160 of the description, SkillCDN 0.6.4). A sentence that lost its end and ran on into "Use when" is over
+// it as well, wherever the two sentences together are.
+const FIRST_SENTENCE_MAX = 200;
 const SKILL_NAME_MAX = 64;
 const SKILL_TITLE_MAX = 200;
 const COMPATIBILITY_MAX = 500;
@@ -84,7 +87,7 @@ const INVISIBLE_RE = new RegExp(
   `[${range(0x00, 0x08)}${cp(0x0b)}${cp(0x0c)}${range(0x0e, 0x1f)}${range(0x7f, 0x9f)}${cp(0xad)}${range(0x200b, 0x200f)}${range(0x2028, 0x202e)}${range(0x2060, 0x2064)}${cp(0xfeff)}]`,
   "u",
 );
-const TEXT_RE = /\.(md|markdown|mdx|json|ya?ml|mjs|txt)$/i;
+const TEXT_RE = /\.(md|markdown|mdx|json|ya?ml|mjs|js|py|html|css|txt)$/i;
 const MARKDOWN_RE = /\.(md|markdown|mdx)$/i;
 const INCLUDABLE_RE = /\.(md|markdown|mdx|json)$/i;
 const MEDIA_RE = /\.(mp4|mov|mkv|webm|wav|mp3|m4a|aac|flac|png|jpe?g|gif|webp)$/i;
@@ -110,10 +113,19 @@ function walk(dir, out = []) {
   return out;
 }
 
+// A quoted scalar as YAML reads it, so that a length is the one the indexer measures: a double-quoted value with
+// its escapes resolved (JSON's escapes are the ones these files use), a single-quoted one with '' as one quote.
 function unquote(value) {
   const v = value.trim();
-  const quoted = (v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"));
-  return quoted ? v.slice(1, -1) : v;
+  if (v.length > 1 && v.startsWith('"') && v.endsWith('"')) {
+    try {
+      return JSON.parse(v);
+    } catch {
+      return v.slice(1, -1);
+    }
+  }
+  if (v.length > 1 && v.startsWith("'") && v.endsWith("'")) return v.slice(1, -1).replaceAll("''", "'");
+  return v;
 }
 
 // The indexer reads front-matter with a real YAML parser. A plain (unquoted) scalar that YAML cannot parse
@@ -222,12 +234,14 @@ function parseFrontMatter(text, file) {
 
 const isMapping = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
 
-// The first sentence of a description, as `skillcdn catalog` reads it for a row of the READMEs' tables: it
-// ends at a mark followed by a space and a capital, a digit or a quote, or at the end, so that a mark inside
-// a name or a version ends nothing.
+// The first sentence of a description, as SkillCDN reads it for a row of `skillcdn catalog` and a line of the
+// pack's kinds (`firstSentence` of @skillcdn/core, 0.6.4): it ends at a mark followed by a space and a capital,
+// a digit, a quote, a parenthesis or a letter of a script that has no capitals, at a full-width mark, or at the
+// end, so that a mark inside a name or a version ends nothing. The full-width marks are built from code points.
+const SENTENCE_END_RE = new RegExp(`[.!?](?=\\s+["'(\\p{Lu}\\p{N}\\p{Lo}]|\\s*$)|[${cp(0x3002)}${cp(0xff01)}${cp(0xff1f)}]`, "u");
 function firstSentence(description) {
   const flat = description.replaceAll(/\s+/g, " ").trim();
-  const end = /[.!?](?=\s+["'(\p{Lu}\p{N}]|\s*$)/u.exec(flat);
+  const end = SENTENCE_END_RE.exec(flat);
   return end === null ? flat : flat.slice(0, end.index + 1);
 }
 
@@ -380,6 +394,13 @@ function checkSkill(file, text) {
     if (dir !== root && name !== basename(dir)) fail(file, `name "${name}" differs from its directory`);
   }
   checkDescription(file, fields.description);
+  const jobs = typeof fields.description === "string" ? firstSentence(fields.description) : "";
+  if (jobs.length > FIRST_SENTENCE_MAX) {
+    fail(
+      file,
+      `description: the first sentence is ${jobs.length} characters, over the ${FIRST_SENTENCE_MAX} of a row of the READMEs' tables; say what comes out from what, and move how it is made after the sentence that begins "Use when"`,
+    );
+  }
   // The indexer ignores a `compatibility` it cannot take (the Agent Skills limit), and says so only in its own check.
   const { compatibility } = fields;
   if (compatibility !== undefined && (typeof compatibility !== "string" || !compatibility.trim() || compatibility.length > COMPATIBILITY_MAX)) {
@@ -389,10 +410,31 @@ function checkSkill(file, text) {
   if (!/^\s*# /.test(body)) fail(file, "body should start with a level-one heading");
 }
 
+// A character that compatibility normalization (NFKC) turns into another. A host may normalize a skill before its
+// model reads it (Claude Code does, for a skill taken through the skills extension, 2026-12), and then a circled
+// number reads as a digit and a range in a pattern ends elsewhere. Such a character names its code point on the
+// same line of Markdown (the circled one, U+2460), and is an escape in code and data. The ellipsis becomes three
+// dots, and a modern Hangul letter the same letter of another block, so both are left alone; that a model reads
+// the jamo alike was not tested. The rule reads a character at a time: letters that join only in sequence are not seen.
+const nfkcKept = (c) => c === cp(0x2026) || (c >= cp(0x3131) && c <= cp(0x3163));
+function nfkcUnnamed(line, markdown) {
+  for (const c of line) {
+    if (c.normalize("NFKC") === c || nfkcKept(c)) continue;
+    const point = `U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}`;
+    if (!markdown || !line.toUpperCase().includes(point)) return point;
+  }
+  return null;
+}
+
 function checkText(file, text) {
+  const markdown = MARKDOWN_RE.test(file);
   text.split("\n").forEach((line, i) => {
     if (INVISIBLE_RE.test(line)) fail(file, `line ${i + 1}: control or invisible character`);
     if (line.endsWith("\r")) fail(file, `line ${i + 1}: CRLF line ending`);
+    const point = nfkcUnnamed(line, markdown);
+    if (point) {
+      fail(file, `line ${i + 1}: ${point} becomes another character under NFKC; ${markdown ? "name its code point on the line" : "write it as an escape"}`);
+    }
   });
 }
 
@@ -548,10 +590,10 @@ for (const area of areaDirs) {
   // reported with its manifest; an area with no skill yet has no line to hold.
   const { description } = manifests.find((m) => m.dir === area);
   const jobs = typeof description === "string" && areaSkillCount(area) > 0 ? firstSentence(description) : "";
-  if (jobs.length > AREA_JOBS_MAX) {
+  if (jobs.length > FIRST_SENTENCE_MAX) {
     fail(
       join(area, MANIFEST_FILE),
-      `description: the first sentence is ${jobs.length} characters, over the ${AREA_JOBS_MAX} an area's line in a listing holds; name the kinds of work the area's skills do today rather than each skill, and end the sentence before "Use when"`,
+      `description: the first sentence is ${jobs.length} characters, over the ${FIRST_SENTENCE_MAX} an area's line in a listing holds; name the kinds of work the area's skills do today rather than each skill, and end the sentence before "Use when"`,
     );
   }
   for (const entry of readdirSync(skills, { withFileTypes: true })) {

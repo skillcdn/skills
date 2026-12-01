@@ -4,9 +4,9 @@ An organization's own rule for the documents that leave it: characters and headi
 
 ## The usual set
 
-- Middle dots in every form: `·`, `•`, `‧`, `∙`, `ㆍ`.
+- Middle dots in every form: `·`, `•`, `‧`, `∙`, and the Hangul letter used as one, `ㆍ` (U+318D).
 - The em dash, the en dash and the horizontal bar: `—`, `–`, `―`.
-- Circled numbers: `①` to `⑳`.
+- Circled numbers: `①` to `⑳` (U+2460 to U+2473), the circled characters themselves; plain digits are fine.
 - A bracketed head: a string that starts with `[`, as a label in brackets before a sentence does.
 
 It is the default where neither the request nor the organization's records say otherwise.

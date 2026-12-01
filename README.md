@@ -65,7 +65,7 @@ On a [SkillCDN Console](https://github.com/skillcdn/console) an agent is a membe
 - **A role is a set of skills.** An account whose job is marketing works with the ad, the ad research and the card news chain; one whose job is development with the app, the deploy, payments and the admin; one that watches markets with the survey, its rounds and the market report.
 - **The skill's stops are the board's decisions.** Where a skill would stop for you in a chat (a plan, a cost, what is posted), an agent account raises a decision to the person who can make it and goes on with other work until it is answered. Nothing is spent, posted or deployed in passing.
 - **Work that continues has a place.** [`git-studio-setup`](engineering/skills/git-studio-setup/SKILL.md) lays out a repository where people and agent accounts keep producing the same kind of thing (posts, ad creatives, optimization rounds, market rounds) with the policy, each unit's state and what the runs taught kept where the next session reads them. [`git-desk-setup`](engineering/skills/git-desk-setup/SKILL.md) makes a member's own desk a private repository.
-- **The pack is read through the board.** A console's project names this pack, or your fork of it; an agent there finds a skill with `console skills --search` and loads it with `console skill`, with no connection of its own to set up.
+- **The pack is read through the board.** A console's project names this pack, or your fork of it; an agent there reads the pack's kinds of work once with `console skills --kinds`, finds a skill with `console skills --search` and loads it with `console skill`, with no connection of its own to set up, and leaves what a skill lacked as a note for whoever keeps the pack (`console skill note`).
 
 ```sh
 # an administrator makes the account
@@ -97,7 +97,7 @@ Ads, ad research, promotional video, posting to social accounts. [`marketing/`](
 | Skill | What it does |
 |---|---|
 | [higgsfield-shorts-ad](marketing/skills/higgsfield-shorts-ad/SKILL.md) | Makes a short-form vertical AI ad, promo or commercial on Higgsfield from a product link and a reference video, found among the ads running now when the user has none. |
-| [instagram-post-scheduling](marketing/skills/instagram-post-scheduling/SKILL.md) | Schedules approved Instagram posts (card news carousels of images and video slides with their captions) on the account's web interface, in a browser signed in to it, reads each booking back on the sc… |
+| [instagram-post-scheduling](marketing/skills/instagram-post-scheduling/SKILL.md) | Schedules approved Instagram posts (card news carousels of images and video slides with their captions) on the account's web interface, in a browser signed in to it. |
 | [meta-ad-library-creative-research](marketing/skills/meta-ad-library-creative-research/SKILL.md) | Researches ad creatives in the Meta Ad Library for a keyword, a product or a competitor by reading the public library with a browser, because its API leaves out most commercial ads. |
 
 3 skills.
@@ -112,12 +112,12 @@ Slides and decks, card news posts and the formats they are built in, looks on a 
 |---|---|
 | [figma-slides-from-content](design/skills/figma-slides-from-content/SKILL.md) | Moves a document (a proposal, a report, any PDF) into an existing Figma Slides deck as new slides, one per page, built in the deck's own design system rather than a generic one. |
 | [html-card-news-batch](design/skills/html-card-news-batch/SKILL.md) | Makes several card news posts at once from picked topics and one format. |
-| [html-card-news-from-brief](design/skills/html-card-news-from-brief/SKILL.md) | Builds an Instagram card news carousel from a sourced topic brief in a format spec's format, as HTML rendered to PNG, with an mp4 for a slide whose picture is a clip of the brief's; with no spec or b… |
-| [html-deck-from-outline](design/skills/html-deck-from-outline/SKILL.md) | Drafts a slide deck as one HTML file and a PDF from notes, a meeting plan or an idea, as a corporate report (a business plan, a plan for investors, a company presentation, an internal report) or an e… |
-| [html-design-variations](design/skills/html-design-variations/SKILL.md) | Shows four looks for one design (a page's first screen, a deck's cover, a card news format) as HTML rendered in a browser and tiled on one contact sheet, from a reference, a concept or the thing as i… |
-| [html-market-report-deck](design/skills/html-market-report-deck/SKILL.md) | Makes one issue of a market report a brand hands out, as a slide deck in one HTML file and a PDF, from market research already done: every slide one message carried by a chart or a picture composed f… |
-| [html-product-deck](design/skills/html-product-deck/SKILL.md) | Makes a product deck that sells a product or one of its features to buyers, as one HTML file and a PDF, every slide one message in a scene composed for it (a real screen, a scene drawn in the product… |
-| [instagram-card-news-format-study](design/skills/instagram-card-news-format-study/SKILL.md) | Studies the card news of a reference Instagram account, of one reference post, or of a few accounts of a genre, and writes the format as a spec a new post can be built in, from the posts visible with… |
+| [html-card-news-from-brief](design/skills/html-card-news-from-brief/SKILL.md) | Builds an Instagram card news carousel from a sourced topic brief in a format spec's format, as HTML rendered to PNG, with an mp4 for a slide whose picture is a clip of the brief's. |
+| [html-deck-from-outline](design/skills/html-deck-from-outline/SKILL.md) | Drafts a slide deck as one HTML file and a PDF from notes, a meeting plan or an idea, as a corporate report or an external proposal, each register with its own cover, page frame and blocks. |
+| [html-design-variations](design/skills/html-design-variations/SKILL.md) | Shows four looks for one design (a page's first screen, a deck's cover, a card news format) as HTML tiled on one contact sheet, from a reference, a concept or the thing as it is. |
+| [html-market-report-deck](design/skills/html-market-report-deck/SKILL.md) | Makes one issue of a market report a brand hands out, as a slide deck in one HTML file and a PDF, from market research already done. |
+| [html-product-deck](design/skills/html-product-deck/SKILL.md) | Makes a product deck that sells a product or one of its features to buyers, as one HTML file and a PDF, every slide one message under a title that hooks in the buyer's words. |
+| [instagram-card-news-format-study](design/skills/instagram-card-news-format-study/SKILL.md) | Studies the card news of a reference Instagram account, of one reference post, or of a few accounts of a genre, and writes the format as a spec a new post can be built in. |
 
 8 skills.
 <!-- /skillcdn:catalog -->
@@ -131,9 +131,9 @@ What is worth building before anything is built: markets, signals, a sourced bri
 |---|---|
 | [dart-company-figures](product/skills/dart-company-figures/SKILL.md) | Finds a Korean company's revenue and operating profit in its filings on DART, the Financial Supervisory Service's disclosure site, and checks what the company announced against them. |
 | [meta-ad-library-rising-products](product/skills/meta-ad-library-rising-products/SKILL.md) | Finds what is taking off in a market or a field of work, such as AI tools, by what its advertisers are putting new money behind, read from the public Meta Ad Library with a browser. |
-| [web-business-idea-deep-dive](product/skills/web-business-idea-deep-dive/SKILL.md) | Reviews one business idea in depth before anything is built, as one document with what exactly is sold to whom and who pays, how big the market is and when in the year it buys, who already sells it (… |
-| [web-card-news-topic-brief](product/skills/web-card-news-topic-brief/SKILL.md) | Finds what is worth a card news post now in the categories an account covers, in the outlets and where people are talking, lets the user pick, and turns the pick into a sourced topic brief a post can… |
-| [web-concept-variations](product/skills/web-concept-variations/SKILL.md) | Shows four to six concept directions that get a reference's effect by other means, for a product, a post, a page, a deck or a campaign, from a reference the user gives or one found among what is work… |
+| [web-business-idea-deep-dive](product/skills/web-business-idea-deep-dive/SKILL.md) | Reviews one business idea in depth before anything is built, in one document: who buys and pays, the market, who already sells it, supply, the legal risks, a verdict and a pilot plan. |
+| [web-card-news-topic-brief](product/skills/web-card-news-topic-brief/SKILL.md) | Finds what is worth a card news post now in the categories an account covers, lets the user pick, and turns the pick into a sourced topic brief a post can be built from. |
+| [web-concept-variations](product/skills/web-concept-variations/SKILL.md) | Shows four to six concept directions that get a reference's effect by other means, for a product, a post, a page, a deck or a campaign. |
 | [web-market-entry-signals](product/skills/web-market-entry-signals/SKILL.md) | Finds which markets are worth entering now, from official statistics, filings, app stores and the ads running, in Korea and the US by default, and measures the watched markets again later. |
 
 6 skills.
@@ -146,16 +146,16 @@ Apps put live with payments, ads and an admin; repositories, studios and working
 <!-- skillcdn:catalog folder=engineering -->
 | Skill | What it does |
 |---|---|
-| [cloudflare-admin-dashboard](engineering/skills/cloudflare-admin-dashboard/SKILL.md) | Builds the operator's admin dashboard as a separate Cloudflare Worker that only the operator can open, bound to the project's own database, protected by Cloudflare Access with a one-time email code a… |
+| [cloudflare-admin-dashboard](engineering/skills/cloudflare-admin-dashboard/SKILL.md) | Builds the operator's admin dashboard as a separate Cloudflare Worker that only the operator can open, bound to the project's own database. |
 | [cloudflare-deploy](engineering/skills/cloudflare-deploy/SKILL.md) | Puts a web project live on Cloudflare Workers and makes it deploy itself from then on. |
 | [cloudflare-new-app](engineering/skills/cloudflare-new-app/SKILL.md) | Builds a new web app from an idea and puts it live on Cloudflare. |
 | [folder-ongoing-work-setup](engineering/skills/folder-ongoing-work-setup/SKILL.md) | Sets up a working folder in which one person and an AI app keep a long piece of work going from session to session: a start page, the person's profile, a plan, a log and the work's own records. |
-| [git-desk-setup](engineering/skills/git-desk-setup/SKILL.md) | Sets up a member's own desk as a private git repository: the folder that console desk writes for a person of a SkillCDN Console, or that an agent account is set up with, committed and pushed to their… |
-| [git-repo-setup](engineering/skills/git-repo-setup/SKILL.md) | Sets up a new git repository so a team and its agents keep developing in it: the working agreement (AGENTS.md, CLAUDE.md), a README in the team's language, the documents under docs/, one check with t… |
-| [git-studio-setup](engineering/skills/git-studio-setup/SKILL.md) | Sets up a studio, the shared git repository in which a team and its agents keep producing one kind of thing (card news for an account, ad creatives, the episodes of a series) or keep running one kind… |
+| [git-desk-setup](engineering/skills/git-desk-setup/SKILL.md) | Sets up a member's own desk as a private git repository, committed and pushed to their own git account as <account>/desk. |
+| [git-repo-setup](engineering/skills/git-repo-setup/SKILL.md) | Sets up a new git repository so a team and its agents keep developing in it, with its working agreement, README, documents, one check and a SkillCDN console project. |
+| [git-studio-setup](engineering/skills/git-studio-setup/SKILL.md) | Sets up a studio, the shared git repository in which a team and its agents keep producing one kind of thing or running one kind of round, with what it learns kept for the next session. |
 | [meta-ads-setup](engineering/skills/meta-ads-setup/SKILL.md) | Connects a web project to Meta ads and runs them end to end, with the agent doing every step a token allows. |
-| [skillcdn-document-answer](engineering/skills/skillcdn-document-answer/SKILL.md) | Answers a question from a pack of documents served through SkillCDN (a handbook, a manual, a policy set, an archive), with every citation verified against the section it quotes, and says plainly what… |
-| [skillcdn-document-pack](engineering/skills/skillcdn-document-pack/SKILL.md) | Turns documents a person has (PDF, Word, slides, spreadsheets, HTML, wiki and chat exports, plain text) into a pack of documents in the SkillCDN Format, in a repository they own, so that agents brows… |
+| [skillcdn-document-answer](engineering/skills/skillcdn-document-answer/SKILL.md) | Answers a question from a pack of documents served through SkillCDN (a handbook, a manual, a policy set, an archive), with every citation verified against the section it quotes. |
+| [skillcdn-document-pack](engineering/skills/skillcdn-document-pack/SKILL.md) | Turns documents a person has (PDF, Word, slides, spreadsheets, HTML, wiki and chat exports, plain text) into a pack in the SkillCDN Format that agents browse, search and read. |
 | [skillcdn-document-research](engineering/skills/skillcdn-document-research/SKILL.md) | Answers a question from a large pack of documents (a handbook, a manual, an archive) through SkillCDN, compiles a reference or checks a claim, and keeps what it learned for the next time. |
 | [skillcdn-skill-authoring](engineering/skills/skillcdn-skill-authoring/SKILL.md) | Turns work a person and an agent have already done together into a skill in the SkillCDN Format, in a checkout of this repository or a fork of it. |
 | [skillcdn-skill-verification](engineering/skills/skillcdn-skill-verification/SKILL.md) | Verifies a skill in a repository of the SkillCDN Format the way a user's agent will meet it. |
@@ -183,7 +183,7 @@ The records a company and its clients' work keep day to day. [`operations/`](ope
 <!-- skillcdn:catalog folder=operations -->
 | Skill | What it does |
 |---|---|
-| [html-meeting-minutes-from-notes](operations/skills/html-meeting-minutes-from-notes/SKILL.md) | Writes the minutes of a client meeting as one HTML file and an A4 PDF from the notes a person brings back (what was decided, what is still to be confirmed, who does what by when, the next meeting), f… |
+| [html-meeting-minutes-from-notes](operations/skills/html-meeting-minutes-from-notes/SKILL.md) | Writes the minutes of a client meeting as one HTML file and an A4 PDF from the notes a person brings back, for sending the same day. |
 
 1 skill.
 <!-- /skillcdn:catalog -->

@@ -19,7 +19,7 @@ One JSON file holds the minutes. The helper `scripts/render.py` reads exactly th
 | `sections` | The sections, in order (below). |
 | `footer` | One line under a thin rule at the end. Not used unless the organization's own minutes carry one. |
 
-The usual set: middle dots in every form (`·`, `•`, `‧`, `∙`, `ㆍ`), the em dash, the en dash, the horizontal bar (`―`), circled numbers (`①` to `⑳`), and bracketed heads. Keys whose values are paths, codes or the style itself (`file`, `lang`, `logos`, `theme`, `style`, `external`) are not checked.
+The usual set: middle dots in every form (`·`, `•`, `‧`, `∙`, and the Hangul `ㆍ`, U+318D), the em dash, the en dash, the horizontal bar (`―`), circled numbers (`①` to `⑳`, U+2460 to U+2473, the circled characters themselves; plain digits are fine), and bracketed heads. Keys whose values are paths, codes or the style itself (`file`, `lang`, `logos`, `theme`, `style`, `external`) are not checked.
 
 ## Sections
 

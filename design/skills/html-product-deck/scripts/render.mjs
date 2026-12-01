@@ -79,7 +79,7 @@ const htmlPath = join(outDir, `${name}.html`);
 writeFileSync(htmlPath, doc, "utf8");
 
 // The house style, resolved as the deck skill's helper resolves it.
-const USUAL = { "·": "middle dot", "•": "bullet", "‧": "hyphenation point", "∙": "bullet operator", "ㆍ": "Hangul middle dot", "—": "em dash", "–": "en dash", "―": "horizontal bar" };
+const USUAL = { "·": "middle dot", "•": "bullet", "‧": "hyphenation point", "∙": "bullet operator", "\u318D": "Hangul middle dot", "—": "em dash", "–": "en dash", "―": "horizontal bar" };
 for (let i = 0; i < 20; i++) USUAL[String.fromCodePoint(0x2460 + i)] = "circled number";
 function houseStyle() {
   if (meta.external === false) return { forbidden: {}, brackets: false, label: "off" };
