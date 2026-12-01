@@ -31,10 +31,10 @@ A route that does not apply to the idea is listed with one line saying why.
 | Legal risk | The row of the law section's risk table it meets, or "none found" |
 | Cost | Money, time and people, as a band |
 | Lasts | What would cut the route off: a change of terms, a contract's end, a source that stops publishing |
-| Use | `use`, `use with the design of row <n>`, or `not`, with the reason |
+| Use | `use`, `use with the design of row <n>`, or `not`, with the reason; for a route that would generate what the buyer sees or hears, the section's reason names how the market's buyers take it, from the competition note (competitors.md "How buyers take generated material") |
 
 Whether a route is lawful is the law branch's finding, written in the risk table by its article or its case; this table points at that row and decides nothing by itself. The branches run side by side, so a route this note lists that the law note did not cover goes back to the law branch as one more question before the section is written, and until it is answered its row says "not researched".
 
 ## The combination
 
-The section ends with the routes that together reach what the pilot needs, what each contributes, and what the product would add later. A changed form of the idea rests only on routes whose `Use` is `use` or carries a design; where no combination reaches the pilot's need, the section says so, and that is a reason the idea as given is stopped.
+The section ends with the routes that together reach what the pilot needs, what each contributes, how long until a first version can be sold (a band, from the routes' time and the people they need), and what the product would add later. A changed form of the idea rests only on routes whose `Use` is `use` or carries a design; where no combination reaches the pilot's need, the section says so, and that is a reason the idea as given is stopped.

@@ -1,20 +1,24 @@
 # A branch and its note
 
-What one branch of the review is given and what it writes back: the brief, the note's head, how a finding is written, the sources, what was not seen, and what stays out. Read before phase 2. The four branches are `competition`, `market`, `supply` and `law`; what each looks for is in its own page.
+What one branch of the review is given and what it writes back: the brief, its budgets, the note's head, how a finding is written, the sources, what was not seen, and what stays out. Read before phase 2. The four branches are `competition`, `market`, `supply` and `law`; what each looks for is in its own page.
 
 ## The brief for a branch
 
 A branch agent starts with none of the session's context, so its brief carries all of it:
 
-- The idea as given, in its one line, with who pays, the kinds of material and the country.
+- The idea as given, in its one line, with who pays, the kinds of material and the country (the seller's and the buyers' where they differ).
 - Today's date, read from the system.
 - The branch's name and the text of its page (`competitors.md`, `sizing.md`, `supply.md` or `legal-table.md`), pasted or named by its path where the agent reads the pack itself.
 - This page, the same way, and the tables of `evidence-grades.md`.
-- Its budget of searches, as a number, and the order: confirm what the idea line claims first (that the buyers exist, that the named competitors sell what is said, that the material is where it is said to be), then discover with what is left.
+- Its budgets as numbers ("Budgets" below), and the order: confirm what the idea line claims first (that the buyers exist, that the named competitors sell what is said, that the material is where it is said to be), then discover with what is left.
 - Where the note goes: `notes/<branch>.md` in the idea's folder. Where the host refuses a subagent's Markdown file, the note comes back as the agent's final message and the session saves it.
 - What comes back with it: three lines, the finding that weighs most, the one that surprised, and what the budget did not reach.
 
 The brief holds no verdict, no hope for the idea and none of what the user rules out. A branch that knows the wished answer finds it.
+
+## Budgets
+
+A search is one query to the web search tool; reading a page that a search found costs none of it. A store's own pages are counted apart, as page loads: where the idea sells inside one store, the market branch may load forty for its count (sizing.md "The count") and the competition branch twenty for its search of the store and the reviews it reads (competitors.md "Finding them" and "How buyers take generated material"), unless the host states other limits. The store is loaded one page at a time. Only the site's pause stops it ([walls.md](/docs/browser/walls.md) "A site's pause"): an error page, or a page that stops loading, after pages of the store that loaded. The branch then stops loading, writes what it had counted as a floor, and says in "Not seen" how far it got.
 
 ## The head
 
@@ -22,7 +26,7 @@ The first lines of a note, before any section:
 
 ```
 # <branch>: <the idea in one line>
-Date read: <YYYY-MM-DD>. Country: <code>. Searches used: <n> of <budget>.
+Date read: <YYYY-MM-DD>. Country: <code>, or <seller's code> selling to <buyers' codes>. Searches used: <n> of <budget>. Store pages loaded: <n> of <cap>, where it loads any.
 Grades: official, filing, announced, estimate, press, measured, computed. A figure with no grade is not a finding.
 ```
 

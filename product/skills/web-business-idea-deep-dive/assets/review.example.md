@@ -1,6 +1,6 @@
 # Review: <the idea in one line>
 
-Date: <YYYY-MM-DD>. Country: <code>. Grades and checks as `evidence-grades.md` names them. Notes: `notes/competition.md`, `notes/market.md`, `notes/supply.md`, `notes/law.md`.
+Date: <YYYY-MM-DD>. Country: <code>, or <seller's code> selling to <buyers' codes>. Grades and checks as `evidence-grades.md` names them. Notes: `notes/competition.md`, `notes/market.md`, `notes/supply.md`, `notes/law.md`.
 
 Every value below is a placeholder that shows the shape; none is a finding.
 
@@ -29,12 +29,20 @@ Substitutes today: <what buyers do without any product>.
 
 Funnel: free <what>, then <step> at <price>, then <step> at <price>. Covers <scope>; leaves out <scope>. Observed: <a complaint repeated in reviews> (<address>); <a feature absent from its pages> (read <date>).
 
+### Entry over time
+
+Released in <the category>, counted in <the store> with <the query> by the market branch (measured, read <date>): `<period> <n>, <period> <n>, <period> <n> to <date>`. Announced and not yet out: <n>. Time to a first version that can be sold: <band>, by "Supply".
+
+### How buyers take generated material
+
+Where the product's visible part would be generated: <n> of <n> reviews read across <n> products that disclose it mention it, <which way>; complaints gather on <part> (measured, read <date>).
+
 ## Market
 
 <Who buys and who pays, in two sentences.>
 
 - The whole market: <low> to <high> <currency> a year (computed, base × spend).
-- The base case: <low>, <middle>, <high> <currency> a year (computed, reachable base × share × spend).
+- The base case: <low>, <middle>, <high> <currency> a year, net of any cut (computed, reachable base × share × spend); inside one store or where a few products take most of the sales, the median, upper quartile and 90th percentile of recent entrants' outcomes, with <n> % of them past <the line>.
 - The business case: <n> organizations × <contract band> (computed), an alternative of who pays, not added to the above.
 
 | Factor | Value | Grade | Source | Note |
@@ -42,6 +50,7 @@ Funnel: free <what>, then <step> at <price>, then <step> at <price>. Covers <sco
 | Base: <who could buy> | <n>, <year> | official | <address> | <a wider category than the idea's> |
 | Spend a buyer a year | <low> to <high> | measured | competitors' price pages, read <date> | A band |
 | Share that buys | <low> to <high> % | estimate | assumption | No measured figure was found |
+| Cut of the store or platform | <n> % | announced | <its terms for sellers>, read <date> | The base case is net of it |
 
 Calendar: `<the twelve months, the peaks marked>`, <n> times a year for about <n> weeks each, fixed by <the official schedule> (<address>). Pilot window: selling by <n> weeks before <the peak>.
 
@@ -55,10 +64,10 @@ Needs: <kind of material>, <how much> for a first version, <how much a week> to 
 |---|---|---|---|---|---|
 | Buyers bring their own | <share of the need> | Row 2 | <band> | While buyers hold it | use with the design of row 2 |
 | Public material, analysed | <share> | Row 1 | <band> | While it is published | use with the design of row 1 |
-| Made new | <share> | none found | <band> | Ours | use |
+| Made new, generated | <share> | none found | <band> | Ours | use: <how buyers take generated material>, by "Competition" |
 | Collected from other services' pages | <share> | Row 3 | <band> | Until the terms change | not: row 3 has no design |
 
-Combination for the pilot: <routes>, giving <what each contributes>.
+Combination for the pilot: <routes>, giving <what each contributes>; a first version can be sold in <band>.
 
 ## Law
 
@@ -69,6 +78,7 @@ This section is research into public sources for a lawyer to check, and not lega
 | 1 | <Statute>, article <n> (<address>) | <the part of the idea> | clear | <what the product does> | statute |
 | 2 | <Case number> (<address>) | <the route> | disputed: <source> says <x>, <source> says <y> | <what the product does> | case |
 | 3 | <Statute>, article <n> (<address>) | <the route> | unknown | none found | commentary |
+| 4 | <Platform>'s terms for sellers, section <n> (<address>, effective <date>) | <the listing, the payout or the account> | clear | <what the business does> | terms |
 
 Design principles:
 
@@ -83,7 +93,7 @@ Questions for a lawyer:
 
 ## Verdict
 
-**As given:** stopped. <Reason>, by "Competition"; <reason>, by row 3 of "Law"; <reason>, by "Supply".
+**As given:** stopped. <Reason>, by "Competition"; <reason>, by row 3 of "Law"; <reason>, by "Supply". Late: <the entry trend> carried to <the date a first version can be sold>, by "Competition" and "Supply", an inference.
 
 **Changed form:** <narrower scope>, with material from <routes>, sold <how>. Holds by <sections>; rests on question 1 for a lawyer.
 
@@ -93,9 +103,15 @@ Questions for a lawyer:
 
 Who: <buyers>. When: <window from the calendar>. Where: <region or channel>.
 
-Success, measured: the cost to win a buyer at or under <the first payment>; <n> % buy again within <period>; error reports under <n> per <unit>.
+Paid for: <again and again, or once and sold only once made>.
 
-Schedule: <weeks>.
+| Stage | Ends with | Measured | Stops under |
+|---|---|---|---|
+| <A free part out> | <week> | <response to it> | <line> (<source>) |
+| <Intent counted> | <week> | <how many leave an intent to buy> | blank: the user decides |
+| <On sale> | <week> | <how many of them buy> | <line> (<source>) |
+
+Where it sells while the pilot runs, the measures are the cost to win a buyer at or under <what the first payment leaves after the cut>, <n> % buying again within <period>, and error reports under <n> per <unit>.
 
 ## For the user to decide
 

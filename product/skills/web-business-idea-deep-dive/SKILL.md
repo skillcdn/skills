@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a web search tool and a way to read a page in full (a fetch tool, a driven browser, or a shell with curl). Optional, a tool that starts agents side by side for the branches, and what the two skills it calls need (a browser for the ad library, the DART website). Any agent with the first two can run it.
 metadata:
   author: skillcdn
-  version: "1.2"
+  version: "1.3"
   tools: web
 skillcdn:
   include:
@@ -24,7 +24,7 @@ An idea in one line goes in (what is sold, to whom, at about what price), in the
 - **Questions:** one, only when the request leaves it open: "What is the idea in one line: what is sold, to whom, and at about what price?"
 - **Checkpoints:** the idea as given with the research plan, before any search; the review, in plain words, with what the user decides.
 - **Go-ahead:** the first checkpoint is stated and not waited on. The review still lists what the user decides.
-- **Changes mid-run:** a changed idea line re-enters at phase 2, for every branch. A changed country redoes the law branch from the start and reads prices and sizes again in that market.
+- **Changes mid-run:** a changed idea line re-enters at phase 2, for every branch. A changed country redoes the law branch from the start and reads prices and sizes again in that market. A question after the review that asks more of one branch re-enters at it, then at phase 4, whole ([verdict.md](references/verdict.md) "After a section changed").
 
 ## Requirements
 
@@ -46,9 +46,9 @@ The area's rules take this form here: what was observed stands in the notes and 
 | Input | Source |
 |---|---|
 | The idea | The request, or the row the user picked from the gates table (`report.md`) of [web-market-entry-signals](/product/skills/web-market-entry-signals/SKILL.md): its theme, country and source addresses start the notes. A table with no pick: ask which row. No idea and no table: the question above. |
-| Country | The request or the picked row; else the country the request's language points to. Stated at the first checkpoint, because the law is that country's. |
+| Country | The request or the picked row; else the country the request's language points to. A seller in one country selling mostly to buyers in others names both, its own and the buyers' main ones. Stated at the first checkpoint, because the law is each one's. |
 | What the user rules out | Optional, the user's own: a business they already run, a form that failed them before. It narrows the changed form and is written nowhere but as "ruled out by the user". |
-| Everything else | Derived and shown at the first checkpoint: who pays when it is not who uses, the material the product is made from, the branches and their search budgets, today's date from the system, and the idea's folder: `<YYYY-MM-DD>-<idea>/`, the idea in a few hyphenated words, inside the market folder of [watch-record.md](/docs/market-research/watch-record.md) (`market/` under the working folder, or the unit's folder in a studio). |
+| Everything else | Derived and shown at the first checkpoint: who pays when it is not who uses, the material the product is made from, the store it sells inside, if any (the largest of its kind where the request names none), the branches and their budgets, today's date from the system, and the idea's folder: `<YYYY-MM-DD>-<idea>/`, the idea in a few hyphenated words, inside the market folder of [watch-record.md](/docs/market-research/watch-record.md) (`market/` under the working folder, or the unit's folder in a studio). |
 
 ## Workflow
 
@@ -56,9 +56,9 @@ Each phase produces a named result in the idea's folder. The reference a phase n
 
 ### Phase 1: Intake
 
-Produces **the idea as given**: one line (what is sold, to whom, at what price), who pays, the kinds of material the product is made from (documents, data, images, people's work), the country and the date. Split the host's search allowance between the branches, or, where the host states none, set fifteen a branch and twenty for the law, and say each branch's share before any search.
+Produces **the idea as given**: one line (what is sold, to whom, at what price), who pays, the kinds of material the product is made from (documents, data, images, people's work), the country, the store and the date. Split the host's search allowance between the branches, or, where the host states none, set fifteen a branch and twenty for the law with ten more for each further country, and say each branch's share, with a store's pages ([branch-note.md](references/branch-note.md) "Budgets"), before any search.
 
-Checkpoint: the line, who pays, the material, the country, the four branches with their budgets, and "OK, or change the line".
+Checkpoint: the line, who pays, the material, the country, the store, the four branches with their budgets, and "OK, or change the line".
 
 ### Phase 2: Branches
 
@@ -75,34 +75,34 @@ Produces **four notes**, `notes/<branch>.md`, by [branch-note.md](references/bra
 
 Produces the review's four **sections**, each from its note and checked against "Verdicts" before the next.
 
-1. **Competition.** For each Korean operator run [dart-company-figures](/product/skills/dart-company-figures/SKILL.md), its `figures.json` in the idea's folder, and take its `figures.json` rows whose `check` is `matches` or `sums-up` into the table; `announced-only` is shown as announced and listed for the user to confirm. An operator of another country is read from its own filing where it is listed. A competitor whose ads are how it sells is read with [meta-ad-library-creative-research](/marketing/skills/meta-ad-library-creative-research/SKILL.md), one run for all of them as [competitors.md](references/competitors.md) "Ads" says, at that skill's own stops (a go-ahead given here covers its shortlist), for how many ads each runs and since when. Two tables, consumers and businesses, and the closest competitor in depth.
+1. **Competition.** From the session, in the idea's folder: [dart-company-figures](/product/skills/dart-company-figures/SKILL.md) for each Korean operator, and [meta-ad-library-creative-research](/marketing/skills/meta-ad-library-creative-research/SKILL.md) once for those that sell through ads, as [competitors.md](references/competitors.md) "Revenue" and "Ads" say. Two tables, consumers and businesses, the entry over time, and the closest competitor in depth.
 2. **Market.** The assumptions table, three sizes kept apart, the calendar. Figures are written by [facts.md](/docs/writing/facts.md).
 3. **Supply.** The routes table and the combination that reaches what a pilot needs. A route's legal standing is the law note's finding, by the row it points at; a route the law note did not cover goes back to the law branch first.
 4. **Law.** The head that says it is research, the risk table, the design principles, the questions for a lawyer.
 
 ### Phase 4: Verdict
 
-Produces **`review.md`**, in the user's language and the shape of [review.example.md](assets/review.example.md): the four sections, then
+Produces **`review.md`**, in the user's language and the shape of [review.example.md](assets/review.example.md): the four sections, then, as [verdict.md](references/verdict.md) says,
 
-- **The idea as given:** holds, or is stopped, reason by reason (a crowded field, a risk no design avoids, material that cannot be had), each naming its section.
-- **A changed form:** what changes in scope, in where the material comes from and in how it is sold, judged by the same four sections; or "none", with why. A form the risk table or the routes table stops is not proposed.
+- **The idea as given:** holds, or is stopped, reason by reason, each naming its section.
+- **A changed form**, judged by the same four sections, or "none", with why.
 - **Where to win and what to avoid**, from the competitors' observed gaps.
-- **A pilot:** who, when (from the calendar), where, and success criteria that can be measured (the cost to win a buyer at or under the first payment, repeat purchase, the rate of error reports), with a schedule. A target the research cannot set is a marked blank and one of the things the user decides.
+- **A pilot** in stages, measured by how the product is paid for, each with its stop line.
 - **For the user to decide**, then the sources and what was not verified.
 
 Checkpoint: both verdicts in a sentence each, the three findings that weigh most, what the user decides, what was not verified, and where the file is. Phase 5 waits for the user's word.
 
 ### Phase 5: Deliver
 
-The idea's folder holds `review.md` and `notes/`. Where the market folder has a `watch.json`, change that theme's line, or add one with the status `watch`, as watch-record.md "The file" defines it: `name` (the changed form, unless the theme holds another country's gates: then the name stays and the changed form opens `note`), `ai_role`, `doc` (the review's path), `note` (one plain line), and a metric with its first observation for each figure worth measuring again. No status is moved and no id renamed; `log.md` gets one dated line. Say in one message what was made and that the review is internal: which of its numbers may appear in anything published is the user's to say.
+The idea's folder holds `review.md` and `notes/`. Where the market folder has a `watch.json`, change that theme's line, or add one with the status `watch`, as watch-record.md "The file" defines it: `name` (the changed form, unless the theme holds another country's gates: then the name stays and the changed form opens `note`), `ai_role`, `doc` (the review's path), `note` (one plain line), and a metric with its first observation for each figure worth measuring again. No status is moved and no id renamed; `log.md` gets one dated line either way. Say in one message what was made and that the review is internal: which of its numbers may appear in anything published is the user's to say.
 
 ## Verdicts
 
 | Result | Accepted | Accepted with a change | Redone |
 |---|---|---|---|
 | A competitor | Its operator, with the page that names it | Operator not found: "operator unconfirmed" | A list of app or site names: fill operator, price band and entry date |
-| The market's size | Base and spend from official statistics, every assumption a row | Spend is an estimate: its grade and a range | A share with no source multiplied in: find its source or take it out |
-| A legal risk | The article or the case, at its source's address | Commentary only: marked as commentary and turned into a question | "It is fine" with no basis: deleted |
+| The market's size | Base and spend from official statistics or a count of the store it sells in, every assumption a row | Spend is an estimate, or sales a proxy's multiple: its grade and a range | A share with no source multiplied in, or a share of the whole where a few products take most sales: find its source, read entrants' outcomes, or take it out |
+| A legal risk | The article, the case or the platform's clause, at its source's address | Commentary only: marked as commentary and turned into a question | "It is fine" with no basis: deleted |
 | The verdict | Two forms, each sentence naming its section | No changed form: "none", with why | Stronger than its sections: lowered |
 
 ## Hard rules
@@ -111,7 +111,7 @@ The idea's folder holds `review.md` and `notes/`. Where the market folder has a 
 2. Every figure carries its grade and its address, and is used only when its sentence was read on its page.
 3. A price is a band from the cheapest to the dearest of a kind of product. One value, or a ratio of two single values, is not a finding.
 4. A competitor is described by what was observed: its prices, its scope, when it came in, the evidence of a gap. No sentence passes judgment on a company.
-5. The verdict comes in two forms, as given and changed, and says nothing its sections do not carry.
+5. The verdict comes in two forms, as given and changed, and says nothing its sections do not carry; an inference says it is one and names the counts it rests on.
 
 ## Terminology
 
