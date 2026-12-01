@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a real browser engine to load facebook.com/ads/library, either a shell with a Chromium-family browser on the same machine or a browser the agent can drive (a built-in browser, a browser extension, a Playwright or Chrome DevTools server). Video frames need ffmpeg or the driven browser. Plain fetch and search tools cannot load the site. Any agent with one of the two can run it, whatever its vendor.
 metadata:
   author: skillcdn
-  version: "1.8"
+  version: "1.9"
   tools: meta-ad-library
 skillcdn:
   include:
@@ -87,7 +87,7 @@ The run's folder by deep-read.md "Report": `report.md` in the user's language, `
 ## Hard rules
 
 1. Only the subject is asked for. Everything else is derived, stated at the checkpoint and changed on request.
-2. The library is read with a real browser engine, one page at a time, at least two seconds apart, inside the budget, every browser run or navigation counted, the first check and the retries included; bulk or continuous collection is outside this skill. No sign-in, and no way around a browser check, a login wall or a block: at the signs of being slowed down, stop and tell the user.
+2. The library is read with a real browser engine, one page at a time, at least two seconds apart, inside the budget, every browser run or navigation counted, the first check and the retries included; bulk or continuous collection is outside this skill. No sign-in; at the signs of being slowed down, stop and tell the user.
 3. Proof is what the library shows: the order, the dates, the reuse, the ad counts, and reach in the EU and the UK. Never state or imply spend, impressions, click rates or sales for an ad, and never call one "the best performing"; say which signals it shows.
 4. Every ad in the report was read in this run and carries its Library ID link. Nothing is described from memory, a search engine or a third-party listing.
 5. Recent first: Rising and Proven before Evergreen. A Fresh ad is never evidence.
