@@ -1,6 +1,6 @@
 ---
 name: Product
-description: Markets to enter and watch, what is taking off, an idea reviewed in depth, company figures from filings, sourced story briefs, concept directions; the finding out and the deciding before anything is made. Use when the task is to find out what is so, decide what to make and describe it clearly enough to make.
+description: Markets to enter and watch, what is taking off, an idea reviewed in depth, company figures from filings, sourced story briefs, concept directions; the finding out and deciding before anything is made. Use when the task is to find out what is so, decide what to make and describe it clearly enough to make.
 license: MIT
 translations:
   ko:

@@ -20,6 +20,9 @@
 //   6. Every area, skill and document set is listed in its catalog README and in the root README, every
 //      area with skills is one plugin in .claude-plugin/marketplace.json, and, where docs/pack/jobs.md
 //      exists, every skill has a section in it (the jobs index an agent searches first).
+//   7. An area with skills says what they do in the first sentence of its description, within the length
+//      of one line of a listing. That the sentence names only jobs a skill of the area does today is read
+//      in review (AGENTS.md, "Gotchas"): no script can tell a job that is planned from one that is done.
 // Hidden entries (any path segment starting with a dot) are ignored, as the indexer ignores them; the
 // marketplace is the one hidden file this repository maintains by hand, so it is checked on its own.
 //
@@ -58,6 +61,12 @@ const README_RE = /^readme\.(md|markdown|mdx)$/i;
 const FRONT_MATTER_MAX = 16_384;
 const MANIFEST_MAX = 262_144;
 const DESCRIPTION_MAX = 1024;
+// The first sentence of an area's description is the area's whole line wherever the pack's kinds of work are
+// listed a line an area, and an agent decides from it whether a job has a skill there. Its bound is the one
+// the format already gives a first sentence: `skillcdn catalog` holds a skill's row, the first sentence of
+// its description, to 200 characters and cuts what is longer. A sentence that lost its end and ran on into
+// "Use when" is over it as well, wherever the two sentences together are.
+const AREA_JOBS_MAX = 200;
 const SKILL_NAME_MAX = 64;
 const SKILL_TITLE_MAX = 200;
 const COMPATIBILITY_MAX = 500;
@@ -213,8 +222,17 @@ function parseFrontMatter(text, file) {
 
 const isMapping = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
 
+// The first sentence of a description, as `skillcdn catalog` reads it for a row of the READMEs' tables: it
+// ends at a mark followed by a space and a capital, a digit or a quote, or at the end, so that a mark inside
+// a name or a version ends nothing.
+function firstSentence(description) {
+  const flat = description.replaceAll(/\s+/g, " ").trim();
+  const end = /[.!?](?=\s+["'(\p{Lu}\p{N}]|\s*$)/u.exec(flat);
+  return end === null ? flat : flat.slice(0, end.index + 1);
+}
+
 function checkDescription(file, description) {
-  if (typeof description !== "string" || !description) fail(file, "front-matter needs a `description`");
+  if (typeof description !== "string" || !description.trim()) fail(file, "front-matter needs a `description`");
   else if (description.length > DESCRIPTION_MAX) fail(file, `description longer than ${DESCRIPTION_MAX} characters`);
 }
 
@@ -258,9 +276,9 @@ function manifestPath(file, key, entry) {
   return clean;
 }
 
-// A repository manifest (the root's or an area's). Returns its directory, the absolute paths of the
-// document directories it declares (or the default `docs` next to it, when that exists), and the absolute
-// paths it excludes.
+// A repository manifest (the root's or an area's). Returns its directory, its description, the absolute
+// paths of the document directories it declares (or the default `docs` next to it, when that exists), and
+// the absolute paths it excludes.
 function checkManifest(file) {
   const dir = dirname(file);
   const result = { dir, documentDirs: [], excluded: [] };
@@ -269,6 +287,7 @@ function checkManifest(file) {
   const parsed = parseFrontMatter(text, file);
   if (!parsed) return result;
   const { fields, body } = parsed;
+  result.description = fields.description;
   if (typeof fields.name === "string" && fields.name.length > REPO_NAME_MAX) fail(file, `name longer than ${REPO_NAME_MAX} characters`);
   checkDescription(file, fields.description);
   if (fields.language !== undefined && !LANGUAGE_TAG_RE.test(fields.language)) fail(file, `language: "${fields.language}" is not a language tag such as en or pt-BR`);
@@ -525,6 +544,16 @@ for (const area of areaDirs) {
   if (!listedIn(rootReadme, `${name}/`)) fail(area, "area not listed in the root README.md");
   const skills = join(area, "skills");
   if (!isDirectory(skills)) continue;
+  // The area's line in a listing of the pack's kinds of work. A description that is missing or blank is
+  // reported with its manifest; an area with no skill yet has no line to hold.
+  const { description } = manifests.find((m) => m.dir === area);
+  const jobs = typeof description === "string" && areaSkillCount(area) > 0 ? firstSentence(description) : "";
+  if (jobs.length > AREA_JOBS_MAX) {
+    fail(
+      join(area, MANIFEST_FILE),
+      `description: the first sentence is ${jobs.length} characters, over the ${AREA_JOBS_MAX} an area's line in a listing holds; name the kinds of work the area's skills do today rather than each skill, and end the sentence before "Use when"`,
+    );
+  }
   for (const entry of readdirSync(skills, { withFileTypes: true })) {
     if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
     const item = join(skills, entry.name);
