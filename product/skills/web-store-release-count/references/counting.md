@@ -13,7 +13,7 @@ Let `T` be the number of products the category released from the start of the fi
 | Sorts by release date, no date filter | Larger | **Positions and a sample**: the exact count of each period from positions, the spread from an even sample | About `n × log2(T / P)` for the positions, plus the sample |
 | Neither sort nor filter | Any | A whole read of the order the store has, rows kept by date; or the search route term by term, a floor | Every page |
 
-`T` is not known before the count: estimate it from the test page, as the rows a day its dates show times the days of the window, and never above the listed total the test recorded; say it is an estimate. The category's share of the cap is the cap less the loads of phase 2, the head, the announced list and the whole store, split between the categories. Say each method and its loads at the plan.
+`T` is not known before the count: estimate it from the test page, as the rows a day its dates show times the days of the window, and never above the listed total the test recorded; say it is an estimate. The category's share of the cap is the cap less the loads of phase 2, the head, the announced list and the whole store, split between the categories. Say each method and its loads at the plan. Where the test pages show a category releasing fewer than about 30 products a quarter (an illustration), the whole file counts by year in place of quarter, said at the plan.
 
 ## Whole
 
@@ -31,7 +31,14 @@ A listing served from a search index can return no rows past a window while its 
 
 ## The sample
 
-An even sample: `k` pages spread evenly between the position of the first period's start and the position of today, the first and last page included, `k` chosen so the sample fits what the cap leaves. Each sampled row belongs to the period its date falls in; its weight is the period's count over the sampled rows of that period. A period with fewer than about 100 sampled rows (an illustration) shows its quartiles as a band, its sample's size beside them. Never take the sample from the first pages alone: they hold only the newest products, the youngest and the least reviewed.
+An even sample, sized period by period, since counts can rise tenfold within the window and pages spread by count alone leave the early periods thin:
+
+1. **The floor:** every period gets at least 100 rows (an illustration; `sample_floor` in the plan), in pages that lie wholly inside it, evenly spread from its newest to its oldest. A period with fewer products than the floor is read whole.
+2. **The rest:** the pages the plan allows beyond the floors are spread over the periods by their counts.
+3. **The plan** says the pages a category takes; `sample <id>` with no pages reads the floors alone, `sample <id> <pages>` the floors and the rest.
+4. **A top-up:** a period that came out under the floor (pages that held fewer rows of it than expected) gains pages of its own, `sample <id> <pages> <period>`, at starts not read before; nothing is deleted and nothing is read twice.
+
+Each sampled row belongs to the period its date falls in; its weight is the period's count over the sampled rows of that period. A period still under the floor shows its quartiles as a band, its sample's size beside them. A sample that holds every product of its period is a whole read. Never take the sample from the first pages alone: they hold only the newest products, the youngest and the least reviewed.
 
 ## The head
 

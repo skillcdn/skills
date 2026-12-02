@@ -16,6 +16,7 @@ What stores' listings can do that the workflow does not say, by topic, in the or
 ## Pace and pauses
 
 - A route closed to a signed-out visitor (a redirect away from the address asked, or to a sign-in page) is not used, and is not the store's pause: take the field from another open route.
+- A store's product pages can answer a plain request with a challenge page (a 200 with a check script in place of the product) while its listing or API answers. A headless browser may pass it once the page's scripts have time to run (the bare browser's dump with a virtual time budget, [headless.md](/docs/browser/headless.md)), else it is read in a browser where the check can be carried through. Each try is a load, failed or not: keep the three product pages of the test within a few.
 
 ## Dates
 
@@ -34,7 +35,7 @@ What stores' listings can do that the workflow does not say, by topic, in the or
 ## Prices
 
 - A discounted row shows the list price struck through and the day's price beside it; a free product shows a word in place of a price. The list price is the price; the day's price is kept beside it.
-- A store that sells nothing for money shows no price, or a flag that a product needs a payment elsewhere: `currency` is `null`, `none_shown` counts the rows, and the delivery says that the store shows no prices in place of a band.
+- A store that sells nothing for money shows no price, or a flag that a product needs a payment elsewhere: `currency` is `null`, `none_shown` counts the rows, the flag goes in `pay_elsewhere` and is counted by period, and the delivery says that the store shows no prices in place of a band.
 
 ## What a signed-out listing leaves out
 

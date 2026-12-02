@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a way to read a page in full (a fetch tool, a browser the agent drives, or a shell with curl) and, for a count in bulk, a shell with network access that runs a loop, best with Node.js 22 or newer for the example scripts. A browser the agent drives finds the listing a store's page calls. Any agent with these can run it.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: web
 skillcdn:
   include:
@@ -17,14 +17,14 @@ skillcdn:
 ---
 # A store's releases in a category, counted
 
-A store and a category go in, in the store's own words; one data file comes out: the products the category released in each period, the band of their list prices, the sign of sales each shows (a review or rating count, a band of downloads or users) and how it spreads, the best sellers, the products announced, and the whole store's releases beside them, every count graded `measured` with the store, the query as sent, the sort and the day. A store's own listing is the only count of a market no statistic covers, and a count is worth something only when it can be made again: so the route is the one the store's own pages use, small categories are read whole, large ones are counted by their positions in the release-date sort and described by an even sample, and the best sellers are read whole, since a few products hold most of the sales. What the sign says of sales is the caller's estimate.
+A store and a category go in, in the store's own words; one data file comes out: the products the category released in each period, the band of their list prices, the sign of sales each shows (a review or rating count, a band of downloads or users) and how it spreads, the best sellers, the products announced, and the whole store's releases beside them, every count graded `measured` with the store, the query as sent, the sort and the day. A count is worth something only when it can be made again: so the route is the store's own, small categories are read whole, large ones are counted by position and described by an even sample, and the best sellers are read whole, since a few products hold most of the sales. What the sign says of sales is the caller's estimate.
 
 ## How the user is involved
 
 - **Questions:** one, only when the request leaves the store or the category open: "Which store, and which category in the store's own words (a tag, a genre, a menu category)? More than one is fine." A calling skill passes both.
 - **Checkpoints:** the terms, even after a go-ahead, only when the store's terms or a `robots.txt` bear on the route; the plan, before the count; the result.
 - **Go-ahead:** the plan is stated and the run goes on without waiting, as it does where a calling skill's plan already covered the count. Never skipped: the terms stop, a load past the cap.
-- **Changes mid-run:** a category added runs phases 3 to 5 for it, from the cache; a changed period is tabulated again from the rows where they reach back, else read within the cap; another storefront is another file.
+- **Changes mid-run:** a category added runs phases 3 to 5 for it, from the cache; a changed period is tabulated again from the rows where they reach back, else read within the cap; another storefront is another file. Loads added within the cap to meet a verdict (pages for a thin quarter) are said in a line, with no stop; what is counted changes only at the plan.
 
 ## Requirements
 
@@ -45,7 +45,7 @@ The area's rules take this form here: the file holds what was counted, each figu
 | Input | Source |
 |---|---|
 | Store and category | The request, or the calling skill. Several categories of one store go in one file, counted one after another. |
-| Periods | The request's own words where it names them; else quarters of the last two full years and of this year to date, the current one counted to yesterday. Years in place of quarters for the whole file where the test pages show a category releasing fewer than about 30 products a quarter (an illustration), said at the plan. |
+| Periods | The request's words: "the last two years" is the last eight full quarters and this one to date, "since <year>" from its first quarter. Else quarters of the last two full years and this year to date. The current quarter is counted to yesterday, with its stretches; years in place of quarters as counting.md says. |
 | Everything else | Derived and shown at the plan: the storefront, its currency, the platform and the language, as store-map.md "What a route must give" says; the category's id in the store; the kind of product asked, by the store's own filter (not its extras or bundles); the sign and its scope; the cap, 300 loads 3 s apart; the folder, `snapshots/` of the market folder ([watch-record.md](/docs/market-research/watch-record.md): `market/` in the working directory, or the unit's folder in a studio), and the run's work folder, `work/<YYYY-MM-DD>-<store>/` in the working directory, for the route, the plan, the adapter, the cache and the rows as read. |
 
 ## Workflow
@@ -71,7 +71,7 @@ Plan checkpoint: "<store> (<storefront>, <currency>), <category> (id <id>, <n> l
 
 ### Phase 3: Count
 
-Produces **the rows** of each category, in `rows.csv`, and its counts by period. Read [counting.md](references/counting.md) before this phase. One load at a time, 3 s apart, every reply the adapter reads cached by its address so that nothing is loaded twice; the store's pause stops the run (hard rule 2). With the script, in the work folder and in the background where the shell cuts long commands: first `positions <id>` (or `totals <id>` where the route filters by date) for every category and then for the store, then `whole <id>` or `sample <id> <pages>` by each category's method. What each of its stops means is counting.md "Stops".
+Produces **the rows** of each category, in `rows.csv`, and its counts by period. Read [counting.md](references/counting.md) before this phase. One load at a time, 3 s apart, every reply the adapter reads cached by its address so that nothing is loaded twice; the store's pause stops the run (hard rule 2). With the script, in the work folder and in the background where the shell cuts long commands: first `positions <id>` (or `totals <id>` where the route filters by date) for every category and then for the store, then `whole <id>` or `sample <id> [pages]` by each category's method (counting.md "The sample"). What each of its stops means is counting.md "Stops".
 
 ### Phase 4: Best sellers and announced
 
@@ -83,7 +83,7 @@ Produces **the snapshot**, `snapshots/<YYYY-MM-DD>-store-<store>-<storefront>.js
 
 ### Phase 6: Deliver
 
-One message: for each category the periods in a row (released, the paid band, the free share, the median sign, the share at or above the line the request or the caller names; where the store shows no prices, that in place of the band), the announced total or that the store lists none, the whole store's releases, the limits, the loads used, the files. Each number carries its grade as the grades page shows: the counts `measured`, the sums from a sample and the shares `computed`. Called from a skill, the run ends here and that skill goes on. The work folder is the run's own: it is removed at the delivery, unless the count is a floor the user may resume, which the message says.
+One message: for each category the periods in a row (released, the paid band, the free share, the median sign, the share at or above the line the request or the caller names; where the store shows no prices, that in place of the band), the announced total or that the store lists none, the whole store's releases, the limits, the loads used, the files. Each number carries its grade: the counts `measured`, sample sums and shares `computed`. Called from a skill, the run ends here and that skill goes on. The work folder is the run's own: it is removed at the delivery, unless the count is a floor the user may resume, which the message says.
 
 ## Verdicts
 

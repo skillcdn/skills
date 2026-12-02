@@ -48,6 +48,7 @@ export function parse(text) {
       first_listed: x.created ?? "",     // only where a row shows an earlier listing date beside a release date
       price_list: x.price?.list ?? null, // in the storefront's currency; 0 for free; null where none is shown
       price_now: x.price?.now ?? null,   // the day's price where it differs from the list price
+      pay_elsewhere: x.needs_payment ?? null, // a flag that the product needs a payment outside the store
       sign: x.reviews?.count ?? null,    // the sign as a number; null where the store hides it
       scope: x.reviews?.scope ?? "<what the row says the count covers>", // read per row, not a constant
       categories: (x.tags ?? []).map(String),

@@ -46,6 +46,7 @@ const rows = existsSync(join(work, "rows.csv"))
   ? csv(readFileSync(join(work, "rows.csv"), "utf8")).map((r) => ({
       ...r, position: Number(r.position), announced: r.announced === "true",
       price_list: num(r.price_list), price_now: num(r.price_now), sign: num(r.sign),
+      pay_elsewhere: r.pay_elsewhere === "true" ? true : r.pay_elsewhere === "false" ? false : null,
       categories: r.categories ? r.categories.split(" ") : [],
     }))
   : [];
@@ -111,6 +112,8 @@ function period(cat, p) {
   const c = released(cat, p);
   const part = cat.method === "whole" ? "whole" : "sample";
   const spread = unique(rows.filter((r) => r.category === key && r.part === part && inPeriod(r, p)));
+  // a sample that holds every product of its period is a whole read
+  const whole = cat.method === "whole" || (c.n !== null && c.n > 0 && spread.length >= c.n);
   const w = c.n && spread.length ? c.n / spread.length : 1;
   const head = unique(rows.filter((r) => r.category === key && r.part === "head" && inPeriod(r, p)));
   const headIds = new Set(head.map((r) => r.id));
@@ -121,7 +124,7 @@ function period(cat, p) {
   const priced = spread.filter((r) => r.price_list !== null);
   const paid = priced.filter((r) => r.price_list > 0).map((r) => [r.price_list, w]);
   const signs = spread.map((r) => [signOf(r), w]).filter(([v]) => v !== null);
-  const sum = cat.method === "whole"
+  const sum = whole
     ? signs.reduce((t, [v]) => t + v, 0)
     : head.reduce((t, r) => t + (signOf(r) ?? 0), 0) + tail.reduce((t, r) => t + (signOf(r) ?? 0) * wTail, 0);
   const ages = spread.map((r) => [days(r.released, plan.measured_on), 1]);
@@ -138,6 +141,7 @@ function period(cat, p) {
       none_shown: Math.round((spread.length - priced.length) * w),
       band: paid.length ? { min: quantile(paid, 0), p25: quantile(paid, 0.25), median: quantile(paid, 0.5), p75: quantile(paid, 0.75), max: quantile(paid, 1) } : null,
       discounted_on_day: Math.round(priced.filter((r) => r.price_now !== null && r.price_now < r.price_list).length * w),
+      pay_elsewhere: Math.round(spread.filter((r) => r.pay_elsewhere === true).length * w),
     },
     sign: {
       shown: signs.length,
@@ -147,7 +151,7 @@ function period(cat, p) {
       p90: quantile(signs, 0.9),
       at_least: Object.fromEntries(lines.map((l) => [String(l), signs.length ? round(signs.filter(([v]) => v >= l).length / signs.length) : null])),
       sum: Math.round(sum),
-      sum_basis: cat.method === "whole" ? "whole" : head.length ? "head+sample" : "sample",
+      sum_basis: whole ? "whole" : head.length ? "head+sample" : "sample",
     },
     median_age_days: quantile(ages, 0.5),
   };
@@ -239,12 +243,13 @@ if (existsSync(join(work, "rows.csv"))) copyFileSync(join(work, "rows.csv"), res
 for (const [id, c] of report) {
   const cat = categories.find((x) => x.id === id);
   const missing = cat.periods.filter((p) => p.released === null).map((p) => p.id);
-  const small = cat.method === "whole" ? [] : cat.periods.filter((p) => p.rows < 100).map((p) => p.id);
+  const stretch = new Set(plan.periods.filter((p) => p.stretch_of).map((p) => p.id));
+  const small = cat.periods.filter((p) => !stretch.has(p.id) && p.sign.sum_basis !== "whole" && p.rows < (plan.sample_floor ?? 100)).map((p) => p.id);
   const bad = [
     c.date_inversions > 3 && "dates out of order",
     c.scopes.length > 1 && "two sign scopes",
     missing.length && `no count for ${missing.join(" ")}`,
-    small.length && `fewer than 100 sampled rows in ${small.join(" ")}`,
+    small.length && `fewer than ${plan.sample_floor ?? 100} sampled rows in ${small.join(" ")}: sample <id> <pages> <period>`,
     c.redated_flagged > 3 && "re-dated rows: say so in limits",
   ].filter(Boolean);
   console.log(`${id}: inversions ${c.date_inversions}, repeated rows dropped ${c.repeated_dropped}, undated ${c.undated}, re-dated ${c.redated_flagged}, scopes ${c.scopes.join(" | ") || "-"}${bad.length ? "  CHECK: " + bad.join(", ") : ""}`);

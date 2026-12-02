@@ -8,7 +8,7 @@
 //   node count.example.mjs <work folder> whole <category>
 //   node count.example.mjs <work folder> positions <category> [YYYY-MM-DD ...]
 //   node count.example.mjs <work folder> totals <category>
-//   node count.example.mjs <work folder> sample <category> <pages>
+//   node count.example.mjs <work folder> sample <category> [pages] [period id]
 //   node count.example.mjs <work folder> head <category> [rows]
 //   node count.example.mjs <work folder> announced <category> [rows]
 //
@@ -16,7 +16,8 @@
 // store's adapter, adapter.example.mjs). <category> is the store's id, or "store" for the whole
 // store. test loads the first page sorted by release date, records the category's listed total
 // and prints its first rows. positions with no days finds every period boundary of the plan.
-// Writes rows.csv, positions.json, totals.json, loads.json and cache/ in the work folder.
+// sample with no pages reads each period's floor only. Writes rows.csv, positions.json,
+// totals.json, samples.json, loads.json and cache/ in the work folder.
 // Order: test, then positions (or totals) for every category and for the store, then whole or
 // sample, head and announced; one command at a time, never two side by side.
 // Exit codes: 1 a usage or an order error, 3 the store's pause, 4 an address the store does not
@@ -101,7 +102,7 @@ async function page(sort, start, extra = {}) {
   return { url, total: parsed.total, rows: parsed.rows };
 }
 
-const COLS = ["category", "part", "position", "id", "name", "released", "first_listed", "announced", "price_list", "price_now", "sign", "scope", "categories"];
+const COLS = ["category", "part", "position", "id", "name", "released", "first_listed", "announced", "price_list", "price_now", "pay_elsewhere", "sign", "scope", "categories"];
 const cell = (v) => {
   const s = v === null || v === undefined ? "" : Array.isArray(v) ? v.join(" ") : String(v);
   return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
@@ -206,33 +207,50 @@ async function totals() {
   }
 }
 
-async function sample(k) {
+// Even pages within each period: at least the plan's sample_floor rows (100 unless set), a period
+// under it read whole, the rest of <pages> spread by the periods' counts. With a period id, only
+// that period gains <pages> pages, at starts not read before (samples.json keeps them).
+async function sample(k, only) {
   const cat = plan.categories.find((c) => c.id === key) ?? {};
-  if (cat.method === "totals") {
-    const t = readJson("totals.json", {})[key] ?? {};
-    const sum = plan.periods.reduce((s, p) => s + (p.stretch_of ? 0 : t[p.id] ?? 0), 0);
-    for (const p of plan.periods.filter((x) => !x.stretch_of)) {
-      const n = t[p.id] ?? 0;
-      const pages = Math.max(1, Math.round((k * n) / Math.max(1, sum)));
-      for (let j = 0; j < pages && n; j++) {
-        const at = pages === 1 ? (n - 1) / 2 : ((n - 1) * j) / (pages - 1);
-        const start = Math.floor(at / P) * P;
-        const { rows } = await page("released", start, { from: p.from, to: p.to });
-        keep("sample", start, rows);
-      }
-    }
-    return;
-  }
+  const floor = plan.sample_floor ?? 100;
+  const t = readJson("totals.json", {})[key] ?? {};
   const pos = readJson("positions.json", {})[key] ?? {};
-  const a = pos[nextDay(today)], z = pos[first];
-  if (a === undefined || z === undefined) stop(1, `find the positions of ${nextDay(today)} and ${first} first`);
-  const starts = new Set();
-  for (let j = 0; j < k; j++) starts.add(Math.floor((a + ((z - 1 - a) * j) / Math.max(1, k - 1)) / P) * P);
-  for (const start of starts) {
-    const { rows, total } = await page("released", start);
-    windowAt(start, rows, total);
-    keep("sample", start, rows);
-    console.log(`${key} sample start=${start} rows=${rows.length} loads=${loads.used}`);
+  const used = readJson("samples.json", {});
+  const mine = (used[key] ??= {});
+  const ranges = plan.periods.filter((p) => !p.stretch_of && (!only || p.id === only)).map((p) => {
+    if (cat.method === "totals") return { p, lo: 0, hi: t[p.id] ?? 0, extra: { from: p.from, to: p.to } };
+    const lo = pos[nextDay(p.to)], hi = pos[p.from];
+    if (lo === undefined || hi === undefined) stop(1, `find the positions of ${p.from} and ${nextDay(p.to)} first`);
+    return { p, lo, hi, extra: {} };
+  });
+  if (only && !ranges.length) stop(1, `no period ${only} in the plan`);
+  const pagesOf = (r) => Math.ceil(Math.max(0, r.hi - r.lo) / P);
+  let plan_ = ranges.map((r) => ({ ...r, pages: Math.min(pagesOf(r), Math.ceil(floor / P)) }));
+  if (only) plan_ = plan_.map((r) => ({ ...r, pages: k }));
+  else {
+    const base = plan_.reduce((a, r) => a + r.pages, 0);
+    if (k < base) console.log(`the floor of ${floor} rows a period takes ${base} pages, more than the ${k} asked`);
+    const rest = Math.max(0, k - base), sum = ranges.reduce((a, r) => a + (r.hi - r.lo), 0) || 1;
+    plan_ = plan_.map((r) => ({ ...r, pages: Math.min(pagesOf(r), r.pages + Math.round((rest * (r.hi - r.lo)) / sum)) }));
+  }
+  for (const r of plan_) {
+    const read = new Set(mine[r.p.id] ?? []);
+    // pages that lie wholly inside the period first, so that each gives a full page of its rows
+    const inside = [], edges = [];
+    for (let x = Math.floor(r.lo / P) * P; x < r.hi; x += P) if (!read.has(x)) (x >= r.lo && x + P <= r.hi ? inside : edges).push(x);
+    const all = inside.length >= r.pages ? inside : [...inside, ...edges].sort((u, v) => u - v);
+    // a period's target counts the pages read before, but a top-up adds its pages to them
+    const m = Math.min(only ? r.pages : Math.max(0, r.pages - read.size), all.length);
+    const starts = [...new Set(Array.from({ length: m }, (_, j) => all[m === 1 ? Math.floor((all.length - 1) / 2) : Math.round((j * (all.length - 1)) / (m - 1))]))];
+    for (const start of starts) {
+      const { rows, total } = await page("released", start, r.extra);
+      windowAt(start, rows, total);
+      keep("sample", start, rows);
+      (mine[r.p.id] ??= []).push(start);
+      writeFileSync(join(work, "samples.json"), JSON.stringify(used, null, 1));
+      console.log(`${key} sample ${r.p.id} start=${start} rows=${rows.length} loads=${loads.used}`);
+    }
+    console.log(`${key} ${r.p.id}: ${(mine[r.p.id] ?? []).length} pages read of ${pagesOf(r)}`);
   }
 }
 
@@ -257,7 +275,7 @@ if (command === "test") await test();
 else if (command === "whole") await whole();
 else if (command === "positions") await positions(rest.length ? rest : boundaries());
 else if (command === "totals") await totals();
-else if (command === "sample") await sample(Number(rest[0] ?? 20));
+else if (command === "sample") await sample(Number(rest[0] ?? 0), rest[1]);
 else if (command === "head") await list("head", "head", Number(rest[0] ?? 100));
 else if (command === "announced") await list("announced", "announced", Number(rest[0] ?? 100));
 else stop(1, `unknown command ${command}`);
