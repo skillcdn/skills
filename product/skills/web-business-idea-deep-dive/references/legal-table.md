@@ -8,7 +8,7 @@ The law note and the review's law section both begin with one sentence, in the u
 
 ## What to look for
 
-The law is the country's the idea is sold in, and where the material or the buyers are in another, that one's too; where the seller is based in a country other than its buyers', the seller's own country's as well. Ask of the idea, in this order, and research what each answer names:
+The law is the country's the idea is sold in, and where the material or the buyers are in another, that one's too; where the seller is based in a country other than its buyers', the seller's own country's as well. The buyers' countries are the main ones the first checkpoint named, two at most; the others are listed as not researched. Ask of the idea, in this order, and research what each answer names:
 
 - **What it sells:** is the product or the service one that needs a licence, a registration or a qualified person to offer; is the claim it makes one that is regulated.
 - **What it is made from:** who holds rights in each kind of material (copyright, a database's maker, a person in their data or their image), and what the terms of the service it comes from allow. Every kind of material the idea line names is asked this, and every route the supply note adds.

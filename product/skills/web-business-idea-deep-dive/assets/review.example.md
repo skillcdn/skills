@@ -31,18 +31,18 @@ Funnel: free <what>, then <step> at <price>, then <step> at <price>. Covers <sco
 
 ### Entry over time
 
-Released in <the category>, counted in <the store> with <the query> by the market branch (measured, read <date>): `<period> <n>, <period> <n>, <period> <n> to <date>`. Announced and not yet out: <n>. Time to a first version that can be sold: <band>, by "Supply".
+Released in <the category>, from the store's count (`snapshots/<file>.json`, measured, counted <date>): `<period> <n>, <period> <n>, <period> <n>, <period> <n>, <period> <n> to <date>`, <n> % of the store's releases in the last full period. Announced and not yet out: <n>. Time to a first version that can be sold: <band>, by "Supply".
 
 ### How buyers take generated material
 
-Where the product's visible part would be generated: <n> of <n> reviews read across <n> products that disclose it mention it, <which way>; complaints gather on <part> (measured, read <date>).
+Where the product's visible part would be generated: the <n> products that disclose it sit at the <n>th percentile of signs, at the median, among the products released in the same periods (computed, from the store's count); <n> of <n> reviews read across them mention it, <which way>; complaints gather on <part> (measured, read <date>).
 
 ## Market
 
 <Who buys and who pays, in two sentences.>
 
 - The whole market: <low> to <high> <currency> a year (computed, base × spend).
-- The base case: <low>, <middle>, <high> <currency> a year, net of any cut (computed, reachable base × share × spend); inside one store or where a few products take most of the sales, the median, upper quartile and 90th percentile of recent entrants' outcomes, with <n> % of them past <the line>.
+- The base case: <low>, <middle>, <high> <currency> a year, net of any cut (computed, reachable base × share × spend); inside a store or where a few products take most of the sales, the median, upper quartile and 90th percentile of the outcomes of recent entrants a year or more on sale, with <n> % of them past <the line>, and each period's median beside, at its median age.
 - The business case: <n> organizations × <contract band> (computed), an alternative of who pays, not added to the above.
 
 | Factor | Value | Grade | Source | Note |
@@ -79,6 +79,7 @@ This section is research into public sources for a lawyer to check, and not lega
 | 2 | <Case number> (<address>) | <the route> | disputed: <source> says <x>, <source> says <y> | <what the product does> | case |
 | 3 | <Statute>, article <n> (<address>) | <the route> | unknown | none found | commentary |
 | 4 | <Platform>'s terms for sellers, section <n> (<address>, effective <date>) | <the listing, the payout or the account> | clear | <what the business does> | terms |
+| 5 | <Statute>, article <n> (<address>) | <the way the idea as given sells> | clear | none found | statute |
 
 Design principles:
 
@@ -93,7 +94,7 @@ Questions for a lawyer:
 
 ## Verdict
 
-**As given:** stopped. <Reason>, by "Competition"; <reason>, by row 3 of "Law"; <reason>, by "Supply". Late: <the entry trend> carried to <the date a first version can be sold>, by "Competition" and "Supply", an inference.
+**As given:** stopped. Crowded, by "Competition" and "Market": releases <n>, <n>, <n>, <n> in the last four full periods, and the median outcome <n> against <n> in the last two periods a year or more on sale; carried at <+n> a period to about <n> by <the date a first version can be sold>, by "Supply", an inference on those counts. <Reason>, by row 5 of "Law". <Reason>, by "Supply".
 
 **Changed form:** <narrower scope>, with material from <routes>, sold <how>. Holds by <sections>; rests on question 1 for a lawyer.
 
@@ -101,7 +102,7 @@ Questions for a lawyer:
 
 ## Pilot
 
-Who: <buyers>. When: <window from the calendar>. Where: <region or channel>.
+Form tested: <the changed form, since the idea as given is stopped>. Who: <buyers>. When: <window from the calendar>. Where: <region or channel>.
 
 Paid for: <again and again, or once and sold only once made>.
 

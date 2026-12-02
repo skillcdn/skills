@@ -11,6 +11,7 @@ A branch agent starts with none of the session's context, so its brief carries a
 - The branch's name and the text of its page (`competitors.md`, `sizing.md`, `supply.md` or `legal-table.md`), pasted or named by its path where the agent reads the pack itself.
 - This page, the same way, and the tables of `evidence-grades.md`.
 - Its budgets as numbers ("Budgets" below), and the order: confirm what the idea line claims first (that the buyers exist, that the named competitors sell what is said, that the material is where it is said to be), then discover with what is left.
+- For the market and competition branches, where the store was counted, the path of each snapshot and of web-store-release-count's `references/data-file.md`, whose "What a reader takes" and "The rows" say what its fields and columns hold.
 - Where the note goes: `notes/<branch>.md` in the idea's folder. Where the host refuses a subagent's Markdown file, the note comes back as the agent's final message and the session saves it.
 - What comes back with it: three lines, the finding that weighs most, the one that surprised, and what the budget did not reach.
 
@@ -18,7 +19,7 @@ The brief holds no verdict, no hope for the idea and none of what the user rules
 
 ## Budgets
 
-A search is one query to the web search tool; reading a page that a search found costs none of it. A store's own pages are counted apart, as page loads: where the idea sells inside one store, the market branch may load forty for its count (sizing.md "The count") and the competition branch twenty for its search of the store and the reviews it reads (competitors.md "Finding them" and "How buyers take generated material"), unless the host states other limits. The store is loaded one page at a time. Only the site's pause stops it ([walls.md](/docs/browser/walls.md) "A site's pause"): an error page, or a page that stops loading, after pages of the store that loaded. The branch then stops loading, writes what it had counted as a floor, and says in "Not seen" how far it got.
+A search is one query to the web search tool; reading a page that a search found costs none of it. A store's own pages are counted apart, as page loads, every page of the store alike: a search page, a product's page, a page of its reviews. The store's count is web-store-release-count's, made from the session under its own cap before the market and competition branches start (sizing.md "The count"). The market branch loads no page of the store; the competition branch may load twenty for its search of the store, the products it opens and the reviews it reads (competitors.md "Finding them" and "How buyers take generated material"), unless the host states other limits, at least 3 s apart as the count's are. No branch loads a store where the user stopped the count at its terms, or whose pause stopped the count; phase 4's checkpoint names a paused count, which resumes only on the user's word. The store is loaded one page at a time across the whole run, branches and count together. Only the site's pause stops it ([walls.md](/docs/browser/walls.md) "A site's pause"): an error page, or a page that stops loading, after pages of the store that loaded. The branch then stops loading, writes what it had read, a count as a floor, and says in "Not seen" how far it got.
 
 ## The head
 

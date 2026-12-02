@@ -11,6 +11,7 @@ The file a market survey leaves so that the same markets are measured again by t
 | `watch.json` | The watch list. One file, added to, never started over. | The survey, every round |
 | `log.md` | One dated line a survey, a round or a deep dive: what was read, what moved, what was put off. The course of events lives here, not in a note field. | The survey, every round, the deep dive |
 | `snapshots/<YYYY-MM-DD>-meta-<market>-<category>.json` | The ad counts of one market and category on one day. | `meta-ad-library-rising-products` |
+| `snapshots/<YYYY-MM-DD>-store-<store>-<storefront>.json`, `.rows.csv` beside it | One store's releases by category and period, with their prices and signs of sales, on one day. | `web-store-release-count` |
 | `<YYYY-MM-DD>-entry-signals/report.md`, `notes/<branch>.md` | A survey's gates table and its branch notes. The latest dated folder is the current survey. | The survey |
 | `<YYYY-MM-DD>-<idea>/review.md`, `notes/` | The review of one business idea and its branch notes. | [`web-business-idea-deep-dive`](/product/skills/web-business-idea-deep-dive/SKILL.md) |
 

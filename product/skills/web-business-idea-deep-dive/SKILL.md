@@ -1,11 +1,11 @@
 ---
 name: web-business-idea-deep-dive
-description: "Reviews one business idea in depth before anything is built, in one document: who buys and pays, the market, who already sells it, supply, the legal risks, a verdict and a pilot plan. Use when a user says \"look into this idea properly\", \"research the law, the supply, the market and the competitors for this\", \"can we do this business\", or picks one market from web-market-entry-signals, which finds the markets worth entering. Company figures come from dart-company-figures, competitors' ads from meta-ad-library-creative-research. Says what exactly is sold to whom, how big the market is and when in the year it buys, the company behind each competitor with its revenue, ads, price bands and when it came in, where the material the product needs can come from, a design that avoids each legal risk, the verdict on the idea as given and on a changed form, and the questions for a lawyer. Reads public sources in parallel branches. Research, not legal advice. Nothing is spent."
+description: "Reviews one business idea in depth before anything is built, in one document: who buys and pays, the market, who already sells it, supply, the legal risks, a verdict and a pilot plan. Use when a user says \"look into this idea properly\", \"research the law, the supply, the market and the competitors for this\", \"can we do this business\", or picks one market from web-market-entry-signals, which finds the markets worth entering. Company figures come from dart-company-figures, competitors' ads from meta-ad-library-creative-research, a store's releases from web-store-release-count. Says what is sold to whom, how big the market is and when in the year it buys, the company behind each competitor with its revenue, ads, price bands and when it came in, where its material can come from, a design that avoids each legal risk, the verdict on the idea as given and on a changed form, and the questions for a lawyer. Reads public sources in parallel branches. Research, not legal advice. Nothing is spent."
 license: MIT
-compatibility: Needs a web search tool and a way to read a page in full (a fetch tool, a driven browser, or a shell with curl). Optional, a tool that starts agents side by side for the branches, and what the two skills it calls need (a browser for the ad library, the DART website). Any agent with the first two can run it.
+compatibility: Needs a web search tool and a way to read a page in full (a fetch tool, a driven browser, or a shell with curl). Optional, a tool that starts agents side by side for the branches, and what the three skills it calls need (a browser for the ad library, the DART website, a shell that reaches a store). Any agent with the first two can run it.
 metadata:
   author: skillcdn
-  version: "1.3"
+  version: "1.4"
   tools: web
 skillcdn:
   include:
@@ -13,42 +13,42 @@ skillcdn:
   translations:
     ko:
       title: 사업 아이템 하나의 심층 검토
-      description: 만들기 전에 사업 아이템 하나를 깊게 검토해 문서 한 편으로 냅니다. 무엇을 누구에게 팔고 누가 돈을 내는지, 시장이 얼마나 크고 한 해 가운데 언제 사는지, 이미 파는 곳은 어디인지(운영사, 매출, 광고, 가격대, 진입 시점), 상품에 드는 자료를 어디서 구할 수 있는지, 법 위험과 각각을 피하는 설계, 원래 형태와 고친 형태의 판정, 시범 계획, 변호사에게 물을 질문을 담습니다. "이 아이템 제대로 조사해 줘", "법, 재료 확보, 시장, 경쟁자까지 종합적으로 봐 줘", "이 사업 해도 되는지 봐 줘"라고 하거나 web-market-entry-signals의 결과에서 시장 하나를 골랐을 때 쓰세요. 들어갈 시장을 찾는 일은 web-market-entry-signals입니다. 회사 숫자는 dart-company-figures, 경쟁사 광고는 meta-ad-library-creative-research가 맡습니다. 공개 자료를 갈래별로 나눠 읽습니다. 법 부분은 조사이며 법률 자문이 아닙니다. 비용은 들지 않습니다.
+      description: 만들기 전에 사업 아이템 하나를 깊게 검토해 문서 한 편으로 냅니다. 무엇을 누구에게 팔고 누가 돈을 내는지, 시장이 얼마나 크고 한 해 가운데 언제 사는지, 이미 파는 곳은 어디인지(운영사, 매출, 광고, 가격대, 진입 시점), 상품에 드는 자료를 어디서 구할 수 있는지, 법 위험과 각각을 피하는 설계, 원래 형태와 고친 형태의 판정, 시범 계획, 변호사에게 물을 질문을 담습니다. "이 아이템 제대로 조사해 줘", "법, 재료 확보, 시장, 경쟁자까지 종합적으로 봐 줘", "이 사업 해도 되는지 봐 줘"라고 하거나 web-market-entry-signals의 결과에서 시장 하나를 골랐을 때 쓰세요. 들어갈 시장을 찾는 일은 web-market-entry-signals입니다. 회사 숫자는 dart-company-figures, 경쟁사 광고는 meta-ad-library-creative-research, 상점의 출시 수는 web-store-release-count가 맡습니다. 공개 자료를 갈래별로 나눠 읽습니다. 법 부분은 조사이며 법률 자문이 아닙니다. 비용은 들지 않습니다.
 ---
 # One business idea, reviewed in depth
 
-An idea in one line goes in (what is sold, to whom, at about what price), in the user's words or as a row of a gates table. A review document comes out: the idea's structure, the market's size and its calendar, the competitors with the company behind each, the routes to the material the product is made from, the legal risks with a design that avoids each, a verdict, a pilot plan and the questions for a lawyer. The research runs as four branches that read public sources and write notes of facts; the review is written from the notes. The idea is judged twice, as given and in a changed form, because an idea that is stopped as given often works with a narrower scope, another source of material or another way of selling. The legal part is research for a lawyer to check, and says so.
+An idea in one line goes in (what is sold, to whom, at about what price), in the user's words or as a row of a gates table; a review document comes out, its parts as phase 4 lists them. Four branches read public sources into notes of facts, and the review is written from them. The idea is judged twice, as given and in a changed form, because an idea stopped as given often works with a narrower scope, another source of material or another way of selling.
 
 ## How the user is involved
 
-- **Questions:** one, only when the request leaves it open: "What is the idea in one line: what is sold, to whom, and at about what price?"
-- **Checkpoints:** the idea as given with the research plan, before any search; the review, in plain words, with what the user decides.
+- **Questions:** only what the request leaves open, in one message: "What is the idea in one line: what is sold, to whom, and at about what price?", and "From which country do you sell, and where are most of the buyers?" where nothing points to one (Inputs), even after a go-ahead.
+- **Checkpoints:** the idea as given with the research plan, before any search; the review, in plain words, with what the user decides. A store's count adds its terms stop and a load past its cap.
 - **Go-ahead:** the first checkpoint is stated and not waited on. The review still lists what the user decides.
-- **Changes mid-run:** a changed idea line re-enters at phase 2, for every branch. A changed country redoes the law branch from the start and reads prices and sizes again in that market. A question after the review that asks more of one branch re-enters at it, then at phase 4, whole ([verdict.md](references/verdict.md) "After a section changed").
+- **Changes mid-run:** a changed idea line re-enters at phase 2, for every branch. A changed country redoes the law branch from the start and reads prices, sizes and the store's storefront again in that market. A question after the review that asks more of one branch re-enters at it, then at phase 4, whole ([verdict.md](references/verdict.md) "After a section changed").
 
 ## Requirements
 
 | What | Used for |
 |---|---|
 | A web search tool | Every branch. Recognize it by its action: a query in, titles and links out. |
-| A way to read a page in full: a fetch tool, a browser the agent drives, or a shell with curl | The statute, the terms of service, the statistics table, the price page: a figure counts only when its sentence was read on its page. [reading-pages.md](/docs/browser/reading-pages.md) says which tool reads what; a site the host cannot reach is met by [walls.md](/docs/browser/walls.md). |
-| A file tool | The notes and the review. Without one, the review goes in the reply and the notes are summarized under it. |
+| A way to read a page in full: a fetch tool, a browser the agent drives, or a shell with curl | The statute, the terms of service, the statistics table, the price page. [reading-pages.md](/docs/browser/reading-pages.md) says which tool reads what; a site the host cannot reach is met by [walls.md](/docs/browser/walls.md). |
+| A file tool | The notes and the review; without one, the review goes in the reply, the notes summarized under it. |
 | Optional: a tool that starts agents side by side | The four branches at once, as [fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md) "A subagent" says. Without it, one branch after another. |
 
-Check the first two before the first message; without either, stop and say what to add. The two skills this one calls check their own tools when they run.
+Check the first two before the first message; without either, stop and say what to add. The three skills it calls check their own tools.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
-The area's rules take this form here: what was observed stands in the notes and the sections with its grade and its address, the verdict is the inference and names the sections it rests on, and the sizing's assumptions and everything not verified are listed in the review.
+The area's rules take this form here: what was observed stands in the notes and the sections with its grade and its address, the verdict is the inference, naming the sections it rests on, and the sizing's assumptions and all not verified are listed in the review.
 
 ## Inputs
 
 | Input | Source |
 |---|---|
 | The idea | The request, or the row the user picked from the gates table (`report.md`) of [web-market-entry-signals](/product/skills/web-market-entry-signals/SKILL.md): its theme, country and source addresses start the notes. A table with no pick: ask which row. No idea and no table: the question above. |
-| Country | The request or the picked row; else the country the request's language points to. A seller in one country selling mostly to buyers in others names both, its own and the buyers' main ones. Stated at the first checkpoint, because the law is each one's. |
+| Country | The request, the picked row, or the user's company as the session knows it; else the one country whose main language the request is in (English points to none: asked). A seller in one country selling mostly to buyers in others names both, its own and the buyers' main ones, two at most: the first two the user names, else the two with the most buyers by a cited source; the rest listed in the review as not researched. Stated at the first checkpoint. |
 | What the user rules out | Optional, the user's own: a business they already run, a form that failed them before. It narrows the changed form and is written nowhere but as "ruled out by the user". |
-| Everything else | Derived and shown at the first checkpoint: who pays when it is not who uses, the material the product is made from, the store it sells inside, if any (the largest of its kind where the request names none), the branches and their budgets, today's date from the system, and the idea's folder: `<YYYY-MM-DD>-<idea>/`, the idea in a few hyphenated words, inside the market folder of [watch-record.md](/docs/market-research/watch-record.md) (`market/` under the working folder, or the unit's folder in a studio). |
+| Everything else | Derived and shown at the first checkpoint: who pays when it is not who uses, the material the product is made from, the store it sells in, if any (the one named, else its kind's largest by sales in the buyers' main countries, an assumption said so, and one alone where it would sell in several), with the category in the user's words and an assumed storefront, which the count's plan fixes, the branches and their budgets, today's date from the system, and the idea's folder: `<YYYY-MM-DD>-<idea>/`, the idea in a few hyphenated words, inside the market folder of [watch-record.md](/docs/market-research/watch-record.md). |
 
 ## Workflow
 
@@ -56,13 +56,13 @@ Each phase produces a named result in the idea's folder. The reference a phase n
 
 ### Phase 1: Intake
 
-Produces **the idea as given**: one line (what is sold, to whom, at what price), who pays, the kinds of material the product is made from (documents, data, images, people's work), the country, the store and the date. Split the host's search allowance between the branches, or, where the host states none, set fifteen a branch and twenty for the law with ten more for each further country, and say each branch's share, with a store's pages ([branch-note.md](references/branch-note.md) "Budgets"), before any search.
+Produces **the idea as given**: one line (what is sold, to whom, at what price), who pays, the kinds of material the product is made from, the country, the store and the date. Split the host's search allowance between the branches, or, where the host states none, set fifteen a branch and twenty for the law with ten more for each further country, and say each branch's share, with the store's count and its pages ([branch-note.md](references/branch-note.md) "Budgets"), before any search.
 
-Checkpoint: the line, who pays, the material, the country, the store, the four branches with their budgets, and "OK, or change the line".
+Checkpoint: the line, who pays, the material, the country, the store, its category, storefronts and count's cap, the four branches with their budgets, and "OK, or change the line".
 
 ### Phase 2: Branches
 
-Produces **four notes**, `notes/<branch>.md`, by [branch-note.md](references/branch-note.md): the brief each branch agent gets, the note's head, its grades, its sources and its list of what was not seen. One agent a branch where the host starts them side by side; else the session works the branches in turn, by the same pages. Each branch confirms what the idea line claims first and spends what is left of its budget on discovery.
+Produces **four notes**, `notes/<branch>.md`, by [branch-note.md](references/branch-note.md). One agent a branch where the host starts them side by side; else the session works the branches in turn, by the same pages. Where the idea sells in a store, the session counts it first with [web-store-release-count](/product/skills/web-store-release-count/SKILL.md) ([sizing.md](references/sizing.md) "The count"): `law` and `supply` start meanwhile, `market` and `competition` once its snapshots are written.
 
 | Branch | Finds | By |
 |---|---|---|
@@ -75,10 +75,10 @@ Produces **four notes**, `notes/<branch>.md`, by [branch-note.md](references/bra
 
 Produces the review's four **sections**, each from its note and checked against "Verdicts" before the next.
 
-1. **Competition.** From the session, in the idea's folder: [dart-company-figures](/product/skills/dart-company-figures/SKILL.md) for each Korean operator, and [meta-ad-library-creative-research](/marketing/skills/meta-ad-library-creative-research/SKILL.md) once for those that sell through ads, as [competitors.md](references/competitors.md) "Revenue" and "Ads" say. Two tables, consumers and businesses, the entry over time, and the closest competitor in depth.
+1. **Competition.** From the session, in the idea's folder: [dart-company-figures](/product/skills/dart-company-figures/SKILL.md) for each Korean operator, and [meta-ad-library-creative-research](/marketing/skills/meta-ad-library-creative-research/SKILL.md) once for those that sell through ads, as [competitors.md](references/competitors.md) "Revenue" and "Ads" say.
 2. **Market.** The assumptions table, three sizes kept apart, the calendar. Figures are written by [facts.md](/docs/writing/facts.md).
-3. **Supply.** The routes table and the combination that reaches what a pilot needs. A route's legal standing is the law note's finding, by the row it points at; a route the law note did not cover goes back to the law branch first.
-4. **Law.** The head that says it is research, the risk table, the design principles, the questions for a lawyer.
+3. **Supply.** The routes table and the combination that reaches what a pilot needs, each route's legal standing the law note's row it points at.
+4. **Law.** The head, the risk table, the design principles, the questions for a lawyer.
 
 ### Phase 4: Verdict
 
@@ -87,23 +87,23 @@ Produces **`review.md`**, in the user's language and the shape of [review.exampl
 - **The idea as given:** holds, or is stopped, reason by reason, each naming its section.
 - **A changed form**, judged by the same four sections, or "none", with why.
 - **Where to win and what to avoid**, from the competitors' observed gaps.
-- **A pilot** in stages, measured by how the product is paid for, each with its stop line.
+- **A pilot** of the form that holds, in stages measured by how the product is paid for, each with its stop line.
 - **For the user to decide**, then the sources and what was not verified.
 
-Checkpoint: both verdicts in a sentence each, the three findings that weigh most, what the user decides, what was not verified, and where the file is. Phase 5 waits for the user's word.
+Checkpoint: both verdicts in a sentence each, the three findings that weigh most, what the user decides, what was not verified, where the file is, the ad research's shortlist where one waits, and a count the store paused. Phase 5 waits for the user's word.
 
 ### Phase 5: Deliver
 
-The idea's folder holds `review.md` and `notes/`. Where the market folder has a `watch.json`, change that theme's line, or add one with the status `watch`, as watch-record.md "The file" defines it: `name` (the changed form, unless the theme holds another country's gates: then the name stays and the changed form opens `note`), `ai_role`, `doc` (the review's path), `note` (one plain line), and a metric with its first observation for each figure worth measuring again. No status is moved and no id renamed; `log.md` gets one dated line either way. Say in one message what was made and that the review is internal: which of its numbers may appear in anything published is the user's to say.
+The idea's folder holds `review.md` and `notes/`. Where the market folder has a `watch.json`, change that theme's line, or add one with the status `watch`, as watch-record.md "The file" defines it: `name` (the changed form, unless the theme holds another country's gates: then the name stays and the changed form opens `note`), `ai_role`, `doc` (the review's path), `note`, and a metric with its first observation for each figure worth measuring again. No status is moved and no id renamed; `log.md` gets one dated line either way. Say in one message what was made and that the review is internal: which of its numbers may appear in anything published is the user's to say.
 
 ## Verdicts
 
 | Result | Accepted | Accepted with a change | Redone |
 |---|---|---|---|
 | A competitor | Its operator, with the page that names it | Operator not found: "operator unconfirmed" | A list of app or site names: fill operator, price band and entry date |
-| The market's size | Base and spend from official statistics or a count of the store it sells in, every assumption a row | Spend is an estimate, or sales a proxy's multiple: its grade and a range | A share with no source multiplied in, or a share of the whole where a few products take most sales: find its source, read entrants' outcomes, or take it out |
+| The market's size | Base and spend from official statistics or a count of the store it sells in, every assumption a row | Spend is an estimate, or sales a proxy's multiple: its grade and a range | A share with no source multiplied in, or any share of the whole inside a store or where a few products take most sales: find its source, read entrants' outcomes, or take it out |
 | A legal risk | The article, the case or the platform's clause, at its source's address | Commentary only: marked as commentary and turned into a question | "It is fine" with no basis: deleted |
-| The verdict | Two forms, each sentence naming its section | No changed form: "none", with why | Stronger than its sections: lowered |
+| The verdict | Two forms, each sentence naming its section | No changed form: "none", with why | Stronger than its sections, or an inference without its counts: lowered, or the counts named |
 
 ## Hard rules
 
@@ -123,6 +123,3 @@ The idea's folder holds `review.md` and `notes/`. Where the market folder has a 
 | Operator | The company behind a service, as its terms or its business details name it. |
 | Material | What the product is made from: documents, data, images, people's work. |
 | Route | One way to obtain the material. |
-| Band | A price range for one kind of product, low to high. |
-| Base | The number of people or organizations that could buy. |
-| Calendar | When in the year demand gathers. |

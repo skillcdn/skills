@@ -8,16 +8,18 @@ It holds, or it is stopped, reason by reason, each reason naming the section it 
 
 | Reason it is stopped | Read in |
 |---|---|
-| A crowded field: crowded now, or crowded by the time a first version can be sold | "Competition", its entry over time; "Market", the entrants' outcomes; "Supply", the time to a first version |
-| A risk no design avoids | "Law", a row whose design is "none found" |
+| A crowded field (below), its entry carried to the date a first version can be sold | "Competition", its entry over time; "Market", the entrants' outcomes; "Supply", the time to a first version |
+| A risk no design avoids | "Law", a `clear` row whose design is "none found" and that bars what the idea cannot do without: its sale, its material or its way of selling |
 | Material that cannot be had in what the pilot needs | "Supply", the combination |
-| Buyers who turn away from what the product would be made with | "Competition", how buyers take generated material |
+| Buyers who turn away from what the product would be made with | "Competition", how buyers take generated material: the placement of the products that disclose it first |
 
-A field is called crowded only with its count beside it: the releases of the last full period and, where the market section has them, the median outcome of that period's entrants against the period before. It is called crowded by the time a first version can be sold only where entry rose in at least three full periods in a row, by a count and not a floor. The count is then carried to that date at the last full period's change, as an inference that says it is one and names the counts it carries. A floor's direction is named, and stops nothing alone.
+A "none found" row that bars none of these, such as a clause every seller accepts by selling there (where disputes go, a limit on the platform's liability), stops nothing and is listed for the user to decide. A `disputed` or `unknown` row is a question for the lawyer, and a verdict that rests on it says it holds only on the answer.
+
+A field is crowded when two things hold, each by counts and not floors, and both are written with their counts. Entry rose: the releases went up from each full period to the next over the last four full periods, three rises in a row, with the category's share of the store's releases beside. And the entrants' outcomes fell: the median, or the upper quartile where the median is zero, lower in the later of the last two periods that compare at a like age (sizing.md "At a like age"). Where a first version cannot be sold within the current period (by "Supply"), the last full period's count is carried to that date by adding its change in number (its count less the one before) once for each period until then, never by compounding a rate, which would say more than four counts carry: an inference that says it is one and names the counts. Entry that rose while outcomes held or could not yet be compared, fewer than four full periods counted (a count by year over two years), a floor, or a count of updates names a direction, which the user weighs among what they decide, and stops nothing alone.
 
 ## A changed form
 
-What changes in scope, in where the material comes from and in how it is sold, so that what stopped the idea as given no longer does, judged by the same four sections; or "none", with why. A form the risk table or the routes table stops is not proposed. Where the idea as given is stopped as late, the changed form says what sets it apart from what is entering, from the competitors' observed gaps, since a later copy of the same is late too.
+What changes in scope, in where the material comes from and in how it is sold, so that what stopped the idea as given no longer does, judged by the same four sections; or "none", with why. A form the risk table or the routes table stops is not proposed. Where the idea as given is stopped as crowded, the changed form says what sets it apart from what is entering, from the competitors' observed gaps, since a later copy of what is entering meets the same crowd.
 
 ## Where to win and what to avoid
 
@@ -25,7 +27,7 @@ From the competitors' observed gaps, as competitors.md "The closest one, in dept
 
 ## The pilot
 
-Who, when (the window the calendar gives), where, and a schedule in stages. What a stage can measure depends on how the product is paid for and when it can first be sold:
+The pilot tests the form that holds: the changed form where the idea as given is stopped; the idea as given where both hold, the changed form then one of the things the user decides; where neither holds, no pilot is planned, and the section says what would have to change first. Who, when (the window the calendar gives), where, and a schedule in stages. What a stage can measure depends on how the product is paid for and when it can first be sold:
 
 | The product | Measured | Why |
 |---|---|---|
@@ -42,4 +44,4 @@ The choices the research cannot make, each with what it turns on, and every line
 
 ## After a section changed
 
-A question after the review that asks more of one branch (a competitor read deeper, the market counted another way, a law looked up) is researched as that branch is, by its page, with the number of searches said before the first (the branch's own budgets from phase 1); its note takes what is found, with grades and addresses. The section is then written again from the note: a value that changed is replaced where it stands, in every section that carries it, and never left above a correction further down. Then the verdict, the pilot and what the user decides are written again whole from the sections as they now stand, a verdict the new section no longer carries changed and not footnoted, and the checkpoint of phase 4 is given again with what changed in a line. On the user's word phase 5 is done again: the theme's line in `watch.json` corrected where there is one, and a dated line in `log.md`. A question that changes the idea line or the country re-enters as "Changes mid-run" in the skill says.
+A question after the review that asks more of one branch (a competitor read deeper, the market counted another way, a law looked up) is researched as that branch is, by its page, with the number of searches said before the first (the branch's own budgets from phase 1), and its note takes what is found, with grades and addresses. A store counted again after the review is a new run of web-store-release-count with its own cap, said before it starts, since the count's cache went with its delivery, unless it was kept for a resume. The section is then written again from the note: a value that changed is replaced where it stands, in every section that carries it, and never left above a correction further down. Then the verdict, the pilot and what the user decides are written again whole from the sections as they now stand, a verdict the new section no longer carries changed and not footnoted, and the checkpoint of phase 4 is given again with what changed in a line. On the user's word phase 5 is done again: the theme's line in `watch.json` corrected where there is one, and a dated line in `log.md`. A question that changes the idea line or the country re-enters as "Changes mid-run" in the skill says.
