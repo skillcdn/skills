@@ -129,6 +129,13 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - Also asked as: "research the law, the supply, the market and the competitors for this", "can we do this business", "dig into the market I picked", "is this legal and who else sells it", "a review document for this idea".
 - Not this one when: you want to know which market to enter (the entry signals above), one company's figures checked against its filings (the company figures below), or a competitor's ad creatives studied (the creative research under Marketing).
 
+### "Count what this store has released in this category over the last years."
+
+- You get: one data file of one store and storefront: for each category, the products released in each quarter or year (counted whole or by their positions in the listing, said which), the band of their list prices, the sign of sales each shows (reviews, ratings, users) with its spread and its sum, the best sellers, the products announced, and the whole store's releases beside them, every count graded measured with the store, the query and the day; the products themselves in a CSV beside it.
+- Skill: [`product/skills/web-store-release-count/`](/product/skills/web-store-release-count/SKILL.md)
+- Also asked as: "how many e-books came out in this genre on this store each year", "what do prices and reviews look like for new products here", "how crowded is this category in the store", "what is coming out in this category", "count the plugins released in this category by quarter".
+- Not this one when: you want the market judged or an idea reviewed (the entry signals and the deep dive above, which read this file), apps found by search terms in an app store for a theme (the entry signals count them themselves), what is taking off by its ads (the rising products above), or what buyers write in their reviews (this skill counts reviews and reads none).
+
 ### "Find this company's operating profit in its filings."
 
 - You get: one line per Korean company with its revenue and operating profit as the audit report or the business report on DART states them, in won, with the basis, the check of what the company announced against the filing, how the website and the filer were shown to be one company, and what the filing shows besides (the audit opinion, one customer's share, the parent).

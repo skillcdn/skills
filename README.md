@@ -135,8 +135,9 @@ What is worth building before anything is built: markets, signals, a sourced bri
 | [web-card-news-topic-brief](product/skills/web-card-news-topic-brief/SKILL.md) | Finds what is worth a card news post now in the categories an account covers, lets the user pick, and turns the pick into a sourced topic brief a post can be built from. |
 | [web-concept-variations](product/skills/web-concept-variations/SKILL.md) | Shows four to six concept directions that get a reference's effect by other means, for a product, a post, a page, a deck or a campaign. |
 | [web-market-entry-signals](product/skills/web-market-entry-signals/SKILL.md) | Finds which markets are worth entering now, from official statistics, filings, app stores and the ads running, in Korea and the US by default, and measures the watched markets again later. |
+| [web-store-release-count](product/skills/web-store-release-count/SKILL.md) | Counts what one store has released in a category, by quarter or year, with price bands, the sign of sales each product shows and the products announced, into one data file graded measured. |
 
-6 skills.
+7 skills.
 <!-- /skillcdn:catalog -->
 
 ### Engineering

@@ -18,8 +18,9 @@ Skills for product planning and research: discovery (which market to enter and h
 | [web-card-news-topic-brief](skills/web-card-news-topic-brief/SKILL.md) | Finds what is worth a card news post now in the categories an account covers, lets the user pick, and turns the pick into a sourced topic brief a post can be built from. |
 | [web-concept-variations](skills/web-concept-variations/SKILL.md) | Shows four to six concept directions that get a reference's effect by other means, for a product, a post, a page, a deck or a campaign. |
 | [web-market-entry-signals](skills/web-market-entry-signals/SKILL.md) | Finds which markets are worth entering now, from official statistics, filings, app stores and the ads running, in Korea and the US by default, and measures the watched markets again later. |
+| [web-store-release-count](skills/web-store-release-count/SKILL.md) | Counts what one store has released in a category, by quarter or year, with price bands, the sign of sales each product shows and the products announced, into one data file graded measured. |
 
-6 skills.
+7 skills.
 <!-- /skillcdn:catalog -->
 
 Documents for this area go in `docs/` next to this file, where SkillCDN discovers them by default; there are none yet. The concept skill reads what every variation skill shares from the repository's [`docs/variation/`](../docs/variation/README.md); the research skill reads the shape of the brief it writes from the repository's [`docs/card-news/`](../docs/card-news/README.md), shared with the card news build in `design/`, and how a page is read in full from [`docs/browser/`](../docs/browser/README.md); the rising products skill reads what the two Meta Ad Library skills share from [`docs/meta-ad-library/`](../docs/meta-ad-library/README.md), the other being the creative research in `marketing/`.

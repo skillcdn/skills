@@ -1,0 +1,86 @@
+{
+ "schema": "store-count/1",
+ "store": "<store>",
+ "storefront": "<country code, or global>",
+ "currency": "<ISO 4217 code, or null where the store shows no prices>",
+ "measured_on": "2026-01-15",
+ "counted_to": "2026-01-14",
+ "grade": "measured",
+ "route": {
+  "listing": "https://<store host>/<listing path>?<category parameter>=<id>&sort=<release-date key>&offset=<start>&limit=25",
+  "released_sort": "<release-date key>",
+  "head_sort": "<sales or sign key>",
+  "announced_sort": "<coming-soon key, or null>",
+  "page_size": 25,
+  "checked": "2026-01-15"
+ },
+ "terms": {
+  "terms_url": "<address of the terms read>",
+  "robots_url": "https://<store host>/robots.txt",
+  "finding": "no clause on reading by script; robots.txt allows /<listing path>",
+  "read_on": "2026-01-15",
+  "user_word": null
+ },
+ "sign": { "what": "<ratings count>", "scope": "<what it covers, since when>", "hidden_below": null },
+ "lines": [10, 100, 1000],
+ "loads": { "used": 120, "cap": 300, "gap_seconds": 3, "paused": false },
+ "periods": [
+  { "id": "2025Q4", "from": "2025-10-01", "to": "2025-12-31" },
+  { "id": "2026Q1", "from": "2026-01-01", "to": "2026-01-14", "complete": false },
+  { "id": "2025Q1-stretch", "from": "2025-01-01", "to": "2025-01-14", "stretch_of": "2025Q1" }
+ ],
+ "categories": [
+  {
+   "id": "<category id in the store>",
+   "label": "<the category as the store names it>",
+   "query": "<the listing address as sent, paging left out>",
+   "total_listed": 4000,
+   "method": "positions",
+   "periods": [
+    {
+     "id": "2025Q4",
+     "released": 500,
+     "count_basis": "positions",
+     "floor": false,
+     "rows": 150,
+     "weight": 3.33,
+     "price": {
+      "free": 80,
+      "paid": 410,
+      "none_shown": 10,
+      "band": { "min": 1.00, "p25": 2.50, "median": 5.00, "p75": 10.00, "max": 25.00 },
+      "discounted_on_day": 60
+     },
+     "sign": {
+      "shown": 150,
+      "p25": 0,
+      "median": 10,
+      "p75": 60,
+      "p90": 400,
+      "at_least": { "10": 0.55, "100": 0.18, "1000": 0.03 },
+      "sum": 90000,
+      "sum_basis": "head+sample"
+     },
+     "median_age_days": 60
+    }
+   ],
+   "share_of_store": { "2025Q4": 0.02 },
+   "head": {
+    "sort": "<sales or sign key>",
+    "read": 100,
+    "in_window": 30,
+    "sign_share_of_window": 0.6,
+    "top": [ { "id": "<id>", "name": "<name>", "released": "2025-11-02", "price_list": 10.00, "sign": 5000 } ]
+   },
+   "announced": { "total_listed": 900, "read": 100, "dated_by_quarter": { "2026Q2": 12 }, "undated": 70 },
+   "checks": { "date_inversions": 0, "repeated_dropped": 2, "undated": 0, "redated_flagged": 0, "scopes": ["<what it covers, since when>"] }
+  }
+ ],
+ "store_baseline": { "query": "<the listing address with no category, paging left out>", "periods": { "2025Q4": 25000 } },
+ "overlaps": [ { "categories": ["<id a>", "<id b>"], "released": 40 } ],
+ "limits": [
+  "<the store shows a product's latest release date, not its first: re-dated products sit in recent periods>",
+  "<products hidden from a signed-out visitor are not counted>"
+ ],
+ "rows_file": "2026-01-15-store-<store>-<storefront>.rows.csv"
+}
