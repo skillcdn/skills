@@ -94,7 +94,7 @@ Questions for a lawyer:
 
 ## Verdict
 
-**As given:** stopped. Crowded, by "Competition" and "Market": releases <n>, <n>, <n>, <n> in the last four full periods, and the median outcome <n> against <n> in the last two periods a year or more on sale; carried at <+n> a period to about <n> by <the date a first version can be sold>, by "Supply", an inference on those counts. <Reason>, by row 5 of "Law". <Reason>, by "Supply".
+**As given:** stopped. Crowded, by "Competition" and "Market": releases <n>, <n>, <n>, <n> in the last four full periods, and the median outcome <n> against <n> in the last two periods that compare at a like age (median ages <n> and <n> days); carried at <+n> a period to about <n> by <the date a first version can be sold>, by "Supply", an inference on those counts. <Reason>, by row 5 of "Law". <Reason>, by "Supply".
 
 **Changed form:** <narrower scope>, with material from <routes>, sold <how>. Holds by <sections>; rests on question 1 for a lawyer.
 
