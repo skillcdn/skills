@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a way to read a page in full (a fetch tool, a browser the agent drives, or a shell with curl) and, for a count in bulk, a shell with network access that runs a loop, best with Node.js 22 or newer for the example scripts. A browser the agent drives finds the listing a store's page calls. Any agent with these can run it.
 metadata:
   author: skillcdn
-  version: "1.1.1"
+  version: "1.1.2"
   tools: web
 skillcdn:
   include:
@@ -83,7 +83,7 @@ Produces **the snapshot**, `snapshots/<YYYY-MM-DD>-store-<store>-<storefront>.js
 
 ### Phase 6: Deliver
 
-One message: for each category the periods in a row (released, the paid band, the free share, the median sign, the share at or above the line the request or the caller names; where the store shows no prices, that in place of the band), the announced total or that the store lists none, the whole store's releases, the limits, the loads used, the files. Each number carries its grade: the counts `measured`, sample sums and shares `computed`. Called from a skill, the run ends here and that skill goes on. The work folder is the run's own: it is removed at the delivery, unless the count is a floor the user may resume, which the message says.
+One message: for each category the periods in a row (released, the paid band, the free share, the median sign, the share at or above the line the request or the caller names; where the store shows no prices, that in place of the band), the announced total or that the store lists none, the whole store's releases, the limits, the loads used, the files. Each number carries its grade: the counts `measured`, sample sums and shares `computed`. Called from a skill, the run ends here and that skill goes on. Either way the work folder, the run's own, is removed now, unless the count is a floor the user may resume, which the message says.
 
 ## Verdicts
 
