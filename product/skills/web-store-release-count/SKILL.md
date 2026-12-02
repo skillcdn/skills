@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a way to read a page in full (a fetch tool, a browser the agent drives, or a shell with curl) and, for a count in bulk, a shell with network access that runs a loop, best with Node.js 22 or newer for the example scripts. A browser the agent drives finds the listing a store's page calls. Any agent with these can run it.
 metadata:
   author: skillcdn
-  version: "1.1"
+  version: "1.1.1"
   tools: web
 skillcdn:
   include:

@@ -32,7 +32,7 @@ Written in phase 2 in the run's `work/` folder, and shown at the plan checkpoint
 | `sign` | What the sign counts, its scope, and `hidden_below`, the count under which the store shows none (such rows count as 0 in the spread, said so), or `null`. |
 | `lines` | The signs at or above which `at_least` gives a share; the request's or the caller's line is added. |
 | `loads` | Used, the cap, the pause, and whether the store's pause stopped the run. |
-| `categories[].periods[]` | `released` with `count_basis` (`store total`, `whole`, `positions`) and `floor`; `rows` and `weight`, the rows the spread was read from and what each stands for; `price` (`free`, `paid`, `none_shown` as counts, `band` of list prices of the paid ones, `discounted_on_day`, and `pay_elsewhere`, the products flagged as needing a payment outside the store); `sign` (`shown`, `p25`, `median`, `p75`, `p90`, `at_least`, `sum` with `sum_basis`); `median_age_days` on the day of the count. |
+| `categories[].periods[]` | `released` with `count_basis` (`store total`, `whole`, `positions`) and `floor`; `rows` and `weight`, the rows the spread was read from and what each stands for in the spread, not in a sum; `price` (`free`, `paid`, `none_shown` as counts, `band` of list prices of the paid ones, `discounted_on_day`, and `pay_elsewhere`, the products flagged as needing a payment outside the store); `sign` (`shown`, `p25`, `median`, `p75`, `p90`, `at_least`, `sum` with `sum_basis`: `whole`, `head+sample` or `sample`); `median_age_days` on the day of the count. |
 | `categories[].share_of_store` | Each period's releases over the whole store's. |
 | `categories[].head` | The sort, the rows read, those released in the window, their share of the window's sum of signs, the ten largest. |
 | `categories[].announced` | The store's total of its coming-soon list for the category, the rows read, those dated by quarter, the undated; `none_in_store: true` where the store has no such list. |
@@ -50,7 +50,7 @@ A number that could not be counted is `null`, never 0.
 
 ## What a reader takes
 
-- **A market sized inside one store** takes the periods' `released`, the `price.band`, the `sign` spread and `sum` with their bases, and, for the outcomes of recent entrants, the rows of the last two full years with their `weight`: the sign becomes sales by the reader's own multiplier, graded `estimate`.
+- **A market sized inside one store** takes the periods' `released`, the `price.band`, the `sign` spread and `sum` with their bases, and, for the outcomes of recent entrants, the rows of the last two full years, each product once by its `id`: a head row for itself, any other row for its period's `released` less the head rows released in it, over its period's sampled rows not in the head (counting.md "The head"), since the period's `weight` describes the sample's spread alone. The sign becomes sales by the reader's own multiplier, graded `estimate`.
 - **Entrants by period** takes `released` by period and `share_of_store`, a period not over only against its stretch, and `announced` for what is coming.
 - **A later count of the same store** compares only periods counted by the same `query`, `sign` and storefront; a changed definition is a new series.
 
