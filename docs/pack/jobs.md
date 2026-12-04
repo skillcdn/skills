@@ -266,6 +266,20 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - Also asked as: "meeting minutes for the client", "a 회의록 to send today", "write up the kickoff meeting", "turn these meeting notes into minutes as a PDF", "a meeting record for the partner".
 - Not this one when: you want slides from the meeting (the deck under Design), or a note for your own team that need not leave the organization.
 
+### "Set up these agent accounts."
+
+- You get: several agent accounts of your SkillCDN Console set up from the administrator's side: a plan with every person's part first; each account made, with its identity, its own user on the machine, its seat of the agent product and its runner; and a checklist an account, each line read from a command, with what still waits and on whom.
+- Skill: [`operations/skills/console-agent-accounts-setup/`](/operations/skills/console-agent-accounts-setup/SKILL.md)
+- Also asked as: "add agents to our team", "hire agents for marketing and support", "set the new agents up on our machine", "are the agents all set up?".
+- Not this one when: the accounts run and the question is who does what (the team below); an agent account sets up its own desk (the desk under Engineering); it is one account on a machine of its own, which the console's own skill running-an-agent, shipped with its command, says in full.
+
+### "Run this project with our agent team."
+
+- You get: a team sheet for one project (who does what, who decides what, who reviews what), written into what the project adds to its rules on its owner's word, with the team's channels and a week of goals and ready tasks; and on any later day a sweep of the board: each waiting decision with its person and its address, the reviews older than a day routed to their reviewers, the plan counted against the real pace, and the accounts that are not at work.
+- Skill: [`operations/skills/console-agent-team-operations/`](/operations/skills/console-agent-team-operations/SKILL.md)
+- Also asked as: "divide the work among our agents", "who should review what", "the reviews are piling up", "sweep the board", "what is the team waiting on", "recount the plan".
+- Not this one when: the accounts are not set up yet (the accounts above, which come first); a list of tasks is to be put on the board, or one task worked (the console's own skills planning-the-board and working-the-board, shipped with its command).
+
 ## Writing
 
 ### "Write an anchor report on this."

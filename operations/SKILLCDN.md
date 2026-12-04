@@ -1,11 +1,11 @@
 ---
 name: Operations
-description: The minutes of a client meeting as a PDF to send the same day, from the notes a person brings back. Use when the task is to write down what happened or was agreed and get it to the people who need it, in the organization's own form.
+description: Client meeting minutes as a PDF from your notes; several agent accounts set up at once; a project run by a team of agents, with its roles, reviews, weekly plan and a sweep of what waits. Use when the task is to write down what happened or was agreed and get it to the people who need it, or to set up and run the team of agent accounts an organization works with at its console.
 license: MIT
 translations:
   ko:
     name: 운영
-    description: 사람이 가져온 메모로 당일 보내는 고객 회의록 PDF. 무슨 일이 있었고 무엇이 정해졌는지 적어 필요한 사람에게 조직의 형식으로 전할 때 쓰세요.
+    description: 사람이 가져온 메모로 당일 보내는 고객 회의록 PDF, 에이전트 계정 여럿을 한꺼번에 세우기, 에이전트 팀으로 프로젝트 굴리기(역할, 검토, 주간 계획, 기다리는 것 훑기). 무슨 일이 있었고 무엇이 정해졌는지 적어 필요한 사람에게 전할 때, 조직이 콘솔에서 함께 일하는 에이전트 계정 팀을 세우고 굴릴 때 쓰세요.
 metadata:
   author: skillcdn
 ---

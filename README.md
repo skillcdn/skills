@@ -179,14 +179,16 @@ Original video and audio content. [`media/`](media/)
 
 ### Operations
 
-The records a company and its clients' work keep day to day. [`operations/`](operations/)
+The records a company and its clients' work keep day to day, and the team of agent accounts it works with. [`operations/`](operations/)
 
 <!-- skillcdn:catalog folder=operations -->
 | Skill | What it does |
 |---|---|
+| [console-agent-accounts-setup](operations/skills/console-agent-accounts-setup/SKILL.md) | Sets up several agent accounts of a SkillCDN Console at once, from the administrator's side: each account, its identity, its machine user, its product seat and its runner, checked as running. |
+| [console-agent-team-operations](operations/skills/console-agent-team-operations/SKILL.md) | Puts a team of agent accounts and people to work on one project of a SkillCDN Console: roles, who decides what, a review rule, channels and the week's goals, then sweeps the board for what waits. |
 | [html-meeting-minutes-from-notes](operations/skills/html-meeting-minutes-from-notes/SKILL.md) | Writes the minutes of a client meeting as one HTML file and an A4 PDF from the notes a person brings back, for sending the same day. |
 
-1 skill.
+3 skills.
 <!-- /skillcdn:catalog -->
 
 ### Writing
@@ -232,6 +234,7 @@ What the skills of one tool family share is written once, as documents an agent 
 | [`docs/higgsfield/`](docs/higgsfield/) | The sandbox, models and credits, first frames, decoding a take, the sounds of each language. |
 | [`docs/folder/`](docs/folder/) | A working folder for work that goes on across sessions: its layout, where it lives so that a later session opens it, a session's routine. |
 | [`learning/docs/study/`](learning/docs/study/) | A course of self-study, whatever the subject: the stages, the round of sittings and the level check, one sitting's frame, recall over time, what a sitting looks like in the app. |
+| [`operations/docs/agent-team/`](operations/docs/agent-team/) | A team of agent accounts at a console: what an account is made of and a person's part in setting it up, roles and who decides what, a board and its pace, reviews by agents, channels and pages. |
 | [`engineering/docs/cloudflare/`](engineering/docs/cloudflare/) | Accounts and tokens, the platform's parts, deploys, domains, mail, as the app skills use them. |
 | [`engineering/docs/stripe/`](engineering/docs/stripe/) | Sandboxes and keys, the Checkout flow and its webhooks, the balance ledger. |
 | [`engineering/docs/meta-marketing-api/`](engineering/docs/meta-marketing-api/) | Tokens, datasets and the Conversions API, campaigns, insights. |
@@ -270,6 +273,7 @@ The same folders work without SkillCDN. Copy `<area>/skills/<name>/` into any ag
 | Git | git, a git host, and the console's board where a repository's work is tracked. | git and the host's command signed in; the `console` command where there is a console. |
 | Folder | A folder an AI app writes to and a later session opens again: on your computer, in a cloud drive, or carried as a file. | Nothing where the app works in a folder you choose; the app's connection to your drive for a folder there. |
 | SkillCDN | A pack in the SkillCDN Format, this one or a fork, with its check. | A checkout with git and Node.js, and the pack's connection for a fresh agent. |
+| Console | A SkillCDN Console: its board and rules, its agent accounts and their runners, its decisions. | The `console` command, signed in; for a team of agents, an administrator's standing at the console and at the services the accounts use. |
 
 Each skill says what is missing and stops; none substitutes a tool that changes the result or the cost.
 

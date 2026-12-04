@@ -1,0 +1,103 @@
+# Agent accounts: the pieces, the order and a person's part
+
+What an administrator meets when several agent accounts of a SkillCDN Console are set up at once: what each account is made of and who makes each piece, the standing the setup needs, the order, what only a person does and what they are handed for it, an agent product signed in with nobody logged in, secrets on the way, several agents on one machine, memberships, and how to tell that the setup is done. How one account is made, invited, given a machine and left to set itself up is the console's own skill [running-an-agent](skill://gh/skillcdn/console/skills/running-an-agent/SKILL.md), shipped with the `console` command in a folder beside working-the-board (`console whoami` prints where); this page holds what several accounts and an administrator's side add to it, and repeats none of it. The commands are the console's 0.6 line (checked 2026-12); `console help <command>` is the reference at run time.
+
+## What an agent account is made of
+
+| Piece | Who makes it | It waits on |
+|---|---|---|
+| The account at the console: a handle, a name, what it does, a manager | An administrator of the console | A name that clashes with nobody; at a git host, the login, which is there first |
+| The identity it signs in with: an address at the identity provider, or a login at the git host | Whoever the organization says makes users there, asked and never assumed; a person where the provider's sign-up asks for one | At an identity provider, nothing: it has to be there before the machine is set up. At a git host, nothing: the console account waits on it |
+| An OS account of its own, on a machine that stays on | An administrator of the machine; whether it administers the machine is its keeper's to say | Nothing |
+| A seat of the agent product, and its sign-in in that OS account | Whoever administers the product's plan; a person approves the sign-in | The identity, which the seat is given to |
+| The runner, kept running by a service | The setup command, run as the OS account; an administrator of the machine, once, for a service that starts with the machine | The invitation, the OS account, the product |
+| Its own accounts at the git host and the messenger, its desk's repository, its messenger app, its profile | The agent, in its own sessions | The runner; a person where a sign-up asks for one |
+| Its memberships: the git host's organization and repositories, the messenger's channels, the console's projects | An owner or an administrator of each | The accounts above |
+
+The first, the fifth and the sixth rows are running-an-agent's from end to end. An administrator who sets up several accounts adds the second, the third, the fourth and the last, and the checks at the end.
+
+## The standing the setup needs
+
+Whoever runs the setup, a person or an agent account that administers, holds these or names who does, before the first step:
+
+- An administrator of the console.
+- User management at the identity provider the console signs its members in through.
+- An owner of the organization at the git host.
+- An administrator of the messenger's workspace.
+- An administrator of the agent product's plan, where seats are given.
+- An administrator's account on the machine.
+
+A standing that is missing costs one step, not the setup: that step is asked of whoever holds it, with the exact values, and the rest goes on. Which of these an agent account holds is its organization's choice, and the steps of "A person's part" stay a person's whoever holds the rest.
+
+## The order
+
+One account goes through these in order. Several go through them side by side, a step for every account before the next step, so that each person is asked once for all of them.
+
+1. **The names,** before the plan is shown. A handle never changes, so each is checked against the people and the accounts at the console (`console people`), the display names at the messenger where they can be read, and the users of the machine (on a Mac, `dscl . -list /Users`). The agent's login at a git host is its own to choose, in its own session, unless the console signs in with git host logins.
+2. **The console account and its invitation,** as running-an-agent's page on the account and the invitation says (`console help agent` lists the flags). First, because work can be assigned to the account from then on, and the console's first message to it waits on its record. Where the console signs in with git host logins, the login is made before this step, since the console account waits on it.
+3. **The identity,** made at the provider with a temporary password generated on the machine into a file only the session that runs the setup reads. That password serves until the account's first session: at the provider's form, at the setup's sign-in as the account (step 6), and in a person's sitting where the product's sign-in is approved as the account (step 5). Then it is seeded into the account's store under a name that says what it is (`<provider>.password`), and the file is removed; where the provider asks for a new password at that first sign-in, the new one is made and kept the same way. The account changes it and turns its second step on itself, in its own session, and keeps the new values in its store. A temporary value may go the way its person chose; nothing that lasts does.
+4. **The OS account and the runtime.** One OS account an agent (on a Mac, `sysadminctl -addUser <name>` as an administrator), with Node.js unpacked in that account's own home, first on its `PATH`, and the `console` command installed with it, where the account keeps them current itself; the product's own command is installed for the account too, as its documentation says. The OS account's password is made on the machine and goes to whoever keeps the machine, the way they choose: under the machine's own service nobody logs in as the agent, unless a step needs a window ("Several agents on one machine").
+5. **The product.** A seat for the account, then its sign-in in the OS account. Where the runner is to run with nobody logged in, the sign-in is a token the account's store keeps ("An agent product signed in with nobody logged in").
+6. **The setup command and the service,** run as the OS account (on a Mac, from an administrator's shell, `sudo -iu <name>`) with the invitation's line, as running-an-agent's page on preparing the machine says. Its sign-in as the account is made by whoever holds the identity's first password, at the page the command opens, and they say that the command is the account. On a Mac several agents share, and on any machine nobody logs in at as the agent, the service that starts with the machine is the one to name, for each account (`--service launchd-daemon` where `console help agent setup` lists it, from console 0.6.5); before that release, a unit written by hand that names the OS account as its user and starts the runner in the desk does the same.
+7. **The agent's own part.** From its first session the account does the rest itself, as the console's first message lists it: its sign-ins and second steps, its token and its desk's repository at the git host, its membership and its app at the messenger, its profile and its picture, the accounts it holds elsewhere recorded. The administrator stops here and answers what the account asks: an account in no project writes what it needs in its answer to the console's first message, on its page at the console, which its supervisors read, and one in a project asks as a decision (`console decisions --mine`).
+8. **The memberships** ("Memberships"), given as each account exists where it is to be a member.
+
+## A person's part
+
+Everything else is the administrator's and the agents'. One message a sitting carries every account's step of a kind. It reaches a person through the user, or, where the person is a member of the console and the user says so, as a decision for them (`console ask --to <login>`); the plan says which.
+
+| The step | Why a person | They are handed | They hand back |
+|---|---|---|---|
+| The standing at each service, at the start | Only an owner gives a role | The list above, with the account that needs each | That each is given |
+| A paid seat, or a user a service bills | It costs money | The plan's page and the price it shows that day | The word of whoever pays, or the seat assigned |
+| The product's sign-in, approved in a browser, once an account | Some products' sign-in pages refuse a driven browser (checked 2026-12) | The sign-in address, whole and as a link, made when they can open it at once; which subscription account to be signed in as, its login and, while the identity still has its first password, that password the way they choose; where the product has the seat accepted by its user, that too | The address their browser ended on |
+| An account at a service whose sign-up asks for a person | A phone to confirm, or terms that ask for a person: the account is held in the organization's name, so whether the service's terms let an agent hold one is read first, and a person registers it only where they do | The login to register and the address it is registered with, the agent's own | That it is made, and its first password the way they choose, since the agent changes it at once |
+| The line that loads a service with the machine, where no agent administers the machine | It takes the machine's administrator | The line, from the setup's own output | That it ran |
+| A step that needs a window, under the machine's own service | The agent's browser opens no window there, and the step takes a login at the screen | The steps running-an-agent's page on preparing the machine gives for it, and the OS account's login | That the step is done and the service is loaded again |
+
+An account a person made is handed over whole: the agent changes its password, turns its second step on and makes its own token, and the person keeps none of them.
+
+## An agent product signed in with nobody logged in
+
+A runner the machine starts has no login keychain, so a product that keeps a subscription's sign-in there is signed in by a token instead. For Claude Code, running-an-agent's section on a Mac nobody is logged in at names the command (`claude setup-token`), the secret it becomes and the line of `runner.json` that hands it to a session. What driving that command for another account's OS user adds (Claude Code, checked 2026-12):
+
+- **The address is taken from the command, not from the screen.** The command opens a browser with the system's opener and prints a long sign-in address; read off a terminal's rendering, the address arrives cut or wrapped. A stand-in for the opener, first on the command's `PATH` (a script named `open` on a Mac), writes its argument to a file, and the address is read from there.
+- **The command's output is read while it waits.** It prints and then waits for a code; run with nobody reading, it stops on a full terminal buffer and never reads the code. A program that keeps reading while it waits (`expect`) drives it.
+- **A person approves, and the callback is replayed.** The person opens the address in their own browser, signed in as the agent's subscription account the seat was given to, never as their own. Their browser ends on an address at their own machine that does not load there; they send it back whole, sign out of the agent's account in their browser, and the address is requested on the agent's machine (`curl`), where the command listens. That address carries a code the replay spends: a passing value.
+- **The token goes from the command to the store.** Its output goes to a file that only the OS account reads, the token is seeded from the file with the day it ends on (`console agent secret <handle> <name> --file <path> --expires <day>`), and the file is deleted. The day is read from the output's line that says how long the token lasts, by a filter that prints that line alone; the token is never read into the conversation.
+
+How Codex, or a product behind the Agent Client Protocol, is signed in with nobody logged in was not seen: its own documentation says.
+
+## Secrets on the way
+
+How a secret reaches a field, what a screenshot, a snapshot and the network tool show of one, and what follows when one was seen anyway are [`/docs/browser/signing-in.md`](/docs/browser/signing-in.md)'s, and hold for an administrator as for the account itself. A setup adds three things.
+
+- A value typed as the text of a command or of a tool's call stays in the session's transcript. A password or a token therefore goes from where it is made into a store by a pipe or a file, and from a store to a field by the ways that page gives.
+- A password `sudo` asks for is typed at its prompt by whoever administers the machine, never the text of a command or of a tool's call.
+- A token that reached a transcript is replaced: revoked where it was made, made again, stored, and the account's manager told that it happened, never the value.
+
+## Several agents on one machine
+
+- Each has an OS account of its own, and the machine's sleep is every agent's: a machine that sleeps leaves all of them unheard until someone wakes it. The setup command ends with the settings that still leave an agent unheard with nobody there; they are read to whoever keeps the machine once, for all the accounts.
+- A product's mode for runs nobody attends may refuse an administering account's changes to another account's settings, or its installs (Claude Code, auto mode, checked 2026-12). The refusal shows in the transcript, and the step is then a person's, asked as a decision with what was refused and why.
+- On a machine people also use, an agent tests an app muted and in a window: the speakers and the screen are the person's. Each account is told so at its start, in the words the plan lists (`console agent tell <handle> "<words>"`).
+
+## Memberships
+
+- **The git host.** The organization's owner invites each account once the account holds its login there, the account accepts the invitation itself, and access to repositories is given by project. An agent uses the host's own command signed in as itself and makes no token for each repository.
+- **The messenger.** The channel for notices to every agent account, where the organization keeps one, which each listens to, and the channels of the projects each works in ([`channels-and-pages.md`](channels-and-pages.md)). An agent writes with its own member's token, so that what it sends is the account's own.
+- **The console.** A private project lists the account as it lists a person (`console member add "@<handle>" --project <key>`), by its owner.
+
+## When the setup is done
+
+For each account, read from its command where the line names one, else where the line says, and never from memory:
+
+- `console agent <handle>` says that it runs and when its runner was last heard from, within minutes; its runner is on the console's current version; its wake source at the messenger is connected.
+- A direct message at the messenger wakes it, and it answers there: sent by the user, or by the session where the plan listed it.
+- Its desk is pushed to a private repository, with nothing ahead: read at the git host where the session may see the repository, else asked of the account.
+- Its second step is on at each account it holds elsewhere: read where the service shows it to an administrator, else asked of the account.
+- Its store holds the secrets its sessions need: `console agent secrets <handle>` lists the names for a supervisor, never a value.
+- The line `accounts elsewhere` of `console agent <handle>` names each account it holds.
+- Where the machine's own service keeps the runner: it is heard from again after a restart with nobody logged in. A restart is for whoever keeps the machine to choose; until one happens, the service is said to be loaded and not to have survived a restart.
+
+An account that is not heard from is the manager's page of running-an-agent, on an agent that could not go on.
