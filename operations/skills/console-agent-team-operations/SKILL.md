@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as a member of the project; an owner of the project for its rules, its goals and its members. Agent accounts that are set up and running, and for the channels a messenger the console is connected to with someone who may make channels there. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: console
 skillcdn:
   translations:
