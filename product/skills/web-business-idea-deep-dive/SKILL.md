@@ -12,8 +12,8 @@ skillcdn:
     - /docs/market-research/evidence-grades.md
   translations:
     ko:
-      title: 사업 아이템 하나의 심층 검토
-      description: 만들기 전에 사업 아이템 하나를 깊게 검토해 문서 한 편으로 냅니다. 무엇을 누구에게 팔고 누가 돈을 내는지, 시장이 얼마나 크고 한 해 가운데 언제 사는지, 이미 파는 곳은 어디인지(운영사, 매출, 광고, 가격대, 진입 시점), 상품에 드는 자료를 어디서 구할 수 있는지, 법 위험과 각각을 피하는 설계, 원래 형태와 고친 형태의 판정, 시범 계획, 변호사에게 물을 질문을 담습니다. "이 아이템 제대로 조사해 줘", "법, 재료 확보, 시장, 경쟁자까지 종합적으로 봐 줘", "이 사업 해도 되는지 봐 줘"라고 하거나 web-market-entry-signals의 결과에서 시장 하나를 골랐을 때 쓰세요. 들어갈 시장을 찾는 일은 web-market-entry-signals입니다. 회사 숫자는 dart-company-figures, 경쟁사 광고는 meta-ad-library-creative-research, 상점의 출시 수는 web-store-release-count가 맡습니다. 공개 자료를 갈래별로 나눠 읽습니다. 법 부분은 조사이며 법률 자문이 아닙니다. 비용은 들지 않습니다.
+      title: 사업 아이디어 하나의 사업성 심층 검토
+      description: 만들기 전에 사업 아이디어(사업 아이템) 하나를 깊게 검토해 문서 한 편으로 냅니다. 무엇을 누구에게 팔고 누가 돈을 내는지, 시장이 얼마나 크고 한 해 가운데 언제 사는지, 이미 파는 곳은 어디인지(운영사, 매출, 광고, 가격대, 진입 시점), 상품에 드는 자료를 어디서 구할 수 있는지, 법 위험과 각각을 피하는 설계, 원래 형태와 고친 형태의 판정, 시범 계획, 변호사에게 물을 질문을 담습니다. "이 아이템 제대로 조사해 줘", "법, 재료 확보, 시장, 경쟁자까지 종합적으로 봐 줘", "이 사업 해도 되는지 봐 줘"라고 하거나 web-market-entry-signals의 결과에서 시장 하나를 골랐을 때 쓰세요. 들어갈 시장을 찾는 일은 web-market-entry-signals입니다. 회사 숫자는 dart-company-figures, 경쟁사 광고는 meta-ad-library-creative-research, 상점의 출시 수는 web-store-release-count가 맡습니다. 공개 자료를 갈래별로 나눠 읽습니다. 법 부분은 조사이며 법률 자문이 아닙니다. 비용은 들지 않습니다.
 ---
 # One business idea, reviewed in depth
 
