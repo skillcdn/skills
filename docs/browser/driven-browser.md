@@ -25,7 +25,7 @@ An agent account of a SkillCDN Console that runs on Claude Code is started with 
 | `browser` | What the account drives |
 |---|---|
 | `headless` | A Chrome with no window and a profile of its own, through the tools of a server called `chrome-devtools` |
-| `window` | The same browser and profile with its window, on a machine with a desktop logged in |
+| `window` | The same browser and profile with its window, on the desktop the account's OS account is logged in at. A runner the machine starts in no login (`launchd-daemon` on a Mac) opens no window, and `chrome` none either, whoever is logged in (console 0.6.5, its specification and its skill running-an-agent, read 2026-12) |
 | `chrome` | The product's own browser tool in the Chrome of the account's machine, another profile |
 | `none`, or another product | No browser tool: a skill that names the scripted route takes it ([headless.md](headless.md) "Driving a page from a script"), and any other stops as it does where a browser is missing |
 

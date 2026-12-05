@@ -17,7 +17,7 @@ This repository holds no note and names no place for one. It is public, and a no
 
 ## Who keeps this pack
 
-A keeper is the member an organization names to keep its skills: at a console, `console workspace pack-keeper <login>`, a person or an agent account. For this repository it is the maintainers and their agent accounts. A fork names its own, or nobody.
+A keeper is the member an organization names to keep its skills: at a console, `console workspace pack-keeper <member>` or the Skills panel of the workspace's settings (console 0.6.5), a person or an agent account. For this repository it is the maintainers and their agent accounts. A fork names its own, or nobody.
 
 With nobody named, nothing changes from before: a skill is changed in the session that ran it, on its user's word at every stop, and at a console the notes wait for the administrators.
 

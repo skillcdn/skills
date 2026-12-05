@@ -263,7 +263,7 @@ What you can ask for, in your own words, and which skill does it. One section pe
 
 - You get: the minutes as one HTML file and an A4 PDF from your notes: decisions, questions and answers, items to confirm, actions with owners and planned dates, and the next meeting, each in one plain sentence, in grayscale with the client's logo first, checked against your house style and looked at page by page before you see them, with what stayed internal and what to confirm before you send them. Sending is your own step.
 - Skill: [`operations/skills/html-meeting-minutes-from-notes/`](/operations/skills/html-meeting-minutes-from-notes/SKILL.md)
-- Also asked as: "meeting minutes for the client", "a 회의록 to send today", "write up the kickoff meeting", "turn these meeting notes into minutes as a PDF", "a meeting record for the partner".
+- Also asked as: "meeting minutes for the client", "minutes to send today", "write up the kickoff meeting", "turn these meeting notes into minutes as a PDF", "a meeting record for the partner".
 - Not this one when: you want slides from the meeting (the deck under Design), or a note for your own team that need not leave the organization.
 
 ### "Set up these agent accounts."
@@ -286,7 +286,7 @@ What you can ask for, in your own words, and which skill does it. One section pe
 
 - You get: the script of a news anchor report, about ninety seconds unless you say otherwise, as numbered sentences an anchor reads, each traced to a fact of a sourced brief and saying how it is known; a cut sheet of what the viewer sees under every sentence, made of graphics and labelled generated scenes; and what to confirm before it airs. A listener with only the script has heard it once before you see it.
 - Skill: [`writing/skills/web-news-anchor-report-script/`](/writing/skills/web-news-anchor-report-script/SKILL.md)
-- Also asked as: "a news script for an anchor to read", "뉴스 앵커 리포트 써줘", "뉴스 대본 써줘", "tell this week's story as broadcast news", "a news report script for a video".
+- Also asked as: "a news script for an anchor to read", "write a news anchor report", "write the news script", "tell this week's story as broadcast news", "a news report script for a video".
 - Not this one when: you want the story as a card news post (the brief under Product, then the build under Design), the facts alone (the brief under Product, which this skill runs first when you bring none), or the spoken lines of a story or an ad that is not news (the drama under Media, the ad under Marketing). The video itself is not made here.
 
 ## Learning
@@ -295,7 +295,7 @@ What you can ask for, in your own words, and which skill does it. One section pe
 
 - You get: a course you keep up in the AI app you already use. A first session that measures what you read and write with ease, a plan toward your goal in stages you can finish, and a working folder; then a sitting of ten to twenty minutes on most days through a round of reading, writing, work on words and patterns, speed and a check, with what you missed brought back on its day; and every four weeks the same measurement again, beside your own earlier result. For an exam it reads the test as it is today on its maker's pages, finds practice tests and sample questions on the web, and works on the reading and writing sections. The folder carries the routine, so "let's study English" goes on in a later chat with no skill at hand.
 - Skill: [`learning/skills/folder-english-self-study/`](/learning/skills/folder-english-self-study/SKILL.md)
-- Also asked as: "I want to get back into English", "check my English level and make me a study plan", "let's study English", "today's English session", "영어 공부 혼자 꾸준히 하고 싶어", "오늘 영어 공부하자", "correct my writing and keep track of my mistakes", "a vocabulary plan with review", "get my TOEFL reading and writing up by March", "토플 리딩이랑 라이팅 매일 공부하게 도와줘".
+- Also asked as: "I want to get back into English", "check my English level and make me a study plan", "let's study English", "today's English session", "I want to keep up English on my own", "correct my writing and keep track of my mistakes", "a vocabulary plan with review", "get my TOEFL reading and writing up by March", "help me study TOEFL reading and writing every day".
 - Not this one when: you want one text translated or corrected once, which needs no skill; you want a folder for another kind of ongoing work (the working folder under Engineering, which this skill runs for its own); you want a conversation partner to speak with, which this course does not replace.
 
 ## Jobs with no skill yet
