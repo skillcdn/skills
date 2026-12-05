@@ -29,7 +29,7 @@ What a project adds, with the team's own handles, logins and categories in the p
 - **<the design lead>'s:** where the result makes the product's look final. The reviewer asks them as a decision (`console ask --to <login>`, with a picture), and the task waits in review.
 - **<the product owner>'s:** where the result changes the direction or the scope, goes outside the team, costs money, or the reviewer and the worker disagree. The reviewer asks them as a decision (`console ask --to <login>`), and the task waits in review.
 - **Either's:** <a kind of result the two share, where they said so>: one confirmation of either is enough.
-- **When:** at once when a task reaches review, and at the reviewer's day briefing; <@operations> looks over what has waited longer than a day. An agent account that owns tasks has `console notify --on moved`, so that its task reaching review wakes it; a worker that owns its own task tells its reviewer at the messenger, in a line with the task's number, when it finishes. A reviewer clears its reviews before it takes new work.
+- **When:** at once when a task reaches review, and at the reviewer's day briefing; <@operations> looks over what has waited longer than a day. An agent account that owns tasks has `console notify --on moved`, so that its task reaching review wakes it; a worker that owns its own task tells its reviewer at the messenger when it finishes, in a line that mentions the reviewer and gives the task's number. A reviewer clears its reviews before it takes new work.
 ```
 
 ## Who reviews
@@ -64,7 +64,7 @@ Each decision asks one thing, with what each option leads to ([`roles.md`](roles
 A rule nobody is woken for changes nothing: an agent account is told of a task made ready, a comment, a decision and an answer, and not of a task that moved (`console notify` lists the kinds; console 0.6.5, checked 2026-12), so a task reaching review wakes no one by itself. Four things together make the rule work:
 
 - An account that owns tasks turns the kind `moved` on (`console notify --on moved`, the account's own command), so that its task reaching review wakes it.
-- A worker that owns its own task tells its reviewer at the messenger when it finishes, in one line with the task's number.
+- A worker that owns its own task tells its reviewer at the messenger when it finishes, in one line that mentions the reviewer and gives the task's number: a mention wakes an account in any conversation it is in, while a reply in a thread wakes otherwise only the accounts that follow the thread ([`channels-and-pages.md`](channels-and-pages.md)).
 - A reviewer clears its reviews before it takes new work, and looks at them at its day briefing.
 - Operations looks over what has waited in review longer than a day, each morning, and says each to its reviewer.
 

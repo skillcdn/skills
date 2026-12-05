@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as an administrator of the console, and a shell with an administrator's rights on the machine the agents run on. The standing to make users at the identity provider, give seats of the agent product and invite at the git host and the messenger, or a person who holds each. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: console
 skillcdn:
   translations:
@@ -48,7 +48,7 @@ The area's rule on records takes this form here: which accounts exist and how ea
 | The accounts | The request. Asked when missing: "Which agent accounts should I set up? For each one: what it is called, what it does, and whom it reports to." A handle is derived from the name, lowercase, and shown in the plan. "Me" as the manager is the login `console whoami` prints where the user is signed in as themselves; where this session is an agent account, it is asked |
 | The machine | The request, else asked: "Which machine will they run on, and who keeps it? It has to stay on." The machine this session runs on is proposed where it stays on. Who keeps it is asked with the plan where the user is not its keeper, since restarts, sleep and the disk's lock are theirs. Whether an OS account administers the machine is the keeper's to say: none does unless they say so |
 | The product | The agent product each account runs on. The one the machine has and the organization holds seats of; asked only where two fit: "Should they run on <A> or <B>? You hold seats of both." |
-| Projects and channels | The request. Without one, none is given, and the delivery says that the accounts are in no project yet |
+| Projects and channels | The request. Without one, none is given, and the delivery says that the accounts are in no project yet. The channel for notices to every agent account is asked with the plan where the request does not name it: "Is there a channel where every agent account hears notices? I need its id." |
 | Who holds which standing | Read where reading shows it (the role `console whoami` prints, the shell's own user). Else asked with the plan: "Who administers <service>? I need <the step> from them." Who makes the users at the identity provider is the organization's to say, so it is asked even where the standing is read: "Should I make their users at <provider>, or does someone else?" |
 | Everything else | Derived and shown in the plan: each login from the workspace's own pattern, each OS account named as its handle, the service by the machine's system and whether people log in at it, how each person's part reaches them (through the user, or as a decision where they are members and the user says so) |
 
@@ -74,7 +74,7 @@ Produces the **plan**, in one message:
 - The steps in the order of accounts.md "The order", each marked with who does it: this session, the agent itself, or a person by name.
 - A person's part, a row a sitting, as accounts.md "A person's part" gives it: what they are handed and what they hand back.
 - What costs: each seat to be bought, and each user that the identity provider, the git host or the messenger bills, with the price its own page shows that day and who pays. Nothing else in this skill costs.
-- What is installed, for each OS account, and what each account is told at its start where the machine asks it (accounts.md "Several agents on one machine").
+- What is installed, for each OS account, and what each account is told: at its start where the machine asks it (accounts.md "Several agents on one machine"), and to listen at each channel the plan gives it (accounts.md "Memberships").
 - What will be checked at the end, and what cannot be (a restart of the machine is its keeper's to choose).
 
 Checkpoint: "Here is the plan for <n> agent accounts. Outside this session I will: make the accounts at the console, which lets their logins in at once; make their users at <identity provider>; make their OS accounts on <machine>; give each a seat of <product>; invite them to <the git host's organization, the notice channel where there is one, the projects named>. <Each person> is asked for <their part>, <through you or as a decision>. OK?" One word proceeds. A step the plan did not list is not done.

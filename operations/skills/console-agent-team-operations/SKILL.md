@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as a member of the project; an owner of the project for its rules, its goals and its members. Agent accounts that are set up and running, and for the channels a messenger the console is connected to with someone who may make channels there. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.1"
+  version: "1.2"
   tools: console
 skillcdn:
   translations:
@@ -79,7 +79,7 @@ Produces the **rules as written**. First the members the sheet adds (`console me
 
 ### Phase 4: Channels and wakes
 
-Produces the **channels and who hears them**. Each channel is made at the messenger by whoever the sheet named, the user where this session has no tool for it, who is asked for its id. Where an account listens, and whether it is told when its task moves, are the account's own to set: each is asked by one of its supervisors (`console agent <handle>` says whether the user is one), by a tell from the user (`console agent tell <handle> "<words>"`), or, where the user supervises the account it reports to, by a tell to that account to pass on. The words: "Listen at <channel> (<id>), the channel of <project> for <discipline>: `console agent listen`. And turn on being told when a task of yours moves: `console notify --on moved`." Read back where the account listens (`console agent <handle>`); `moved` is the account's to confirm. Phase 5 does not wait for the channels.
+Produces the **channels and who hears them**. Each channel is made at the messenger by whoever the sheet named, the user where this session has no tool for it, who is asked for its id. Where an account listens, and whether it is told when its task moves, are the account's own to set: each is asked by one of its supervisors (`console agent <handle>` says whether the user is one), by a tell from the user (`console agent tell <handle> "<words>"`), or, where the user supervises the account it reports to, by a tell to that account to pass on. The words: "Listen at <channel>, the channel of <project> for <discipline>: `console agent listen <source>:<id>`. And turn on being told when a task of yours moves: `console notify --on moved`." `<source>` is the messenger as `console agent <handle>` names it among the account's wake sources. Then read back where each account listens, with the same command; `moved` is the account's to confirm. Phase 5 does not wait for the channels.
 
 ### Phase 5: The board
 
