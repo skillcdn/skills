@@ -8,7 +8,7 @@ A few people decide and several agents make, one discipline an agent. For exampl
 
 | Role | Who | Keeps |
 |---|---|---|
-| The product owner | A person | The direction and the scope, in their own words; what goes outside the team; what costs money |
+| The product owner | A person | The direction and the scope; what goes outside the team; what costs money |
 | The design lead | A person | How the product looks, where the look is made final |
 | Planning | An agent account | The specification pages, the content and the copy |
 | Development | An agent account | The code, its tests, the builds and the recordings that show them |

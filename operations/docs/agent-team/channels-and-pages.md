@@ -17,9 +17,11 @@ What is said in a channel is talk. What must be found again is on the board: a t
 | Page | Holds |
 |---|---|
 | `spec/<topic>`, one a part of the product | What the product is now: what is decided and what is open. Each page begins with its contents, and `spec/overview` is read before the first task of the project. Planning keeps them current |
-| `spec/intent` | The product owner's own words, each with its day. What anyone read into them is marked as a reading, apart from the words |
+| `spec/intent` | What the product owner wants, each point in neutral words with its day and a link to where it was said. A short phrase is quoted only where the exact words matter (a name, a number, a choice); the conversation itself, its tone, forms of address and asides, is never copied. What anyone read into a point is marked as a reading |
 | `notes/decisions` | What was decided, by whom and when |
 | `history/<topic>` | What a newer page replaced, under a title that says it is history, so that nobody works from it; a note says what replaced what |
+
+What a person said is kept as what it decided or asked, by whom and when, in neutral words, with a link to the message; a task, a page, a comment or a decision's note is never a transcript of a chat. The exact words are quoted only where they matter, briefly.
 
 Formats, numbers and layouts live in the repository, and a page links to them and holds no second copy: kept twice, the two drift, and an agent works from the wrong one. The paths are a default a team may change; the project's rules name the folders and the page that is read first, so that every agent meets them with each task ([`reviews.md`](reviews.md) has the rule beside them).
 
