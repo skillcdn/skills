@@ -5,14 +5,12 @@ license: MIT
 compatibility: Needs a web search tool and a way to read a page (a fetch tool, or a browser the agent drives) for the reference and the other references, and a file tool for the brief and the sheet. Works in any agent that can search the web; without search, the user supplies the other references as links or text.
 metadata:
   author: skillcdn
-  version: "1.3"
+  version: "1.3.1"
   tools: web
 skillcdn:
   include:
     - assets/concept-run.example.md
     - /docs/variation/effect-brief.md
-    - /docs/variation/axes.md
-    - /docs/variation/not-ai.md
   translations:
     ko:
       title: 레퍼런스의 효과를 다른 방법으로 내는 기획(컨셉) 방향 여러 가지
@@ -64,11 +62,11 @@ Adds to the brief the **other references** (three to five) and the **crowd**, by
 
 ### Phase 3: Candidates on the axes
 
-Produces the **candidates** (`candidates.md`), by [axes.md](/docs/variation/axes.md): four to six on the concept axes, the device moved in every one, with one near, one far and the rest between as its "The near and the far candidate" places them, written as positions before any line is written, the reference's own positions as the first row so that "holds" has a value. Before the first line, read [readers.md](/docs/writing/readers.md) and [facts.md](/docs/writing/facts.md) (what a line may say of the subject; the lines' own world and devices are this skill's) of the pack's writing set. For each, the rule of its world in one sentence ("In this world, ..."), the opening lines, the signature line and the reveal or the ask as they would be read or spoken in the audience's language, then the mechanism line with this candidate's device and figure in it. A candidate that moves on every axis, or that differs from another in words only, is remade. The phase ends with the positions as a table to the user, names and axes only.
+Read [axes.md](/docs/variation/axes.md) before this phase. Produces the **candidates** (`candidates.md`), by axes.md: four to six on the concept axes, the device moved in every one, with one near, one far and the rest between as its "The near and the far candidate" places them, written as positions before any line is written, the reference's own positions as the first row so that "holds" has a value. Before the first line, read [readers.md](/docs/writing/readers.md) and [facts.md](/docs/writing/facts.md) (what a line may say of the subject; the lines' own world and devices are this skill's) of the pack's writing set. For each, the rule of its world in one sentence ("In this world, ..."), the opening lines, the signature line and the reveal or the ask as they would be read or spoken in the audience's language, then the mechanism line with this candidate's device and figure in it. A candidate that moves on every axis, or that differs from another in words only, is remade. The phase ends with the positions as a table to the user, names and axes only.
 
 ### Phase 4: The verdict
 
-Produces the **verdict** (`verdict.md`), by [not-ai.md](/docs/variation/not-ai.md): every candidate against the signals in words and in a story, quoted by their row in a few words, the bundles and the positive tests, with what failed and the fix made; a signal kept on purpose is named with its reason, which the sheet's verdict column carries. A candidate that cannot be fixed on its axes is dropped and replaced; none is carried to the sheet failing. The phase ends with one line per candidate on what was fixed.
+Read [not-ai.md](/docs/variation/not-ai.md) before this phase. Produces the **verdict** (`verdict.md`), by not-ai.md: every candidate against the signals in words and in a story, quoted by their row in a few words, the bundles and the positive tests, with what failed and the fix made; a signal kept on purpose is named with its reason, which the sheet's verdict column carries. A candidate that cannot be fixed on its axes is dropped and replaced; none is carried to the sheet failing. The phase ends with one line per candidate on what was fixed.
 
 ### Phase 5: The sheet
 

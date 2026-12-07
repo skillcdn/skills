@@ -5,12 +5,11 @@ license: MIT
 compatibility: Needs the Figma MCP server with use_figma, get_figma_skill and upload_assets, a Figma account that can write to the deck (writing through the server needs a paid Full seat), and a shell with Node.js and npm for reading the PDF and posting uploads. Works in any agent that can call MCP tools and run a shell.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.0.1"
   tools: figma
 skillcdn:
   include:
     - references/tool-notes.md
-    - references/deck-spec.md
   translations:
     ko:
       title: 문서를 덱의 디자인 그대로 Figma 슬라이드로
@@ -75,7 +74,7 @@ Produces the **content map** and the **assets folder** ([document-reading.md](re
 
 ### Phase 3: Read the deck
 
-Produces the **deck spec** ([deck-spec.md](references/deck-spec.md); the JSON shape in [deck-spec.example.json](assets/deck-spec.example.json)).
+Read [deck-spec.md](references/deck-spec.md) before this phase; the plan and the build follow it too. Produces the **deck spec** (deck-spec.md; the JSON shape in [deck-spec.example.json](assets/deck-spec.example.json)).
 
 1. From the intake record's grid, take the content slides: every slide with running text below a title (deck-spec.md "Which slides to measure").
 2. Measure them as deck-spec.md says: slide size, content margins, the title group (bar, title, subtitle, each with position and size), the body size, line height and color, the bullet mark (size, color, opacity, gap to text, offset from the first line's top), cards (fill, radius, shadow), tiles and accent shapes, the page-number treatment, and each text style combination with the slides it appears on.

@@ -5,11 +5,10 @@ license: MIT
 compatibility: Needs the SkillCDN connection to the pack (the MCP tools browse_repo, search_repo and read_repo_file) or the skillcdn command with the pack's address or directory. Works in any agent that can call MCP tools or run a shell; no file tool is needed, since the answer is the delivery.
 metadata:
   author: skillcdn
-  version: "1.7"
+  version: "1.7.1"
   tools: skillcdn
 skillcdn:
   include:
-    - assets/answer.example.md
     - /engineering/docs/skillcdn/searching.md
   translations:
     ko:
@@ -75,7 +74,7 @@ Produces the **evidence**: the passages read, each quoted with its path, heading
 
 ### Phase 5: Draft and verify
 
-Produces the **draft** and the **verification**: the answer in the frame's shape with its quotes, then every quote re-read.
+Read [answer.example.md](assets/answer.example.md) before this phase. Produces the **draft** and the **verification**: the answer in the frame's shape with its quotes, then every quote re-read.
 
 1. Draft: the answer first; then each quote in the pack's language, with its citation. Before the first draft, read the writing set's [readers.md](/docs/writing/readers.md) (the reader and the language), [sentences.md](/docs/writing/sentences.md) (the lead and what is cut) and [facts.md](/docs/writing/facts.md) (quotes, claims, a rule about money, access or safety, and what the source does not say).
 2. Verify: for every citation, read the cited section once more at its path, offset and limit. Where the read returns another section (the pack moved between calls, which the `Source` line says), find the section by its heading through the document's outline and re-cite it first. Then find the quoted words in the section word for word; a table is quoted as its row's cells in order and checked cell by cell. A quote that is not there as written is corrected to the words that are, or dropped with its claim, and the answer says in one line that a quote was dropped, without its claim. Nothing that failed the check stays in the answer.

@@ -5,13 +5,12 @@ license: MIT
 compatibility: Needs a browser the agent can drive (navigate and report its URL, set the viewport, take a screenshot, click and hover with real input, zoom into a region, read the page's text, run a script in the page), or a shell with Node.js or Python and an installed Chrome, Edge or Chromium that a script of the run's own drives headless the same way; optionally a web search tool, to find a genre's accounts. No account and no sign-in. Works in any agent with a driven browser or such a shell.
 metadata:
   author: skillcdn
-  version: "1.20"
+  version: "1.20.1"
   tools: instagram
 skillcdn:
   include:
     - references/reading-posts.md
     - /docs/instagram/signed-out.md
-    - /docs/instagram/posts.md
   translations:
     ko:
       title: 레퍼런스 계정의 카드뉴스 포맷 분석
@@ -64,7 +63,7 @@ For one post, its account is the profile, and the post's kind is read from its s
 
 ### Phase 2: Read posts slide by slide
 
-Produces the **slide log** (`slide-log.md`, a table by [reading-posts.md](references/reading-posts.md) "What to record"): one row per slide of every post read, with the post's kind, the slide's number, its photo treatment, every text element with its position, size, weight, color, lines and character count, and anything the slide does that the others do not.
+Read [posts.md](/docs/instagram/posts.md) before this phase. Produces the **slide log** (`slide-log.md`, a table by [reading-posts.md](references/reading-posts.md) "What to record"): one row per slide of every post read, with the post's kind, the slide's number, its photo treatment, every text element with its position, size, weight, color, lines and character count, and anything the slide does that the others do not.
 
 1. Read every post visible without signing in, by reading-posts.md "Which posts to read", and note which kind each is.
 2. Open each post once, close the prompt, read its post object first (posts.md "The post object": the date, the slide count, the caption whole) into `profile.md`, then step the carousel with real pointer clicks on its next control (the browser's click, at its coordinates or on its element, or the headless script's mouse) and zoom into the post's region on every slide to read the type (posts.md "Stepping a carousel" and "Reading a slide").

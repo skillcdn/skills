@@ -5,11 +5,10 @@ license: MIT
 compatibility: Needs a shell with git and Node.js in a checkout of the target repository, and whatever converts the user's formats on this machine, found at run time; a vision model of the agent for figures and scanned pages. Works in any agent that can read files, run a shell and look at an image.
 metadata:
   author: skillcdn
-  version: "1.7"
+  version: "1.7.1"
   tools: skillcdn
 skillcdn:
   include:
-    - references/layout.md
     - references/conversion.md
   translations:
     ko:
@@ -64,7 +63,7 @@ Produces the **inventory**: every source with its format, size, language, the st
 
 ### Phase 2: Plan the layout
 
-Produces the **layout plan** by [layout.md](references/layout.md): the document sets, the file for each document or chapter with its name and its title, where a long document is split, the maps, the manifests, and what stays out, shown at the layout checkpoint.
+Read [layout.md](references/layout.md) before this phase; phases 4 and 5 follow it too. Produces the **layout plan** by layout.md: the document sets, the file for each document or chapter with its name and its title, where a long document is split, the maps, the manifests, and what stays out, shown at the layout checkpoint.
 
 1. Group the sources into document sets by what they are about and who reads them, one folder each under the document roots, with a `README.md` as the set's map.
 2. One file per document or chapter, never per page ([layout.md](references/layout.md), "One file per document or chapter"): a chapter long enough to carry a title and a summary, short enough to read by sections, a few thousand words at most, which is far under the limit a deployment indexes a file up to; that limit is the deployment's configuration, and the check in phase 5 names a file over it, which is then split. A chapter too long for one file becomes a folder of its sections with a map of its own ([layout.md](references/layout.md), "One file per document or chapter").

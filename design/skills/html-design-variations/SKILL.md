@@ -5,13 +5,12 @@ license: MIT
 compatibility: Needs a shell with Python or Node.js and a Chromium-family browser a headless driver can launch, or a browser the agent drives that can screenshot a local page; a way to look at an image (the host's image reader or a browser pane); a file tool. Without a browser or a way to look at a screen the skill stops before the first message and says what to add.
 metadata:
   author: skillcdn
-  version: "1.9"
+  version: "1.9.1"
   tools: browser
 skillcdn:
   include:
     - /docs/variation/effect-brief.md
     - /docs/variation/axes.md
-    - /docs/variation/not-ai.md
   translations:
     ko:
       title: 디자인 하나의 룩(시안) 네 가지, HTML로 조판한 콘택트 시트
@@ -82,7 +81,7 @@ The phase ends with a line that the screens exist; none is shown yet.
 
 ### Phase 4: The verdict
 
-Produces the **verdict** (`verdict.md`), by not-ai.md "Signals in a look", the bundles and the positive tests, on the screens and not on the files, each screen looked at (a re-rendered file read under a new name, or its pixels compared, as rendering-html.md says) and named in the verdict with the render it was: the thumb test as the first second on the first screen; take the product away on the look with its words; the followers test where a reference exists; one is not like the others on the set as a whole. A look is judged at the size its reader meets first, the phone width for a page and the feed-width copy for a post (each copy opened, not the sheet's tiles), and a look that reads at one width only is fixed (the narrow-width rule of the skeleton) and rendered again; a look that cannot be fixed on its axes is dropped, its file removed, and replaced under its number; the script is run again after the fixes, so that the sheet tiles what passed. A signal kept on purpose is named with its reason, which the sheet's verdict column carries. The phase ends with one line per look on what was fixed.
+Read [not-ai.md](/docs/variation/not-ai.md) before this phase. Produces the **verdict** (`verdict.md`), by not-ai.md "Signals in a look", the bundles and the positive tests, on the screens and not on the files, each screen looked at (a re-rendered file read under a new name, or its pixels compared, as rendering-html.md says) and named in the verdict with the render it was: the thumb test as the first second on the first screen; take the product away on the look with its words; the followers test where a reference exists; one is not like the others on the set as a whole. A look is judged at the size its reader meets first, the phone width for a page and the feed-width copy for a post (each copy opened, not the sheet's tiles), and a look that reads at one width only is fixed (the narrow-width rule of the skeleton) and rendered again; a look that cannot be fixed on its axes is dropped, its file removed, and replaced under its number; the script is run again after the fixes, so that the sheet tiles what passed. A signal kept on purpose is named with its reason, which the sheet's verdict column carries. The phase ends with one line per look on what was fixed.
 
 ### Phase 5: The contact sheet
 
