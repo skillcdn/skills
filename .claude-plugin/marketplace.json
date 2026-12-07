@@ -54,6 +54,12 @@
       "source": "./learning",
       "description": "Learning something yourself over weeks and months in the AI app you already use: a language, and later an exam or a subject. A daily course of English self-study: a level check, a plan toward the goal in stages, short sittings of reading, writing and vocabulary through a round that keeps the kinds of practice in balance, what was missed brought back on its day, and the level measured again every four weeks, all kept in a working folder that a later session opens again.",
       "license": "MIT"
+    },
+    {
+      "name": "life",
+      "source": "./life",
+      "description": "A person's own everyday matters, with advice that says how well it is supported: beauty and skin first, then health habits, cooking, travel and the household. A care plan for the face and skin from a concern, a few answers and the person's own photos: what the photos show area by area with how sure the reading is, a morning and evening routine, ingredients and clinic procedures each with the strength of its evidence, the habits that matter, and the same photos compared some weeks later.",
+      "license": "MIT"
     }
   ]
 }

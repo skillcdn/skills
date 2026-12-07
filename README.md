@@ -11,7 +11,7 @@
   </p>
 </div>
 
-Give an AI agent the job, not the instructions. This pack holds the skills of a marketer, a designer, a developer and a market researcher: each one takes a request in your own words, drives the real tool from the first question to the finished result, stops where a person must decide, and checks its work before you see it. One more is a tutor's: a course you study yourself, English first, in a short sitting on most days that the next chat goes on with.
+Give an AI agent the job, not the instructions. This pack holds the skills of a marketer, a designer, a developer and a market researcher: each one takes a request in your own words, drives the real tool from the first question to the finished result, stops where a person must decide, and checks its work before you see it. One more is a tutor's: a course you study yourself, English first, in a short sitting on most days that the next chat goes on with. And one is for your own everyday life: a care plan for your skin from your own photos, with the evidence behind each piece of advice.
 
 It works in the AI you already use, and it is what an **agent account** on a [SkillCDN Console](https://github.com/skillcdn/console) starts work with: a member of your team with a name, a role and a manager, who takes a task from the board and finds the skill for it here.
 
@@ -55,6 +55,8 @@ Say it in your own words. Each line is a job the pack does end to end.
 | "Write an anchor report on this." | A news script from a sourced story, written to be heard once. |
 | **Learning** | |
 | "Help me study English on my own, at my level." | A course you keep up: a level check, a plan toward your goal, and a short daily sitting of reading, writing and vocabulary that the next chat goes on with. |
+| **Life** | |
+| "Look at my skin and tell me what to do about it." | A care plan for your face from your concern and your own photos: what they show, a routine, the ingredients and procedures worth your money with their evidence, and the same photos compared weeks later. |
 
 Every job, with the other ways it is asked for and the skill that does it, is one page: [docs/pack/jobs.md](docs/pack/jobs.md).
 
@@ -220,7 +222,11 @@ Learning something yourself over weeks and months, a short sitting on most days.
 Your own everyday matters, with advice that says how well it is supported: skin and face care first. [`life/`](life/)
 
 <!-- skillcdn:catalog folder=life -->
-No skills.
+| Skill | What it does |
+|---|---|
+| [web-beauty-skin-care-plan](life/skills/web-beauty-skin-care-plan/SKILL.md) | Makes a care plan for the face and skin from a person's concern and their own photos: what the photos show by area, a routine, and ingredients and procedures with their evidence. |
+
+1 skill.
 <!-- /skillcdn:catalog -->
 
 Areas to come, each with its first skill: sales, support, data, finance, legal, people. What is planned is in [guide/roadmap.md](guide/roadmap.md).
@@ -271,7 +277,7 @@ The same folders work without SkillCDN. Copy `<area>/skills/<name>/` into any ag
 | Higgsfield | AI image, video and audio generation with a cloud sandbox for editing. | The Higgsfield MCP server. |
 | Meta Ad Library | Meta's public library of running ads, read as a website because its API leaves out most commercial ads. | Nothing: a browser the agent drives, or a shell with a Chromium-family browser. |
 | Instagram | A reference account's public posts read signed out; your own account's posts booked in its web interface. | Nothing to read. Booking needs a browser signed in to your account, by you or by an agent account that holds its sign-in. |
-| Web | The open web read for a story or a market: search, pages read in full, public statistics, app stores. | Nothing: a web search tool and a page reader or a driven browser. |
+| Web | The open web read for a story, a market or the evidence behind advice: search, pages read in full, public statistics, app stores. | Nothing: a web search tool and a page reader or a driven browser. |
 | DART | The Korean Financial Supervisory Service's disclosure system, read for a company's audited figures. | Nothing for the public website; a free OpenDART key if you have one. |
 | Browser (HTML) | A Chromium-family browser that renders a page the agent wrote to PNG or PDF. | Nothing: an installed Chrome, Edge or Chromium. |
 | Figma | Figma Design and Figma Slides, written through the Figma MCP server. | The Figma MCP server, signed in to an account that can edit the file. |

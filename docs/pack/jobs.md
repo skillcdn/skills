@@ -298,6 +298,15 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - Also asked as: "I want to get back into English", "check my English level and make me a study plan", "let's study English", "today's English session", "I want to keep up English on my own", "correct my writing and keep track of my mistakes", "a vocabulary plan with review", "get my TOEFL reading and writing up by March", "help me study TOEFL reading and writing every day".
 - Not this one when: you want one text translated or corrected once, which needs no skill; you want a folder for another kind of ongoing work (the working folder under Engineering, which this skill runs for its own); you want a conversation partner to speak with, which this course does not replace.
 
+## Life
+
+### "Look at my skin and tell me what to do about it."
+
+- You get: a care plan for your face and skin that you keep. One short notice that this is reference information and not a medical consultation, a few questions with choices to tap, and photos if you are willing; then what the photos show area by area with how sure each reading is and what a photo cannot show, a morning and an evening routine built on what you already own, the ingredients and the clinic procedures worth your money, each with the strength of its evidence and its source, prices searched for where you live, the habits that matter for you, and the day to take the same photos again and compare. A sign that needs a doctor is said first and plainly.
+- Skill: [`life/skills/web-beauty-skin-care-plan/`](/life/skills/web-beauty-skin-care-plan/SKILL.md)
+- Also asked as: "build me a skincare routine", "what can I do about these wrinkles", "my jawline is sagging", "I keep breaking out", "is this procedure worth it", "check my skincare routine", "which of my products should I keep", "a skin consultation", "anti-aging advice for my face".
+- Not this one when: you want a spot or a rash diagnosed, which is a doctor's; you ask one question of fact about an ingredient or a procedure, which is answered without the consultation; the matter is hair, the body or makeup, which this skill does not cover yet.
+
 ## Jobs with no skill yet
 
 What the pack plans next is kept in its guide on the git host, which the mount does not serve. For a job no section above covers, the agent says so and names the nearest one above. A text asked for as the result itself that no section above covers (an article, a self-introduction, a briefing, a press release, a written report that is neither a deck nor the research a section above delivers) has no skill yet: say so, and where the user wants it written all the same, write it by the pages of [`/docs/writing/`](/docs/writing/README.md), which hold what every text of this pack shares.
