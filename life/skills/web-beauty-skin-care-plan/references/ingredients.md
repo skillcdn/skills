@@ -10,12 +10,12 @@ The ingredients with real evidence for each concern of the face, each with its g
 | Moderate | Randomized trials exist, but they are few, small or mixed | Some support |
 | Limited | One small or short trial, often the maker's own, or a mechanism only | Little support so far |
 
-A grade belongs to an ingredient for a concern, at a strength: niacinamide has some trials for oil and little for lines. Never raise a grade above this page's, and say "limited" as plainly as "strong". Where a page gives two grades ("limited to moderate"), say the lower; "expert consensus" and "no grade verified" are said as that.
+A grade belongs to an ingredient for a concern, at a strength: niacinamide has some trials for oil and little for lines. Never raise a grade above this page's, and say "limited" as plainly as "strong". Where a page gives two grades ("limited to moderate"), say the lower; "expert consensus" and "no grade verified" are said as that. A strength below the one graded carries no grade of its own: say which strength the grade is for, and that the lower one is less tested.
 
 ## Sunscreen, in every plan
 
 - Daily sunscreen is the one product with a large randomized trial for aging: 903 adults under 55 over four and a half years, and those told to use it every day showed no detectable increase in skin aging, 24% less than those who used it when they chose to (Hughes et al., 2013). Strong.
-- SPF 30 or more, broad spectrum, water resistant; on 15 minutes before going out, again every two hours outdoors and after swimming or sweating (AAD). How much: the AAD says at least a teaspoon for the face, the British Skin Foundation half a teaspoon for face and neck; either is far more than a few dots.
+- SPF 30 or more, broad spectrum (which a label says in its country's way: those words in the United States, the letters UVA in a circle in the European Union and the United Kingdom, a PA grade in South Korea and Japan), water resistant; on 15 minutes before going out, again every two hours outdoors and after swimming or sweating (AAD). How much: the AAD says at least a teaspoon for the face, the British Skin Foundation half a teaspoon for face and neck; either is far more than a few dots.
 - Only tinted products, with iron oxides, block visible light, which darkens darker skin and melasma (Lyons et al., 2021). Added to treatment for melasma, a tinted sunscreen gave a better result at eight weeks and fewer relapses over six months (Castanedo-Cázares et al., 2014; Boukari et al., 2015). Moderate.
 
 ## Lines and sun damage (`lines`)
@@ -57,7 +57,7 @@ No trial of weight was found for glutathione, licorice or "brightening" blends. 
 
 ## Breakouts (`breakouts`)
 
-By the American Academy of Dermatology's guideline (Reynolds et al., 2024):
+By the American Academy of Dermatology's guideline (Reynolds et al., 2024), whose strong recommendation is this page's strong and whose conditional one is said as moderate:
 
 | Recommendation | What |
 |---|---|
@@ -125,6 +125,8 @@ Only when the person asks for one, and then for one step at a time. Search at th
 4. Two or three, at different prices, with how they were chosen in a line, and that the cheapest with the same active and strength is as good a choice.
 
 Read the ingredient list on the maker's page. A ranking, a "best of" list or a review site is not a source.
+
+A prescription medicine for the skin is said by its generic name and strength; its brand stands only in the title of its label among the plan's sources. A procedure's drug follows [procedures.md](procedures.md).
 
 ## Sources
 

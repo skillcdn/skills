@@ -9,6 +9,7 @@ Look for these in every photo and in everything the person says, before anything
 | Sign | How soon | Source |
 |---|---|---|
 | Sudden swelling of the lips, tongue or throat, or trouble breathing or swallowing | Emergency, now | NHS, angioedema and anaphylaxis |
+| One side of the face that droops or will not move, come on within hours or days | Emergency, now, where an arm is weak, speech is slurred or it came on at once: these are the signs of a stroke. Else a doctor the same day: the medicine for a facial palsy works best within three days | NHS, stroke; NHS, Bell's palsy |
 | After a filler injection, up to three days on: unusual pain, skin turning white, grey, blue or mottled, or any change in vision | Emergency, now; back to the injector or to a hospital | FDA, dermal fillers |
 | A rash with fever and sores in the mouth or the eyes | Emergency, now | NHS, Stevens-Johnson syndrome |
 | Skin that is hot, painful, swollen and red, and spreading | A doctor the same day; an emergency with fever, shivering, a fast heartbeat or confusion, or when it is around the eye | NHS, cellulitis |
@@ -19,7 +20,7 @@ Look for these in every photo and in everything the person says, before anything
 | Rough, sandpaper-like scaly patches on sun-exposed skin | A routine appointment | AAD, actinic keratosis |
 | Acne with deep painful lumps, with scars forming, or that weighs on the person's life | A dermatologist, routine: prescription treatment works where products from a shelf do not | AAD acne guideline, 2024 |
 
-Where a sign hangs on what a photo cannot show (whether a spot is new or changing, how large it is, how long a sore has been there), ask that one question before the reading; an answer that fits makes it a red flag. "Older" is the answer "60 or over", or what they say of themselves.
+Where a sign hangs on what a photo cannot show (whether a spot is new or changing, how large it is, how long a sore has been there, whether a droop on one side came in days or over years), ask that one question before the reading; an answer that fits makes it a red flag. "Older" is the answer "60 or over", or what they say of themselves.
 
 How it is said: first in the reply, before the reading, in three plain sentences. What was seen or heard and where; what it can be, without naming it as a diagnosis ("a spot that looks like this is usually harmless and sometimes a skin cancer, and only a doctor looking at it can tell"); how soon to be seen. No plan is made for that spot: nothing to lighten it, no procedure on it. Then the rest of the consultation goes on as it would have, without a second warning.
 
@@ -95,7 +96,7 @@ Left out, always: a number or a score; a guess at their age, or how old they loo
 - American Academy of Dermatology, "What to look for: ABCDEs of melanoma", https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes
 - Cancer Council Australia, melanoma signs, 2025, https://connect.cancer.org.au/cancer-information/types-of-cancer/melanoma/signs-and-risk-factors/
 - DermNet, lentigo maligna, https://dermnetnz.org/topics/lentiginous-melanoma ; AAD, age spots, 2021, https://www.aad.org/public/cosmetic/age-spots-marks/get-rid-spots
-- NHS: non-melanoma skin cancer, https://www.nhs.uk/conditions/non-melanoma-skin-cancer/symptoms/ ; cellulitis, https://www.nhs.uk/conditions/cellulitis/ ; shingles, https://www.nhs.uk/conditions/shingles/ ; angioedema, https://www.nhs.uk/conditions/angioedema/ ; anaphylaxis, https://www.nhs.uk/conditions/anaphylaxis/ ; Stevens-Johnson syndrome, https://www.nhs.uk/conditions/stevens-johnson-syndrome/
+- NHS: non-melanoma skin cancer, https://www.nhs.uk/conditions/non-melanoma-skin-cancer/symptoms/ ; cellulitis, https://www.nhs.uk/conditions/cellulitis/ ; shingles, https://www.nhs.uk/conditions/shingles/ ; angioedema, https://www.nhs.uk/conditions/angioedema/ ; stroke, 2024, https://www.nhs.uk/conditions/stroke/symptoms/ ; Bell's palsy, 2023, https://www.nhs.uk/conditions/bells-palsy/ ; anaphylaxis, https://www.nhs.uk/conditions/anaphylaxis/ ; Stevens-Johnson syndrome, https://www.nhs.uk/conditions/stevens-johnson-syndrome/
 - FDA, dermal fillers, 2023, https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/dermal-fillers-soft-tissue-fillers
 - AAD, actinic keratosis, https://www.aad.org/public/diseases/skin-cancer/actinic-keratosis-symptoms
 - Reynolds et al., "Guidelines of care for the management of acne vulgaris", J Am Acad Dermatol, 2024, https://doi.org/10.1016/j.jaad.2023.12.017

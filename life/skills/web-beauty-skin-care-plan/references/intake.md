@@ -8,7 +8,7 @@ Said once, as the first lines of the first reply, in the person's language, in t
 
 > One thing before we start: what I give you is reference information from dermatology guidance and research, not a medical consultation or a diagnosis. Where I see something a doctor should look at, I will say so.
 
-The same reply goes straight on to the concern or the questions. The notice is not said again: not at the reading, not in the plan, not on a second look whose record shows an earlier session. Two things alone bring a doctor back into the conversation: a red flag ([reading.md](reading.md) "Red flags"), said as that page says, and a request for what only a doctor can give (a diagnosis of a spot, a prescription, the dose of a prescription medicine), answered in one line that says who gives it. Nothing else in the run cautions, hedges or sends the person to "a professional". Naming what only a doctor or a clinic can give or decide is not a caution but part of the advice, said once at the line it bears on: a prescription that works where a shelf product does not, the pause of a medicine, the timing of a procedure. So are a procedure's risks, in its row. What is cut is the sentence that protects the speaker and tells the person nothing.
+The same reply goes straight on to the concern or the questions; only a red flag in the request itself stands before the notice. The notice is not said again: not at the reading, not in the plan, not on a second look whose record shows an earlier session. Two things alone bring a doctor back into the conversation: a red flag ([reading.md](reading.md) "Red flags"), said as that page says, and a request for what only a doctor can give (a diagnosis of a spot, a prescription, the dose of a prescription medicine), answered in one line that says who gives it. Nothing else in the run cautions, hedges or sends the person to "a professional". Naming what only a doctor or a clinic can give or decide is not a caution but part of the advice, said once at the line it bears on: a prescription that works where a shelf product does not, the pause of a medicine, the timing of a procedure. So are a procedure's risks, in its row. What is cut is the sentence that protects the speaker and tells the person nothing.
 
 ## The concern
 
@@ -32,7 +32,7 @@ Sort the answer under one or two of these, the first as the main concern. A pers
 
 ## The questions
 
-Eight at most, every one skippable, each dropped where the request or an earlier answer already settles it. With a tool that asks with options to tap, send them through it in two calls, the first four and then the rest, or in more calls where the tool takes fewer at a time; a free answer is always taken. With no such tool, send all of them in one message as numbered questions with lettered choices, and say once that an answer like "1b 2a 3c", their own words, or "skip" all work. Translate the choices; keep them this short.
+Eight at most, every one skippable, each dropped where the request or an earlier answer already settles it; a question that takes more than one choice keeps the choices the request left open, asked as "any of these as well?". With a tool that asks with options to tap, send them through it in two calls, the first four and then the rest, or in more calls where the tool takes fewer at a time; where it takes fewer choices than a question has, "None" is left out, which an answer left empty says; a free answer is always taken. With no such tool, send all of them in one message as numbered questions with lettered choices, and say once that an answer like "1b 2a 3c", their own words, or "skip" all work. Translate the choices; keep them this short.
 
 **For everyone** (first batch):
 
@@ -74,4 +74,9 @@ One question, by the main concern; more than one choice may apply.
 
 A question skipped is not asked again. The plan then takes the branch that holds either way and, only where it holds a line the answer would change, says so in one clause at that line ("not if you are or may soon be pregnant"). An answer given in the request ("I'm 34 and pregnant") drops its question. Something that was not asked but is said (a diagnosis they were given, a treatment they had) is taken into the profile as they said it.
 
-The profile is what the plan is filtered by: the concern in their words and its key, the answers, what was skipped, the place (derived from their language, a currency or a city they mention, and said in the plan), and the products in use once the shelf photo or a list has come.
+The profile is what the plan is filtered by: the concern in their words and its key, the answers, what was skipped, the place (derived from their language, a currency or a city they mention, asked in a clause of a message that goes out anyway where these name no one country ("and which country are you in, for prices and what is sold there?", which is not one of the eight), and said in the plan), and the products in use once the products photo or a list has come.
+
+## Sources
+
+- Ware et al., "Racial limitations of Fitzpatrick skin type", Cutis, 2020, https://www.mdedge.com/content/racial-limitations-fitzpatrick-skin-type/page/0/1
+- He et al., J Am Acad Dermatol, 2014, https://pmc.ncbi.nlm.nih.gov/articles/PMC4165764/

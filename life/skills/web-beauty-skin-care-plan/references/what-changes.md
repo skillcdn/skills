@@ -4,7 +4,7 @@ The plan is filtered by the profile before anything is recommended. This page sa
 
 ## Pregnant, trying, or breastfeeding
 
-Most of this is precaution: the studies that would show harm cannot be done.
+Most of this is precaution: the studies that would show harm cannot be done. The answer does not say which of the three it is, and it is not asked: the list for pregnancy holds, and a line that differs while breastfeeding says so in a clause. The plan says once, at the first line it bears on, that it keeps to what is advised in pregnancy, and never that anything is safe: no study shows that either.
 
 | What | In pregnancy or when trying | Source |
 |---|---|---|
@@ -46,7 +46,7 @@ The skin is fragile and burns easily (the label; AAD, 2023). The routine is kept
 
 ## Skin tone
 
-The answer to the question on sun and marks, never the photo, sets this.
+The answer to the question on sun and marks, or what they say of their own skin ("my pimples leave dark marks"), never the photo, sets this.
 
 - **Brown and deep-toned skin, and any skin that leaves dark marks for months:** irritation itself darkens it, so every active starts lower and slower, and a product that stings is stopped, not pushed through (AAD, 2021). Sunscreen is tinted: only tinted products, with iron oxides, block the visible light that darkens such skin (Lyons et al., 2021). For procedures: peels only from someone experienced with darker skin, light and laser at conservative settings, with dark marks and scarring as the risks to ask about; raised scars (keloids) are also more common, and anyone who forms them says so before any needle or laser (AAD, chemical peels; AAD, keloids; Alexis, 2013).
 - Hydroquinone can leave a permanent blue-grey darkening (ochronosis), which the FDA has reports of.
@@ -90,3 +90,5 @@ The answer to the question on sun and marks, never the photo, sets this.
 - Lyons et al., J Am Acad Dermatol, 2021, https://doi.org/10.1016/j.jaad.2020.04.079
 - Alexis, "Lasers and light-based therapies in ethnic skin", Br J Dermatol, 2013, https://vivo.weill.cornell.edu/display/pubid24098905
 - "Are we too cavalier about antiviral prophylaxis?", J Drugs Dermatol, 2013, https://jddonline.com/articles/dermatology/S1545961613P0199X
+- Reynolds et al., acne guideline, J Am Acad Dermatol, 2024, https://doi.org/10.1016/j.jaad.2023.12.017
+- FDA, dermal fillers, 2023, https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/dermal-fillers-soft-tissue-fillers ; botulinum toxin label, 2024, https://api.fda.gov/drug/label.json?search=openfda.brand_name:%22BOTOX%20COSMETIC%22

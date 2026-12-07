@@ -11,17 +11,19 @@ Three steps carry every routine: a gentle cleanser, a moisturizer, a sunscreen i
 | Morning | Rinse or cleanse; the morning active, where there is one (vitamin C, azelaic acid, niacinamide, benzoyl peroxide); moisturizer; sunscreen |
 | Evening | Cleanse; the evening active (a retinoid, or an exfoliating acid on the nights without it); moisturizer |
 
-What the person already owns comes first. Each product from the shelf photo gets one word and a reason: keep, move (to another time of day, or apart from what it clashes with), or drop (a duplicate, an irritant for this skin, something with no support for this concern). A product is added only where a step has none. A routine that already holds the right things is told so, and the plan becomes its order and its patience.
+A medicine is used as its label says where that differs from this shape (twice a day, or evenings first).
+
+What the person already owns comes first. Each product from the products photo or the list gets one word and a reason: keep, move (to another time of day, or apart from what it clashes with), or drop (a duplicate, an irritant for this skin, something with no support for this concern). A product is added only where a step has none. A routine that already holds the right things is told so, and the plan becomes its order and its patience.
 
 ## Starting
 
 1. **Weeks 1 and 2:** the three steps alone, with what the plan drops taken out. Meanwhile the first active is tested: a coin-sized amount on the inner arm twice a day for seven to ten days (AAD, 2021).
-2. **Then the first active.** A retinoid or an acid goes on every other night at its mildest strength and is built up slowly (AAD, 2021); the others daily. Mild stinging or flaking from a retinoid or an acid is expected and eases with moisturizer; redness, itching or swelling means that product stops.
-3. **The second active**, where the plan has one, waits until the first has had four to six weeks, the time the AAD gives an acne product to show something before another is added. No body gives an interval for other products; two weeks at the least is this page's choice, so that a reaction can be traced to one product.
+2. **Then the first active.** A retinoid or an acid goes on every other night at its mildest strength and is built up slowly (AAD, 2021); the others daily. Mild stinging or flaking from a retinoid or an acid is expected and eases with moisturizer; redness, itching or swelling means that product stops, and on skin that marks dark so does stinging, which is not pushed through ([what-changes.md](what-changes.md)).
+3. **The second active**, where the plan has one, waits until the first has had four to six weeks, the time the AAD gives an acne product to show something before another is added, and is left out where the first has done enough by then. No body gives an interval for other products; two weeks at the least is this page's choice, so that a reaction can be traced to one product.
 
 ## Habits
 
-Pick the two or three that bear on this person, from question 6 and the concern, and say each with its grade. A habit they did not report is not lectured on: where they reported none, the plan holds sun protection, and for breakouts the line on picking, and no more.
+Pick at most three that bear on this person, from question 6 and the concern, and say each with its grade and the concern its evidence is for. A habit they did not report is not lectured on: where they reported none, the plan holds sun protection, and for breakouts the line on picking, and no more.
 
 | Habit | Grade | What the studies show |
 |---|---|---|
@@ -51,11 +53,11 @@ No evidence was found for pillowcases or for the light of phone screens; neither
 | `redness` | No trial figure was verified | At 4 weeks for a routine that was stripped back, else at 12 |
 | `sagging` | None in the outline from a cream; the surface as under `lines` | At 12 weeks; after a procedure, once the swelling is gone and at the month its result is due |
 
-The plan names the first of these as a date, and says what should look different by then and what it means if nothing does: the active is stepped up, changed for one that works another way, or the next thing on the list is a doctor's prescription; for sagging, that the outline was not expected to change and what a procedure would add.
+The weeks count from the first change: the day the first active starts, which the plan sets, or the day of the plan where it has none. The plan names the first of these as a date, and says what should look different by then and what it means if nothing does: the active is stepped up, changed for one that works another way, or the next thing on the list is a doctor's prescription; for sagging, that the outline was not expected to change and what a procedure would add.
 
 ## The plan document
 
-One document, in the person's language, short enough to follow from a bathroom shelf. A file in the session's folder where there is one, `skin-care/<YYYY-MM-DD>/plan.md` beside that day's photos; else a document the app keeps; else the message itself. Sections with nothing to say are left out. A second look writes a new dated folder and leaves the first as it is.
+One document, in the person's language, short enough to follow from a bathroom shelf. A file in the session's folder where there is one, `skin-care/<YYYY-MM-DD>/plan.md` beside that day's photos; else a document the app keeps; else the message itself. Sections with nothing to say are left out. A second look writes a new dated folder and leaves the first as it is; where that day's folder exists already, the new one takes `-2`.
 
 ```markdown
 # Skin care plan · <date>
@@ -84,7 +86,7 @@ Photos: <date, the views, and the light and distance as far as they show or were
 | Product | Keep, move or drop | Why |
 
 ## Habits
-<two or three, each with its grade>
+<at most three, each with its grade>
 
 ## Procedures worth asking about
 | Procedure | For | Evidence | Downtime | Lasts | What can go wrong | Price range, <place>, searched <date> |

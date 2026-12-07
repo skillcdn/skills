@@ -37,11 +37,11 @@ Why each line is there, for the agent and not for the message: direct flash wash
 
 ## The products
 
-Read every label that can be read: the maker, the product's name, what kind of product it is, and any active and strength printed on the front. Where the front label does not settle what a product holds, find its full ingredient list on its maker's page (search by maker and name). Note the actives the plan will count: a sunscreen and its SPF, a retinoid, an exfoliating acid, benzoyl peroxide, vitamin C, niacinamide, azelaic acid, fragrance. A label that cannot be read is asked for by its position ("the white tube second from the left: what is it?"), once, together with any retake. With no web, work from the labels and say which lists were not read.
+Read every label that can be read: the maker, the product's name, what kind of product it is, and any active and strength printed on the front. Where the front label does not settle what a product holds, find its full ingredient list on its maker's page (search by maker and name). Note the actives the plan will count: a sunscreen and its SPF, a retinoid, an exfoliating acid, benzoyl peroxide, vitamin C, niacinamide, azelaic acid, fragrance. Where the maker's page gives no list, go by the label and the maker's own description. A label that cannot be read is asked for by its position ("the white tube second from the left: what is it?"), once, together with any retake. A list in words is taken as it comes, a product without a name by its kind, and names are not asked for. The plan says which lists were not read. With no web, work from the labels and say which lists were not read.
 
 ## Checking each photo
 
-Look at every photo before reading anything from it. A flaw matters only where it spoils a judgment the concern needs.
+Look at every photo before reading anything from it. A flaw matters only where it spoils a judgment the concern needs. A working copy may be enlarged or cropped to read a small finding; it is kept out of `skin-care/` and deleted once read.
 
 | Flaw | How it shows | What it spoils |
 |---|---|---|
@@ -66,7 +66,7 @@ That message holds nothing else but a label to ask about, and the reading waits 
 
 ## Keeping the photos
 
-Where the session works in a folder it can write to and the photos are files it can reach, copy them into `skin-care/<YYYY-MM-DD>/`, unless a file at the folder's top (an `AGENTS.md`, a README) says where such things go. Name them by view, with the extension they came with (`front`, `left-45`, `right-45`, `left-profile`, `right-profile`, `brows-raised`, `frown`, `smile`, `closeup-<area>`, `products`); a retake takes the place of the photo it mends; the originals stay untouched. Save once the set is final, after any retake, so that the one line about it stands in the next message the person reads, the delivery: "Your photos are saved in `skin-care/<date>/`, so next time I can set the new ones beside them." Where there is no such folder, or an attached image has no file to copy, nothing is saved and nothing is said about it. The photos go nowhere else: not to a search, not to another service.
+Where the session works in a folder it can write to and the photos are files it can reach, copy them into `skin-care/<YYYY-MM-DD>/`, unless a file at the folder's top (an `AGENTS.md`, a README) says where such things go. Name them by view, with the extension they came with (`front`, `left-45`, `right-45`, `left-profile`, `right-profile`, `brows-raised`, `frown`, `smile`, `closeup-<area>`, `products`), left and right being the person's own cheek that the photo shows; a retake takes the place of the photo it mends; the originals stay untouched. Save once the set is final, after any retake, so that the one line about it stands in the next message the person reads, the delivery: "Your photos are saved in `skin-care/<date>/`, so next time I can set the new ones beside them." Where there is no such folder, or an attached image has no file to copy, nothing is saved and nothing is said about it. The photos go nowhere else: not to a search, not to another service.
 
 ## Comparing a second set
 
