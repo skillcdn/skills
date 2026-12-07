@@ -23,7 +23,7 @@ Open the booking, change the date and the time and nothing else, and press the s
 
 ## Changing a caption
 
-On a booking: the opened booking's caption field, then the saving control. On a live post: the post's own menu, its edit entry, the caption, then the control that finishes the edit, pressed with a real click, since a click from a script once left the edit unsaved (checked 2026-11-09). The pasting rules of [creating-posts.md](creating-posts.md) "The caption" hold in both: the new caption replaces the field's whole text, and the field is read back and compared with it before the control is pressed. On a live post the change is public the moment it is saved.
+On a booking: the opened booking's caption field, then the saving control. On a live post: the post's own menu, its edit entry, the caption, then the control that finishes the edit, pressed with a real click, since a click from a script once left the edit unsaved (checked 2026-11-09). The rules of [creating-posts.md](creating-posts.md) "The caption" hold in both: the new caption replaces the field's whole text, and the field is read back and compared with it before the control is pressed. On a live post the change is public the moment it is saved.
 
 ## Replacing a booking's slides
 

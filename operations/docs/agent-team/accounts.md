@@ -71,11 +71,11 @@ How Codex, or a product behind the Agent Client Protocol, is signed in with nobo
 
 ## Secrets on the way
 
-How a secret reaches a field, what a screenshot, a snapshot and the network tool show of one, and what follows when one was seen anyway are [`/docs/browser/signing-in.md`](/docs/browser/signing-in.md)'s, and hold for an administrator as for the account itself. A setup adds four things.
+How a secret goes between an account's store and a page, what can still be seen of one, and what follows when one was seen anyway, a token in a transcript among it, are [`/docs/browser/signing-in.md`](/docs/browser/signing-in.md)'s. The store and the relay it types through are the account's own, in its own session; an administrator's session has neither. A setup adds four things.
 
-- A value typed as the text of a command or of a tool's call stays in the session's transcript. A password or a token therefore goes from where it is made into a store by a pipe or a file, and from a store to a field by the ways that page gives.
+- A value typed as the text of a command or of a tool's call stays in the session's transcript. A password or a token that lasts therefore goes from where it is made into a store by a pipe or a file, and from a store to a page in the account's own session, as that page says.
+- The identity's temporary password is a passing value (the console's ADR-0198): whoever runs the setup reads it from its file and types it with their browser's own tool for a field, at the provider's form and the setup's sign-in, or hands it to a person the way they choose (the order, steps 3, 5 and 6). Nothing of the account's that lasts is typed in an administrator's session.
 - A password `sudo` asks for is typed at its prompt by whoever administers the machine, never the text of a command or of a tool's call.
-- A token that reached a transcript is replaced: revoked where it was made, made again, stored, and the account's manager told that it happened, never the value.
 - A secret a supervisor seeds into an account's store, changes there or takes out wakes the account at once: the console tells it who did so and under which name, never the value (console 0.6.5, checked 2026-12). The setup therefore sends an account no word of its own about a secret it seeded.
 
 ## Several agents on one machine

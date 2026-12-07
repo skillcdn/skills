@@ -14,19 +14,18 @@ A headless browser a script of the run launches keeps no session and is not used
 
 ## Signing in
 
-The agent account signs in as [signing-in.md](/docs/browser/signing-in.md) says, read before the first secret is taken from where it is kept, as a sitting begins; then which account is signed in is read again.
+The agent account signs in as [signing-in.md](/docs/browser/signing-in.md) says, read before the first secret is used, as a sitting begins; then which account is signed in is read again.
 
-Signing in to this site from `headless` or `window` is untried (2026-11). A secret goes into its field in the browser signing-in.md names for the system; where that is `chrome`, as on a Mac, the account does not sign itself in here and a person does ("Whose session"). The `headless` browser says it is headless and driven ([driven-browser.md](/docs/browser/driven-browser.md) "What a site sees"), and whether the site lets it sign in, or reads it as automation, is not known: a sign-in the site stops in `headless` goes on in `window`, and a check that the account is a person is carried through, as signing-in.md says; a sign-in that neither browser gets through stops the run, and a person signs in as "Whose session" says: the account does not sign itself in here in `chrome`. The first run that signs in from either says in its delivery what the site showed.
+Signing in to this site from `headless` or `window` is untried (2026-12). The `headless` browser says it is headless and driven ([driven-browser.md](/docs/browser/driven-browser.md) "What a site sees"), and whether the site lets it sign in, or reads it as automation, is not known: a sign-in the site stops in `headless` goes on in `window`, and a check that the account is a person is carried through, as signing-in.md says; one that neither gets through stops the run, and a person signs in as "Whose session" says, since the account does not sign itself in here in `chrome`. The first run that signs in from either says in its delivery what the site showed.
 
 ## What the browser must do
 
-The capabilities of [driven-browser.md](/docs/browser/driven-browser.md), and three more:
+The capabilities of [driven-browser.md](/docs/browser/driven-browser.md), and two more:
 
 | Capability | Recognize it by | Needed for |
 |---|---|---|
 | Hand files to a page's file input | A tool that takes file paths and an input element of the page | The slides of a post. One host's tool took at most 10 MB in one call (checked 2026-11-17) |
-| Send key presses to the focused field | A tool that presses a key or a chord | Pasting a caption, selecting a field's whole text |
-| Put text on the clipboard the browser pastes from | A shell on its machine with the system's clipboard command; in an agent account's `headless` browser, whose clipboard is its own, a tab of the run's own to copy from ([driven-browser.md](/docs/browser/driven-browser.md) "An agent account's browser") | The caption ([creating-posts.md](creating-posts.md) "The caption" says when one may be typed instead) |
+| Put a text into a field | A clipboard the browser pastes from with a key tool, filled by a shell on its machine; or a tool that types a text into the focused field, as an agent account's `headless` and `window` have ([driven-browser.md](/docs/browser/driven-browser.md) "A text into a field") | The caption and the alternative text ([creating-posts.md](creating-posts.md) "The caption" says which) |
 
 ## Screens that stop the work
 
@@ -37,7 +36,7 @@ A login form in the middle of a sitting, after pages that read as signed in, is 
 One account that was driven through this interface was suspended one morning and restored the same day, with no reason given; in the hour or so of the evening before, a driven browser had booked four posts and changed the times of fifteen, and a tidy-up had called the site's internal media address from inside the page several times (2026-11). The practice since:
 
 - **Nothing is requested from inside the page.** No `fetch` to the site's own addresses (`/api/`, `graphql`), no header added, no image downloaded to be measured. What a post is and when it went up is read from what the screen and the post's own page show.
-- **Real input only.** Every action is a real click at a control found on the screen, a paste, or the typed caption creating-posts.md allows; no script presses a button or sets a field's value, and a secret of the sign-in is pasted too ("Signing in"). A script that only reads (a control's position, a field's text) runs once or twice a screen, not in a loop.
+- **Real input only.** Every action is a real click at a control found on the screen, a paste, or a text typed by the browser's own tool; no script presses a button or sets a field's value, and a secret of the sign-in goes by the console's own tool ("Signing in"). A script that only reads (a control's position, a field's text) runs once or twice a screen, not in a loop.
 - **Not in bulk.** One sitting books at most one day's posts, and changes at most as many bookings; between one post and the next there is a pause of two to five minutes. More than that is spread over sittings or days.
 - **Few openings.** The site is opened for a sitting that books and for one tidy-up a day, after the day's last slot, and not between.
 

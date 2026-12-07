@@ -6,8 +6,8 @@ The skills that work on Instagram share what the site does. The ones that read i
 |---|---|---|
 | [`signed-out.md`](signed-out.md) | Reading the site without an account: what a profile and a post page show, the routes (a browser the agent drives, a headless browser a script drives), the sign-in prompt in each layout, the viewport, the documented sizes and where to read them. | Before the first page is opened; included by the format study. |
 | [`posts.md`](posts.md) | A post page: the post object in the page's data, the date and the slide count, stepping a carousel at each ratio, reading a slide at zoom, a video post, the caption whole. | Before the first post is opened; read at the format study's reading of the posts. |
-| [`signed-in.md`](signed-in.md) | Working in a signed-in session: whose session it is, who signs in and how a secret stays out of the work, what the browser must do beyond reading (files handed to an input, pasted text), the screens that stop the work, the pace and what the site read as automation, one session at a time, what is opened. | Before the site is opened signed in; included by the post scheduling. |
-| [`creating-posts.md`](creating-posts.md) | The create dialog step by step: the files and their order, the crop and its preset ratio, the edit step and a video's cover, the caption and how it is pasted, the alternative text, the schedule switch with its date and time, the confirmation. | Before the posts are gated and given their slots, for the dialog's limits, and again at the booking; linked from the post scheduling. |
+| [`signed-in.md`](signed-in.md) | Working in a signed-in session: whose session it is, who signs in and how a secret stays out of the work, what the browser must do beyond reading (files handed to an input, a text pasted or typed into a field), the screens that stop the work, the pace and what the site read as automation, one session at a time, what is opened. | Before the site is opened signed in; included by the post scheduling. |
+| [`creating-posts.md`](creating-posts.md) | The create dialog step by step: the files and their order, the crop and its preset ratio, the edit step and a video's cover, the caption and how it goes in, the alternative text, the schedule switch with its date and time, the confirmation. | Before the posts are gated and given their slots, for the dialog's limits, and again at the booking; linked from the post scheduling. |
 | [`scheduled-posts.md`](scheduled-posts.md) | The scheduled list and an opened booking, reading a booking back, changing its time or its caption, replacing its slides, deleting it, and a post that went live: its tile, its address, the moment and the caption on its page. | Before a booking is read back or changed and before a live post is recorded; linked from the post scheduling. |
 
 ## Who reads this
@@ -24,7 +24,7 @@ The skills that work on Instagram share what the site does. The ones that read i
 
 - **A signed-in session, or an agent account's own sign-in.** The agent works in a session already signed in to the account; where there is none, an agent account whose store holds the sign-in signs in itself in its own browser; any other agent, and one that meets what only a person can give, asks a person ([`signed-in.md`](signed-in.md)).
 - **Only what the person approved leaves,** shown before it is booked, and nothing is posted at once: the platform posts a booking at its time.
-- **Real clicks and pastes, one post at a time,** with nothing requested from inside the page ([`signed-in.md`](signed-in.md)).
+- **Real input, one post at a time,** with nothing requested from inside the page ([`signed-in.md`](signed-in.md)).
 - **The record follows the site.** A booking is read back on the scheduled list and a live post on its own page before either is written down.
 
 Each skill states its rules in its hard rules, in the form its workflow gives them, so that they hold where these pages do not travel.

@@ -31,16 +31,23 @@ A cover that came out wrong cannot be repaired on a booking: the booking is dele
 
 ## The caption
 
-The caption is pasted. Text sent as key presses came out wrong in a script whose characters are composed, two syllables fused into one (checked 2026-11-09), so a caption in such a script is never typed; where no clipboard can be filled, a caption in an alphabet typed key by key may be typed, and is then compared with the file character by character (untried, 2026-11). Put the caption file on the clipboard the browser pastes from ([signed-in.md](signed-in.md) "What the browser must do"), click the caption field, paste, then read the field's text back and compare it with the file, its length and its words.
+The caption goes in one of two ways ([signed-in.md](signed-in.md) "What the browser must do"), and the field's text is then read back and compared with the file, its length and its words.
 
-- A paste into a dialog that is still drawing lands empty: set the date and the time first, paste after.
+- **Pasted** in a person's browser and in `chrome`, from a clipboard a shell fills: the caption file on the clipboard, a click on the caption field, the paste. Text sent there as key presses fused two syllables of a composed script into one (checked 2026-11-09), so a caption in such a script is never typed there; where no clipboard can be filled, one in an alphabet typed key by key is typed and compared character by character.
+- **Typed** in an agent account's `headless` and `window`: a real click on the caption field, then the type tool with the file's text, which sends such a character whole ([driven-browser.md](/docs/browser/driven-browser.md) "A text into a field"). Not the fill tool: it sets a text of 100 characters or more by a script, which "Real input only" in signed-in.md rules out. Untried on this site (2026-12). Where it fails, the paste is tried where the clipboard's chords work, which on a Mac they do not (driven-browser.md).
+
+A difference at the read-back: the field's whole text is selected with the keys and the caption put in over it once more; a second difference discards the draft (the close mark, then its discard) and stops that booking, which the delivery names.
+
+Whichever way it goes in:
+
+- A paste into a dialog that is still drawing lands empty: set the date and the time first, the caption after.
 - A handle written directly after an opening bracket, `(@handle)`, is swallowed by the account suggestions and leaves `(@)`. Write a handle after a space (checked 2026-11-09).
-- A caption whose last line is nothing but a handle takes no typing and no paste at its end. Selecting the field's whole text and pasting the whole caption over it works (checked 2026-11-09).
+- A caption whose last line is nothing but a handle takes no typing and no paste at its end. Selecting the field's whole text and pasting the whole caption over it works (checked 2026-11-09); typing it over, untried.
 - The field counts to 2,200 characters and the platform takes at most 30 hashtags in a caption (the field's own counter, and the help page on hashtags). The first line is what a feed shows before the caption is opened.
 
 ## The alternative text
 
-The caption step's accessibility section takes a text for each slide. The post's title goes there for the first slide, pasted as the caption is and read back, since typed text breaks the same way. The tile on the profile grid then carries it as its image's alternative text, which tells a live post from a tile that looks like it ([scheduled-posts.md](scheduled-posts.md) "A post that went live"). A first slide that is a video takes a text only where the section shows a field for it.
+The caption step's accessibility section takes a text for each slide. The post's title goes there for the first slide, put in as the caption is and read back. The tile on the profile grid then carries it as its image's alternative text, which tells a live post from a tile that looks like it ([scheduled-posts.md](scheduled-posts.md) "A post that went live"). A first slide that is a video takes a text only where the section shows a field for it.
 
 ## The schedule switch, the date and the time
 
