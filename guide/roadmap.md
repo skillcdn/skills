@@ -57,3 +57,7 @@ Text that is the result itself, read as it is. The `writing` area was created be
 ## M10: Learning
 
 What a person learns themselves over weeks and months, a short sitting on most days, in the AI app they already use. The `learning` area was created with its first skill and the document set [`learning/docs/study/`](../learning/docs/study/README.md): what every course shares, whatever its subject ([tools/study.md](tools/study.md)). Every row below is a course in a working folder ([tools/folder.md](tools/folder.md)) and adds its subject's kinds of sitting, steps and measures. [The stage's rows](roadmap/m10-learning.md): 1 done, 3 candidate.
+
+## M11: Life
+
+A person's own everyday matters, in the AI app they already use: beauty and skin first, then health habits, cooking, travel and the household. The result is advice that fits one person, with how well it is supported, and what they do about it day by day. The `life` area was created before its first skill; a matter enters the table as a row when its job is known as a user would say it. [The stage's rows](roadmap/m11-life.md): 1 next.

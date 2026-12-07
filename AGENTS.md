@@ -4,7 +4,7 @@ The working agreement for this repository, for AI agents and humans alike: Codex
 
 ## Project
 
-SkillCDN's own pack, served at `skillcdn.ai/gh/skillcdn/skills`: skills for an AI agent to do real company work one area at a time, each driving a real tool from the request to the finished result, and in `learning` what a person studies themselves; one person runs them together as one AI team. It is the reference pack for the [SkillCDN Format](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/skill-repo.md), meant to be forked; it takes no outside pull requests. Every push to `main` is released. Its readers: a fresh agent running a skill, and a person learning how skills and packs are written.
+SkillCDN's own pack, served at `skillcdn.ai/gh/skillcdn/skills`: skills for an AI agent to do real company work one area at a time, each driving a real tool from request to finished result, and in `learning` and `life` a person's own study and everyday matters; one person runs them together as one AI team. It is the reference pack for the [SkillCDN Format](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/skill-repo.md), meant to be forked; it takes no outside pull requests. Every push to `main` is released. Its readers: a fresh agent running a skill, and a person learning to write skills and packs.
 
 ## Non-negotiables
 

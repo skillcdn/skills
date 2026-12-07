@@ -215,6 +215,14 @@ Learning something yourself over weeks and months, a short sitting on most days.
 1 skill.
 <!-- /skillcdn:catalog -->
 
+### Life
+
+Your own everyday matters, with advice that says how well it is supported: skin and face care first. [`life/`](life/)
+
+<!-- skillcdn:catalog folder=life -->
+No skills.
+<!-- /skillcdn:catalog -->
+
 Areas to come, each with its first skill: sales, support, data, finance, legal, people. What is planned is in [guide/roadmap.md](guide/roadmap.md).
 
 ## Document sets
