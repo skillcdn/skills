@@ -5,11 +5,10 @@ license: MIT
 compatibility: Needs a checkout of the repository the skill lives in, with git and Node.js, the SkillCDN connection to that repository, and a way to start a fresh agent (a subagent tool, or a second session the user starts). The run of the skill under test needs that skill's own tools. Works in any agent that can read files, run a shell and call MCP tools.
 metadata:
   author: skillcdn
-  version: "1.9"
+  version: "1.10"
   tools: skillcdn
 skillcdn:
   include:
-    - /engineering/docs/skillcdn/serving.md
     - /engineering/docs/skillcdn/fresh-agents.md
   translations:
     ko:
@@ -63,7 +62,7 @@ Each phase produces a named artifact. The findings, the plan and the run record 
 Produces the **frame**: the skill, its address, the served commit against the checkout, what changed, the mode, the order and the request for the run. For a release review, read [release-review.md](references/release-review.md) first: the release is read before a skill is chosen, and the sentences it made stale, in every skill and shared page, are the findings.
 
 1. Find the skill: its directory, its `SKILL.md`, the manifests above it, the files its `skillcdn.include` lists and the pages its phases link. Its address is the repository's (`skillcdn.ai/gh/<owner>/<repo>`, from the root README or the git remote). Check the tools its Requirements name.
-2. Compare what is served with the checkout, as [serving.md](/engineering/docs/skillcdn/serving.md) "Which commit an agent gets" says, for the skill's directory, the manifests above it and every page it includes or links. Read what changed since the skill was last verified: the git log of those paths, and the **coverage notes**, wherever the checkout records what no run has reached (in this repository, the skill's row in `guide/roadmap.md` and its tool notes).
+2. Compare what is served with the checkout, as [serving.md](/engineering/docs/skillcdn/serving.md) "Which commit an agent gets" says, for the skill's directory, the manifests above it and every page it includes or links. Read what changed since the skill was last verified: the git log of those paths, and the **coverage notes**, wherever the checkout records what no run has reached (in this repository, the skill's row on its milestone's page under `guide/roadmap/` and its tool notes).
 3. Derive the order. Served and unchanged: the dry read and the run both read the served commit, and one fold-in follows them. A local change to the skill or to a page it reads: the change is dry-read first, its fixes are pushed with it on the plan's word, and the run reads the pushed commit.
 4. Derive the request for the run: the user's own words when they gave some; otherwise what a user would say to the skill under test, from its description and its Inputs, written the way the user writes. Its subject is the user's own test subject where they named one in this session or pointed to a note that names one (a memory index the host handed over does not count as pointing); else a plausible subject the skill can work on, real where the skill reads real data, invented where it makes something new. Never a customer's, and never the subject this session already worked on, so that the run cannot lean on what this session learned. The dry read uses it, and the plan shows it, where the user may change it.
 
@@ -73,11 +72,11 @@ Produces the **findings**. Read [dry-read.md](references/dry-read.md) before thi
 
 ### Phase 3: Plan
 
-Produces the **plan**. Read [fresh-run.md](references/fresh-run.md) before this phase: the plan, the run, how it is read and where a finding goes, which phases 4 and 5 follow too. The plan holds the request for the run, the answer to each stop the skill names, how far the run goes, the runner, the outputs folder, the time and the spend, whether one rerun follows the fold-in, and what the run can and cannot verify. For a local change, also the fixes the findings call for, written into the sentences they bear on and shown as a diff.
+Produces the **plan**. Read [fresh-run.md](references/fresh-run.md) before this phase: the plan, the run, how it is read and where a finding goes, which phases 4 and 5 follow too. The plan holds how many runs and why, the request for each, the answer to each stop the skill names, how far the run goes, the runner, the outputs folder, the time and the spend, whether one rerun follows the fold-in, and what the run can and cannot verify. For a local change, also the fixes the findings call for, written into the sentences they bear on and shown as a diff.
 
 Checkpoint, in every mode, because the run takes a model's time and may spend the skill's own costs, and may need a push: the findings in a few lines, with the ones to fix first; the fixes, for a local change; the plan; and, when something must be served first, "Pushing publishes <the files> at <address>." One word proceeds; the user may change the request, the answers, how far the run goes or the rerun.
 
-On that word, for a local change: commit the change and its fixes and nothing else, and tell the user which other changes in the tree were left out; `git pull --rebase`; push; wait until the commit is served, as serving.md says.
+On that word, for a local change: commit the change and its fixes and nothing else, and tell the user which other changes in the tree were left out; `git pull --rebase`; push; wait until the commit is served, as [serving.md](/engineering/docs/skillcdn/serving.md) "How long serving takes" says.
 
 ### Phase 4: Fresh run
 
@@ -89,15 +88,15 @@ Produces the **fold-in** and the **maintainer list**, by fresh-run.md "Reading t
 
 1. Read the run against the skill, phase by phase, and mark for each dry-read finding whether the run met it. What the user finds when they review the result themselves is a finding too.
 2. Give each finding its verdict (below) and change the sentence it bears on, in the shape the checkout's guide gives; a fact that can go stale carries its source and the month. Update the coverage notes to say what no run reached. Then read the whole diff for anything of the run.
-3. `node scripts/check.mjs` until it reports no problem; `npx @skillcdn/cli@latest check` until it prints `ok: no index diagnostics`, or say why it did not run; then read the skill's `context:` line in that report against what it was before the fold-in (the aim is 16,384 bytes of instructions and included files, and a fold-in leaves a skill no larger unless it adds a phase) and any `page N ends inside` line under it, and cut, link what one phase reads or split the block before the push: the report notes a large skill and fails nothing. Where the fold-in touched a description, write the README tables again as the checkout's guide says (`catalog --write`, where they are catalog regions). Raise the skill's minor version when a change alters what an agent does in a run (a step, a stop, a verdict, a rule, a value it uses); leave it when the same agent would do the same with the new wording.
+3. `node scripts/check.mjs` until it reports no problem; `npx @skillcdn/cli@latest check` until it prints `ok: no index diagnostics`, or say why it did not run ([serving.md](/engineering/docs/skillcdn/serving.md) "The two checks" reads its lines); then read the skill's `context:` line in that report against what it was before the fold-in (the aim is 16,384 bytes of instructions and included files, and a fold-in leaves a skill no larger unless it adds a phase) and any `page N ends inside` line under it, and cut, link what one phase reads or split the block before the push: the report notes a large skill and fails nothing. Where the fold-in touched a description, write the README tables again as the checkout's guide says (`catalog --write`, where they are catalog regions). Raise the skill's minor version when a change alters what an agent does in a run (a step, a stop, a verdict, a rule, a value it uses); leave it when the same agent would do the same with the new wording.
 
 Checkpoint, in every mode for the push: one line per change and where it went, the coverage notes included, then "Committing and pushing publishes <the files> at <address>. OK?" On a go-ahead the changes are already made, and only the push waits.
 
 ### Phase 6: Ship
 
-On the word: commit as the checkout's conventions say, with the body saying what the run verified; `git pull --rebase`; push; wait until the commit is served. Rerun only as the plan approved: once at most, with the same request, when the fold-in alters the run; to the skill's cost checkpoint, left unanswered, when only its plan changed. A rerun the plan did not cover is offered, not started.
+On the word: commit as the checkout's conventions say, with the body saying what the run verified; `git pull --rebase`; push; wait until the commit is served, as [serving.md](/engineering/docs/skillcdn/serving.md) "How long serving takes" says. Rerun only as the plan approved: once at most, with the same request, when the fold-in alters the run; to the skill's cost checkpoint, left unanswered, when only its plan changed. A rerun the plan did not cover is offered, not started.
 
-Deliver in one message: the skill's address and the served commit; what the dry read found and what the run confirmed; what changed, one line each; what no run reached; what stayed out as material of the run; and, for whoever maintains the skill, the maintainer list. Then offer another round; never start one.
+Deliver in one message: the skill's address and the served commit; what the dry read found and what the runs confirmed, with how many confirmed it and how many changed anything; what changed, one line each; what no run reached; what stayed out as material of the run; and, for whoever maintains the skill, the maintainer list. Then offer another round; never start one.
 
 ## Verdicts
 
@@ -119,7 +118,7 @@ Deliver in one message: the skill's address and the served commit; what the dry 
 1. The fresh agent is given only its brief, the request and the facts of its environment; nothing of this session, not a finding, not an expected answer, not a hint. What its host hands every agent (a memory index, a working agreement) is named in the brief as not to be used. This session's context hides exactly the gaps a user's agent meets.
 2. The fresh run loads the skill through the SkillCDN connection at the served commit, never from the checkout: what is served, with its rules and its included pages, is what users get.
 3. Each stop of the run is answered in one line with the answer the user approved. A stop nobody foresaw, and an estimate above the approved one, go to the user: the approval covered only what the plan showed.
-4. The fresh run is a spend of its own, a model's time and the skill's own costs: it is estimated and confirmed at the plan in every mode, a rerun with it, and every push is confirmed, one at a time. In a round of notes a keeper's standing word confirms what notes-round.md says it may, a run that costs a model's time alone and a push of a change that was dry-read, and nothing else.
+4. The fresh run is a spend of its own, a model's time and the skill's own costs: it is estimated and confirmed at the plan in every mode, a rerun with it, and every push is confirmed, one at a time. A round that only confirms starts with three runs at most; more are said as such at the plan, with what they could find that the first three could not. In a round of notes a keeper's standing word confirms what notes-round.md says it may, a run that costs a model's time alone and a push of a change that was dry-read, and nothing else.
 5. A finding changes the sentence it bears on. A one-time slip goes to the maintainer list; no rule is made from one slip, and nothing is fitted to the run's subject, because every later run of the skill would carry it.
 6. Nothing of a run enters the repository: its subject, its people, its lines, the references and the sites it used, local paths, its outputs. Behavior goes in and words stay out; the diff is read for it before every commit, because a push is public.
 7. At most one rerun, and only as the plan approved it; then say what the last change was not exercised on, and offer another round without starting it. Each run costs the user time and money, and the user decides on the next.
