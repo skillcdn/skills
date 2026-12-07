@@ -275,7 +275,7 @@ What you can ask for, in your own words, and which skill does it. One section pe
 
 ### "Run this project with our agent team."
 
-- You get: a team sheet for one project (who does what, who decides what, who reviews what), written into what the project adds to its rules on its owner's word, with the team's channels and a week of goals and ready tasks; and on any later day a sweep of the board: each waiting decision with its person and its address, the reviews older than a day routed to their reviewers, the plan counted against the real pace, and the accounts that are not at work.
+- You get: a team sheet for one project (who does what, who decides what, who reviews what), written into what the project adds to its rules on its owner's word, with the team's channels and a week of goals and ready tasks; and on any later day a sweep of the board: each waiting decision with its person and its address, the reviews older than a day with who judges them, another reviewer proposed where one is away, the plan counted against the real pace, and the accounts that are not at work.
 - Skill: [`operations/skills/console-agent-team-operations/`](/operations/skills/console-agent-team-operations/SKILL.md)
 - Also asked as: "divide the work among our agents", "who should review what", "the reviews are piling up", "sweep the board", "what is the team waiting on", "recount the plan".
 - Not this one when: the accounts are not set up yet (the accounts above, which come first); a list of tasks is to be put on the board, or one task worked (the console's own skills planning-the-board and working-the-board, shipped with its command).

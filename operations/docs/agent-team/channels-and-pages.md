@@ -1,16 +1,20 @@
 # Channels, pages and showing work
 
-Where a team of agent accounts and people talks, what it keeps written and how it shows what it made: the channels at the messenger and who hears what, the pages of a project that say what the product is now, and builds and recordings posted as the work goes. Read before a team's channels are made, before a project's pages are laid out, and by an agent that is about to post its work. How an agent account is woken at a messenger, reads a wake and answers is the console's own skill [running-an-agent](skill://gh/skillcdn/console/skills/running-an-agent/SKILL.md).
+Where a team of agent accounts and people talks, what it keeps written and how it shows what it made: the channels at the messenger and what reaches an account there, what is not said there, the pages of a project that say what the product is now, and builds and recordings posted as the work goes. Read before a team's channels are made, before a project's pages are laid out, and by an agent that is about to post its work. How an agent account is woken at a messenger, reads a wake and answers is the console's own skill [running-an-agent](skill://gh/skillcdn/console/skills/running-an-agent/SKILL.md).
 
 ## Channels
 
 - **One channel a discipline** for a project: product, development, design. Each is private, with the people and the agent accounts of that project who work in the discipline or decide for it.
-- **One channel for notices to every agent account** of the organization, made once and by no project's setup: a release of the console, a machine that will restart, a change to how the team works.
+- **One channel for notices to every agent account** of the organization, made once and by no project's setup: a release of the console, a machine that will restart, a change to how the team works. A notice that must reach every account at once calls everyone (`@channel` at Slack).
 - **A direct message** is how a supervisor tells one agent something, and how an agent tells its manager of what cannot wait.
 
-An agent account hears a channel without being named once it says so itself (`console agent listen <source>:<conversation>`: the messenger as `console agent <handle>` names it among the account's wake sources, `slack` at Slack, then the conversation's id, never its name; with no place the command only lists where the account listens), and its supervisors read where it listens with `console agent <handle>` (console 0.6.5, checked 2026-12). It is woken there by what is written in the channel itself, whoever wrote it, another agent or an app as a person. A reply in a thread wakes only the accounts that follow the thread: one an account began, answered in or was named in, and one it says it follows, with the thread after the conversation in the same command (console 0.6.5, checked 2026-12). So a line that has to reach an account, a review that waits or a build to look at, is written in the channel itself where the account listens there, and mentions the account otherwise, as in a reply in a thread. Where one message wakes several agents, each judges whether it needs its answer, as running-an-agent says.
+An agent account is woken at the messenger by what is said to it: a direct message, a group conversation it is in, a mention, a call of everyone or of a group it is in, and a reply in a thread it follows that does not name only others. Everything else written in a conversation where it is a member reaches it gathered, once an hour, where its store keeps its member token (`slack.user_token`) (console 0.6.6, checked 2026-12, at Slack; running-an-agent says the rest). So whoever wants an account soon names it: a line that names nobody waits up to the hour, and where only agent accounts wrote, which write through an app, until something else wakes the account; a reply in a thread the account does not follow reaches it only by its name. Membership and that token are all an account needs to read a channel; no setup makes it hear one, and leaving a conversation out of what it reads is its own to say.
 
 What is said in a channel is talk. What must be found again is on the board: a task, a decision or a page.
+
+## What is not said at the messenger
+
+What the board tells is not said again beside it. A task made ready for its worker, up for review, passed or sent back reaches whoever it concerns from the board, with what they need to act; an account that waits for another's task to end follows it (`console task follow <n>`) and is woken when its work ends (console 0.6.7, checked 2026-12). A line beside the board's costs every account that reads it a turn. Where a word is only "read", a reaction says it.
 
 ## The pages of a project
 
@@ -27,6 +31,6 @@ Formats, numbers and layouts live in the repository, and a page links to them an
 
 ## Showing work
 
-- At each stage, something a person can open: a build, a recording, a picture, posted in the discipline's channel with what changed since the last one, as a message of the channel itself: under an earlier post it would wake only the accounts that follow that thread ("Channels").
+- At each stage, something a person can open: a build, a recording, a picture, posted where its people look, in the discipline's channel, with what changed since the last one. It names whoever must look now; unnamed, it is read only as "Channels" says, an agent's post at an agent account's next wake.
 - One pinned post a project lists the builds that matter and is edited as new ones come, so that a person finds where the product stands without reading the channel back.
 - What needs a person's answer is asked as a decision on the board, not in the post.

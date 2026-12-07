@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as an administrator of the console, and a shell with an administrator's rights on the machine the agents run on. The standing to make users at the identity provider, give seats of the agent product and invite at the git host and the messenger, or a person who holds each. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.1"
+  version: "1.2"
   tools: console
 skillcdn:
   translations:
@@ -23,7 +23,7 @@ What goes in: the agent accounts an organization wants at its SkillCDN Console, 
 - **Checkpoints:** the plan (phase 2), before anything is made; a seat or a user that costs, with its price, before it is bought; each sitting of a person's part, as one message; the delivery.
 - **Go-ahead:** the questions that have a default are not asked and the defaults are shown in the plan, which still waits, since an account's login is let in as soon as the account is made. A spend waits in every mode.
 - **Changes mid-run:** a name, a role or a manager changed before the account is made rewrites its row of the plan. A handle never changes once made: the user is told so, and whether the account is taken out and made again is theirs to say.
-- **Run by an agent account:** nobody is in chat. Each question and each checkpoint is a decision on the board for whoever asked for the setup, a person's part is a decision for that person, and the run goes on meanwhile with what waits on nobody.
+- **Run by an agent account:** nobody is in chat. Each question and each checkpoint is a decision for whoever asked for the setup, and a person's part one for that person, raised from the task it takes for the setup in a project they are in (`console task new "<title>" --take` where none was given); the run goes on meanwhile with what waits on nobody.
 
 ## Requirements
 
@@ -48,7 +48,7 @@ The area's rule on records takes this form here: which accounts exist and how ea
 | The accounts | The request. Asked when missing: "Which agent accounts should I set up? For each one: what it is called, what it does, and whom it reports to." A handle is derived from the name, lowercase, and shown in the plan. "Me" as the manager is the login `console whoami` prints where the user is signed in as themselves; where this session is an agent account, it is asked |
 | The machine | The request, else asked: "Which machine will they run on, and who keeps it? It has to stay on." The machine this session runs on is proposed where it stays on. Who keeps it is asked with the plan where the user is not its keeper, since restarts, sleep and the disk's lock are theirs. Whether an OS account administers the machine is the keeper's to say: none does unless they say so |
 | The product | The agent product each account runs on. The one the machine has and the organization holds seats of; asked only where two fit: "Should they run on <A> or <B>? You hold seats of both." |
-| Projects and channels | The request. Without one, none is given, and the delivery says that the accounts are in no project yet. The channel for notices to every agent account is asked with the plan where the request does not name it: "Is there a channel where every agent account hears notices? I need its id." |
+| Projects and channels | The request. Without one, none is given, and the delivery says that the accounts are in no project yet. The channel for notices to every agent account is asked with the plan where the request does not name it: "Is there a channel for notices to every agent account?" |
 | Who holds which standing | Read where reading shows it (the role `console whoami` prints, the shell's own user). Else asked with the plan: "Who administers <service>? I need <the step> from them." Who makes the users at the identity provider is the organization's to say, so it is asked even where the standing is read: "Should I make their users at <provider>, or does someone else?" |
 | Everything else | Derived and shown in the plan: each login from the workspace's own pattern, each OS account named as its handle, the service by the machine's system and whether people log in at it, how each person's part reaches them (through the user, or as a decision where they are members and the user says so) |
 
@@ -74,39 +74,33 @@ Produces the **plan**, in one message:
 - The steps in the order of accounts.md "The order", each marked with who does it: this session, the agent itself, or a person by name.
 - A person's part, a row a sitting, as accounts.md "A person's part" gives it: what they are handed and what they hand back.
 - What costs: each seat to be bought, and each user that the identity provider, the git host or the messenger bills, with the price its own page shows that day and who pays. Nothing else in this skill costs.
-- What is installed, for each OS account, and what each account is told: at its start where the machine asks it (accounts.md "Several agents on one machine"), and to listen at each channel the plan gives it (accounts.md "Memberships").
+- What is installed for each OS account, and what each account is told at its start where the machine asks it (accounts.md "Several agents on one machine").
 - What will be checked at the end, and what cannot be (a restart of the machine is its keeper's to choose).
 
-Checkpoint: "Here is the plan for <n> agent accounts. Outside this session I will: make the accounts at the console, which lets their logins in at once; make their users at <identity provider>; make their OS accounts on <machine>; give each a seat of <product>; invite them to <the git host's organization, the notice channel where there is one, the projects named>. <Each person> is asked for <their part>, <through you or as a decision>. OK?" One word proceeds. A step the plan did not list is not done.
+Checkpoint: "Here is the plan for <n> agent accounts. Outside this session I will: make the accounts at the console, which lets their logins in at once; make their users at <identity provider>; make their OS accounts on <machine>; give each a seat of <product>; invite them to <the git host's organization, the notice channel where there is one, the projects and channels named>. <Each person> is asked for <their part>, <through you or as a decision>. OK?" One word proceeds. A step the plan did not list is not done.
 
 ### Phase 3: Accounts and identities
 
 Produces the **accounts made**: steps 1 to 3 of the order, for every account before the next step.
 
 1. The names, as phase 1 checked them; a clash that arose since is said and another name proposed before anything is made.
-2. Each account and its invitation, as running-an-agent's page on the account and the invitation says (`console help agent` lists the flags); where the console signs in with git host logins, the login is there first. The invitation's line goes to whoever prepares the machine and into no record: where this session prepares the machine itself, the line is used and not kept.
-3. Each identity, with a first password made on the machine into a file only this session reads, used and then seeded into the account's store as accounts.md "The order" step 3 says (`console agent secret <handle> <provider>.password --file <path>`, never an argument). Where the provider's sign-up asks for a person, that is a row of a person's part, and the phase goes on with the other accounts.
+2. Each account and its invitation, as running-an-agent's page on the account and the invitation says (`console help agent` lists the flags); where the console signs in with git host logins, the login is there first. The invitation's line goes to whoever prepares the machine and into no record (`console agent invite <handle> --out <path>` prints none of it): where this session prepares the machine itself, the line is used and not kept.
+3. Each identity, with a first password made on the machine into a file only this session reads, where it stays until the account's first session (accounts.md "The order" step 3). Where the provider's sign-up asks for a person, that is a row of a person's part, and the phase goes on with the other accounts.
 
 ### Phase 4: Machine and product
 
 Produces the **runners**: steps 4 to 6 of the order.
 
-1. An OS account an agent, with the runtime and the product's command in its own home, as accounts.md "The order" step 4 says.
+1. An OS account an agent, with the runtime and the product's command in its own home, as accounts.md "The order" step 4 says: its password goes to whoever keeps the machine, and `sudo` is answered as "Secrets on the way" says.
 2. The seat, on the user's word where it costs: "A seat of <product> for <handle> is <price> <a month or a year>, as its page shows today. Buy it?" Then the product's sign-in in the OS account:
 
-   | The product | Its sign-in | With nobody logged in |
-   |---|---|---|
-   | Claude Code | The agent's own subscription account | A token the account's store keeps, as accounts.md "An agent product signed in with nobody logged in" says; a person approves each in a browser |
-   | Codex | Its own, as its documentation says | Not seen: its own documentation |
-   | Behind the Agent Client Protocol | The product's own | Not seen: the product's own documentation |
-
-   The approvals are one sitting: one message carries every account's address, made when the person can open it at once, and says which subscription account each is for, how to sign in as it, and what to send back.
+   Claude Code signs in as the agent's own subscription account, by a token in the account's store where nobody is logged in, each approved by a person in a browser (accounts.md "An agent product signed in with nobody logged in"); Codex and a product behind the Agent Client Protocol, as their own documentation says. The approvals are one sitting: one message carries every account's address, made when the person can open it at once, and says which subscription account each is for, how to sign in as it, and what to send back.
 3. The setup command as the OS account (on a Mac, `sudo -iu <OS account>`), with the invitation's line and the product named where the machine has several (`console help agent setup`), and the service that fits the machine: on a Mac several agents share, or one nobody logs in at as the agent, the machine's own, for each account, as running-an-agent's page on preparing the machine says; the account's own only where the account is logged in when the machine starts. The setup's sign-in as the account is made with the identity's first password, at the page the command opens. The line an administrator of the machine must run is run by one, in a shell that is no session of the account it is for.
 4. What the setup says is still missing, and the settings it names at its end, are read out as they are.
 
 ### Phase 5: The agents' own part, and memberships
 
-Produces the **accounts at work**. From its first session each account sets itself up from the console's first message to it. This session does none of that for it: it tells each account what the plan listed (`console agent tell <handle> "<words>"`), answers what the account asks (on its page at the console where it is in no project, `console decisions --mine` otherwise), hands a person their part where the account needs one, and gives each membership once the account exists where it is to be a member (accounts.md "Memberships"). An account that has not asked and is not heard from is looked at as running-an-agent's page for the manager says.
+Produces the **accounts at work**. From its first session each account sets itself up from the console's first message to it. This session does none of that for it. As soon as `console agent <handle>` says an account runs, before it comes to its own sign-ins, this session seeds its identity's first password from the file into its store (`console agent secret <handle> <provider>.password --file <path>`, never an argument) and removes the file; it tells each account what the plan listed (`console agent tell <handle> "<words>" --waits`), answers what the account asks (on its page at the console where it is in no project, `console decisions --mine` otherwise), hands a person their part where the account needs one, and gives each membership once the account exists where it is to be a member (accounts.md "Memberships"). An account that has not asked and is not heard from is looked at as running-an-agent's page for the manager says.
 
 ### Phase 6: Check and deliver
 
@@ -144,7 +138,4 @@ The delivery, in one message: the table of accounts with each check's result; wh
 | Identity | The address or login an account signs in to the console with, at the provider the workspace names. |
 | Seat | One account's place in the agent product's plan, given to its subscription account. |
 | Subscription account | The agent's account at the product, signed in with its identity, which a seat is given to. |
-| Runner | The console's program that keeps an agent's session going on its machine; a service keeps it running. |
 | Store | An account's own secrets at the console, which only the account reads; a supervisor seeds one write-only. |
-| A person's part | The steps only a person does, grouped into sittings. |
-| Checklist | The lines that say an account is set up, each read from a command. |

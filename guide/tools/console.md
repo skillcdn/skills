@@ -6,6 +6,8 @@ How the skills that set up and run a team of agent accounts at a SkillCDN Consol
 
 The skills drive the `console` command: the accounts, their stores, the board, the rules, the decisions. How one agent account is made and run, how a task is worked and how a board is planned are the console's own skills, shipped with its command (`running-an-agent`, `working-the-board`, `planning-the-board`, `keeping-a-desk`). The pack's skills link them by skill URI (`skill://gh/skillcdn/console/...`) and say only what the pack adds: the administrator's side of several accounts at once, and how a team divides, reviews and paces a project's work. A sentence that restates a command's help or a runner's behavior is cut, since both move with the console's version; a command is named with the version and the month it was checked, and `console help <command>` is the reference at run time. `npx @skillcdn/cli@latest check --references` asks whether each linked file is still there.
 
+What the console does by itself is not done again around it. A step that stands in for something the console does not do yet (a word at the messenger that a task is up for review, a request that an account hear a channel) is taken out with the release that makes the console do it: every account that meets such a step pays a turn for it. The text a skill writes into a project's rules is read whole by every session that takes a task (a take prints it unless given its mark), so a line there is paid again and again; it holds what changes what an agent does, and nothing the board does or says itself.
+
 A step that is one agent product's own (a token sign-in, a permission mode) names the product and the month, and says where the other products a console runs were not seen. Whether a way of working is permitted for an agent is not the pages' to say (`AGENTS.md`, rule 11): a refusal is written as what a product did, and the step as whose it then is.
 
 ## What is shared and what stays in the skill
@@ -20,7 +22,7 @@ The test for a sentence: would a person who runs such a team want to find it wit
 
 ## Practice, on a public page
 
-The set is written from practice, and nothing of any organization is in it: no name of a person, a product, an account, a host, a channel or an amount, no dated incident, no head count, no decision of theirs as theirs. A practice is written as what holds (a reviewer is never the worker) with the fact behind it as behavior (a queue grows faster than a person reads). The examples are invented and say so. Before a push of such material a fresh agent reads the diff for anything that belongs to an organization (`AGENTS.md`, the gotcha on a secret scan).
+The set is written from practice, and nothing of any organization is in it: no name of a person, a product, an account, a host, a channel or an amount, no dated incident, no head count, no decision of theirs as theirs. A practice is written as what holds (a reviewer is never the worker) with the fact behind it as behavior (a queue grows faster than a person reads). The examples are invented and say so. Before a push of such material a fresh agent reads the diff for anything that belongs to an organization ([the gotcha](../agreement/gotchas.md) on a secret scan).
 
 ## Testing the family
 
