@@ -6,7 +6,7 @@ The files and folders a repository set up with this pack's skills carries from i
 
 ```
 README.md              people: what it is, quick start, how we work           readers' language
-AGENTS.md              the working agreement, for every agent and person       English
+AGENTS.md              the working agreement: what every session needs          English
 CLAUDE.md              one import of AGENTS.md, nothing else                   English
 docs/
   README.md            the map of the documents: each file, its use, when it changes
@@ -18,6 +18,7 @@ docs/
 <code>                 the stack's own layout (src/, app/, cmd/, a package per folder)
 tests/ or beside code  per testing.md
 e2e/                   end-to-end journeys, where the product has a screen or a client
+scripts/check-agent-files.<ext>    the size check of the agent files, by stack (testing.md)
 .github/workflows/check.yml    the check on every push and pull request
 .gitignore  .gitattributes  .editorconfig  .env.example  <runtime version file>  <the stack's configuration files>
 .skillcdn-console.json the console binding (console.md says when it is committed)
@@ -30,10 +31,10 @@ Everything in `docs/` is in English. `docs/assets/`, `e2e/` and `docs/guides/` a
 | File | Read by | When | It holds | It never holds |
 |---|---|---|---|---|
 | `README.md` | People on the git host | First visit, setting up a machine | What it is, the quick start, how the team works, the license (readme-guide.md) | Rules, architecture, history |
-| `AGENTS.md` | Every agent, every person who changes the code | Before the first change of a session | How the work is done here (agreement.md) | Product description beyond a paragraph, how-tos longer than a line |
-| `CLAUDE.md` | Claude Code, which reads this name | Every session | The import of `AGENTS.md`, as agreement.md gives it | Rules of its own |
+| `AGENTS.md` | Every agent, every person who changes the code | Before the first change of a session | How the work is done here, within 8 KiB and 200 lines, and what to read when (agreement.md) | Product description beyond a paragraph, how-tos longer than a line, what one part of the work needs once it no longer fits |
+| `CLAUDE.md` | Claude Code, which reads this name | Every session | The import of `AGENTS.md`, as agreement.md gives it | Rules of its own, another import |
 | `docs/brief.md` | Everyone, planners first | When the scope is in question | The purpose, the users, what is in and out of the first version, the domain's words and what each means | Tasks, dates (the board's) |
-| `docs/architecture.md` | Whoever changes how parts fit | Before a change across parts | The parts and their boundaries, the data and where it lives, outside services and why, the main flows; current design only | History, plans |
+| `docs/architecture.md` | Whoever changes how parts fit | Before a change across parts | The parts and their boundaries, the data and where it lives, outside services and why, the main flows; current design only. Past 8 KiB an index: the overview, then a few lines per area and its page under `docs/architecture/`, the section as it was, the headings kept so that a link to one still arrives | History, plans |
 | `docs/decisions.md` | Everyone, before undoing something | Before reversing a choice | `2026-11-15 · <decision> · <why>`, newest last; superseded by a later line, never deleted | Debate, options not taken at length |
 | `docs/guides/<topic>.md` | Whoever does that thing | When doing it | Steps that worked, in the imperative | Facts about the code that belong next to it |
 
@@ -59,11 +60,12 @@ A file is added when its first content exists, never as an empty placeholder:
 | `docs/admin.md` | The product has an operator dashboard | `cloudflare-admin-dashboard` |
 | `docs/specs/<name>.md` | A contract has a caller outside the repository (a public API, a file format, a protocol) | Whoever publishes the contract |
 | `docs/guides/<topic>.md` | A procedure was done once and will be done again | Whoever did it |
-| A folder's own `README.md` | A folder has rules of its own (a package of a monorepo, a generated folder) | Whoever creates the folder |
+| A folder's own `AGENTS.md`, and `.claude/rules/folders.md` naming it | A folder has rules or gotchas of its own (a package of a monorepo, a generated folder), as agreement-growth.md says | Whoever writes its first rule |
+| `docs/agreement/<topic>.md`, or a page beside a folder's `AGENTS.md`; `docs/architecture/<area>.md` | The agreement, or the architecture, would pass 8 KiB (agreement-growth.md) | Whoever adds what would take it past |
 | `SKILLCDN.md`, `studio.json`, `skills/<job>/`, `docs/start.md`, `docs/policy.md`, `docs/trials.md`, `formats/`, the unit's folder, the ledger, `scripts/` | The repository is a studio, one that keeps producing one kind of thing, running one kind of round, or both ([studio.md](studio.md)) | `git-studio-setup` |
 | `.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml` | The user asks for the skills in their tools through a connection of the host's own (agreement.md "The skills section") | `git-repo-setup`, on request |
 
-Each addition gets a row in `docs/README.md` and, when it changes how work is done, a line in the agreement's documentation protocol, in the same commit.
+Each document added gets a row in `docs/README.md` (the pages of `docs/agreement/` one row together, since the agreement's last table names each) and, when it changes how work is done, a line in the agreement's documentation protocol, in the same commit.
 
 ## What stays out
 

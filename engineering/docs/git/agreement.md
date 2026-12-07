@@ -1,11 +1,11 @@
 # The working agreement: AGENTS.md, section by section
 
-What `AGENTS.md` holds in every repository of this pack, so that developers, planners and designers, each with their own agent, keep working in it from session to session without being told and without rules piling up. Its shape follows the agreements of working repositories that agents build every day; its words are the repository's own, in English. Read when a repository's agreement is written, and before a section of one is changed.
+What `AGENTS.md` holds in every repository of this pack, so that developers, planners and designers, each with their own agent, keep working in it from session to session without being told and without rules piling up, within the size every session can carry. Its shape follows the agreements of working repositories that agents build every day; its words are the repository's own, in English. Read when a repository's agreement is written, and before a section of one is changed or moved.
 
 ## The two files
 
 - `AGENTS.md` is the agreement. Codex and most agents read this name directly; it is the one file a rule is written in.
-- `CLAUDE.md` holds the import Claude Code reads as the file's own, and a line that keeps rules out of it:
+- `CLAUDE.md` holds the import Claude Code reads as the file's own, and a line that keeps rules and other imports out of it:
 
   ```markdown
   # CLAUDE.md
@@ -14,27 +14,37 @@ What `AGENTS.md` holds in every repository of this pack, so that developers, pla
 
   @AGENTS.md
 
-  Do not duplicate rules into this file. Change `AGENTS.md` instead.
+  Do not duplicate rules into this file. Change `AGENTS.md` instead. Import nothing else here.
   ```
-
-A folder with rules of its own (a package of a monorepo) keeps them in its `README.md`, and the root map says so.
 
 ## The sections
 
-The opening paragraph says what the file is: "The working agreement for this repository. It applies to AI agents and humans alike. Keep it short and true: when a rule here turns out to be wrong or stale, fix it in the same change." Then, in this order:
+The opening paragraph says what the file is: "The working agreement for this repository. It applies to AI agents and humans alike. It holds what every session needs: the check notes it past 8 KiB and fails it past 12 KiB or 200 lines, and its last section says what else to read, and when. Keep it short and true: when a rule here turns out to be wrong or stale, fix it in the same change." Then, in this order:
 
-1. **Project.** One paragraph: what it is, for whom, who runs it, where it runs. Then three lines: status (not released, or live at its address), shape (the language, the framework, the database, the host), and links to `README.md`, `docs/brief.md`, `docs/architecture.md`.
+1. **Project.** One paragraph: what it is, for whom, who runs it, where it runs. Then two lines: status (not released, or live at its address) and shape (the language, the framework, the database, the host).
 2. **Commands.** A table, the check first and bold: "**Verify (run before every commit)**". Then install, dev, test by layer, build, migrations, and whatever the stack adds. Every command run from the root.
 3. **Map.** The top folders, one line each, and the single sources (configuration, the dictionaries, the database schema), each with what it holds. Dependencies between folders where they have a direction.
 4. **Workflow.** The binding sentence first, then where the work is tracked and the loop (below), the definition of done, and commits and pushes.
 5. **Rules.** At most eight, numbered, each with its why in the same sentence. The setup writes the two that hold for every repository from its first commit (secrets never in the repository, logs or chat, a secret file never opened or printed, `.env.example` saying what one holds; the check green before every commit) and those the code's structure already implies, a boundary a scaffold drew or a single source it keeps; every later rule enters after a slip that repeated or a correction made with emphasis, never in advance.
 6. **Testing.** Four to six lines, as testing.md "What the agreement says about tests".
-7. **Documentation protocol.** A table, "When you change ... / update in the same change": a command or a requirement: `README.md` and the command table; how parts fit: `docs/architecture.md`; a choice someone might undo: a line in `docs/decisions.md`; the scope: `docs/brief.md`; a procedure done for the first time: a page in `docs/guides/`; a document added (`DEPLOY.md`, a page of `docs/`): its row in `docs/README.md`; a folder: the map; a rule: this file; a gotcha learned the hard way: the Gotchas. Then: "One topic, one file. Link instead of restating. Current facts, not history: git is the changelog."
+7. **Documentation protocol.** A table, "When you change ... / update in the same change": a command or a requirement: `README.md` and the command table; how parts fit: `docs/architecture.md`, or its area's page and the index's lines; a choice someone might undo: a line in `docs/decisions.md`; the scope: `docs/brief.md`; a procedure done for the first time: a page in `docs/guides/`; a document added (`DEPLOY.md`, a page of `docs/`): its row in `docs/README.md`; a folder: the map; a rule: this file where every session needs it, else the page or the folder's `AGENTS.md` it belongs to; a gotcha learned the hard way: the Gotchas. Then: "One topic, one file. Link instead of restating. Current facts, not history: git is the changelog."
 8. **Working alongside others.** Two lines and a third: concurrent work on one machine in separate worktrees, each on a short-lived branch rebased onto the main branch, one task to a checkout; hot files (the lockfile, this file, the migrations) edited small and rebased before a push, the second of two new migrations renumbered; another task's work never fixed in passing, written as a task instead.
 9. **Skills.** That a job here begins with its skill where the pack has skills for its kind, the command that loads one and the read that says the kinds, and the skills that are this repository's (below).
 10. **Gotchas.** "None yet." at first. One line each, what was learned the hard way and what to do; removed when the code makes it impossible.
+11. **Read when the work calls for it.** A table, the one way from this file to the rest, each row a link with when to follow it; a row joins it for each folder with an agreement of its own and each section that moves out ([agreement-growth.md](agreement-growth.md)):
 
-Under 300 lines, always: when it nears the limit a rule is merged or a gotcha retired before a new one enters.
+```markdown
+| Before you... | Read |
+|---|---|
+| change what is built, for whom, or a word of the domain | [docs/brief.md](docs/brief.md) |
+| change how parts fit, the data or an outside service | [docs/architecture.md](docs/architecture.md) |
+| undo or redo a past choice | [docs/decisions.md](docs/decisions.md) |
+| do what a guide may cover, or look for a document | [docs/README.md](docs/README.md), the map of the documents |
+```
+
+## The size
+
+Each file an agent is handed without asking (`AGENTS.md` at the root and in a folder, `CLAUDE.md`, a rule under `.claude/rules/`) holds what every session there needs, within 8 KiB and 200 lines: the size check (testing.md "The check") notes it past 8 KiB and fails it past 12 KiB or 200 lines. A file that would pass 8 KiB, at the setup or later, and a folder with rules of its own: [agreement-growth.md](agreement-growth.md).
 
 ## The workflow section
 
@@ -42,7 +52,7 @@ It opens with the binding sentence: the one `console use` printed when the check
 
 - **Where the work is tracked.** "This repository works in the console project `<key>`, which other repositories may share. `console whoami`, the first command of a session, names `<key>`, named by this checkout's `.skillcdn-console.json`. Anything else it says (another project, a project named by something outside this checkout, a refusal) means the checkout is bound wrong. Tell the person what `console whoami` printed, whole, and do no board work until they fix it, name the key to bind to, or leave the choice to you. Left the choice, bind the checkout to `<key>` (`console use <key>`), say so at once and again at the end, and never bind it to another key. A task is worked here only when it is this repository's. Work asked for here that names no task is looked for on the board by one word a title would hold (`console tasks --search <word>`) and, where none is there, written and taken in one command before it is done (`console task new "<title>" --body <markdown> --category <category> --take`), its number told; where the take fails, `console take <number>`, never a second task. What is next and what is open is on the board and in no file here; a `TODO` in the code names its task, `TODO(#<number>)`." A public repository, whose binding file is not committed, names the key in no file either, since the key names the organization's project as the file names its console. Its line opens instead: "This repository is public, so no file in it names the console project its maintainers work in: `<key>` below stands for that project's key, which the person gives. `console whoami`, the first command of a session, names the project this checkout's own `.skillcdn-console.json` binds it to. In a fresh checkout it names none: ask the person for the key (`console projects` lists the projects they may work in), run `console use <key>` once, and write the key into no file here. A project named by something outside this checkout, or a refusal, means the checkout is bound wrong: tell the person what `console whoami` printed, whole, and do no board work until they name the key." It then goes on from "A task is worked here only when it is this repository's." Without a console the whole line is: "This repository's work in progress, what is next and what is open is `docs/status.md`, rewritten at the end of every session."
 - **What goes where.** "What the code needs to be built, run and changed lives here, versioned with it. What the team needs beyond the code (accounts, operations of the live service, research, meeting notes) lives on the console project's pages, which link to files here rather than copying them."
-- **Start.** "`console whoami`; `git pull --rebase`; in a fresh clone, the install the README's quick start gives; read the task; load the job's skill where the pack has one (Skills, below); read the documents its area touches."
+- **Start.** "`console whoami`; `git pull --rebase`; in a fresh clone, the install the README's quick start gives; take the task (`console take <n>`); load the job's skill where the pack has one (Skills, below); read the documents its area touches."
 - **During.** "One task, small commits. The check green before every commit. The documentation protocol in the same commit."
 - **End.** "Push as below; hand the commits in on the task as links; finish the run with what is left. Nothing the next person needs stays in chat or in an agent's memory."
 - **A git command the host refuses.** "A host may keep an agent from writing under `.git`, so that a pull, a commit or a push is refused. The work and the check go on all the same: report what is changed and not committed, with the check's result, write out for the person, in the chat, the commands left to run, in order, and call nothing done that is not pushed."
@@ -53,7 +63,7 @@ It opens with the binding sentence: the one `console use` printed when the check
 
 ## Code that arrives later
 
-A repository set up before its code (the layout and the documents now, a framework's scaffold later) gets the code without losing its files: the scaffold is made in a folder beside the repository and its files are moved in, where a file of both (`.gitignore`, `README.md`) keeps the repository's content with the scaffold's lines merged in, and a scaffold's own `AGENTS.md` or `CLAUDE.md` guidance moves to `docs/guides/<tool>.md`, linked from the agreement. Then the agreement's Commands, Map and Testing sections, the check and `docs/architecture.md` are filled from the code, in the same commit. A repository set up before its code gets no section of the agreement for this: its Project section's status says that no code is there yet, and the scaffolding is one of its next tasks, with these steps in its body.
+A repository set up before its code (the layout and the documents now, a framework's scaffold later) gets the code without losing its files: the scaffold is made in a folder beside the repository and its files are moved in, where a file of both (`.gitignore`, `README.md`) keeps the repository's content with the scaffold's lines merged in, and a scaffold's own `AGENTS.md` or `CLAUDE.md` guidance moves to `docs/guides/<tool>.md`, a row of the agreement's last table with when to read it. Then the agreement's Commands, Map and Testing sections, the check and `docs/architecture.md` are filled from the code, in the same commit. A repository set up before its code gets no section of the agreement for this: its Project section's status says that no code is there yet, and the scaffolding is one of its next tasks, with these steps in its body.
 
 ## The skills section
 

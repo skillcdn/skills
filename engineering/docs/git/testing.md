@@ -4,10 +4,11 @@ The test structure every repository made with this pack has: one command that pr
 
 ## The check
 
-- One command runs everything a commit must pass, in the order that fails fastest: the format check, the lint, the type check, the unit tests, and the build where the stack builds. It is named `check` in the stack's task runner (`npm run check`, `pnpm check`, `make check`, `just check`, `uv run poe check`), listed first and in bold in the agreement's command table, and run before every commit.
+- One command runs everything a commit must pass, in the order that fails fastest: the size check of the agent files (below), the format check, the lint, the type check, the unit tests, and the build where the stack builds. It is named `check` in the stack's task runner (`npm run check`, `pnpm check`, `make check`, `just check`, `uv run poe check`), listed first and in bold in the agreement's command table, and run before every commit.
 - It is green from the first commit. Where code exists, the first commit carries one real test of it, of a pure function or of the entry point starting and answering, so that the check proves something from day one. An empty folder has no code to test, and no code is written to have something to test: its check runs the format check, the lint and the type check over the skeleton, and the test runner with its own option for an empty suite (`vitest run --passWithNoTests`; pytest's exit status 5, no tests collected, taken as a pass by the script), and the agreement's Testing section says that the first feature starts with its test. A repository that holds no code yet runs the content check of "By stack".
 - A check that needs something the machine may lack (a database, a browser) says what to start and fails when it is missing; it never skips silently. Where the machine's runtime is not the one the repository pins, the check is run on what is there and the report names both versions. A layer that cannot run in the check (end-to-end, below) has its own command and its own job in continuous integration.
 - The check never calls a live third-party service and never needs a secret. What a test needs from outside is a recorded or invented fixture.
+- **The size check** holds the files an agent is handed without asking (agreement.md "The size"): a program of its own with the standard library alone, which a content check ("By stack") runs before itself. It is `scripts/check-agent-files.mjs` on Node.js and where there is no runtime yet, `scripts/check-agent-files.py` on Python, `scripts/check-agent-files/main.go` on Go (`go run ./scripts/check-agent-files`), `examples/check-agent-files.rs` on Rust (`cargo run --example check-agent-files`). It lists what git tracks or would add (`git ls-files -z --cached --others --exclude-standard`), skipping a path gone from the disk and one under a `fixtures/` folder, which is data; measures each `AGENTS.md` and `CLAUDE.md`, each `.md` under the root's `.claude/rules/`, and `docs/architecture.md`, in bytes on disk and in lines; warns above 8,192 bytes; fails above 12,288 bytes, above 200 lines, and where an `AGENTS.md` and those of the folders above it pass 32,768 bytes together, past which Codex joins no more; prints each warning and failure with the file, its measure, its bound and the remedy ("move the gotchas first, then what serves one part of the work only, whole, to a page the file's last table names with when to read it"), then on a pass one line, how many files and the largest with its size; and exits with a failure's status on a failure.
 
 ## The layers
 
@@ -25,13 +26,15 @@ The repository's framework decides first: when a scaffold or the framework's own
 
 | Stack | Unit and integration | Lint and format | Types | End-to-end |
 |---|---|---|---|---|
-| TypeScript on Node.js | Vitest | Biome, or ESLint and Prettier where the framework scaffolds them; Biome formats Markdown and JSON too, so the documents the setup writes are formatted with it once before the first check | `tsc --noEmit` | Playwright |
+| TypeScript on Node.js | Vitest | Biome, or ESLint and Prettier where the framework scaffolds them; Biome formats Markdown and JSON too, so the documents the setup writes are formatted with it once before the check is first run, the agent files left out (below) | `tsc --noEmit` | Playwright |
 | Python | pytest | Ruff (`ruff check`, `ruff format --check`) | Pyright or mypy | Playwright for Python |
 | Go | `go test ./...` | `gofmt -l` (empty output), `go vet ./...` | The compiler | A test binary against the running service |
 | Rust | `cargo test` | `cargo fmt --check`, `cargo clippy -- -D warnings` | The compiler | A test binary against the running service |
 | Content only (documents, data, skills), or no code yet | A script that validates what the repository holds: every local link of the Markdown resolves, front-matter parses, data files match their schema; written in the language of the machine's runtime with no dependency (`node scripts/check.mjs`). A pack in the SkillCDN Format (a `SKILLCDN.md` at its root) also runs the indexer's own reading, `npx @skillcdn/cli@latest check`, always with `@latest`: a bare `npx` runs the copy its cache holds, which may read by older rules (SkillCDN 0.6, checked 2026-11) | The script | None | None |
 
 A stack the table lacks gets the same shape: one `check`, unit tests next to the code, and the agreement's command table saying which command does what.
+
+A formatter that rewrites Markdown leaves out the files an agent is handed without asking (Biome's `files.includes` with `"!**/AGENTS.md"`, `"!**/CLAUDE.md"` and `"!**/.claude"`, Prettier's ignore file with the same): it pads every cell of a table to its column's width, and Biome rewrote a rule's front matter as Markdown (Biome 2.6, checked 2026-12).
 
 ## Versions
 
