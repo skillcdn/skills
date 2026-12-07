@@ -8,7 +8,7 @@ Read before you change a skill, a manifest, a document set, the check or the rep
 | A rule that applies to every skill | The body of `SKILLCDN.md`, kept short; skills do not restate it |
 | A rule that applies to every skill of one area | The body of that area's `SKILLCDN.md`, kept to a few lines; it is paged before every skill of the area |
 | What the repository is, or which directories hold documents | The front-matter of `SKILLCDN.md`; the repository map in the root `AGENTS.md` |
-| An area's purpose, or its first skill | The area's `SKILLCDN.md` front-matter and `README.md`; its row in the root `README.md`; `.claude-plugin/marketplace.json` once it has a skill |
+| An area's purpose, or its first skill | The area's `SKILLCDN.md` front-matter and `README.md`; its row in the root `README.md`; `.claude-plugin/marketplace.json` once it has a skill; for a new area, every place that names the areas, listed in "A new area" of [guide/adding.md](../adding.md) |
 | A file a fork must rename or rewrite (a name, an owner, an address) | The "Make it yours" steps in the root `README.md` |
 | The badge, the brand files the READMEs link, or the pack's picture | The tops of the root `README.md` and of every area's `README.md`, step 6 of "Make it yours", and step 3 of "A new area" in `guide/adding.md`; the picture is one file, `assets/banner.webp`, encoded to stay under the check's limit |
 | How skills are written or checked, beyond the spec | `guide/skill-authoring.md`; `scripts/check.mjs` if the rule is mechanical. A change to the format itself belongs in SkillCDN's spec, not here |
