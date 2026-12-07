@@ -2,10 +2,10 @@
 name: web-market-entry-signals
 description: Finds which markets are worth entering now, from official statistics, filings, app stores and the ads running, in Korea and the US by default, and measures the watched markets again later. Judges every theme per country on four questions (are many people paying, is it growing, are new competitors coming in, are those who came in earning), with the sources behind each verdict and a watch list; a later round reads again what is due, compares the ads with the last snapshot and reports only what changed status. Use when a user says "find a market we could enter", "where is money moving now", "a growing market with new entrants", "business ideas that use AI", "look again at the ideas I dropped", "run the market scan again" or "update the watch list and tell me what moved". Ad counts come from meta-ad-library-rising-products, company figures from dart-company-figures; a market the user picks goes to web-business-idea-deep-dive, the findings to html-market-report-deck. Nothing is spent.
 license: MIT
-compatibility: Needs a web search tool and a way to read a page in full. A shell with Node.js 22 or newer runs the watch list's scripts and the app store count. The ad counts need what meta-ad-library-rising-products needs, a real browser engine. A host that starts agents side by side runs the branches at once; without one they run in turn. Any agent with these can run it, whatever its vendor.
+compatibility: Needs a web search tool and a way to read a page in full. A shell with Node.js 22 or newer runs the watch list's scripts and the app store count. The ad counts need what meta-ad-library-rising-products needs, a real browser engine, and a store's count what web-store-release-count needs. A host that starts agents side by side runs the branches at once; without one they run in turn. Any agent with these can run it, whatever its vendor.
 metadata:
   author: skillcdn
-  version: "1.3"
+  version: "1.4"
   tools: web
 skillcdn:
   include:
@@ -22,7 +22,7 @@ A question goes in, "which market could we enter?"; a table comes out that judge
 ## How the user is involved
 
 - **Questions:** one message, only for what the request leaves open. "Which countries? Korea and the US unless you say otherwise." "Anything to leave out: an area you already work in, a form that failed before? 'None' is fine." A benchmark market and a list of dropped ideas are taken when the request holds them and never asked for.
-- **Checkpoints:** the plan, before any search: the branches, the search budget of each, the thresholds, and that a named benchmark is judged first. One word continues. Then the result. A round stops once, at its report.
+- **Checkpoints:** the plan, before any search: the branches, the search budget of each, the thresholds, and that a named benchmark is judged first. One word continues. Where the notes name a theme sold inside one store, the plans of the store counts in one message, and a store's terms stop. Then the result. A round stops once, at its report.
 - **Go-ahead:** skips the plan checkpoint. Nothing ever picks a market for the user, moves a theme to `testing` or reopens a dropped one.
 - **Changes mid-run:** a changed threshold re-enters at phase 4, for every theme. A country or a branch added runs that branch only, then phase 4 again. In a round, a metric or a source added gets its first observation and the round goes on.
 
@@ -34,6 +34,7 @@ A question goes in, "which market could we enter?"; a table comes out that judge
 | A way to read a page in full: a fetch tool, a browser the agent drives, or a shell with curl | Every number: a search result's excerpt is a pointer, never a source. |
 | A shell with Node.js 22 or newer | [watch.mjs](scripts/watch.mjs), [check-watch.mjs](scripts/check-watch.mjs) and the app store count. Each is saved fresh through the connection into the run's `work/` folder and given the path of `watch.json`. Without it the watch list is written by hand to [watch.example.json](assets/watch.example.json) and said to be unchecked. |
 | What [meta-ad-library-rising-products](/product/skills/meta-ad-library-rising-products/SKILL.md) needs | The ad counts. Without it gate 03 rests on the other counts, and the report says the ads were not read. |
+| What [web-store-release-count](/product/skills/web-store-release-count/SKILL.md) needs | The count of a theme sold inside one store. Without it the report says the store was not counted. |
 | Optional: a tool that starts agents side by side | The branches at once ([fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md)). Without it, one after another. |
 
 Check the first two before the first message; without either, stop and say what to add. Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
@@ -53,7 +54,7 @@ The area's rule that evidence stays apart from inference takes this form: a bran
 
 ## Workflow
 
-Each phase produces a named result. Phases 2 and 6 stop for the user.
+Each phase produces a named result. Phases 2 and 6 stop for the user, and phase 3 for a store's count.
 
 ### Phase 1: Intake
 
@@ -67,11 +68,11 @@ Checkpoint: the branches with their budgets, the thresholds, the benchmark judge
 
 ### Phase 3: Branches
 
-Produces one **note** per branch, by [branch-note.md](references/branch-note.md): its brief and the note's shape. Start the research branches side by side where the host can. Entrants are counted only by [entrant-count.md](references/entrant-count.md). When the notes name the themes, count their ads: run `meta-ad-library-rising-products` in its watch mode with every theme of the survey as a topic in every country's run, each with the phrase its sellers use in that country's language (a theme no note of that country holds is reported there by its ads alone, in the report's section for it and without a verdict), a run per country, and keep each snapshot in `snapshots/`. For the revenue and operating profit of each Korean entrant of the window run [dart-company-figures](/product/skills/dart-company-figures/SKILL.md), its `figures.json` in the survey folder, an incumbent only where a memo compares with it; a US company's are read in its filing on SEC EDGAR.
+Produces one **note** per branch, by [branch-note.md](references/branch-note.md): its brief and the note's shape. Start the research branches side by side where the host can. Entrants are counted only by [entrant-count.md](references/entrant-count.md), a theme sold inside one store by this session with `web-store-release-count` once the notes name it. When the notes name the themes, count their ads: run `meta-ad-library-rising-products` in its watch mode with every theme of the survey as a topic in every country's run, each with the phrase its sellers use in that country's language (a theme no note of that country holds is reported there by its ads alone, in the report's section for it and without a verdict), a run per country, and keep each snapshot in `snapshots/`. For the revenue and operating profit of each Korean entrant of the window run [dart-company-figures](/product/skills/dart-company-figures/SKILL.md), its `figures.json` in the survey folder, an incumbent only where a memo compares with it; a US company's are read in its filing on SEC EDGAR.
 
 ### Phase 4: Verdicts
 
-Produces **`report.md`**, shaped as [gates-report.example.md](assets/gates-report.example.md). Begin only when every note and every snapshot of the plan is in the folder: a report begun early leaves a section "in progress" that nobody fills. Judge each theme per country on the four questions by gates.md, the benchmark first; write the memo and the grades of every row; mark what the user set aside. Read [facts.md](/docs/writing/facts.md) before the summary is written, and count the summary's rows from the gates table: a summary that said twelve where the table held eleven reached the next skill.
+Produces **`report.md`**, shaped as [gates-report.example.md](assets/gates-report.example.md). Begin only when every note, and every snapshot phase 3 started, is in the folder: a report begun early leaves a section "in progress" that nobody fills. Judge each theme per country on the four questions by gates.md, the benchmark first; write the memo and the grades of every row; mark what the user set aside. Read [facts.md](/docs/writing/facts.md) before the summary is written, and count the summary's rows from the gates table: a summary that said twelve where the table held eleven reached the next skill.
 
 ### Phase 5: Watch list
 

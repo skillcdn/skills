@@ -4,7 +4,7 @@ Gate 03 asks whether new competitors are coming in. This page says which counts 
 
 ## Names are a floor, not a count
 
-The companies a note happens to name are the ones the articles named. Counted, they give a floor far under the real number: a recount of one theme from first release dates in an app store found several times as many entrants in each year as the names in the notes. So a count of names is never written as a number, in a note, a verdict or a memo. Write "at least the three named here" in words, and count by one of the three ways below.
+The companies a note happens to name are the ones the articles named. Counted, they give a floor far under the real number: a recount of one theme from first release dates in an app store found several times as many entrants in each year as the names in the notes. So a count of names is never written as a number, in a note, a verdict or a memo. Write "at least the three named here" in words, and count by one of the ways below.
 
 ## App store first release dates
 
@@ -17,6 +17,15 @@ For a theme sold as an app. The App Store search answers without a key ([sources
 5. Read twenty rows of the CSV from different years before the count is used: strangers that remain mean a tighter test and a second run.
 
 What it misses, said with the count: only apps in the store today are counted, so those that left are gone; a web service or a messenger channel has no app; a first release can be older than the app's present business. The count is `measured`, and the note keeps the country, the terms, the tests and the day.
+
+## One store's releases
+
+For a theme whose products are listed and bought inside one store other than a mobile app store (the App Store, Google Play), such as a marketplace or a store of e-books, games or add-ons. [web-store-release-count](/product/skills/web-store-release-count/SKILL.md) counts it, and nothing of a store is counted by hand: what its category released by period beside the whole store's, the list price band, the sign of sales each product shows, the best sellers and what is announced, in `snapshots/<YYYY-MM-DD>-store-<store>-<storefront>.json` of the market folder.
+
+- **Who runs it.** A branch that finds such a theme names on its Entrants line the store it sells in most, by what it read, the country and the category in the store's words, and counts nothing. Once the notes are in, the survey's own session puts the plans of all its store counts to the user in one message (that skill's plan checkpoint, at its default periods and cap), then runs one count a store and storefront, with every category the notes name there, one store after another. A store's terms stop goes to the user as that skill says.
+- **What is read.** For 03, `released` by period, whose rise is the gate's test ([gates.md](gates.md)), a period not over compared only with the same days of earlier years (its stretch); `share_of_store`, whether the category outgrows the store; `announced`, what is coming. For the price band, each period's `price.band`; for 04, the best sellers and the signs, as gates.md says. `/product/skills/web-store-release-count/references/data-file.md` "What a reader takes" names the fields. The counts are `measured`, what is worked out from them `computed`, and a count marked `floor` is called a floor.
+- **The entrants are its products.** The company behind one is looked up in filings only where a note names it. The year of the inflow comes from the notes; where the first period counted already holds releases, the memo says the inflow began before it.
+- **What it misses**, said with the count: products that left the store, sales made outside it, and a store category wider or narrower than the theme, said which.
 
 ## Official registrations and formations
 
@@ -31,6 +40,7 @@ For any theme that advertises: the number of different sellers on the pages read
 | The theme is sold as | First count | Second, to bound it |
 |---|---|---|
 | An app | App store first release dates | Ads against a baseline |
+| Products inside one store other than a mobile app store | One store's releases | Ads against a baseline |
 | A web service, a channel in a messenger, a shop | Official registrations in its category | Ads against a baseline |
 | A service to businesses | Official formations in its sector | Named entrants, in words |
 
