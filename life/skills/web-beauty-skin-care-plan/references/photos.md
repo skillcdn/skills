@@ -81,7 +81,7 @@ A change can be read only between photos taken the same way. Before comparing a 
 | Expression | Lines and folds |
 | Makeup or a filter in either | Everything on the surface |
 
-Say what changed by area, what did not, and what cannot be compared because the two photos differ, with the one thing to keep the same next time. Where the two photos differ as much as the feature seems to, it is not called a change. A second set is checked like the first, with its one retake; where the first set had a flaw, the second is still taken as the request asks, and the feature the flaw touched is said as not comparable this time. After a procedure, compare only once the swelling and the bruising are gone.
+Say what changed by area, what did not, and what cannot be compared because the two photos differ, with the one thing to keep the same next time. Where the two photos differ as much as the feature seems to, it is not called a change. A second set is asked for the way the first was taken, in the same place, light and distance, which counts for more in a comparison than the request's ideal; only a flaw of the first set is mended, and the feature it touched is said as not comparable this time. It is checked like the first, with its one retake. A photo of the earlier set, sent again or edited, is no second photo: say so and ask for that view. With no new photos, the look goes by what the person describes, each row said as described and not seen, and the first set stays the one to compare against. After a procedure, compare only once the swelling and the bruising are gone.
 
 ## Sources
 

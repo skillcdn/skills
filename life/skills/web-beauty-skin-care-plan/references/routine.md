@@ -53,7 +53,7 @@ No evidence was found for pillowcases or for the light of phone screens; neither
 | `redness` | No trial figure was verified | At 4 weeks for a routine that was stripped back, else at 12 |
 | `sagging` | None in the outline from a cream; the surface as under `lines` | At 12 weeks; after a procedure, once the swelling is gone and at the month its result is due |
 
-The weeks count from the first change: the day the first active starts, which the plan sets, or the day of the plan where it has none. The plan names the first of these as a date, and says what should look different by then and what it means if nothing does: the active is stepped up, changed for one that works another way, or the next thing on the list is a doctor's prescription; for sagging, that the outline was not expected to change and what a procedure would add.
+The weeks count from the first change: the day the first active starts, which the plan sets, or the day of the plan where it has none. A person who comes back before the date is looked at then, with what was not yet due said in a line. The plan names the first of these as a date, and says what should look different by then and what it means if nothing does: the active is stepped up, changed for one that works another way, or the next thing on the list is a doctor's prescription; for sagging, that the outline was not expected to change and what a procedure would add.
 
 ## The plan document
 

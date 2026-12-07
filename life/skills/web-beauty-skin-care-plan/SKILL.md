@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs an agent that sees the images a person attaches or can open an image file. A web search tool and a page reader are used for prices, what is sold where the person lives and newer guidance; without them the plan says what was not checked. A tool that asks a question with options to tap, a folder the session can write to and a tool that schedules a task are optional. Works in a chat app, a desktop app or a coding agent.
 metadata:
   author: skillcdn
-  version: "1.1"
+  version: "1.2"
   tools: web
 skillcdn:
   translations:
