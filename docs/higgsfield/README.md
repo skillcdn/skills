@@ -16,7 +16,7 @@ The skills of the repository that drive Higgsfield: [`higgsfield-shorts-ad`](../
 
 ## What every Higgsfield skill does the same way
 
-- **Spend only after a preflight.** `generate_video` and `generate_image` with `get_cost: true`, once per distinct parameter set; the sum with a reserve goes to the user before any job, images included.
+- **Spend only after a preflight.** The server's credit quote, read from its tool list each run: once per distinct parameter set for the estimate, whose sum with a reserve goes to the user before any job, images included; then each job again on its own, just before it is sent and never sent on an earlier quote's ref, and a job quoted above its line, or past the accepted total with the ledger, waits for the user.
 - **`use_unlim` explicit on every call**, `false` unless the user asked for free-trial unlimited generations.
 - **Lowest tier, one job per call, `count` 1, never a batch tool**, so the review of one take can stop a fault before the next take repeats it.
 - **A role list is not proof that two roles combine in one call.** The first real take is the test, and the cost checkpoint names the fallback.

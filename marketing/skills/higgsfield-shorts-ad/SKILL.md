@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Higgsfield MCP server with video generation, image generation, video analysis, media upload and the cloud sandbox (ffmpeg and Whisper). Works in any agent that can call MCP tools.
 metadata:
   author: skillcdn
-  version: "1.12"
+  version: "1.13"
   tools: higgsfield
 skillcdn:
   include:
@@ -29,12 +29,12 @@ One reference video and one product (a link is enough) go in; a captioned vertic
 
 ## Requirements
 
-All from the Higgsfield MCP server. Check that they are callable before the first message. If the server is not connected, stop and guide the user to connect the Higgsfield MCP server; if a tool is off, to enable it. Never substitute.
+All from the Higgsfield MCP server. Check that they are callable before the first message. If the server is not connected, stop and guide the user to connect it; if a tool is off, to enable it. Never substitute.
 
 | Tool | Used for |
 |---|---|
 | `models_explore` | The latest Kling and Seedance video models, the two image models, and their parameters. |
-| `generate_video`, `generate_image`, each with `get_cost: true` first | Credit preflight, then one take, portrait or frame per call. |
+| `generate_video`, `generate_image`, each quoted first by `estimate_video_cost`, `estimate_image_cost` (`get_cost` only where the generation offers it) | One take, portrait or frame per call. |
 | `video_analysis_create`, `video_analysis_status` | Scene analysis of the reference, as a supplement. |
 | `media_import_url`, `media_upload`, `media_confirm`, `media_upload_widget` | Reference, product images and finished files in and out. |
 | `sandbox_exec` | Frames, speech-to-text, the product page's images and type, cutting, text, captions, muxing. |
@@ -43,7 +43,7 @@ All from the Higgsfield MCP server. Check that they are callable before the firs
 
 Optional: any web-reading tool for the product page's text; a skill that researches running ads, which finds the reference when the request has none. No text-to-speech. In a client without the upload widget everything comes in as links, or an agent with a shell uploads a local file itself ([intake.md](references/intake.md)).
 
-[intake.md](references/intake.md) and [story.md](references/story.md), which the first message and the plan are written by, arrive with this skill. Every other page is read when the phase that names it begins, at its "Read first": this skill's own under `references/`, and what every Higgsfield skill shares (the sandbox, models and credits, portraits and frames, decoding a take, the sounds of each language) under [`docs/higgsfield/`](/docs/higgsfield/README.md). No phase is run from its summary here. Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+[intake.md](references/intake.md) and [story.md](references/story.md), which the first message and the plan are written by, arrive with this skill. Every other page is read when the phase that names it begins, at its "Read first": this skill's own under `references/`, and what every Higgsfield skill shares under [`docs/higgsfield/`](/docs/higgsfield/README.md). No phase is run from its summary here. Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
 ## Inputs
 
@@ -94,25 +94,25 @@ Before the story, the directions: by the pack's rule on starting from a referenc
 Produces the **estimate**, the **model choice** and the approved plan. Read first: [model-selection.md](references/model-selection.md) and [models.md](/docs/higgsfield/models.md).
 
 1. Find the latest general model of each family with `models_explore`; lock the lowest tier, every one the model exposes (`480p`, `std`, a draft flag); read its roles and aspect ratios.
-2. Preflight once per family, distinct duration and audio setting of the shot list for the takes, and the image model or models for portraits and frames; a preset recommendation instead of a number is answered with `declined_preset_id`. Reserve: one take per three shots at the dearest shots, one portrait per cast member, one frame per three shots. Read `balance`.
+2. Preflight the takes and the images and size the reserve as model-selection.md says; read `balance`.
 3. Recommend one family with its reason in one line, and name the fallback: the other family at its total, or the same model with the portrait alone as its reference and the frame's composition in the prompt, for when the first take refuses the frame together with the portrait. When the total exceeds the balance, say so and offer a shorter ad or the other family before anything else.
 4. Checkpoint, in plain words: when the agent found the reference, its link, why it was chosen, and in a line what the ad keeps of it and what differs at a glance; the story as story.md "What the user sees" and its alternative, what the ad will be, the cast, what the edit adds, the derived settings and open decisions, the recommended model's total with reserve and the balance, the other family's total, the fallback. "OK" proceeds; the user may pick the alternative, the other family, or change anything. A changed plan is preflighted again.
 
 ### Phase 5: Cast portraits
 
-Produces the **approved portraits**. Read first: the shared [cast.md](/docs/higgsfield/cast.md), with this skill's cast.md. One per cast member, in the style line, one call each (the calls may be sent together), cheapest setting, `use_unlim` explicit, in the ledger. Checkpoint: links and one line each; "OK" approves all, a change regenerates that one from the edited description (one retry per member in the reserve). Where a portrait differs from its description, the portrait wins and the prompts follow it. A plan that casts no generated person skips this checkpoint; the frames' is the first.
+Produces the **approved portraits**. Read first: the shared [cast.md](/docs/higgsfield/cast.md), with this skill's cast.md. One per cast member, in the style line, one call each, quoted first (models.md), cheapest setting, `use_unlim` explicit, in the ledger; the calls may go out together. Checkpoint: links and one line each; "OK" approves all, a change regenerates that one from the edited description (one retry per member in the reserve). Where a portrait differs from its description, the portrait wins and the prompts follow it. A plan that casts no generated person skips this checkpoint; the frames' is the first.
 
 ### Phase 6: First frames
 
-Produces one **approved first frame** per generated shot, by the same two pages. A still in the take's aspect, 9:16 unless the edit plan composes the take into the 9:16 canvas (a split layout, an inset), from the portrait as reference, the style line and the shot's first-frame description, carrying the shot's starting emotion; one call each, sent together and collected with one `jobs_wait`, looked at as a set (right person, clothing, setting, framing, expression, the style held; no legible text, no artifacts), one failed frame regenerated from the reserve. Checkpoint: all frames in order with one line each on what the shot does from there.
+Produces one **approved first frame** per generated shot, by the same two pages. A still in the take's aspect, 9:16 unless the edit plan composes the take into the 9:16 canvas (a split layout, an inset), from the portrait as reference, the style line and the shot's first-frame description, carrying the shot's starting emotion; one call each, quoted first, sent together and collected with one `jobs_wait`, looked at as a set (right person, clothing, setting, framing, expression, the style held; no legible text, no artifacts), one failed frame regenerated from the reserve. Checkpoint: all frames in order with one line each on what the shot does from there.
 
 ### Phase 7: Takes, one at a time
 
 Produces one **take** per shot and the **budget ledger**. Read first: [regeneration.md](references/regeneration.md) and [decodes.md](/docs/higgsfield/decodes.md).
 
-1. One shot per call: the frame as `start_image`, the portrait in the identity role where one exists, audio on, `count` 1, `use_unlim` explicit, and a prompt made of the style line, the performance line, the delivery pace in the measured terms of story.md "Density" (never "slow" from a mood), and the intended line in quotes, with the instruction that, after about half a second of silence, the character speaks exactly these words in the dialogue language with natural standard pronunciation and nothing else; a word that has a prompt spelling is written in it. Never the batch tool. A preset recommendation instead of a job is answered with `declined_preset_id`; a job the server refuses is handled as models.md "Refused and failed jobs" says, and a refusal of the frame together with the portrait switches to the fallback named at the plan checkpoint. Poll `jobs_wait`; use the wait to warm up Whisper, fetch the font and prepare the assembly.
+1. One shot per call, quoted first (models.md): the frame as `start_image`, the portrait in the identity role where one exists, audio as the shot list sets it, `count` 1, `use_unlim` explicit, and a prompt made of the style line, the performance line, the delivery pace in the measured terms of story.md "Density" (never "slow" from a mood), and the intended line in quotes, with the instruction that, after about half a second of silence, the character speaks exactly these words in the dialogue language with natural standard pronunciation and nothing else; a word that has a prompt spelling is written in it. Never the batch tool. A preset notice or a refusal is handled as models.md "Presets" and "Refused and failed jobs" say, and a refusal of the frame together with the portrait switches to the fallback named at the plan checkpoint. Poll `jobs_wait`; use the wait to warm up Whisper, fetch the font and prepare the assembly.
 2. Review by the pass of decodes.md, from its contact sheet, its plain word-timed decodes and the loudness curve: the same person, setting and style as the frame (no drift toward photoreal or another drawing style), the speaker's mouth moving in the speech window and still outside it (for a voice-over, the on-screen mouth stays closed throughout), the performance matching the beat (the emotion and its turn visible), the pace within the density target (rate and longest pause), no text or artifacts, speech only where it should be. What was said is settled first, as that page says; then the verdict by regeneration.md: accept, accept with edit, or regenerate.
-3. Ledger row and a one-line report per take; act on the verdict without stopping (one retry per shot from the reserve). Stop only for a second retry or when the ledger reaches the accepted estimate.
+3. Ledger row and a one-line report per take; act on the verdict without stopping (one retry per shot from the reserve). Stop only for a second retry, a quote above its line, or a quote that would take the ledger past the accepted total.
 
 ### Phase 8: Assemble and edit in code
 
@@ -153,7 +153,7 @@ What a tool did differently from a page of this skill or of `docs/higgsfield/`, 
 10. Overlays are code: captions, text, logos, end cards, inserts, in the brand's type and colors. Never asked of the video model.
 11. Captions show the intended line; speech-to-text supplies timing only.
 12. Two plain speech-to-text decodes (a small and a medium model, no prompt, voice detection off) decide what a take says; a decode prompted with the line never overrules them. Regenerate only ambiguous, broken, flat, drifted or dragging takes, or what the user asks for; close enough is accepted, except on key words. What a take says is settled before the user is asked to listen for it.
-13. Every credit is preflighted, recorded, and never exceeds what the user accepted.
+13. Every job is quoted on its own just before it is sent and never sent on an earlier quote's ref; it waits for the user when its quote is above its line in the accepted estimate or would take the ledger past the accepted total.
 14. Free-trial unlimited generations only when the user asks; `use_unlim` set explicitly on every call.
 
 ## Terminology
@@ -173,6 +173,6 @@ What a tool did differently from a page of this skill or of `docs/higgsfield/`, 
 | Intended line | The exact words a character says in a shot; the source of the captions. |
 | Key word | A word that must come out right and must stay: the brand or product name, the product's own terms, the story's device, every word of the hook, the signature line and the reveal. |
 | Prompt spelling | A word written in the take prompt the way it sounds; the intended line and the caption keep its spelling. |
-| Preflight | A generation call with `get_cost: true`; a number, no job. |
+| Preflight | The server's credit quote of one request; a number, no job. |
 | Budget ledger | Estimate, accepted budget and credits spent per item. |
 | Clean master, captioned master | The assembled ad without and with captions; the second is the deliverable. |

@@ -14,7 +14,7 @@ A person the product's own site presents (its founder, its face, a mascot) is th
 
 ## In the ad's medium
 
-The image models follow the brief's medium: for live action, the identity model from a text description; for an animated or stylized reference, the reference-capable model with the style line, which makes the portraits and the first frames alike. Each is found at run time with `models_explore` (`recommend`, type `image`, a query in words of what it must take and make; the shared page has the queries), locked at its cheapest setting and preflighted once. A first frame carries the shot's starting emotion and the product image where the product appears; the take prompt carries the turn. For animation the take prompt says that this is a drawn, animated scene whose style holds throughout, so the model does not drift toward photoreal.
+The image models follow the brief's medium: for live action, the identity model from a text description; for an animated or stylized reference, the reference-capable model with the style line, which makes the portraits and the first frames alike. Each is found at run time in the catalog's image shortlist by its `purpose`, as the shared page says, locked at its cheapest setting and quoted once for the estimate. A first frame carries the shot's starting emotion and the product image where the product appears; the take prompt carries the turn. For animation the take prompt says that this is a drawn, animated scene whose style holds throughout, so the model does not drift toward photoreal.
 
 ## What the shot list keeps
 

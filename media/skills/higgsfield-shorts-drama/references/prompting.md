@@ -20,7 +20,7 @@ One cut is one `generate_video` call: the approved first frame as `start_image`,
 - Spectacle and a line do not share a second. Put the transformation, the fall or the crash in its own shot and the line before or after it.
 - A character who must not see something (they fainted, they turned away) is described as not seeing it in the shot where it happens, or the take shows them watching.
 - When a face must read, say "close-up" and the expression; when the world must read, say "wide" and what is in it. The model defaults to medium shots.
-- When the server answers with a preset recommendation instead of a job, read the preset id from that answer and call again with it in `declined_preset_id`. The id is read from the answer; within one run, when the same id has come back on every cut so far, send it from the start on the next cut, which saves a round trip, and read a new id from the answer when another comes.
+- When the server answers with a preset recommendation instead of a job, read the preset id from that answer, quote the cut again with it in `declined_preset_id` and send it on that new quote ([/docs/higgsfield/models.md](/docs/higgsfield/models.md) "Presets"). Within one run, when the same id has come back on every cut so far, send it from the start on the next cut, which saves a round trip, and read a new id from the answer when another comes.
 - The duration is the cut table's. Do not round up for safety; an unused tail is paid for and then trimmed.
 - One cut per call, `count` 1, `use_unlim` explicit. The batch tool does not let the review stop a wrong line before the next cut repeats it.
 

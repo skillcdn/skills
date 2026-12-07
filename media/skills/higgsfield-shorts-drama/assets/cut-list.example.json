@@ -1,5 +1,5 @@
 {
-  "$comment": "Example cut table produced in phase 2. Values are illustrative placeholders. Costs are filled in phase 3 from get_cost preflights, never typed by hand. Portrait and set ids are filled in phase 4 and first-frame ids in phase 5, once approved. Every take is animated from its first frame (start_image) with the portraits of the characters in the cut as the video model's references.",
+  "$comment": "Example cut table produced in phase 2. Values are illustrative placeholders. Costs are filled in phase 3 from preflights, never typed by hand. Portrait and set ids are filled in phase 4 and first-frame ids in phase 5, once approved. Every take is animated from its first frame (start_image) with the portraits of the characters in the cut as the video model's references.",
   "episode": 1,
   "language": "<language tag of the dialogue>",
   "aspect_ratio": "9:16",

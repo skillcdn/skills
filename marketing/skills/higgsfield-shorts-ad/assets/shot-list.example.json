@@ -1,5 +1,5 @@
 {
-  "$comment": "Example shot list produced in phase 3. Values are illustrative. Costs are filled in phase 4 from get_cost preflights, never typed by hand. Portrait ids are filled in phase 5 and first-frame ids in phase 6, once the user has approved them. Every take is animated from its first frame (start_image) with the portrait in the video model's identity role where it has one. The reference video is never an input, and the concept is new: it keeps the reference's mechanism, not its scenes.",
+  "$comment": "Example shot list produced in phase 3. Values are illustrative. Costs are filled in phase 4 from preflights, never typed by hand. Portrait ids are filled in phase 5 and first-frame ids in phase 6, once the user has approved them. Every take is animated from its first frame (start_image) with the portrait in the video model's identity role where it has one. The reference video is never an input, and the concept is new: it keeps the reference's mechanism, not its scenes.",
   "reference": "ref.mp4 (analyzed only)",
   "why_it_works": "Hook: a stranger's blunt question to camera. Tension: the viewer has been asked it too. Turn: a private moment where the product answers. Payoff: relief shown on the face, not claimed. CTA: one line, spoken, then written.",
   "concept": {

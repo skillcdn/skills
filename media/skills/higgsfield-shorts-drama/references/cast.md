@@ -4,7 +4,7 @@ Every character has an approved portrait, every recurring place an approved set 
 
 ## Models for a series
 
-The identity model makes the portraits, and the reference-capable model makes the sets and the first frames from several reference images at once (the portraits of the characters in the cut and its set). For a stylized look (the bible names animation), the reference-capable model makes portraits, sets and frames alike, with the style line in every prompt. Each is found at run time with `models_explore` (`recommend`, type `image`, a query in words of what it must take and make; the shared page has the queries), locked at its cheapest setting and preflighted once. The style line is the bible's. Read the video model's `aspect_ratios` and reference roles in phase 3, so that every image is made in a ratio its role accepts.
+The identity model makes the portraits, and the reference-capable model makes the sets and the first frames from several reference images at once (the portraits of the characters in the cut and its set). For a stylized look (the bible names animation), the reference-capable model makes portraits, sets and frames alike, with the style line in every prompt. Each is found at run time in the catalog's image shortlist by its `purpose`, as the shared page says, locked at its cheapest setting and quoted once for the estimate. The style line is the bible's. Read the video model's `aspect_ratios` and reference roles in phase 3, so that every image is made in a ratio its role accepts.
 
 ## Portraits: one per character and look
 

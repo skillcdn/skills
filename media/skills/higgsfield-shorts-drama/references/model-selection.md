@@ -15,11 +15,11 @@ Nothing is generated before the user accepts the model and the estimate. The vid
 ## Finding the candidates
 
 ```
-models_explore  action: recommend  type: video  query: several reference images of characters and a set in one call, start frame, native dialogue audio with lip sync, 9:16, 7 to 12 second clips, lowest resolution tier
-models_explore  action: search  type: video  query: <each family the recommendation named>
+models_explore  action: list  type: video  input: image
+models_explore  action: search  type: video  query: <each family the list names>
 ```
 
-The recommendation returns only part of the catalog, so also page through `action: list` with `type: video` and keep every model that meets the table above, reading `medias[].roles` (a reference role such as `image_references`, and `start_image`), the audio parameter, `aspect_ratios` and the duration range. Within a family keep the latest general model, as the shared page says, and read each candidate's parameters with `action: get`. Two or three candidates is usual; one is enough; none means the skill cannot run as written, and the user is told what is missing.
+Read the shortlist's `purpose` lines, then page through the rest of the list, and keep every model that meets the table above, reading `medias[].roles` (a reference role such as `image_references`, and `start_image`), the audio parameter, `aspect_ratios` and the duration range. Within a family keep the latest general model, as the shared page says, and read each candidate's parameters with `action: get`. Two or three candidates is usual; one is enough; none means the skill cannot run as written, and the user is told what is missing.
 
 ## Tier and audio
 
@@ -27,7 +27,7 @@ The lowest tier the shared page's table gives, every parameter at its lowest, a 
 
 ## Preflight
 
-Once per candidate and distinct duration of the cut table, with the exact parameters a cut will use: the model, the tier, `9:16`, the duration, audio on, `use_unlim` explicit, and a reference media id where the model's reference mode needs one even to quote (any image the account holds, or the placeholder the shared page describes). Once per image model and setting ([cast.md](cast.md)): the portrait model for one portrait per character and look, the reference-capable model for one set per place and one frame per cut.
+The estimate quotes once per candidate and distinct duration of the cut table, with the exact parameters a cut will use: the model, the tier, `9:16`, the duration, audio on, `use_unlim` explicit, and a reference media id where the model's reference mode needs one even to quote (any image the account holds, or the placeholder the shared page describes). Once per image model and setting ([cast.md](cast.md)): the portrait model for one portrait per character and look, the reference-capable model for one set per place and one frame per cut.
 
 ## The estimate
 
@@ -38,7 +38,7 @@ Model        Tier    Takes (per cut)                 Images                     
 Balance: <credits> · Finalize at <res>: <price> per take, optional, not in the total · Free-trial unlimited generations: <available or not>
 ```
 
-The shape is illustrative; present only numbers that came back from `get_cost` in this run. The reserve is one take per three cuts (rounded up) priced at the longest cuts, one retry per portrait and per set, one frame per three cuts; it is the whole retry budget, images included, and beyond it every retry needs consent. Read `balance` before presenting; when the total exceeds it, say so and offer a shorter episode or fewer cuts before anything else.
+The shape is illustrative; present only numbers that came back from a quote in this run. The reserve is one take per three cuts (rounded up) priced at the longest cuts, one retry per portrait and per set, one frame per three cuts; it is the whole retry budget, images included, and beyond it every retry needs consent. Read `balance` before presenting; when the total exceeds it, say so and offer a shorter episode or fewer cuts before anything else.
 
 The user sees, in plain words: the recommended model with its total including the reserve and the reason in a line; the other candidate's total; the balance; the finalize price as a separate, optional line; free-trial unlimited generations where the catalog offers them, set as the shared page says; and the **fallback**: what happens when the first cut shows the recommended model refusing the frame with the references, or speaking the dialogue language badly (a model the notes have never heard speak it is on trial in its first cut). The fallback is the next candidate at its quoted total, or the same model with the frame as reference image 1; when the fallback's total is the same or lower, the checkpoint's word covers it and the switch happens without a second stop, the images already made kept; a dearer fallback is re-quoted first. Recommend by these, in order: the model that takes both references and a start frame; a record in the dialogue language; the lower total; the durations the table needs. A later episode of a series keeps the model and tier its bible records while the catalog offers them; otherwise the latest qualifying model, re-quoted, with the change named at the checkpoint. One word proceeds; the user may pick the other candidate or change the plan, which is preflighted again.
 
