@@ -13,7 +13,7 @@ A skill is improved from a run ([skill-authoring.md](skill-authoring.md), and th
 | Through a SkillCDN Console that takes notes on a pack (from console 0.6.4 on) | Leaves a note with the console, `console skill note <path> "<what the run showed>"`, or `--none` for a job no skill fit. The load of a skill ends with that command, so the pack's pages say nothing of it. The console keeps the notes and lists them to the pack's keeper |
 | Any other way | Says it in the delivery, as every skill's delivery says what was left out, and the user passes it on to whoever maintains the pack |
 
-This repository holds no note and names no place for one. It is public, and a note is of someone's work: its subject, its numbers and its people stay where it was left, and only the behavior reaches a skill ([AGENTS.md](../AGENTS.md), rule 2 and the gotcha on notes from real runs). A fork that is private may collect them in its issues; the round reads them from wherever its keeper says.
+This repository holds no note and names no place for one. It is public, and a note is of someone's work: its subject, its numbers and its people stay where it was left, and only the behavior reaches a skill ([AGENTS.md](../AGENTS.md) rule 2, and [the gotcha](agreement/gotchas.md) on notes from real runs). A fork that is private may collect them in its issues; the round reads them from wherever its keeper says.
 
 ## Who keeps this pack
 
@@ -29,7 +29,7 @@ A console that names a keeper gives its agent account a standing word for change
 |---|---|
 | A skill that exists: a sentence, a step, a question, a verdict's wording, a reference page added to it or split, what is included and what is linked | A new skill; a skill retired, renamed or moved, since its path is what users load it by |
 | A page of a document set that exists, and a new page in one | A new area, and a new document set |
-| What follows a change: the READMEs' tables (`catalog --write`), the skill's section in `docs/pack/jobs.md`, its row in `roadmap.md`, a page of this guide | The body of a `SKILLCDN.md`, at the root or in an area; `AGENTS.md` and `scripts/check.mjs`; continuous integration; the license |
+| What follows a change: the READMEs' tables (`catalog --write`), the skill's section in `docs/pack/jobs.md`, its row on its milestone's page under `roadmap/`, a page of this guide | The body of a `SKILLCDN.md`, at the root or in an area; `AGENTS.md` and `scripts/check.mjs`; continuous integration; the license |
 | | A fresh run that spends a skill's own costs, and anything rule 2 makes doubtful |
 
 A change on a standing word is held to everything a change here is held to, and to three things more, because a push to `main` is served to everyone within a minute:

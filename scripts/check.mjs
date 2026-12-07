@@ -23,8 +23,12 @@
 //      exists, every skill has a section in it (the jobs index an agent searches first).
 //   7. An area with skills says what they do in the first sentence of its description, and a skill what comes
 //      out from what in its own, each within the length of one row of a listing. That an area's sentence names
-//      only jobs a skill of the area does today is read in review (AGENTS.md, "Gotchas"): no script can tell a
+//      only jobs a skill of the area does today is read in review (guide/agreement/gotchas.md): no script can tell a
 //      job that is planned from one that is done.
+//   8. A file an agent is handed whole at the start of every session there (AGENTS.md, AGENTS.override.md,
+//      CLAUDE.md, at the root or in a folder) stays within 200 lines and 12 KiB, and is noted over 8 KiB;
+//      the AGENTS.md files from the root down to a folder stay within 32 KiB together, where Codex stops
+//      joining them. What does not fit moves to a page the file links, with when to read it.
 // Hidden entries (any path segment starting with a dot) are ignored, as the indexer ignores them; the
 // marketplace is the one hidden file this repository maintains by hand, so it is checked on its own.
 //
@@ -670,6 +674,34 @@ function checkMarketplace() {
 }
 checkMarketplace();
 
+// 8. The files an agent is handed whole, kept short enough to be read and followed.
+const AGENT_FILES = new Set(["AGENTS.md", "AGENTS.override.md", "CLAUDE.md"]);
+const AGENT_FILE_NOTE_BYTES = 8 * 1024;
+const AGENT_FILE_MAX_BYTES = 12 * 1024;
+const AGENT_FILE_MAX_LINES = 200;
+const AGENT_CHAIN_MAX_BYTES = 32 * 1024;
+const agentFileNotes = [];
+const agentFileSizes = new Map();
+for (const file of files.filter((f) => AGENT_FILES.has(basename(f)))) {
+  const text = readFileSync(file, "utf8");
+  const bytes = Buffer.byteLength(text);
+  const lines = text.replace(/\n$/, "").split("\n").length;
+  agentFileSizes.set(file, bytes);
+  const move = "move a part to a page it links, with when to read it (guide/agreement/docs.md)";
+  if (bytes > AGENT_FILE_MAX_BYTES) fail(file, `${bytes} bytes, over the ${AGENT_FILE_MAX_BYTES} a file handed to every session may hold; ${move}`);
+  else if (bytes > AGENT_FILE_NOTE_BYTES) agentFileNotes.push(`${toPosix(file)}: ${bytes} bytes, over the ${AGENT_FILE_NOTE_BYTES} it should stay under; ${move}`);
+  if (lines > AGENT_FILE_MAX_LINES) fail(file, `${lines} lines, over the ${AGENT_FILE_MAX_LINES} allowed; ${move}`);
+}
+for (const file of agentFileSizes.keys()) {
+  if (basename(file) !== "AGENTS.md") continue;
+  let total = 0;
+  for (let dir = dirname(file); ; dir = dirname(dir)) {
+    total += agentFileSizes.get(join(dir, "AGENTS.md")) ?? 0;
+    if (dir === root || !inside(dir, root)) break;
+  }
+  if (total > AGENT_CHAIN_MAX_BYTES) fail(file, `${total} bytes with the AGENTS.md of the folders above it, over the ${AGENT_CHAIN_MAX_BYTES} read together`);
+}
+
 if (errors.length) {
   console.error(`${errors.length} problem(s):\n${errors.map((e) => `  - ${e}`).join("\n")}`);
   process.exit(1);
@@ -677,4 +709,5 @@ if (errors.length) {
 if (crossAreaLinks.length) {
   console.log(`note: ${crossAreaLinks.length} link(s) from a skill into another area's documents, read through the repository connection only:\n${crossAreaLinks.map((l) => `  - ${l}`).join("\n")}`);
 }
+if (agentFileNotes.length) console.log(`note: a file handed to every session is growing long:\n${agentFileNotes.map((l) => `  - ${l}`).join("\n")}`);
 console.log(`ok: ${areaDirs.length} area(s), ${skillDirs.length} skill(s), ${documentSets} document set(s), ${files.length} file(s) checked`);
