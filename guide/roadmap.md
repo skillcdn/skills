@@ -32,7 +32,7 @@ The `design` area was created with its first skill. [The stage's rows](roadmap/m
 
 ## M4: Engineering, documents and continuous development
 
-Keeping a codebase one that an agent can keep working in: its documents true to the code, its agreement with agents written down, each session able to pick up where the last one ended. [The stage's rows](roadmap/m4-engineering-documents-and-continuous-development.md): 8 done, 1 next, 4 candidate.
+Keeping a codebase one that an agent can keep working in: its documents true to the code, its agreement with agents written down, each session able to pick up where the last one ended. [The stage's rows](roadmap/m4-engineering-documents-and-continuous-development.md): 9 done, 4 candidate.
 
 ## M5: Launch
 
