@@ -1,0 +1,65 @@
+# PixelLab: how it behaves in this skill's phases
+
+What PixelLab did when game art was made with it, by topic. The tool names are its MCP server's; the REST API has the same operations under other names (its OpenAPI document at `https://api.pixellab.ai/v2/openapi.json` lists them). Prices, sizes and limits change: each is read again from the tool itself before it is relied on, and the numbers below only show the shape.
+
+## Connecting and what is free
+
+- The MCP server is `https://api.pixellab.ai/mcp`, over HTTP, with the API token in an `Authorization: Bearer` header; the REST API is `https://api.pixellab.ai/v2` with the same header (PixelLab's `llms.txt`, checked 2026-12).
+- Free: `get_balance` (the plan, the generations used and left, the day they refill), `search_help(tool="<name>")` (a tool's full reference with every option, price and limit), `search_help(recipe="which-tool")`, `get_pro_flash_capabilities(operation=, width=, height=)` (the exact sizes and the price of a Pro Flash call), `get_upload_url`, `wait_for_jobs`, `list_jobs`, the effect workbench `vfx_workbench` and the editor `pixelart_workbench` for subscribers (checked 2026-12).
+- A failed job is not charged; a job cancelled while it runs is charged for what it did. The receipt of every call says what it charged: the notes keep it.
+
+## Jobs, uploads and downloads
+
+- Every generation is a job: the call returns an id at once, and `wait_for_jobs` waits for any number of them instead of polling. A character from a first frame finished its rotations in under a minute, then spent several more minutes "preparing" before it could be animated or downloaded (2026-12).
+- How many jobs run at once depends on the plan; a call that would pass it is refused until one finishes. `list_jobs` shows what runs.
+- A local picture (a pick, a hand-fixed frame, a crop for a style image) goes through `get_upload_url`: the file posted to the URL it gives as the form field `file` (`curl -F "file=@<png>" <url>`) returns a reference `upload:<id>` that any tool takes where it takes an image URL. The URL to upload to lasts 15 minutes; the uploaded picture lasted 3 days (2026-12). Prefer it to inline base64, which MCP clients truncate.
+- A character's or an object's ZIP is at `https://api.pixellab.ai/mcp/characters/<id>/download` or `.../objects/<id>/download`, an image job's PNG at the link `get_image` prints. They need no sign-in: the id is the key, so links and ids stay out of anything public. A download answered 423 while another job of the account still ran (2026-12). The ZIP's `metadata.json` says where each rotation and frame is; read it rather than assume the folders.
+
+## Options sheets of different designs
+
+- `create_1_direction_object` with `item_descriptions` makes one candidate per description on one sheet, each a different design, for one call's price; fewer descriptions than slots fill the rest from `description`. At a 64-pixel candidate one call gave 16 truly different figures, every pixel on the palette passed and none half transparent (10 generations, 2026-12). The size sets how many candidates come; the tool's description gives the bands.
+- `style_images` there take base64 only, and the largest style image sets the candidates' size: quantize a style image to a few kilobytes, and crop a large reference to the size wanted.
+- The candidates come in review: `get_object` shows them numbered on one picture, `select_object_frames` keeps the picks as objects of their own, `dismiss_review` drops the rest.
+- A style image carries outline, shading and light without its subject when the description says so ("match this sprite's outline, shading and light; do not copy its subject"); in a scene it can leak objects of its own into the new picture, which a look catches.
+
+## Eight directions from a pick
+
+- `create_character_pro_flash` with `first_frame_url` (an `upload:` reference) keeps the pick as the `south` rotation pixel for pixel and draws the other seven from it; only the rotations are charged, 1 generation at 64 pixels (2026-12). Size and style settings are left out with a first frame; the view and the palette are passed with it and taken (2026-12). `template_id="custom"` is for a body that is not a person or one of its animal templates.
+- Pass `palette` on that call too: without it the seven new rotations came back with some twenty colours off the palette each, with it every pixel was on it (2026-12).
+- The pick is taken as `south` whichever way it faces: a candidate turned three-quarters gives every row half a step off. Ask candidates "facing the viewer", or turn again from the straight-front rotation.
+- `high top-down` held what a figure carries in every direction better than `low top-down`, which doubled a spear and smeared a shield in some (2026-12).
+
+## Animations
+
+- `animate_character` with `mode="pixminimax"`, `frame_count=4` and `keep_first_frame=false` (else the rotation is stored as an extra frame) costs 1 generation a direction and keeps the figure and what it holds; the motion is small. Say in `action_description` what stays: "the legs step, the satchel stays on its strap, the body keeps its size".
+- A direction is added to an animation with its `animation_group_id` and the same `animation_name`; a direction rolled again goes in a group of its own, and the better row is picked.
+- `direction_prompts` takes one prompt per direction, all eight keys, said as the screen shows it ("thrusts toward the lower left of the screen"). An attack toward or away from the camera is the weakest; seen from behind, a figure may turn round or flip what it carries, which "seen from behind, its back to the viewer the whole time" fixed once.
+- The template walk redraws the body from its skeleton and dropped a shield and a spear in most directions; `skeleton-v3` moves most but leaves a small canvas. Effects asked for inside a motion (a burst of dust, a flare) came out as flat fills: ask for the motion only.
+- Frames come on a larger canvas than the rotation, the figure in its middle (a 64-pixel character's walk on 88 × 88, 2026-12); a template walk can stand a few pixels higher than its rotation. The finishing script places frames on the anchor, never at the canvas's corner.
+- A walk made from an off-palette rotation inherits its colours; a walk made from an on-palette one stayed on it (2026-12).
+
+## Buildings, props and their states
+
+- `create_object_pro_flash` or the options sheet above draws one-direction buildings; say the view, which walls show, where the door is, "filling the canvas" (a building otherwise comes small), and the mood. One word can become the building: "narrow" gave one too narrow to use.
+- Damaged and ruined states are `edit_image_pro_flash` on the idle picture with `use_color_palette_correction` (the source's own colours only); this is the one place an edit is the route, once, from the clean idle each time.
+- `animate_object` and `animate_image` redraw the whole object each frame, so it shimmers: keep only the moving part's box from the frames. `animate_image` with `first_frame_url` and `last_frame_url` draws the motion between two pictures (a collapse, a rebuild) and keeps both ends' look.
+- A prop set may come on slabs of ground; "isolated game prop standing on nothing: no ground, no base plate, no shadow, transparent background" prevents it. A dark subject on a dark ground needs a lighter rim said in the prompt.
+
+## Tiles and ground
+
+- A ground's options sheet is `create_tiles_pro` with independent tiles: one numbered description per candidate ("1). packed soil 2). ..."), up to 16 on one sheet for one price, `palette` given, the sheet always full. A tile meant to show ground through it is painted solid: "transparent" comes back as a checkerboard (create_tiles_pro reference, checked 2026-12).
+- Square top-down transitions: `create_topdown_tileset` with `mode="pro"`, which takes the palette and the reference as `style_image_url` and the characters' `view`; a third ground chains on by the shared terrain's base tile id (`lower_base_tile_id` or `upper_base_tile_id`), which pro pastes exactly. Its standard mode costs far less but takes no palette, draws only high top-down, redraws a chained terrain close rather than exact, and sometimes swaps the two terrains: check each sheet's all-lower tile (tool description, checked 2026-12).
+- Other shapes (isometric, hex, oblique): `create_tiles_pro` with `tile_feature="tileset"` (`tile_type` for the shape, `tile_view_angle=30` with `tile_depth_ratio=0` for a flat 2:1 isometric floor), which takes the palette but no style image; `keep_terrain_from` keeps one terrain of an earlier set pixel for pixel, so sets join. `outline_mode="segmentation"` draws ground with no dark rim, which would show a grid; `boundary_amplitude` 0 keeps a one-tile road from reading as beads (create_tiles_pro reference, checked 2026-12).
+- Which tile is which corner case was listed wrong for some sets (2026-12): lay every tile of a set on a test map by script before trusting the listing. An isometric diamond came a pixel wider on each side than the lattice, and with a dark lip inside its lower edges at zero depth: the finishing script trims each tile to the pixels it owns.
+- Variants of one ground: `inpaint_image` on a canvas of the base tile repeated, masks inside each copy short of its rim, so every variant keeps the rim and joins any other.
+
+## Scenes, textures and UI
+
+- `create_image_pro` returns a set of candidates of one description; the canvas is capped by area by aspect ratio (688 × 384 at 16:9 in its description, checked 2026-12) and the price and the number of candidates go by bands. `no_background=false` for a scene. `style_image_url` with `style_copy` takes outline, detail and shading from a reference without its colours where a palette is given.
+- A picture larger than the cap (a map backdrop, a wide title) is composed by script from generated pieces, never generated whole.
+- `create_ui_asset` draws a kit of panel pieces; unlabelled pieces come back as empty frames, which is what 9-slicing needs; a word written on a piece is drawn into it; a "glass" inside came as a transparency checker in real pixels (2026-12). Cut the 9-slices by script and make the states by colour maps.
+- `vfx_workbench` builds a particle effect from parts, renders it, and exports a sprite sheet with its JSON; its ready effects read cartoonish beside a restrained style, and layers of marker colours mapped to the palette after export let the density be chosen afterwards (2026-12).
+
+## Edits
+
+- `edit_image_pro_flash` redraws every pixel: an edit that asked only to change the colour of one piece of clothing changed 1,414 of the figure's 1,463 visible pixels and took 44 of its 45 colours off the palette; a second edit on the result changed every visible pixel again (2026-12). Where an edit is the route, keep the source's pixels outside the part asked for by a mask in the finishing script, and snap to the palette.

@@ -99,6 +99,13 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - Also asked as: "make this week's batch", "do all of these at once", "ten posts for next week from the candidate list", "remake every booked post with video".
 - Not this one when: you want one post (the build above, which runs the research), or the posts booked on the account (the scheduling under Marketing). On a host that cannot start agents side by side it makes the posts one after another and says so.
 
+### "Make the pixel art for our game."
+
+- You get: the style the game's art shares (one view, one grid, one palette, a reference picture per kind) and finished sprite sheets in the game's format: characters in eight directions with their walks and attacks, buildings and their states, tiles and map backdrops, effects, UI pieces and scenes, each looked at enlarged and in the game before it is shown, with the PixelLab generations spent against the approved estimate.
+- Skill: [`design/skills/pixellab-game-pixel-art/`](/design/skills/pixellab-game-pixel-art/SKILL.md)
+- Also asked as: "a pixel-art style sheet for our game", "draw this unit in eight directions with a walk and an attack", "a tileset and a map backdrop", "redraw the buildings in the new style", "make our sprites with PixelLab".
+- Not this one when: you want how the whole game is made, who decides what and how the week is cut into tasks (game production under Engineering), or looks for a page, a deck or a post (four looks above).
+
 ## Product
 
 ### "What is taking off in this market?"

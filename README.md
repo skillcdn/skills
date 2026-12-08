@@ -38,6 +38,7 @@ Say it in your own words. Each line is a job the pack does end to end.
 | "Draft the slides for this meeting from these notes." | A report or a proposal deck in your organization's tokens, at 16:9, with a PDF. |
 | "Show me four looks for this." | Four rendered directions on one contact sheet, each judged for the AI feel first, with a recommendation. |
 | "Put this PDF into this deck, as it is." | New slides inside your Figma deck, built in the deck's own type scale, colors and spacing. |
+| "Make the pixel art for our game." | A style the whole game shares, then sprites in eight directions with their animations, buildings, tiles and maps, effects and UI pieces, each finished by script and looked at in the game before you see it. |
 | **Product and market research** | |
 | "Find a market we could enter." | Every theme judged per country on four questions, with the sources behind each verdict and a watch list that is measured again by the same yardstick. |
 | "Look into this idea properly." | One review: the market and when it buys, who already sells it and what they earn, where the material can come from, the legal risks with a design around each, and a pilot plan. |
@@ -120,8 +121,9 @@ Slides and decks, card news posts and the formats they are built in, looks on a 
 | [html-market-report-deck](design/skills/html-market-report-deck/SKILL.md) | Makes one issue of a market report a brand hands out, as a slide deck in one HTML file and a PDF, from market research already done. |
 | [html-product-deck](design/skills/html-product-deck/SKILL.md) | Makes a product deck that sells a product or one of its features to buyers, as one HTML file and a PDF, every slide one message under a title that hooks in the buyer's words. |
 | [instagram-card-news-format-study](design/skills/instagram-card-news-format-study/SKILL.md) | Studies the card news of a reference Instagram account, of one reference post, or of a few accounts of a genre, and writes the format as a spec a new post can be built in. |
+| [pixellab-game-pixel-art](design/skills/pixellab-game-pixel-art/SKILL.md) | Makes a game's pixel art with PixelLab: a style sheet first, then characters in eight directions with their animations, buildings, tiles and map backdrops, effects, UI pieces and scenes, in one style. |
 
-8 skills.
+9 skills.
 <!-- /skillcdn:catalog -->
 
 ### Product
@@ -287,6 +289,7 @@ The same folders work without SkillCDN. Copy `<area>/skills/<name>/` into any ag
 | Git | git, a git host, and the console's board where a repository's work is tracked. | git and the host's command signed in; the `console` command where there is a console. |
 | Folder | A folder an AI app writes to and a later session opens again: on your computer, in a cloud drive, or carried as a file. | Nothing where the app works in a folder you choose; the app's connection to your drive for a folder there. |
 | SkillCDN | A pack in the SkillCDN Format, this one or a fork, with its check. | A checkout with git and Node.js, and the pack's connection for a fresh agent. |
+| PixelLab | AI pixel-art generation for games: characters in eight directions and their animations, objects, tiles, UI pieces, scenes and effects. | A PixelLab account and its API token, through PixelLab's MCP server (`https://api.pixellab.ai/mcp`) or its REST API. |
 | Console | A SkillCDN Console: its board and rules, its agent accounts and their runners, its decisions. | The `console` command, signed in; for a team of agents, an administrator's standing at the console and at the services the accounts use. |
 
 Each skill says what is missing and stops; none substitutes a tool that changes the result or the cost.

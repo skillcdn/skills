@@ -1,0 +1,42 @@
+# Finishing a sheet, and looking before it is shown
+
+Phases 5 and 6 read this page. The finishing is one script per kind, kept beside the run's notes and handed in with the pieces, run again on every piece drawn again: a fix made by hand is lost at the next redraw.
+
+## The finishing script, in order
+
+1. **Alpha**: every pixel fully clear or fully opaque.
+2. **Palette**: every colour to the nearest colour of the palette measured in Lab, each piece limited to its side's ramps and the shared ones (a stray shadow otherwise lands on another side's hue). A colour range the nearest match puts on the wrong ramp (a muted blue going to grey steel) is taken to its ramp by its hue first. A pick drawn too dark is lifted before the mapping.
+3. **Specks**: parts of one or two pixels of a middle value, left by the mapping, cleared; loose parts of a few pixels not joined to the body dropped or turned to outline-coloured pebbles, unless they are meant to fly.
+4. **The rim**: the opaque pixels next to clear ones, read pass after pass until none breaks the rule. A dark rim pixel is the outline in another colour and takes the outline colour where it is, so the silhouette does not move; a mid-grey pixel just outside the outline is the model's anti-aliasing halo and is cleared; a spur of one to four pixels off the body is cleared; a thin light part (a string, a wisp, a spark) gets an outline drawn outside it; a light edge keeps its light pixels and takes the outline outside them. Parts the style leaves without outline (steam, light) are named per sheet in its spec, never as a colour exempt everywhere, which lets other edges pass.
+5. **Cut frames**: a part cut straight by the canvas edge is cleared when small, rounded off when large.
+6. **Frames from the piece's own frames**: a part the idle frame has and an animation frame lost is copied back; a still body's animation frames are the idle with only the moving part's box from the animation, so the body does not shimmer; only a motion that points the wrong way is rolled again.
+7. **Placement**: every frame's canvas centred on the cell or placed on the anchor by the lowest pixel of the body (not of a weapon's tip), one shift for every frame of a building so it does not jump; the cell's edge pixels left clear.
+8. **The sheet**: rows and columns in the game's order (directions, then idle, walk, attack and states), wrapped so that no texture passes the engine's largest size (a long one-row sheet that passed every other check showed nothing at that limit), and its spec written: cell, anchor, frames, timing, status, source and who touched it (a role, not a name). Where the game has no format, the default: one PNG per piece and animation, a row per direction in an order the spec lists, a column per frame, and beside it a JSON spec with those fields, the timing the game's or, where it has none, frames a second said in the spec for the game to tune; making the engine's own resources from them is the game's code.
+
+A variant by colour (another faction, a state, a night version) is an exact colour table applied to the finished sheet, kept as data; draw with key colours a table can find, and keep those keys out of anything that must not change.
+
+## Statuses
+
+A piece moves through statuses the game's check knows (these three where it has none): a **draft** as generated and finished by script (the rim rule a warning), **cleaned** after the frame fixes and the rim (the rim rule an error), and **approved** once the person who decides the look said so in the game. The status and who touched the piece are in its spec, so anyone can see what a piece still lacks.
+
+## Before it is shown
+
+Look at it, in this order; a piece that fails any line goes back to its step.
+
+**Enlarged** (2× for a sheet, 4× to 6× for a face or a scene, on the ground colour it stands on):
+
+- The body holds together: head to neck to shoulders, an upper and a lower arm, the right number of hands and fingers bending the right way, what is in front of what.
+- Proportions and size: head to body, the main figure as large on the screen as the scene needs, nothing cut at a joint or the head by the frame.
+- Nothing from the wrong world or period, nothing a small shape turns into (a skull, a letter, a face), no readable text.
+- Every frame of every animation, in every direction, including the states only reached late (a full gauge, the last frame of a collapse).
+- What was asked, word by word, and what was asked to be left out.
+
+**By the numbers**: the game's own art check (format, palette, alpha, rim, cell edges), and a script for what no check holds yet (pixels off the palette in a screenshot of the running game, the brightest pixel where the focus should be, a diff that only the part asked for changed).
+
+**In the game, at 1×**: a screenshot or a short clip of the screen the piece is for, from the game's own run (a seed and a time that show it), next to the art it stands beside; where that screen does not exist yet, the mock-up at its size, said so. Compare its outline, its pixel size and its detail with its neighbours: a new piece that is finer, rougher or outlined differently stands out more than one that is plain. A mock-up that looked right is looked at again once it is in.
+
+**Then measure, do not guess**: where someone says a piece is too tall or too dark, measure it against the style sheet and the reference before redrawing.
+
+## Showing it
+
+One picture in the game and the enlarged sheet, a line of what it is, what was left for the hand, and the question, in the place the team shares pictures, else the chat: a new message for a new subject, not a reply deep in an old thread. Where someone else is already showing the same thing, the picture goes under theirs. A decision the person made is recorded where the team keeps decisions, else in the style sheet's notes, as who decided what and when with a link, never their words copied.

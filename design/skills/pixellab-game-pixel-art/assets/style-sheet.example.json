@@ -1,0 +1,31 @@
+{
+  "_note": "The style every piece of one game shares. Placeholder values: read the game's own, or decide them with the person who decides the look.",
+  "view": "<top-down | low three-quarter | high three-quarter | isometric 2:1 | side>",
+  "screen": { "width": 0, "height": 0 },
+  "grid": { "width": 0, "height": 0, "scale": 2 },
+  "palette": {
+    "name": "<a published palette's name, or the game's own>",
+    "colours": ["#000000", "#ffffff"],
+    "ramps": {
+      "<material or shared>": ["#000000", "#ffffff"]
+    },
+    "sides": {
+      "<side or faction>": ["<ramp name>", "<ramp name>"]
+    },
+    "half_transparent": false
+  },
+  "outline": { "colour": "#000000", "width": 1, "open_parts": ["<parts drawn without outline, if any>"] },
+  "light": "<upper left>",
+  "shadows": "<in the picture | drawn by the game>",
+  "cells": [
+    { "class": "<small figure>", "draw": 0, "cell": [0, 0], "anchor": [0, 0] }
+  ],
+  "tone": {
+    "say": ["<phrases every prompt of a kind carries>"],
+    "avoid": ["<words that pull the wrong way>"]
+  },
+  "references": [
+    { "kind": "<figure | building | ground | ui | scene>", "file": "<path in the game>", "picked_by": "<role>", "status": "<picked | recommended>" }
+  ],
+  "statuses": ["draft", "cleaned", "approved"]
+}
