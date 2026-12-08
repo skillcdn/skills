@@ -49,6 +49,7 @@ Say it in your own words. Each line is a job the pack does end to end.
 | "Make these documents searchable for our agents." | A handbook or a body of specifications as a pack an agent searches and answers from, with checked citations. |
 | "Set up a repository for this project." | A repository laid out the way every agent expects, with its agreement, its check and its board; or a studio that keeps producing, with its know-how kept where the next session reads it. |
 | "Set up a folder so we can keep working on this next time." | A working folder your AI app opens again, for a course of study, a research question or a book: a start page, your profile, a plan, a log and the work's records, so that the next session goes on where this one stopped with no memory of the chat. |
+| "Set up how our team makes this game." | Who decides and owns what, the data files the game reads instead of code, the checks and clips every review stands on, and a week planned back from the demo you will see. |
 | "Make what we just did into a skill." | A skill written from the work already done, then run again by a fresh agent before it ships. |
 | **Media, operations, writing** | |
 | "Make episode one of a short drama from this premise." | A vertical episode, every line spoken by the video model and checked by two plain decodes. |
@@ -158,6 +159,7 @@ Apps put live with payments, ads and an admin; repositories, studios and working
 | [git-desk-setup](engineering/skills/git-desk-setup/SKILL.md) | Sets up a member's own desk as a private git repository, committed and pushed to their own git account as <account>/desk. |
 | [git-repo-setup](engineering/skills/git-repo-setup/SKILL.md) | Sets up a new git repository so a team and its agents keep developing in it, with its working agreement, README, documents, one check and a SkillCDN console project. |
 | [git-studio-setup](engineering/skills/git-studio-setup/SKILL.md) | Sets up a studio, the shared git repository in which a team and its agents keep producing one kind of thing or running one kind of round, with what it learns kept for the next session. |
+| [godot-game-production](engineering/skills/godot-game-production/SKILL.md) | Sets up how a small team makes a 2D game in Godot and plans its week: who decides and owns what, the data files the game reads, the checks and clips reviews stand on, tasks cut by discipline. |
 | [meta-ads-setup](engineering/skills/meta-ads-setup/SKILL.md) | Connects a web project to Meta ads and runs them end to end, with the agent doing every step a token allows. |
 | [skillcdn-document-answer](engineering/skills/skillcdn-document-answer/SKILL.md) | Answers a question from a pack of documents served through SkillCDN (a handbook, a manual, a policy set, an archive), with every citation verified against the section it quotes. |
 | [skillcdn-document-pack](engineering/skills/skillcdn-document-pack/SKILL.md) | Turns documents a person has (PDF, Word, slides, spreadsheets, HTML, wiki and chat exports, plain text) into a pack in the SkillCDN Format that agents browse, search and read. |
@@ -166,7 +168,7 @@ Apps put live with payments, ads and an admin; repositories, studios and working
 | [skillcdn-skill-verification](engineering/skills/skillcdn-skill-verification/SKILL.md) | Verifies a skill in a repository of the SkillCDN Format the way a user's agent will meet it. |
 | [stripe-payments](engineering/skills/stripe-payments/SKILL.md) | Takes payments on a web project with Stripe, from a sandbox to live money, with the agent doing every setup step a key allows. |
 
-14 skills.
+15 skills.
 <!-- /skillcdn:catalog -->
 
 ### Media
@@ -289,6 +291,7 @@ The same folders work without SkillCDN. Copy `<area>/skills/<name>/` into any ag
 | Git | git, a git host, and the console's board where a repository's work is tracked. | git and the host's command signed in; the `console` command where there is a console. |
 | Folder | A folder an AI app writes to and a later session opens again: on your computer, in a cloud drive, or carried as a file. | Nothing where the app works in a folder you choose; the app's connection to your drive for a folder there. |
 | SkillCDN | A pack in the SkillCDN Format, this one or a fork, with its check. | A checkout with git and Node.js, and the pack's connection for a fresh agent. |
+| Godot | The Godot game engine: a project's data, assets, checks, and clips recorded with its Movie Maker. | Godot at the version the project pins, with a display for clips. |
 | PixelLab | AI pixel-art generation for games: characters in eight directions and their animations, objects, tiles, UI pieces, scenes and effects. | A PixelLab account and its API token, through PixelLab's MCP server (`https://api.pixellab.ai/mcp`) or its REST API. |
 | Console | A SkillCDN Console: its board and rules, its agent accounts and their runners, its decisions. | The `console` command, signed in; for a team of agents, an administrator's standing at the console and at the services the accounts use. |
 

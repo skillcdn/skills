@@ -19,6 +19,7 @@ Skills for software development and for the tooling an agent works with: writing
 | [git-desk-setup](skills/git-desk-setup/SKILL.md) | Sets up a member's own desk as a private git repository, committed and pushed to their own git account as <account>/desk. |
 | [git-repo-setup](skills/git-repo-setup/SKILL.md) | Sets up a new git repository so a team and its agents keep developing in it, with its working agreement, README, documents, one check and a SkillCDN console project. |
 | [git-studio-setup](skills/git-studio-setup/SKILL.md) | Sets up a studio, the shared git repository in which a team and its agents keep producing one kind of thing or running one kind of round, with what it learns kept for the next session. |
+| [godot-game-production](skills/godot-game-production/SKILL.md) | Sets up how a small team makes a 2D game in Godot and plans its week: who decides and owns what, the data files the game reads, the checks and clips reviews stand on, tasks cut by discipline. |
 | [meta-ads-setup](skills/meta-ads-setup/SKILL.md) | Connects a web project to Meta ads and runs them end to end, with the agent doing every step a token allows. |
 | [skillcdn-document-answer](skills/skillcdn-document-answer/SKILL.md) | Answers a question from a pack of documents served through SkillCDN (a handbook, a manual, a policy set, an archive), with every citation verified against the section it quotes. |
 | [skillcdn-document-pack](skills/skillcdn-document-pack/SKILL.md) | Turns documents a person has (PDF, Word, slides, spreadsheets, HTML, wiki and chat exports, plain text) into a pack in the SkillCDN Format that agents browse, search and read. |
@@ -27,7 +28,7 @@ Skills for software development and for the tooling an agent works with: writing
 | [skillcdn-skill-verification](skills/skillcdn-skill-verification/SKILL.md) | Verifies a skill in a repository of the SkillCDN Format the way a user's agent will meet it. |
 | [stripe-payments](skills/stripe-payments/SKILL.md) | Takes payments on a web project with Stripe, from a sandbox to live money, with the agent doing every setup step a key allows. |
 
-14 skills.
+15 skills.
 <!-- /skillcdn:catalog -->
 
 Documents for this area are in [`docs/`](docs/README.md) next to this file, where SkillCDN discovers them by default: [`docs/skillcdn/`](docs/skillcdn/README.md) holds what the SkillCDN skills share, [`docs/git/`](docs/git/README.md) the layout every repository of the pack shares, [`docs/cloudflare/`](docs/cloudflare/README.md) what the Cloudflare skills share, [`docs/stripe/`](docs/stripe/README.md) what the skills that take payments share, and [`docs/meta-marketing-api/`](docs/meta-marketing-api/README.md) what the skills that run Meta ads share. What every working folder shares is at the root, in [`docs/folder/`](../docs/folder/README.md), since the work kept in one belongs to no one area.

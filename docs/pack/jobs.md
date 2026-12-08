@@ -264,6 +264,13 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - Also asked as: "an operator dashboard for orders and campaigns", "an admin panel behind a login", "a back office for the site".
 - Not this one when: payments or ads are not wired yet (the payments and the Meta ads above).
 
+### "Set up how our team makes this game."
+
+- You get: a production sheet for a small 2D game in Godot (who decides the direction and the look, which folder each discipline owns, the data files the game reads for content, art, the screen layout and the look values, the check and the clip command every review stands on, the review route and the handover rule) written into the repository's agreement and the board on the project owner's word, and a week worked back from what the person will see at its end, cut into tasks by discipline with their reviewers.
+- Skill: [`engineering/skills/godot-game-production/`](/engineering/skills/godot-game-production/SKILL.md)
+- Also asked as: "split the game work between the designer and our agents", "plan this week around a demo video", "who owns the screen layout", "how do we review the art", "hand this game over to another agent".
+- Not this one when: you want the art itself (the pixel art under Design), or a console team's roles and reviews for work that is not a game (the agent team under Operations), or a new repository laid out from nothing (the repository setup above).
+
 ## Operations
 
 ### "Write up today's client meeting from my notes and make the minutes to send."
