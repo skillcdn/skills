@@ -6,7 +6,7 @@ What PixelLab did when game art was made with it, by topic. The tool names are i
 
 - The MCP server is `https://api.pixellab.ai/mcp`, over HTTP, with the API token in an `Authorization: Bearer` header; the REST API is `https://api.pixellab.ai/v2` with the same header (PixelLab's `llms.txt`, checked 2026-12).
 - Free: `get_balance` (the plan, the generations used and left, the day they refill), `search_help(tool="<name>")` (a tool's full reference with every option, price and limit), `search_help(recipe="which-tool")`, `get_pro_flash_capabilities(operation=, width=, height=)` (the exact sizes and the price of a Pro Flash call), `get_upload_url`, `wait_for_jobs`, `list_jobs`, the effect workbench `vfx_workbench` and the editor `pixelart_workbench` for subscribers (checked 2026-12).
-- A failed job is not charged; a job cancelled while it runs is charged for what it did. The receipt of every call says what it charged: the notes keep it.
+- A failed job is not charged; a job cancelled while it runs is charged for what it did. The receipt of every call says what it charged: the notes keep it. The balance is the account's, and anyone else's work on it moves it during a run: a run counts its spend by its receipts (2026-12).
 
 ## Jobs, uploads and downloads
 
@@ -27,6 +27,7 @@ What PixelLab did when game art was made with it, by topic. The tool names are i
 - `create_character_pro_flash` with `first_frame_url` (an `upload:` reference) keeps the pick as the `south` rotation pixel for pixel and draws the other seven from it; only the rotations are charged, 1 generation at 64 pixels (2026-12). Size and style settings are left out with a first frame; the view and the palette are passed with it and taken (2026-12). `template_id="custom"` is for a body that is not a person or one of its animal templates.
 - Pass `palette` on that call too: without it the seven new rotations came back with some twenty colours off the palette each, with it every pixel was on it (2026-12).
 - The pick is taken as `south` whichever way it faces: a candidate turned three-quarters gives every row half a step off. Ask candidates "facing the viewer", or turn again from the straight-front rotation.
+- One direction drawn wrong (one of eight faced the other way, 2026-12) is drawn again alone by `rotate_image`: the pick as `image_url` facing `south`, the good rotations as `direction_images` (six at most) with the `view`; only the missing one is drawn, matched to them, for 1 generation at 64 pixels. It takes no palette, so the finishing script snaps it.
 - `high top-down` held what a figure carries in every direction better than `low top-down`, which doubled a spear and smeared a shield in some (2026-12).
 
 ## Animations

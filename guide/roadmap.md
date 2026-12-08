@@ -28,7 +28,7 @@ Deciding what it is, and finding out cheaply whether anyone wants it. [The stage
 
 ## M3: Brand and design
 
-The `design` area was created with its first skill. [The stage's rows](roadmap/m3-brand-and-design.md): 4 done, 2 next, 2 candidate.
+The `design` area was created with its first skill. [The stage's rows](roadmap/m3-brand-and-design.md): 5 done, 1 next, 2 candidate.
 
 ## M4: Engineering, documents and continuous development
 

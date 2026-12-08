@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a PixelLab account with an API token, reached through PixelLab's MCP server (or its REST API from a shell); a shell with Python and Pillow, or another image library, for the finishing scripts; a way to look at an image; the game's repository or asset folder. Running the game for the in-game look needs its engine. Works in any agent that can call MCP tools or HTTP and run a shell.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: pixellab
 skillcdn:
   translations:
@@ -105,7 +105,7 @@ Produces the **delivery**: the sheets in the game's asset folder with their spec
 | Result | Verdict |
 |---|---|
 | An options sheet with no candidate the person wants | One more sheet with new directions in the descriptions; after a second, ask for a reference |
-| A turned set whose rows come out half a step off (the pick faced three-quarters) | Turn again from the rotation that faces the viewer straight; or read the rows shifted by one where they are off by exactly one |
+| A turned set with one direction wrong, or every row half a step off (the pick faced three-quarters) | Draw the one again alone, matched to the good ones (tool-notes.md); turn the set again from the straight-front rotation |
 | An animation that drops or swaps what the figure holds, grows a second head or points the wrong way | Roll that direction again in a group of its own, with what stays in the hands said; then the next mode; never the whole set |
 | A picture an edit did not fix, twice | Generate it anew from the request and the reference; no third edit |
 | Anatomy wrong (a missing neck or upper arm, a hand too many, a joint bent the wrong way), a wrong composition, or a look the person fixed drawn differently | Redo, from a new small composition or from the fixed picture; never patch it |
