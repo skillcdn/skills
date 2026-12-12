@@ -19,7 +19,7 @@ A new kind of piece, or a new design, starts the same way: an options sheet of n
 ## Characters and units
 
 1. **Candidates**, facing the viewer, at the size they will be drawn, with the side's reference figure as the style image and the side's ramps as the palette. A class reads by its silhouette: what it holds, its head, its bulk, also from behind.
-2. **The pick turned** to eight directions from the pick as its first frame (1 call). Look at all eight rows before anything is animated: a pick that faced three-quarters skews every row.
+2. **The pick turned** to eight directions from the pick as its first frame (1 call). Look at all eight rows before anything is animated: a pick that faced three-quarters skews the rows, in ways tool-notes.md "Eight directions from a pick" tells apart.
 3. **A walk**: probe two or three directions, then the rest in the same group. Say what stays in the hands and that the body keeps its size.
 4. **An attack**: one prompt per direction, the motion as the screen shows it, the motion only; what flies (a bolt, a thrown thing) is the game's shot, a piece of its own.
 5. **A flyer or a body with no skeleton** moves as one ("the whole body and what it carries rise one pixel and sink back together without stretching"); a stretch or a drift is rolled again in that one direction.
