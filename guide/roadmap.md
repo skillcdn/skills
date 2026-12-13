@@ -24,7 +24,7 @@ What to build: where demand is moving, what people complain about, what is worth
 
 ## M2: Definition and validation
 
-Deciding what it is, and finding out cheaply whether anyone wants it. [The stage's rows](roadmap/m2-definition-and-validation.md): 3 candidate, 1 next.
+Deciding what it is, and finding out cheaply whether anyone wants it. [The stage's rows](roadmap/m2-definition-and-validation.md): 3 candidate, 2 next.
 
 ## M3: Brand and design
 

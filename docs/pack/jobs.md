@@ -157,6 +157,13 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - Also asked as: "concept directions for this product", "alternatives to this idea that still work the same way", "variations on this reference", "directions before we make the post or the deck".
 - Not this one when: you want the looks of one direction (the looks under Design), or the thing itself made (the producing skill, which the handoff names).
 
+### "Come up with names for this product."
+
+- You get: five to eight names for a product, an app or a game that is not made yet, each with its form in every language it will sell in (kept, written by sound, translated or made anew), how each form sounds and what else it means there, and what a search of the store, of a second store and of the web found for every form on the day, graded same, near, crowded or none found; a recommendation and a runner-up; and, after your pick, a record of the name with a brief for the trademark search and, if you ask, a first look at a public register. Nothing is registered or reserved.
+- Skill: [`product/skills/web-product-naming/`](/product/skills/web-product-naming/SKILL.md)
+- Also asked as: "name our game", "what should we call this app", "name candidates in English, Korean and Chinese", "is this name already taken on the store", "check these names before we pick one", "a working title for the project", "naming".
+- Not this one when: you want directions for the thing itself (the concept directions above), a look for the name or a logo (the looks under Design make a page's or a cover's look, and no skill draws a logo), the product's texts translated (no skill yet), or an opinion that the name can be used or registered, which is a lawyer's; this skill prepares that search and does not replace it.
+
 ### "Find some hot issues in these categories and I will pick one."
 
 - You get: a ranked list of candidate stories found in the outlets and where people are talking, with the hottest stories a rule kept off the list shown first; then, for the pick, a topic brief: every fact traced to the sentence of an article read in full, the angle as a published interpretation, numbers cross-checked, what no article confirmed, and the story's video clips and images with captions, credits, sizes and legibility. In an account's folder it follows the account's policy and its ledger.

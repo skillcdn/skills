@@ -44,6 +44,7 @@ Say it in your own words. Each line is a job the pack does end to end.
 | "Look into this idea properly." | One review: the market and when it buys, who already sells it and what they earn, where the material can come from, the legal risks with a design around each, and a pilot plan. |
 | "Turn the research into this month's market report." | One issue of a market report in your brand, every number traced to its source. |
 | "What is taking off in this market?" | The products and services advertised more and more, counted in the public ad library. |
+| "Come up with names for our game." | Five to eight names in every language you sell in, each searched on the store and on the web for the same and near names, with a recommendation; the trademark search is set up for your pick. |
 | **Engineering** | |
 | "Build me an app for this and put it online." | A web app live on your own domain, then payments, ads and an admin to watch them, each a skill that takes over from the last. |
 | "Make these documents searchable for our agents." | A handbook or a body of specifications as a pack an agent searches and answers from, with checked citations. |
@@ -129,7 +130,7 @@ Slides and decks, card news posts and the formats they are built in, looks on a 
 
 ### Product
 
-What is worth building before anything is built: markets, signals, a sourced brief, concept directions. [`product/`](product/)
+What is worth building before anything is built: markets, signals, a sourced brief, concept directions, a name. [`product/`](product/)
 
 <!-- skillcdn:catalog folder=product -->
 | Skill | What it does |
@@ -140,9 +141,10 @@ What is worth building before anything is built: markets, signals, a sourced bri
 | [web-card-news-topic-brief](product/skills/web-card-news-topic-brief/SKILL.md) | Finds what is worth a card news post now in the categories an account covers, lets the user pick, and turns the pick into a sourced topic brief a post can be built from. |
 | [web-concept-variations](product/skills/web-concept-variations/SKILL.md) | Shows four to six concept directions that get a reference's effect by other means, for a product, a post, a page, a deck or a campaign. |
 | [web-market-entry-signals](product/skills/web-market-entry-signals/SKILL.md) | Finds which markets are worth entering now, from official statistics, filings, app stores and the ads running, in Korea and the US by default, and measures the watched markets again later. |
+| [web-product-naming](product/skills/web-product-naming/SKILL.md) | Names a product, an app or a game before it is made, with candidate names in each market's language screened for same and near names on the store it will sell in and on the web. |
 | [web-store-release-count](product/skills/web-store-release-count/SKILL.md) | Counts what one store has released in a category, by quarter or year, with price bands, the sign of sales each product shows and the products announced, into one data file graded measured. |
 
-7 skills.
+8 skills.
 <!-- /skillcdn:catalog -->
 
 ### Engineering
