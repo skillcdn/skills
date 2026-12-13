@@ -22,9 +22,10 @@ Store: <store>, <said by the person | assumed from the platform>.
 Searched <day>: <web search kept to the store: the words>; <the store's search by tags: the tags>; <the list or roundup read>.
 | Game | Its own sentence | Released | Price | Languages | Sign of sales | First screenshots show | Shares | Ours shows, theirs does not | Address, day read |
 |---|---|---|---|---|---|---|---|---|---|
-| <name> | "<its short description's first sentence>" | <YYYY-MM-DD> | <price, as the page showed it> | <languages> | <n> reviews | <what is on the screen | not seen: the reader shows no pictures> | <rule, rule> | <what is seen and heard in play> | <address>, <day> |
+| <name> | "<its short description's first sentence>" | <YYYY-MM-DD> | <full price, currency, country read from> | <languages> | <n> reviews | <what is on the screen | not seen: the reader shows no pictures> | <rule, rule> | <what is seen and heard in play> | <address>, <day> |
 Twin: <name: the verb, the object and the twist it shares | none found>.
 Named and not opened: <name: why | none>.
+Opened and set aside: <name: why, in a few words | none>.
 
 ## Reasons of the proposals
 - <code>: <why, in a line> <the alternative, where one was named>
@@ -43,7 +44,7 @@ Named and not opened: <name: why | none>.
 
 ```markdown
 # <Working title> on one page
-<YYYY-MM-DD>. Marks: [decided: who, day] the person's own word · [proposed] the run's suggestion until they say · [open: who answers] not yet answered · [built: build] a build shows it. Correct a line by its code.
+<YYYY-MM-DD>. Marks: [decided: who, day] the person's own word; [proposed] the run's suggestion until they say; [open: who answers] not yet answered; [built: build] a build shows it. Correct a line by its code.
 
 **H1 <The hook line: what the player does and what happens because of it.>** [<mark>]
 H2 <A sharper line the run proposes, where H1 is the person's own.> [proposed]
@@ -53,7 +54,7 @@ H2 <A sharper line the run proposes, where H1 is the person's own.> [proposed]
 | F1 | Working title | <title> [<mark>] |
 | F2 | Genre | <as the store's tags say it> [<mark>] |
 | F3 | Store, platform, weakest machine | <store>, <platform>, <machine> [<mark>] |
-| F4 | Price | <price band, read from the nearest games on <day>> [<mark>] |
+| F4 | Price | <price band of the nearest games, <country>, <day>>; ours <price> [<mark>] |
 | F5 | Languages on day one, markets | <languages>, <markets> [<mark>] |
 | F6 | Tone and look | <a few words> [<mark>] |
 | F7 | One session | <minutes> [<mark>] |
@@ -96,7 +97,7 @@ N1 <Name> (<what it shares>), N2 <name>, N3 <name>. Ours shows <what is seen and
 - K1 <A way the game fails, as a plain sentence.> → T1
 - K2 <...> → T2
 - K3 <...> → not tested in the prototype
-- K4 It cannot be made in the time. → <T3 | not tested in the prototype>
+- K4 It cannot be made in the time. → T3
 
 ## People
 - P1 <Who> decides <what>. <Who> plays every build.
@@ -118,11 +119,14 @@ Means: <n> weeks at <n> hours, built by <who>, played by <who>, outside the team
 | 1 | <n> | <the smallest playable form of the opening scene> | <question> | <who> plays; a short clip for <whom> |
 | 2 | <n> | <what is added> | <question> | <who> |
 
+Retests: <row, week, its new people | none planned>.
+
 ## Rows
 | Row | Stage | Risk | Look or measure | Way | Passes when | Luck passes it | A miss leads to |
 |---|---|---|---|---|---|---|---|
-| T1 | 1 | K1 | Look | <who> plays and is asked "<the question>: <answer | answer | answer>" | <who> answers "<answer>" | | <the action> |
+| T1 | <1 | each> | K1 | Look | <who> plays and is asked "<the question>: <answer | answer | answer>" | <who> answers "<answer>" | | <the action> |
 | T2 | 1 | K2 | Measure | <the way, with n people, who they are>; then asked "<the open question>" | <k of n>, floor <rate>, from <the page | a benchmark, address, day | the run's own judgment> | <one time in n> | <the action, the week of the one more test, and its new people> |
+| T3 | each | K4 | Measure | The day each stage is seen, set against its week | No stage more than a week late | | The scope is narrowed: <what goes first> |
 
 Must pass: <rows>.
 Changed rows: <~~T2~~ → T5, <day>, <the reason> | none>.

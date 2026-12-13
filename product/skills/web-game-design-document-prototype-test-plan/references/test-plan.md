@@ -22,16 +22,17 @@ A stage is a build someone plays, or a run of numbers, in the order they will be
 | Who judges, and how it is shown | The person plays it; a short clip shows it to everyone else |
 | When | The week of the prototype, counted from its start; a date only where the person gave one |
 
-- The first stage with a screen is the smallest playable form of the opening scene: the input and the response, nothing built on them yet. The hook is tested before anything rests on it.
+- The first stage with a screen is the smallest playable form of the opening scene: the input and the response, nothing built on them yet. The hook is tested before anything rests on it: the clip that asks whether it is read is cut from this stage's build and shown that week to people outside the team whom no later row needs, since whoever has seen it is spent for a row about starting unaided; where there are too few for both, the clip waits until that row has been run.
 - Where the rules run with no screen, a stage of numbers alone can come before it: rules kept apart from the screen can be played out by a program, which is worth deciding before the first line of the build is written.
 - One or two questions a stage, the most dangerous risk first. A question left to the last stage is answered when nothing can change.
 - People see every stage. A plan in which a person first plays in the last week has had no judge until then.
 - The stages end before the prototype's time does: the last week holds the fix the rule allows, or the decision.
 - A stage that changes what the game is (the core input changes) changes the page the same day, and the later stages' questions are derived again.
+- A retest is no stage: it is a line under the stages table, with its row, its week and its people. A look asked at every stage (the feel) is one row whose stage reads "each". The direction is asked with it and written in the record; it is a row of its own only where the page lists it as a risk.
 
 ## Ways to answer, by risk
 
-Each row below is a way to answer one kind of risk: the question, the cheapest way, and what it needs. Take the rows the page's risks call for and the means allow.
+Each row below is a way to answer one kind of risk: the question, the cheapest way, and what it needs. Take the rows the page's risks call for and the means allow. A row names the risk it tests by its code. The feel is tested for every game, and the hook being read and playing again wherever there are people outside the team to ask: their rows name the risk of the page they come nearest to, or say the risk in words where the page lists none.
 
 ### The person who decides
 
@@ -72,7 +73,7 @@ Only where the rules run with no screen. Three players are written: one that pla
 
 | Risk | Question | Way |
 |---|---|---|
-| It cannot be made in time | How fast is a piece really made? | One piece of each kind is made to its end (designed, drawn, tuned, in the build) and the days are counted; the remaining list times those days, with a margin, is set against the time the person gave for the demo or the game. The margin is the person's, else a quarter, said as the run's own judgment. Where they gave no such time there is no row: the count is a task under "What measuring needs", and the risk stands under "Not tested", testable once a day for the demo or the game is named |
+| It cannot be made in time | Is each stage ready in its week, and how fast is a piece really made? | The day each stage is seen, set against its week on the plan: a stage more than a week late is a miss, and its action narrows the scope. This row needs no people, so it has no floor and no luck to state; it is always written, stands outside the count in "How many rows", and must pass only where the person says so. One piece of each kind is also made to its end (designed, drawn, tuned, in the build) and the days are counted, a task under "What measuring needs"; where the person gave a time for the demo or the game, the remaining list times those days, with a margin, is set against it as a second row. The margin is the person's, else a quarter, said as the run's own judgment |
 | It will not run | Does the heaviest scene hold its frame rate? | The heaviest scene the rules can actually produce, worked out from the rules, on the weakest machine the facts table names. A stress test far beyond what the rules can ever put on the screen proves nothing |
 
 ### The market, after the prototype
@@ -83,8 +84,8 @@ Written only where the person asks what the market must show; the plan otherwise
 
 Each measured row is held to these before it is shown.
 
-1. **It can fail.** Say which result fails it. A build with the feature switched off must not pass: "a player who blocks loses less health than one who never does" is passed by any build.
-2. **It tests the page's own claim.** The session's length, the rules' count and the ranges come from the page. A pass mark that needs a number the page lacks puts that number on the page first, as proposed.
+1. **It can fail.** Say which result fails it. A build with the feature switched off must not pass: "a player who blocks loses less health than one who never does" is passed by any build. Where a build might pass without the feature (a goal reached by sight in a game steered by ear), the row is narrowed until it could not, and one play with the feature off is a task before its stage.
+2. **It tests the page's own claim.** The session's length, the rules' count and the ranges come from the page. A pass mark that needs a number the page lacks puts that number on the page first, as proposed. The person's OK on the pass mark decides that number too, and a later change to it makes the row a new row.
 3. **It is counted, not estimated by the makers.** The makers' own estimate of how long a piece takes is the thing the row is there to check.
 4. **Its sample carries it** (below).
 5. **It asks why.** A count says how many, not why: every row with people ends with one open question, and the answers go in the record.
@@ -92,8 +93,8 @@ Each measured row is held to these before it is shown.
 
 ### A pass mark of k in n people
 
-1. n is the people within reach for the row, as the means name them, and no more.
-2. The floor is the rate that would not be good enough: the share of strangers who would do the thing in a game not worth going on with. Take it from the page or a benchmark where one speaks to it; else propose a half, said as the run's own judgment. The person fixes it with the pass mark.
+1. n is the people within reach for the row, as the means name them, and no more. One pool is shared out among the rows that need new people, the must-pass rows first, and the plan says who is held back for a retest and which retest would have nobody left.
+2. The floor is the rate that would not be good enough: the share of the row's people who would do the thing in a game not worth going on with. Take it from the page or a benchmark where one speaks to it; else propose a half, said as the run's own judgment. The person fixes it with the pass mark, so the checkpoint says each floor and where it is from.
 3. k is the smallest count that a game at the floor reaches less than one time in five: the chance of k or more in n at the floor's rate. In a shell: `python3 -c "from math import comb; n,k,r=8,6,0.5; print(sum(comb(n,i)*r**i*(1-r)**(n-i) for i in range(k,n+1)))"`. At a floor of a half that is 4 of 5, 6 of 8, 7 of 10, 13 of 20. The plan writes the chance beside the pass mark.
 4. Where no k does it, or k is everyone, the row is a look: what each person said is written, and nothing is scored.
 
@@ -105,11 +106,11 @@ Beside each row, before any result: what a miss leads to. The actions are few: a
 
 ## How many rows
 
-A stage closes one or two questions. A prototype of a few weeks has three to five stages and four to seven rows in all, the measured ones the fewest. Past that, rank the rows by the page's order of risks and cut from the bottom; what is cut is listed under "Not tested in this prototype" with why, so that nobody reads a silence as a pass.
+A stage closes one or two questions. A prototype of a few weeks has three to five stages and four to seven rows in all. Past that, rank the rows by the page's order of risks and cut from the bottom, a risk's second row before another risk's only row; what is cut is listed under "Not tested in this prototype" with why, so that nobody reads a silence as a pass.
 
 ## What measuring needs
 
-Every way above costs something that must be built or arranged before its stage: a log in the build (which events, written to a local file), the simulator and its three players, a way to record a clip from the build, a build that runs on someone else's machine, people by a day. Each is written on the plan as a task with its owner and the stage it must be ready for. A row whose needs do not fit the weeks is cut or swapped for the cheaper look. People are counted honestly: "a dozen players" with nobody named is an open question, not a means. Asking them is the person's act.
+Every way above costs something that must be built or arranged before its stage: a log in the build (which events, written to a local file), the simulator and its three players, a way to record a clip from the build, a build that runs on someone else's machine, people by a day. Each is written on the plan as a task with its owner and the stage it must be ready for. A row whose needs do not fit the weeks is cut or swapped for the cheaper look. People are counted honestly: "a dozen players" with nobody named is an open question, not a means, and a group the person names and has not asked yet ("about thirty on a server") is a means as far as they say they will ask it. Asking them is the person's act.
 
 ## The rule
 
@@ -118,6 +119,8 @@ Three outcomes, written before the first build is seen, in terms of the rows. Af
 - **Go on**: every must-pass row set so far has passed, and at most a stated number of the others have missed over the whole prototype (one, unless the person says otherwise); each miss becomes a task.
 - **Fix and test once more**: a must-pass row missed, or more than that number of the others. The row's action is done and the row tested once more, at the next stage where the fix fits the weeks; else in a fix of a stated length after the prototype, a third of its time at most.
 - **Change direction or stop**: the same must-pass row missed again after its fix. Where a control was played and won, the change is toward it.
+
+A must-pass row left unscored (too few people came, the way differed) is neither a pass nor a miss: it is run again as written where the people and the weeks allow, and the outcome waits for it. Where they do not, it moves to "Not tested" with why, and the outcome says what going on without it rests on.
 
 The rows that must pass are the ones without which this is not the game, among the rows the means can carry: the feel as the person judges it always, and the hook being read and the wish to play again where there are people to ask. A must-pass question with no row is no pass: it is listed as not tested, and the rule says what going on without it rests on. The rule is the person's. The plan proposes it, and it is fixed at their OK. Where they go on despite a miss, that is their decision and is recorded as one: the row still reads as missed.
 
