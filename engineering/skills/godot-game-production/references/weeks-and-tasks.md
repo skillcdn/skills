@@ -15,6 +15,8 @@ The game is built in stages, each a build the person who decides the direction p
 
 The first stage may have no screen at all: a line of data changed and the checks and a headless report run. A stage that changes how the game plays (turns to real time, a new resource) is a decision of the direction, and its effect on the plan is said at once.
 
+Where the game has a one-page design and a prototype test plan (`one-page.md` and `prototype-tests.md`, as [web-game-design-document-prototype-test-plan](/product/skills/web-game-design-document-prototype-test-plan/SKILL.md) writes them), the prototype's stages are that plan's, as it states them: what is seen, who judges, the week. A week here is worked back from the plan's next stage. After the stage is played, the result is set against the plan by that skill (its phase "A build was seen"), and the plan's own rule says what follows: nothing here scores a row or moves a pass mark, and where the two differ on when a clip for people outside the team is cut, the plan's row decides. Without such a plan, the stages are this skill's, as above.
+
 ## A week that ends in something seen
 
 1. **The end first.** The week's goal is what the person will see at its end, on the day it is due: a build to play, a clip, a demo video, a hook of a few seconds. Write it as its moments in order, each with what is seen, how long, from which game state, and whether the build can show it yet.

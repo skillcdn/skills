@@ -290,7 +290,7 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - You get: a production sheet for a small 2D game in Godot (who decides the direction and the look, which folder each discipline owns, the data files the game reads for content, art, the screen layout and the look values, the check and the clip command every review stands on, the review route and the handover rule) written into the repository's agreement and the board on the project owner's word, and a week worked back from what the person will see at its end, cut into tasks by discipline with their reviewers.
 - Skill: [`engineering/skills/godot-game-production/`](/engineering/skills/godot-game-production/SKILL.md)
 - Also asked as: "split the game work between the designer and our agents", "plan this week around a demo video", "who owns the screen layout", "how do we review the art", "hand this game over to another agent".
-- Not this one when: you want the art itself (the pixel art under Design), or a console team's roles and reviews for work that is not a game (the agent team under Operations), or a new repository laid out from nothing (the repository setup above).
+- Not this one when: you want the art itself (the pixel art under Design), or a console team's roles and reviews for work that is not a game (the agent team under Operations), or a new repository laid out from nothing (the repository setup above), or the game on one page with what its prototype must show (the game design document under Product).
 
 ## Operations
 
