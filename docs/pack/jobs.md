@@ -171,6 +171,13 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - Also asked as: "research this topic for a post with sources and images", "fact-check this story before it is designed", "a sourced brief for a card news post", "what happened this week in these categories", "find the next topics for our account", "something hot in the communities".
 - Not this one when: you have the facts and want the slides (the build under Design), or you want the format (the study and the variations under Design). A story told as a news script starts at the anchor report under Writing, which runs this skill first, without images.
 
+### "Write a one-page game design document for our game idea."
+
+- You get: the game on one page (the hook line, the opening scene, the loop with its lengths, the rules of a first session, the scope by counts, what it will not do, the nearest games opened on the store, the risks), every line with a code you point at and marked as your decision, a proposal or an open question; and a test plan for its prototype: the stages with the question each closes, the rows measured against a pass mark with what a miss leads to, what measuring needs, and the rule for going on, fixing or stopping, fixed before a build is seen.
+- Skill: [`product/skills/web-game-design-document-prototype-test-plan/`](/product/skills/web-game-design-document-prototype-test-plan/SKILL.md)
+- Also asked as: "a GDD for this game", "what should our prototype prove", "a playtest plan with pass marks", "go or no-go criteria for the prototype", "we played the build, update the design and the test plan".
+- Not this one when: the game is being made and you want who owns what and the week's tasks (game production under Engineering), its art (the pixel art under Design), or whether the genre sells at all (the store's release count and the idea review above).
+
 ## Engineering
 
 ### "Make what we just did into a skill."

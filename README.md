@@ -45,6 +45,7 @@ Say it in your own words. Each line is a job the pack does end to end.
 | "Turn the research into this month's market report." | One issue of a market report in your brand, every number traced to its source. |
 | "What is taking off in this market?" | The products and services advertised more and more, counted in the public ad library. |
 | "Come up with names for our game." | Five to eight names in every language you sell in, each searched on the store and on the web for the same and near names, with a recommendation; the trademark search is set up for your pick. |
+| "Write a one-page game design document for our idea." | The game on one page, every line marked as your decision, a proposal or an open question, and what its prototype must show: the stages, the pass marks and the rule for going on or stopping, fixed before a build is seen. |
 | **Engineering** | |
 | "Build me an app for this and put it online." | A web app live on your own domain, then payments, ads and an admin to watch them, each a skill that takes over from the last. |
 | "Make these documents searchable for our agents." | A handbook or a body of specifications as a pack an agent searches and answers from, with checked citations. |
@@ -130,7 +131,7 @@ Slides and decks, card news posts and the formats they are built in, looks on a 
 
 ### Product
 
-What is worth building before anything is built: markets, signals, a sourced brief, concept directions, a name. [`product/`](product/)
+What is worth building before anything is built: markets, signals, a sourced brief, concept directions, a name, a game's design on one page. [`product/`](product/)
 
 <!-- skillcdn:catalog folder=product -->
 | Skill | What it does |
@@ -140,11 +141,12 @@ What is worth building before anything is built: markets, signals, a sourced bri
 | [web-business-idea-deep-dive](product/skills/web-business-idea-deep-dive/SKILL.md) | Reviews one business idea in depth before anything is built, in one document: who buys and pays, the market, who already sells it, supply, the legal risks, a verdict and a pilot plan. |
 | [web-card-news-topic-brief](product/skills/web-card-news-topic-brief/SKILL.md) | Finds what is worth a card news post now in the categories an account covers, lets the user pick, and turns the pick into a sourced topic brief a post can be built from. |
 | [web-concept-variations](product/skills/web-concept-variations/SKILL.md) | Shows four to six concept directions that get a reference's effect by other means, for a product, a post, a page, a deck or a campaign. |
+| [web-game-design-document-prototype-test-plan](product/skills/web-game-design-document-prototype-test-plan/SKILL.md) | Writes a one-page game design document and a prototype test plan for an indie game before production: what the prototype must show, how each thing is measured, and the pass marks. |
 | [web-market-entry-signals](product/skills/web-market-entry-signals/SKILL.md) | Finds which markets are worth entering now, from official statistics, filings, app stores and the ads running, in Korea and the US by default, and measures the watched markets again later. |
 | [web-product-naming](product/skills/web-product-naming/SKILL.md) | Names a product, an app or a game before it is made, with candidate names in each market's language screened for same and near names on the store it will sell in and on the web. |
 | [web-store-release-count](product/skills/web-store-release-count/SKILL.md) | Counts what one store has released in a category, by quarter or year, with price bands, the sign of sales each product shows and the products announced, into one data file graded measured. |
 
-8 skills.
+9 skills.
 <!-- /skillcdn:catalog -->
 
 ### Engineering
