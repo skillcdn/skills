@@ -176,7 +176,14 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - You get: the game on one page (the hook line, the opening scene, the loop with its lengths, the rules of a first session, the scope by counts, what it will not do, the nearest games opened on the store, the risks), every line with a code you point at and marked as your decision, a proposal or an open question; and a test plan for its prototype: the stages with the question each closes, the rows measured against a pass mark with what a miss leads to, what measuring needs, and the rule for going on, fixing or stopping, fixed before a build is seen.
 - Skill: [`product/skills/web-game-design-document-prototype-test-plan/`](/product/skills/web-game-design-document-prototype-test-plan/SKILL.md)
 - Also asked as: "a GDD for this game", "what should our prototype prove", "a playtest plan with pass marks", "go or no-go criteria for the prototype", "we played the build, update the design and the test plan".
-- Not this one when: the game is being made and you want who owns what and the week's tasks (game production under Engineering), its art (the pixel art under Design), or whether the genre sells at all (the store's release count and the idea review above).
+- Not this one when: the game is being made and you want its design drawn as pictures from its data (below), who owns what and the week's tasks (game production under Engineering), its art (the pixel art under Design), or whether the genre sells at all (the store's release count and the idea review above).
+
+### "Draw our game's design as pictures."
+
+- You get: a handful to a dozen pictures of a game that is being made: the flows (one session, what lies between sessions, the player's whole way) and the systems (each kind of content, each set of rules, the premise and the principles), every box with a label you point at to correct it and a mark (built, decided, open, proposed); a small tool in the game's repository that draws them again with one command, the built numbers and the art read from the game's own data at each draw; and a README on how to redraw and how to change a box.
+- Skill: [`product/skills/html-game-design-pictures/`](/product/skills/html-game-design-pictures/SKILL.md)
+- Also asked as: "a visual game design document", "show what is built and what is still undecided", "diagram the game's flow and systems", "D4 should be three, not four", "the data changed, draw the pictures again".
+- Not this one when: the game is still an idea and you want it on one page with what its prototype must show (the one-page design above), slides for a meeting (the decks under Design), or the game's own art (the pixel art under Design).
 
 ## Engineering
 

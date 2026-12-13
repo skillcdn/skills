@@ -45,6 +45,7 @@ Say it in your own words. Each line is a job the pack does end to end.
 | "Turn the research into this month's market report." | One issue of a market report in your brand, every number traced to its source. |
 | "What is taking off in this market?" | The products and services advertised more and more, counted in the public ad library. |
 | "Come up with names for our game." | Five to eight names in every language you sell in, each searched on the store and on the web for the same and near names, with a recommendation; the trademark search is set up for your pick. |
+| "Draw our game's design as pictures." | Pictures of the game's flow and systems, every box labelled so that you correct it by pointing and marked built, decided, open or proposed, the built numbers and the art read from the game's own data at each draw. |
 | "Write a one-page game design document for our idea." | The game on one page, every line marked as your decision, a proposal or an open question, and what its prototype must show: the stages, the pass marks and the rule for going on or stopping, fixed before a build is seen. |
 | **Engineering** | |
 | "Build me an app for this and put it online." | A web app live on your own domain, then payments, ads and an admin to watch them, each a skill that takes over from the last. |
@@ -131,12 +132,13 @@ Slides and decks, card news posts and the formats they are built in, looks on a 
 
 ### Product
 
-What is worth building before anything is built: markets, signals, a sourced brief, concept directions, a name, a game's design on one page. [`product/`](product/)
+What is worth building before anything is built: markets, signals, a sourced brief, concept directions, a name, a game's design on one page and in pictures. [`product/`](product/)
 
 <!-- skillcdn:catalog folder=product -->
 | Skill | What it does |
 |---|---|
 | [dart-company-figures](product/skills/dart-company-figures/SKILL.md) | Finds a Korean company's revenue and operating profit in its filings on DART, the Financial Supervisory Service's disclosure site, and checks what the company announced against them. |
+| [html-game-design-pictures](product/skills/html-game-design-pictures/SKILL.md) | Draws a game's design as pictures a team corrects by pointing: flow and system pictures of labelled boxes, each marked built, decided, open or proposed, the built facts read from the game's own data. |
 | [meta-ad-library-rising-products](product/skills/meta-ad-library-rising-products/SKILL.md) | Finds what is taking off in a market or a field of work, such as AI tools, by what its advertisers are putting new money behind, read from the public Meta Ad Library with a browser. |
 | [web-business-idea-deep-dive](product/skills/web-business-idea-deep-dive/SKILL.md) | Reviews one business idea in depth before anything is built, in one document: who buys and pays, the market, who already sells it, supply, the legal risks, a verdict and a pilot plan. |
 | [web-card-news-topic-brief](product/skills/web-card-news-topic-brief/SKILL.md) | Finds what is worth a card news post now in the categories an account covers, lets the user pick, and turns the pick into a sourced topic brief a post can be built from. |
@@ -146,7 +148,7 @@ What is worth building before anything is built: markets, signals, a sourced bri
 | [web-product-naming](product/skills/web-product-naming/SKILL.md) | Names a product, an app or a game before it is made, with candidate names in each market's language screened for same and near names on the store it will sell in and on the web. |
 | [web-store-release-count](product/skills/web-store-release-count/SKILL.md) | Counts what one store has released in a category, by quarter or year, with price bands, the sign of sales each product shows and the products announced, into one data file graded measured. |
 
-9 skills.
+10 skills.
 <!-- /skillcdn:catalog -->
 
 ### Engineering
