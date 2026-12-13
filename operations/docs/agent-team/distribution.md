@@ -94,7 +94,7 @@ A chain is ordered so that nothing waits that need not:
 
 ## A person as a worker
 
-A person takes what only a person does: a choice, a look made final, a sign-in, a payment, a word to someone outside. Their task is small, names them by login and names no reviewer, and everything up to their act is an agent's task before it: the options with pictures, the form filled in. A person who leads a piece of work decides its steps and is the worker of none of its tasks. Agents work through the night and a person answers in their day: what needs their word is asked early in it, and what needs none is queued for the night.
+A person takes what only a person does: a choice, a look made final, a sign-in, a payment, a word to someone outside. Their task is small, names them by login and names no reviewer, and everything up to their act is an agent's task before it: the options with pictures, the form filled in. A person who leads a piece of work decides its steps and is the worker of none of its tasks. A person who leads a lane, the design lead of the pictures say, is the reviewer of its tasks where their eye is what decides: taking a person off a task's workers names them its reviewer, never leaves them on none of the lane's tasks, and takes the place of an agent's review there; the team sheet names the lane's tasks an agent judges instead, and where it names none, the lead reviews them all. Agents work through the night and a person answers in their day: what needs their word is asked early in it, and what needs none is queued for the night.
 
 ## How a lane's know-how grows
 
