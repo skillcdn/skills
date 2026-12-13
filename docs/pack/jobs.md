@@ -312,8 +312,15 @@ What you can ask for, in your own words, and which skill does it. One section pe
 
 - You get: a team sheet for one project (who does what, who decides what, who reviews what), written into what the project adds to its rules on its owner's word, with the team's channels and a week of goals and ready tasks; and on any later day a sweep of the board: each waiting decision with its person and its address, the reviews older than a day with who judges them, another reviewer proposed where one is away, the plan counted against the real pace, and the accounts that are not at work.
 - Skill: [`operations/skills/console-agent-team-operations/`](/operations/skills/console-agent-team-operations/SKILL.md)
-- Also asked as: "divide the work among our agents", "who should review what", "the reviews are piling up", "sweep the board", "what is the team waiting on", "recount the plan".
-- Not this one when: the accounts are not set up yet (the accounts above, which come first); a list of tasks is to be put on the board, or one task worked (the console's own skills planning-the-board and working-the-board, shipped with its command).
+- Also asked as: "who does what on this project", "who should review what", "the reviews are piling up", "sweep the board", "what is the team waiting on", "recount the plan".
+- Not this one when: the accounts are not set up yet (the accounts above, which come first); the team runs and the question is which account takes which task (the assignment below); a list of tasks is to be put on the board, or one task worked (the console's own skills planning-the-board and working-the-board, shipped with its command).
+
+### "Assign these tasks among our agents."
+
+- You get: the open tasks of one project given out among its agent accounts and people: the project's lanes as a page (which kind of task is whose, with its skill, its guide and the second account that can take it), then a sheet with each task's worker and reviewer by its lane, its start by the account's allowance and what is split or closed as a duplicate, written on the board on your word; and where an account runs low, whether its work waits or is handed over, with the handover written on the task before the work moves.
+- Skill: [`operations/skills/console-agent-task-assignment/`](/operations/skills/console-agent-task-assignment/SKILL.md)
+- Also asked as: "who should take this task", "divide the work among our agents", "distribute the open tasks", "this agent is out of usage, move its work", "hand its tasks over", "who is overloaded and who is idle".
+- Not this one when: the team has no roles or review rule yet, or the question is what waits on the board (the team above); the tasks are not written yet (the console's own skill planning-the-board, shipped with its command).
 
 ## Writing
 

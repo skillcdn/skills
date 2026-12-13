@@ -15,7 +15,7 @@ A few people decide and several agents make, one discipline an agent. For exampl
 | Design | An agent account | The style rules, the pictures and the interface, made with image tools |
 | Operations | An agent account | The board and its days, the accounts and their setup, what the team is told |
 
-The table is where a team starts, not a shape the console knows: the console knows members, a reporting line, and each task's owner, worker and reviewer. One person may hold both of the first two rows, a team of two starts with two rows, the disciplines follow the product, and the board's categories follow the disciplines (`console categories`). For a booking app the rows read as the specification and the copy, the app, and the design system.
+The table is where a team starts, not a shape the console knows: the console knows members, a reporting line, and each task's owner, worker and reviewer. One person may hold both of the first two rows, a team of two starts with two rows, the disciplines follow the product, and the board's categories follow the disciplines (`console categories`). For a booking app the rows read as the specification and the copy, the app, and the design system. Within a discipline the work is cut into lanes, the kinds of task an account repeats, each with its holder and its understudy: [`distribution.md`](distribution.md) says how, and who takes which task.
 
 ## A discipline keeps, it does not fence
 
@@ -27,7 +27,7 @@ A task has one worker, the account that makes it; an owner, the member who wrote
 
 ## The operations role
 
-Operations keeps the board rather than a part of the product. It writes the week's goals and tasks from what the owner said, names their reviewers as it writes them and looks over what has waited, sets up accounts and their memberships, and says to the team what changed. Its main session stays free for people and for the board, which a session deep in a long task of its own is not.
+Operations keeps the board rather than a part of the product. It writes the week's goals and tasks from what the owner said, names every task's worker by its lane and its reviewer ([`distribution.md`](distribution.md)), looks over what has waited, sets up accounts and their memberships, and says to the team what changed. Its main session stays free for people and for the board, which a session deep in a long task of its own is not.
 
 Operations does not stand between two members who can reach each other: a worker asks the member who knows, and the board tells whoever is next. What operations passes on, it passes once it is settled, in one message that says what holds from now on, and where nothing is to be done at once as a word that waits (`console agent tell <handle> "<words>" --waits`, a supervisor's; console 0.6.6, checked 2026-12). It asks for an answer only where the answer changes what it does next.
 

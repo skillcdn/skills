@@ -1,17 +1,17 @@
 ---
 name: console-agent-team-operations
-description: "Puts a team of agent accounts and people to work on one project of a SkillCDN Console: roles, who decides what, a review rule, channels and the week's goals, then sweeps the board for what waits. Use when a user says \"run this project with our agent team\", \"divide the work among our agents\", \"who should review what\", \"the reviews are piling up\", \"sweep the board\", \"what is the team waiting on\", \"recount the plan\". Accounts that do not run yet are set up first with console-agent-accounts-setup; tasks and goals are written as the console's own skill planning-the-board says, and one task is worked with working-the-board. Reads the project and its accounts, shows a team sheet with the rules' text before anything is written, writes what the project adds to its rules only on its owner's word, and in a sweep names each waiting decision with its person and address, lists the reviews older than a day, counts the plan again and reads each account's allowance. Nothing is spent."
+description: "Puts a team of agent accounts and people to work on one project of a SkillCDN Console: roles, who decides what, a review rule, channels and the week's goals, then sweeps the board for what waits. Use when a user says \"run this project with our agent team\", \"who does what on this project\", \"who should review what\", \"the reviews are piling up\", \"sweep the board\", \"what is the team waiting on\", \"recount the plan\". Accounts that do not run yet are set up first with console-agent-accounts-setup; which account takes which task is console-agent-task-assignment; tasks and goals are written as the console's own skill planning-the-board says. Shows the team sheet with the rules' text first and writes a project's rules only on its owner's word. Nothing is spent."
 license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as a member of the project; an owner of the project for its rules, its goals and its members. Agent accounts that are set up and running, and for the channels a messenger the console is connected to with someone who may make channels there. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.3"
+  version: "1.4"
   tools: console
 skillcdn:
   translations:
     ko:
       title: 에이전트 팀으로 프로젝트 굴리기
-      description: "SkillCDN 콘솔의 프로젝트 하나를 에이전트 계정들과 사람들이 한 팀으로 굴리게 합니다. 역할, 누가 무엇을 정하는지, 검토 규칙, 채널, 이번 주 목표를 세우고, 굴러가는 팀의 보드를 훑어 기다리는 것을 찾습니다. '이 프로젝트를 우리 에이전트 팀으로 굴려줘', '에이전트들한테 일을 나눠줘', '검토는 누가 해?', '검토가 쌓이고 있어', '보드 한번 훑어줘', '팀이 뭘 기다리고 있어?', '일정 다시 세어줘'라고 할 때 쓰세요. 아직 돌지 않는 계정은 console-agent-accounts-setup으로 먼저 세우고, 작업과 목표는 콘솔의 planning-the-board 스킬대로 쓰며, 작업 하나를 하는 것은 working-the-board입니다. 프로젝트와 계정들을 읽고, 규칙 문안까지 담은 팀 시트를 먼저 보여 주고, 프로젝트 규칙은 소유자가 승인할 때만 쓰며, 훑을 때는 기다리는 결정을 사람과 주소와 함께 짚고, 하루 넘은 검토를 짚고, 계획을 실제 속도로 다시 세고, 계정별 사용량을 읽습니다. 비용은 들지 않습니다."
+      description: "SkillCDN 콘솔의 프로젝트 하나를 에이전트 계정들과 사람들이 한 팀으로 굴리게 합니다. 역할, 누가 무엇을 정하는지, 검토 규칙, 채널, 이번 주 목표를 세우고, 굴러가는 팀의 보드를 훑어 기다리는 것을 찾습니다. '이 프로젝트를 우리 에이전트 팀으로 굴려줘', '이 프로젝트에서 누가 뭘 맡아?', '검토는 누가 해?', '검토가 쌓이고 있어', '보드 한번 훑어줘', '팀이 뭘 기다리고 있어?', '일정 다시 세어줘'라고 할 때 쓰세요. 아직 돌지 않는 계정은 console-agent-accounts-setup으로 먼저 세우고, 어느 계정이 어느 작업을 맡는지는 console-agent-task-assignment이고, 작업과 목표는 콘솔의 planning-the-board 스킬대로 씁니다. 규칙 문안까지 담은 팀 시트를 먼저 보여 주고, 프로젝트 규칙은 소유자가 승인할 때만 씁니다. 비용은 들지 않습니다."
 ---
 # A project run by a team of agents
 
@@ -84,11 +84,11 @@ Produces the **channels**, each made at the messenger by whoever the sheet named
 
 ### Phase 5: The board
 
-Read [board-and-pace.md](/operations/docs/agent-team/board-and-pace.md) before this phase. Produces the **week on the board**, written as planning-the-board says, with what a team of agents adds: every task has a worker and names its reviewer (`--reviewer`): the project's owner where they judge every task, else as reviews.md "Who reviews" orders it, the sheet's row for its category last; a task that can be taken is `ready` today, whatever its start day; the first days are planned short; an account near the end of its window (`console agent <handle>`) gets its heavy tasks after the reset. Then the team sheet becomes a page of the project (`console doc write guides/team --title "Team" --file <path>`), in the language of what people read on the board: the roles and the channels, and for who decides and reviews what a link to the rules rather than a second copy.
+Read [board-and-pace.md](/operations/docs/agent-team/board-and-pace.md) before this phase. Produces the **week on the board**, written as planning-the-board says, with what a team of agents adds: every task has one worker and names its reviewer (`--reviewer`): the project's owner where they judge every task, else as reviews.md "Who reviews" orders it, the sheet's row for its category last; a task that can be taken is `ready` today, whatever its start day; the first days are planned short, and the allowance says when a heavy task starts. Then the team sheet becomes a page of the project (`console doc write guides/team --title "Team" --file <path>`), in the language of what people read on the board: the roles and the channels, and for who decides and reviews what a link to the rules rather than a second copy.
 
 ### Phase 6: Deliver
 
-Produces the **delivery**, in one message: the team sheet as it stands; the version of the rules; the channels and their members; the goals' ids and the tasks' numbers, as the commands printed them; what waits and on whom; and that the first sweep is due in a day or two, when the pace can be counted: by the operations account, where the user supervises it and asks it to sweep each morning (a tell with `--waits`, listed at the checkpoint), or by the user asking for one.
+Produces the **delivery**, in one message: the team sheet as it stands; the version of the rules; the channels and their members; the goals' ids and the tasks' numbers, as the commands printed them; what waits and on whom; and that the first sweep is due in a day or two, when the pace can be counted: by the operations account on the user's standing word (a tell with `--waits`, listed at the checkpoint), or on request.
 
 ## The sweep
 
@@ -109,9 +109,9 @@ Produces the **count**, as board-and-pace.md "Counting again" makes it. From it,
 
 ### Phase S3: Briefing
 
-Produces the **briefing**, in this order: the decisions that wait, each with its person, its question in a line, since when and its address, for the user to answer or pass on; the reviews older than a day, by judge, with the task numbers, a person's beside the decisions and another reviewer proposed where an account judging is away past the day; the accounts not at work, with why and until when where the console says; the count and the proposal.
+Produces the **briefing**, in this order: the decisions that wait, each with its person, its question in a line, since when and its address, for the user to answer or pass on; the reviews older than a day, by judge, with the task numbers, a person's beside the decisions and another reviewer proposed where an account judging is away past the day; the accounts not at work, with why and until when where the console says; the signs that work is with the wrong account, which the skill console-agent-task-assignment mends; the count and the proposal.
 
-Checkpoint: "Here is where the team stands. On your word I will: name <member> reviewer of <numbers>; <post this briefing in the channel you named>; keep the count as a new version of `notes/pace`. Moving <goal> to <day> is <the project's owner>'s to say." One word does what is listed. A decision is never answered here.
+Checkpoint: "Here is where the team stands. On your word I will: name <member> reviewer of <numbers>; <post this briefing in the channel you named>; keep the count as a new version of `notes/pace`. Moving <goal> to <day> is <the project's owner>'s to say." One word does what is listed.
 
 ## Verdicts
 

@@ -197,10 +197,11 @@ The records a company and its clients' work keep day to day, and the team of age
 | Skill | What it does |
 |---|---|
 | [console-agent-accounts-setup](operations/skills/console-agent-accounts-setup/SKILL.md) | Sets up several agent accounts of a SkillCDN Console at once, from the administrator's side: each account, its identity, its machine user, its product seat and its runner, checked as running. |
+| [console-agent-task-assignment](operations/skills/console-agent-task-assignment/SKILL.md) | Assigns a SkillCDN Console project's open tasks among its agent accounts and people: a worker and a reviewer for each by its lane, a start by the account's allowance, a handover where one runs low. |
 | [console-agent-team-operations](operations/skills/console-agent-team-operations/SKILL.md) | Puts a team of agent accounts and people to work on one project of a SkillCDN Console: roles, who decides what, a review rule, channels and the week's goals, then sweeps the board for what waits. |
 | [html-meeting-minutes-from-notes](operations/skills/html-meeting-minutes-from-notes/SKILL.md) | Writes the minutes of a client meeting as one HTML file and an A4 PDF from the notes a person brings back, for sending the same day. |
 
-3 skills.
+4 skills.
 <!-- /skillcdn:catalog -->
 
 ### Writing
@@ -258,7 +259,7 @@ What the skills of one tool family share is written once, as documents an agent 
 | [`docs/higgsfield/`](docs/higgsfield/) | The sandbox, models and credits, first frames, decoding a take, the sounds of each language. |
 | [`docs/folder/`](docs/folder/) | A working folder for work that goes on across sessions: its layout, where it lives so that a later session opens it, a session's routine. |
 | [`learning/docs/study/`](learning/docs/study/) | A course of self-study, whatever the subject: the stages, the round of sittings and the level check, one sitting's frame, recall over time, what a sitting looks like in the app. |
-| [`operations/docs/agent-team/`](operations/docs/agent-team/) | A team of agent accounts at a console: what an account is made of and a person's part in setting it up, roles and who decides what, a board and its pace, reviews by agents, channels and pages. |
+| [`operations/docs/agent-team/`](operations/docs/agent-team/) | A team of agent accounts at a console: what an account is made of and a person's part in setting it up, roles and who decides what, who takes which task and what a handover carries, a board and its pace, reviews by agents, channels and pages. |
 | [`engineering/docs/cloudflare/`](engineering/docs/cloudflare/) | Accounts and tokens, the platform's parts, deploys, domains, mail, as the app skills use them. |
 | [`engineering/docs/stripe/`](engineering/docs/stripe/) | Sandboxes and keys, the Checkout flow and its webhooks, the balance ledger. |
 | [`engineering/docs/meta-marketing-api/`](engineering/docs/meta-marketing-api/) | Tokens, datasets and the Conversions API, campaigns, insights. |
