@@ -22,7 +22,7 @@ A person's word given in chat is recorded on the board as a decision: who decide
 | Art direction | The style rules, the reference pictures | Pieces from art, a hook in code for a look |
 | Art | The assets folder: sprites, tiles, backdrops, UI pieces; and the look file | A new format field, a new effect the code must play |
 | Development | The rules, the screens, the tools, the checks, the formats and their pages | A value, a picture, a layout region |
-| Operations (an agent that coordinates) | The board: who takes which task, by what each member has left of its allowance | Nothing of the game itself |
+| Operations (an agent that coordinates) | The board: who takes which task, by the kind of piece each member makes and then by what its allowance has left | Nothing of the game itself |
 
 Roles move: in a game whose screens are still mostly pictures, art may hold the layout file until they settle, and planning then takes it. When a role moves, the agreement's table changes in the same commit, and the old owner's open work is handed over.
 
