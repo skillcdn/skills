@@ -55,7 +55,7 @@ Status: <name>: <out | flagged | open on the day>, by <the finding that decides 
 ## sheet.md
 
 ```markdown
-| # | Name | Forms | Subtitle | <a column a store> | Second store | Web | Nearest found | Carries | Risk | Status |
+| # | Name | Forms | Subtitle | <a column a store, its storefronts in the cell> | Second store | Web | Nearest found | Carries | Risk | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
 Recommended: <#>, because <the tasks it carries and what its flags weigh>. Runner-up: <#>, which gives <what> instead.
 Fell: <name>: <what stood where>. ...

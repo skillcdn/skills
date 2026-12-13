@@ -31,20 +31,21 @@ What a person who runs the search, an attorney or the user, needs from this run:
 
 ## The first look
 
-Taken on the user's word: in the request, at the pick, or under a go-ahead. It needs a browser the agent drives. It searches one public database that gathers the records of many offices, the World Intellectual Property Organization's Global Brand Database, found by a web search for its name; its coverage page lists the offices it holds, so read there whether each market's office is among them, and say which is not (90 sources, checked 2026-12).
+Taken on the user's word: in the request, at the pick, or under a go-ahead. It needs a browser the agent drives. It searches one public database that gathers the records of many offices, the World Intellectual Property Organization's Global Brand Database, found by a web search for its name; its coverage page lists the offices it holds, so read there whether each market's office is among them and how recent its records are. A market whose office is not among them is not covered by the first look: say so in the record and the delivery, and name that office's own search in the brief (90 sources, checked 2026-12).
 
-1. Open the brand-name search. For each form, set the page's search strategy to the exact expression and search. The default strategy returns every mark that holds any word of the name: hundreds of thousands of rows for a name of three plain words, none of them a finding.
-2. For a form of one word, search it once more by sound, with the phonetic strategy, and read the first page.
-3. Narrow with the page's own filters: the classes of the brief, then the markets, by office or designated country.
-4. Set a strategy and a filter in the page's own controls and let the page write its address. A strategy typed into the address by guess was ignored and returned the whole database.
-5. Write each mark found: the mark as shown, its classes, the office, its status and number, and the day.
+1. Open the brand-name search and prove it for each script of the forms: search a common word of the product's world in that script by the exact expression. Where it brings marks, the search reads that script; where it brings none, that form is written "not searched here", never "none found".
+2. For each form, set the page's search strategy to the exact expression and search. The default strategy returns every mark that holds any word of the name: hundreds of thousands of rows for a name of three plain words, none of them a finding.
+3. For a form of one word, search it once more by sound, with the phonetic strategy, and read the first page.
+4. Where a search brings more than a page, narrow with the page's own filters: the classes of the brief, then the markets, by office or designated country. An empty result needs no filter.
+5. Set a strategy and a filter in the page's own controls and let the page write its address. A strategy typed into the address by guess was ignored and returned the whole database.
+6. Write each mark found: the mark as shown, its classes, the office, its status and number, and the day; and each control with what it brought.
 
 | Found | Written as | Then |
 |---|---|---|
 | The same mark, in a class of the brief, live, in a market of the brief | `same mark, same class` | Back to the sheet: the finding, and the runner-up proposed. The pick stays the user's |
 | The same or a sound-alike mark in another class, or in another market | A lead | Into the brief's leads, for whoever runs the search |
 | A mark that has ended or expired | A lead, with its status | The same |
-| Nothing by the exact expression and by sound, in the classes and markets searched | "None found in <the searches>, on <the day>" | Into the record, with the searches listed |
+| Nothing by the exact expression and by sound, in the classes and markets searched, the control having brought marks | "None found in <the searches>, on <the day>" | Into the record, with the searches listed |
 
 A national office's own register is searched only where the user asks for it by name. Each is its own form, found by search as above and worked in the browser; what it shows is written the same way.
 

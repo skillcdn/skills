@@ -1,11 +1,11 @@
 ---
 name: web-product-naming
-description: "Names a product, an app or a game before it is made, with candidate names in each market's language screened for same and near names on the store it will sell in and on the web. Use when a user says \"come up with names for our game\", \"what should we call this app\", \"name candidates in English, Korean and Chinese\", \"is this name already taken on the store\" or \"check these names before we pick one\". Directions for the thing itself are web-concept-variations. Reads the names its kind carries on the store, writes a long list by several routes, gives each short-listed name its form in every language with how it sounds and what else it means there, searches every form on the store in that language and on the web, grades what stood where, and shows one sheet for the user's pick. The trademark search comes after the pick, as a brief and, on request, a first look at a public register. Nothing is spent, registered or reserved."
+description: "Names a product, an app or a game before it is made, with candidate names in each market's language screened for same and near names on the store it will sell in and on the web. Use when a user says \"come up with names for our game\", \"what should we call this app\", \"name candidates in English, Korean and Chinese\", \"is this name already taken on the store\" or \"check these names before we pick one\". Directions for the thing itself are web-concept-variations. Reads the names its kind carries on the store, writes a long list of several types, gives each short-listed name its form in every language with how it sounds and what else it means there, searches every form on the store in that language and on the web, grades what stood where, and shows one sheet for the user's pick. The trademark search comes after the pick, as a brief and, on request, a first look at a public register. Nothing is spent, registered or reserved."
 license: MIT
 compatibility: Needs a web search tool, a way to read a store's search (a shell with curl or a fetch tool, or a browser the agent drives) and a file tool. The first look at a trademark register, taken only on request, needs a browser the agent drives. Any agent with the first three can run it.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: web
 skillcdn:
   translations:
@@ -46,7 +46,7 @@ The area's rules take this form here: a finding is what stood on a page on the d
 | The product | The request, or a page or a document it points to (a concept handoff, a one-page design, a draft of the store page): what it is and for whom. What it should feel like is derived from those and written as assumed. Asked when the request gives a word alone. |
 | The store | Where it will sell first, from the request; asked when open. Several stores named are each screened as the store: the crowd, the control, the quick screen and every form's queries are made in each. A product sold only on its own site has no store: the web check carries the kind in every query, and the sheet says so. |
 | The languages | The markets' languages and scripts, from the request; else the request's language and English, said in the first message. Chinese is written in the script of the market named, Simplified for the mainland. |
-| Names and words the user brings | Names the user already has join the long list as they are and are screened like the rest. A request only to check the user's own names makes them the sheet's names: no long list is written, and one is offered at the sheet where fewer than three are left. Words to keep or avoid, a length, a family of names it must sit in bind every candidate. |
+| Names and words the user brings | Names the user already has join the long list as they are and are screened like the rest. A request only to check the user's own names makes them the sheet's names: no long list is written, and one is offered at the sheet where fewer than three are left ("shall I write more names of my own and screen them the same way?"). Words to keep or avoid, a length, a family of names it must sit in bind every candidate. |
 | Everything else | Derived and shown in the first message: the kind, the storefront of each market, the second store or that there is none, how each store's search is read, about how many searches (screen.md "The pace and the count"), and the run folder: the folder the user names, else `names/<the product in a few words>/` under the working folder, its path said. The run's files are committed to no repository unless the user asks. |
 
 ## Workflow
@@ -57,27 +57,27 @@ Read [name-run.example.md](assets/name-run.example.md) before phase 1: each phas
 
 Produces **the brief** (`brief.md`): the product in two lines; the kind, in each language; where the name will be read (the store's title line, its icon or cover, a search box, said aloud, typed from hearing); the tasks of the name, three at most, in the order they matter, which with nothing said is: told apart from the crowd, said and typed in every language, carries the feeling, with the kind left to a subtitle; the languages and scripts; each store with its storefronts and its rules for a title, read on its help pages for sellers on the day or written "not read"; the bounds; what is assumed.
 
-First message: the brief in a few lines, the places to be searched and about how many searches, how each store's search is read, the run folder, "say so if any of it is wrong". It is not waited on, unless it asks one of the questions above or this one, for a store that asks scripts to keep off its search (screen.md "What the store asks"): "<store> asks scripts to keep off its search: '<the line>' (<address>, read <day>). The searches would be made in your name, about <n>, one at a time. Go on that way, or shall I give you the queries to type?" That store waits for the answer; the web and the other stores go on.
+First message: the brief in a few lines, the places to be searched and about how many searches, how each store's search is read, the run folder, "say so if any of it is wrong". It is not waited on, unless it asks one of the questions above or this one, for a store that asks scripts to keep off its search (screen.md "What the store asks"): "<store> asks scripts to keep off its search: '<the line>' (<address>, read <day>). The searches would be made in your name, signed out, about <n>, one at a time, the ones you would make by hand. I would go on that way; say 'queries' and I give them to you to type instead." No search of that store is made before the answer. Since a question ends the turn, what does not wait on it (another store's crowd and its control) is done before the message is sent.
 
 ### Phase 2: The crowd
 
-Produces **the crowd** (`crowd.md`). Two to four searches of each store for the kind, in each language's storefront. Record the names of the kind on each first page, released and announced alike; the crowd words; the shapes names take (one word, two, a name with a subtitle); whether each market shows names in its own script or leaves them in Latin letters; and the control for each store and storefront (screen.md "The control"), made as soon as a first page gives a name for it.
+Produces **the crowd** (`crowd.md`). Two to four searches of each store it will sell in for the kind, in each language's storefront; the second store gets one, for its control alone. Record the names of the kind on each first page, released and announced alike; the crowd words; the shapes names take (one word, two, a name with a subtitle); whether each market shows names in its own script or leaves them in Latin letters; and the control for each store and storefront (screen.md "The control"), made as soon as a first page gives a name for it.
 
 ### Phase 3: The long list
 
-Read [candidates.md](references/candidates.md) before this phase. Produces **the long list** (`long-list.md`): twelve to twenty names of at least four types, most in the main language, each with its type and the task of the brief it carries, the user's own names among them. Then the quick screen (screen.md "The quick screen"), and **the short list**: five to eight names that survived, of at least three types, chosen by the brief's tasks. Where fewer than five survive, write more names once, of the types least hit, and screen them the same way; then go on with what there is. The line to the user names the short list and what fell, with what stood in its way.
+Read [candidates.md](references/candidates.md) before this phase. Produces **the long list** (`long-list.md`): twelve to twenty names of at least four types, most in the main language, each with its type and the task of the brief it carries, the user's own names among them. Then the quick screen (screen.md "The quick screen"), and **the short list**: five to eight names that survived, of at least three types, chosen by the brief's tasks. Where fewer than five survive, write more names once, of the types least hit, and screen them the same way; then go on with what there is. The line to the user names the short list and what fell, with what stood in its way. A request only to check the user's own names skips this phase: they are the short list as written, and no `long-list.md` is made.
 
 ### Phase 4: The forms
 
-Produces **the forms** (`forms.md`), by candidates.md "A name's form in another language": for each short-listed name its form in every language, the way it was made, its other spellings, how it is said, what the spelling reads back as and what else it means there. A form that fails its reading is changed here, before it is screened; one the user wrote themselves is kept, with the reading on the sheet.
+Produces **the forms** (`forms.md`), by candidates.md "A name's form in another language": for each short-listed name its form in every language, the way it was made, its other spellings, how it is said, what the spelling reads back as and what else it means there. A form that fails its reading is changed here, as often as its reading asks, before it is screened, and each form given up is written with what it read as; one the user wrote themselves is kept, with the reading on the sheet.
 
 ### Phase 5: The screen
 
-Produces **the findings** (`findings.md`): every form in its places (each store in that language's storefront, the second store, the web in that language), each finding graded, each name with a status. A form other than the main form that is graded `same` goes back to phase 4 once, for another way of crossing. A short list left with fewer than three names not `out` goes back to phase 3 once.
+Produces **the findings** (`findings.md`): every form in its places (each store in that language's storefront, the second store, the web in that language), each finding graded, each name with a status. A form other than the main form that is graded `same` goes back to phase 4 once, for another way of crossing. A short list left with fewer than three names not `out` goes back to phase 3 once; the user's own names go on to the sheet instead, with the offer of more.
 
 ### Phase 6: The sheet
 
-Produces **the sheet** (`sheet.md`): a row for each name not `out`, with its forms, the heaviest grade in each place, the nearest name found and where, the task it carries, its risk, and a subtitle in each language where the name does not say the kind; the recommendation, argued by the brief's tasks and by the weight of the flags (screen.md "Grading a finding"); the runner-up and what it would give instead; the names that fell, a line each; what was assumed and what stays open.
+Produces **the sheet** (`sheet.md`): a row for each name not `out`, and for each of the user's own names whatever its status, with its forms, the heaviest grade in each place, the nearest name found and where, the task it carries, its risk, and a subtitle in each language where the name does not say the kind; the recommendation, argued by the brief's tasks and by the weight of the flags (screen.md "Grading a finding"); the runner-up and what it would give instead; the names that fell, a line each; what was assumed and what stays open.
 
 Checkpoint, in plain words: the names as a numbered list, each with its forms, what was found in a clause, and its risk; the recommendation and why; the runner-up; what was not screened; the path of `sheet.md`; "pick a number, ask for more like one of them, add a name of your own, or change a form; after the pick I write the record and the brief for the trademark search, and take a first look at a public register if you say so". "OK" takes the recommendation, without the first look.
 
@@ -89,7 +89,7 @@ Read [after-the-pick.md](references/after-the-pick.md) before this phase. Produc
 
 | Result | Verdict |
 |---|---|
-| A long list of fewer than four types, or a name whose distinctive word is a crowd word | Redo: the types missing; the crowd word left to the subtitle |
+| A long list of fewer than four types, or a name whose distinctive word is a crowd word | Redo: the types missing; the crowd word left to the subtitle. A name the user brought is kept and `flagged` |
 | The main form the same as the name of a product of the same kind, in a store it will sell in | Out; kept in the fallen names with what stood there |
 | A form written by sound that reads as another word or another name in that language | Changed: translated or made anew, then screened |
 | "None found" with no list of its queries, from a page of rows not read, or from a search tool's summary | Redo: the titles read on the page |
@@ -100,7 +100,7 @@ Read [after-the-pick.md](references/after-the-pick.md) before this phase. Produc
 
 ## Hard rules
 
-1. No name is called available, free, clear or safe to use. The screen says what stood where on the day; whether a name can be used or registered is the trademark search's and a lawyer's, and the user will put money behind the name on what this sheet says.
+1. No name is called available, free, clear or safe to use, and none is said to be used by nobody: the most a search gives is "none found" in the queries listed, on the day. Whether a name can be used or registered is the trademark search's and a lawyer's, and the user will put money behind the name on what this sheet says.
 2. Every form is screened where it will be read: each language's form in that language's storefront and on the web in that language. A result is never carried from one language's form to another's, since one spelling by sound can be a known name in the next script.
 3. A finding is a title read on a page, with its address and the day. Rows returned are not matches, and a search tool's summary is a lead until the page is read.
 4. The pick is the user's; the skill recommends. A go-ahead takes the recommendation as a working name and says so.
@@ -114,7 +114,7 @@ Read [after-the-pick.md](references/after-the-pick.md) before this phase. Produc
 | Kind | What the product is in the two or three words a buyer would search for it with, in each language (a habit app for plant care, a cozy puzzle game). Two products are of the same kind when a buyer looking for one could take the other for it. A store's category is wider and is not the kind. |
 | Crowd, crowd word | The names the kind already carries on the store; a word, or its translation, that stands in three or more of them, the kind's own words among them. |
 | Type | What a name is made of (candidates.md "The types"). |
-| Main language, main form | The language most buyers will read the name in; a name as written in it. |
+| Main language, main form | The language of the market that leads (candidates.md "The main language"); a name as written in it. A name the user wrote is its own main form. |
 | Form, spelling | A name as written for one language: kept, by sound, by meaning or made anew. Its other spellings are the ways buyers may type that same form. |
 | Place | Where a form is searched: a store it will sell in, the second store, the web. |
 | Storefront | A store as one market sees it: its country and its language. |

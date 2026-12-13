@@ -30,9 +30,9 @@ Beside each name write its type and which task of the brief it carries.
 
 ## The main language, and names born in another
 
-The long list is written in the main language: the one most buyers will read the name in, by the brief's markets; English where no market leads. The other languages get their forms in phase 4, for the short list only, since a form costs a reading and several searches.
+The long list is written in the main language: the language of the market the request calls its first or its main one; where it calls none, the language or the market it names first, said in the first message as assumed. The other languages get their forms in phase 4, for the short list only, since a form costs a reading and several searches.
 
-Where the request asks for candidates in several languages, at least three names of the list are born in each other language: written in its own script, with a gloss in the main language beside it. Such a name is quick-screened in its own language's storefront, and its form in the main language is made in phase 4 like any other form.
+Where the request asks for names in each language ("names in English, Korean and Chinese", "Korean candidates too"), at least three names of the list are born in each other language: written in its own script, with a gloss in the main language beside it. Such a name is quick-screened in its own language's storefront, and its form in the main language is made in phase 4 like any other form. A request that says only where the product will sell ("it will be sold in English, Korean and Chinese") asks for forms, not for names born there; a borrowed name or two may still come from those languages. A name the user brings is kept as written, whatever its language: that spelling is its main form, and its forms in the other languages are made in phase 4.
 
 ## The short list
 
@@ -87,6 +87,6 @@ For each form write, in `forms.md`:
 
 - **Said:** its syllables as a speaker of that language says them.
 - **Reads back as:** what a reader who never saw the source would take the spelling for.
-- **Also means:** a common word, slang, a coarse word, a known name. This comes from the agent's own reading, marked as the agent's, and from one web search of the form with that language's word for "meaning". A known name found here is a finding for the screen.
+- **Also means:** a common word, slang, a coarse word, a known name. This comes from the agent's own reading, marked as the agent's, and from one web search of the form with that language's word for "meaning"; a form made of plain words of the main language needs no such search. A known name found here is a finding for the screen.
 
 A form that reads back as something else, or also means something the product would not want, is changed to another way of crossing before phase 5. A form the user wrote themselves is kept, and the reading is written on the sheet. The sheet says that no native reader has read the forms, unless the user is one and has.
