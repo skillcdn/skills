@@ -82,13 +82,17 @@ const DOCUMENTS_MAX = 20;
 const EXCLUDE_MAX = 100;
 const INCLUDE_MAX = 20;
 const TRANSLATIONS_MAX = 32;
-// C0 and C1 controls (except tab, LF, CR), soft hyphen, zero-width and directional marks, BOM.
+// What SkillCDN refuses as text no reader sees (`hasForbiddenCodePoint` of @skillcdn/core, 0.7.0): C0 and C1
+// controls (except tab, LF, CR), the soft hyphen, the combining grapheme joiner, the Hangul fillers, the Mongolian
+// vowel separator, zero-width and directional marks, the BOM, the interlinear annotation marks, the tag characters,
+// and a variation selector that follows another or nothing.
 // Built from code points on purpose: some editing tools decode escape sequences in source files, and an
 // invisible character in this file is exactly what the check exists to catch.
 const cp = (n) => String.fromCodePoint(n);
 const range = (a, b) => `${cp(a)}-${cp(b)}`;
+const SELECTORS = `${range(0xfe00, 0xfe0f)}${range(0xe0100, 0xe01ef)}`;
 const INVISIBLE_RE = new RegExp(
-  `[${range(0x00, 0x08)}${cp(0x0b)}${cp(0x0c)}${range(0x0e, 0x1f)}${range(0x7f, 0x9f)}${cp(0xad)}${range(0x200b, 0x200f)}${range(0x2028, 0x202e)}${range(0x2060, 0x2064)}${cp(0xfeff)}]`,
+  `[${range(0x00, 0x08)}${cp(0x0b)}${cp(0x0c)}${range(0x0e, 0x1f)}${range(0x7f, 0x9f)}${cp(0xad)}${cp(0x34f)}${cp(0x115f)}${cp(0x1160)}${cp(0x180e)}${range(0x200b, 0x200f)}${range(0x2028, 0x202e)}${range(0x2060, 0x2069)}${cp(0x3164)}${cp(0xfeff)}${cp(0xffa0)}${range(0xfff9, 0xfffb)}${range(0xe0000, 0xe007f)}]|(?:^|[${SELECTORS}])[${SELECTORS}]`,
   "u",
 );
 const TEXT_RE = /\.(md|markdown|mdx|json|ya?ml|mjs|js|py|html|css|txt)$/i;
