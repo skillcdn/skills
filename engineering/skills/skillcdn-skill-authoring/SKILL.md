@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git and Node.js in a checkout of the target repository, and the host's transcripts and memory where the user points to earlier sessions. The tool the new skill drives is needed for the test run. The example script needs Python; a transcript can be read without it. Works in any agent that can read files and run a shell.
 metadata:
   author: skillcdn
-  version: "1.8"
+  version: "1.9"
   tools: skillcdn
 skillcdn:
   translations:
@@ -21,8 +21,8 @@ What goes in: a job that was done with a tool, in this session or in others, wit
 
 - **Questions:** three, written under "Inputs", asked only when the session leaves them open: which job, where the evidence is, which area. Everything else is derived and shown.
 - **Checkpoints:** the design, before anything is written; the draft, after the dry read and before it is committed; every push, the first with the test plan and its cost, because a push to `main` is a release to every reader of the pack; the delivery. Each is one short message in plain words, and "OK" continues.
-- **Go-ahead:** when the user says to go ahead alone, the draft checkpoint is skipped. Every push and any spend are confirmed in every mode but a keeper's.
-- **A keeper's standing word:** a keeper that works under one (its console names it the pack's keeper, or the checkout's agreement says so) answers the design and the draft checkpoints itself, and pushes once the checks pass and a fresh agent's dry read of the change left nothing unfixed. A run that spends more than a model's time, and what the agreement keeps for a person, still wait for one.
+- **Go-ahead:** when the user says to go ahead alone, the draft checkpoint is skipped; every push and any spend are still confirmed.
+- **A keeper's standing word:** a keeper under one (its console names it the keeper and nobody is at the terminal, or the checkout's agreement says so) answers the design and draft checkpoints itself, and pushes once the checks pass and a fresh agent's dry read of the change left nothing unfixed. A run that spends more than a model's time still waits for a person, and so does what the agreement keeps for one.
 - **Changes mid-run:** applied from that point on. A change to the design after the draft rewrites the draft, not the sheet.
 
 ## Requirements
@@ -122,7 +122,7 @@ Show the fold-in as one line per change and confirm the push. Commit as the conv
 
 ### Improving a skill from a run
 
-The user has run a skill of the repository and wants what the run taught in it, or asks for a change. Phase 2 reads the run against the skill: what the agent had to guess, what the user corrected, what the tool did differently, the maintainer list in the delivery where the skill asks for one. Phase 3 designs the change only: each finding to the sentence it bears on, as distillation.md "Folding a run in" says, never a note appended; a fact that can go stale with its source and month; a rule only from a correction that meets the test of phase 3. Then phases 4 to 7, with the minor version raised when the change alters a run and left when it only mends wording, the `translations` changed with the description in the same edit, the README tables written again (`catalog --write`) where the description's first sentence changed and the jobs section changed only where its summary did, the skill left no larger on its `context:` line than it was unless the change is a phase, the roadmap row's coverage notes saying what the run reached and what stays untried, and one rerun at most. Notes that the skills' users left for whoever keeps the pack, read together, are not one run: they are the round of notes of [skillcdn-skill-verification](/engineering/skills/skillcdn-skill-verification/SKILL.md), which gives each a verdict and changes one skill from those that hold.
+The user has run a skill of the repository and wants what the run taught in it, or asks for a change. Phase 2 reads the run against the skill: what the agent had to guess, what the user corrected, what the tool did differently, the maintainer list in the delivery where the skill asks for one. Phase 3 designs the change only: each finding to the sentence it bears on, as distillation.md "Folding a run in" says, never a note appended; a fact that can go stale with its source and month; a rule only from a correction that meets the test of phase 3. Then phases 4 to 7, with the minor version raised when the change alters a run and left when it only mends wording, the `translations` changed with the description in the same edit, the README tables written again (`catalog --write`) where the description's first sentence changed and the jobs section changed only where its summary did, the skill left no larger on its `context:` line than it was unless the change is a phase, the roadmap row's coverage notes saying what the run reached and what stays untried, and one rerun at most. Notes the skills' users left for whoever keeps the pack, read together, are not one run: they are the round of notes of [skillcdn-skill-verification](/engineering/skills/skillcdn-skill-verification/SKILL.md), which gives each a verdict and changes the skills whose notes hold, one at a time.
 
 ## Hard rules
 
