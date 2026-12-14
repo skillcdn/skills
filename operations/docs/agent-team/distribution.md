@@ -102,18 +102,19 @@ Giving a kind of task to the same account again makes the account better at it o
 
 | What a run learned | Goes to | Read by |
 |---|---|---|
-| How this account works best: its habits, its tools, its own mistakes | Its own memory, its product's or its desk's | Its next session |
+| What is between this account and its person, and of its machine: the person's ways, its own habits, tools and mistakes | Its own memory, its product's or its desk's | Its next session, and no other account |
 | How the kind is made in this project: the recipe, the sizes, what its people turned down and why | The lane's guide, a page of the project or of its repository | Whoever takes a task of the lane |
-| What the skill itself got wrong or lacks | A note on the skill, for the pack's keeper (`console skill note <path> "<what the run showed>"`) | Every team that works with the skill |
+| What whoever does this job next should be told, on any team: the skill wrong or lacking, a result a person corrected, a way that did better than the skill's | A note on the skill for the pack's keeper, as behavior, without the run's own material (`console skill note <path> "<what the run showed>"`) | Every team that works with the skill, once the keeper folded it in |
+| A job that will come again and has no skill | A note as well (`console skill note --none "<the job, and the words searched>"`): a new skill is the keeper's to add, never written into the pack in passing | The same |
 
-The test is a person's rejection: the account that was told writes it into the guide the same day, never into its memory alone. Memory does not cross a handover, and the next account meets the same rejection.
+A lesson whoever does the job next needs, kept in memory alone, is learned again by every other account. A person's rejection goes into the guide the same day, and into a note too where it would hold on another team: memory does not cross a handover.
 
 What the assigner does for it:
 
 - Each task names its lane's skill and guide under "Read first", as the console's skill planning-the-board writes a task.
 - A correction given twice in a lane's reviews goes back to its holder as a line for the guide.
 - The understudy rehearses. Every week or so it takes one small task of the lane and works it from the guide alone, and what it had to ask is added to the guide. A guide a second account can work from is the proof that the know-how left the first one's memory, and it turns a later handover into a reading.
-- A kind of task that came three times and has no lane gets a row. A job that will come again and has no skill gets a note (`console skill note --none "<the job, and the words searched>"`).
+- A kind of task that came three times and has no lane gets a row.
 
 ## The lines for a project's rules
 
