@@ -4,6 +4,8 @@
     python pdf_convert.py <pdf> --init > <set dir>/.convert/<stem>.profile.json   a starter profile
     python pdf_convert.py <pdf> --profile <set dir>/.convert/<stem>.profile.json --out <set dir>
     python pdf_convert.py <pdf> --out <set dir> --clean     remove the scratch .convert/<stem>/
+    python pdf_convert.py <pdf> --profile <profile> --headings      the lines each heading rule
+                                                    catches, the files the cut makes; writes nothing
 
 The profile (JSON; keys starting with _ are notes and ignored):
 
@@ -12,9 +14,13 @@ The profile (JSON; keys starting with _ are notes and ignored):
     title         the document's title
     name          the name of the file that holds what comes before the first heading that
                   starts a file (with split_level 0, the whole document): "guide" or "guide.md";
-                  without it, the title's slug, or the PDF's name when the slug is empty
+                  without it, the title's slug, or the PDF's name when the slug is empty. A named
+                  file takes no number.
     title_prefix  written before the heading in the title of each file a heading starts:
                   "RFC 791: " gives "RFC 791: 1. INTRODUCTION"
+    language      the language of the lines the converter writes (a figure's last line, a
+                  scanned page's transcription line): "en" or "ko"; without it, ko when the text
+                  is mostly Hangul
     drop_pages    pages left out: "1, 40-42"
     toc_pages     contents pages, left out the same way
     drop_lines    a line matching one is left out (running headers, footers, page numbers): a
@@ -24,15 +30,24 @@ The profile (JSON; keys starting with _ are notes and ignored):
                   "min_size": 15, "max_size": 17, "font": "(?i)bold", "min_x0": 0, "max_x0": 80};
                   only level and pattern are needed. Sizes and x0 (the line's left edge) are in
                   points, as pdf_survey.py --json gives them; "pages": "1" holds a rule to pages.
+                  Try them with --headings before converting.
+    scan_headings headings a scanned page starts with, which the converter cannot read:
+                  [{"page": 6, "level": 1, "text": "제4장 점검"}]; each stands above the page's
+                  transcription line, and starts a file as a heading of its level does
     split_level   headings of this level or above start a new file NNN-<slug>.md; 0: one file.
                   An empty slug (a heading in Hangul without a number) gives the PDF's name.
     splits        rules for the files a heading starts, the first whose pattern matches wins:
-                  {"pattern": "^3\\\\.\\\\s", "name": "specification"} names that heading's file;
-                  {"pattern": "^3\\\\.\\\\s", "folder": "specification", "split_level": 2} makes
-                  its chapter a folder, cut at the headings of level 2 or above into files
-                  NNN-<slug>.md numbered from 001, until a heading of the chapter's level. The
-                  converter does not write the folder's map: the folder needs a README.md map,
-                  written by the agent. A folder counts as one file in the top level's numbers.
+                  {"pattern": "^3\\\\.\\\\s", "name": "specification"} names that heading's file,
+                  which then takes no number; {"pattern": "^3\\\\.\\\\s", "folder":
+                  "specification", "split_level": 2} makes its chapter a folder, cut at the
+                  headings of level 2 or above into files NNN-<slug>.md numbered from 001, until a
+                  heading of the chapter's level. Each file of the folder is named and titled by
+                  the first heading it holds, with the chapter's heading at its top as a parent;
+                  text under the chapter's heading before its first section is a file of the
+                  chapter's own. A "name" rule names a file in the folder too. The converter does
+                  not write the folder's map: the folder needs a README.md map, written by the
+                  agent. A folder takes one of the top level's numbers, which the names of the
+                  top level's files then skip.
     fixed_width   {"mono_font": [regex...], "by_width": true, "drawn_only": false}; drawn_only
                   when the body itself is fixed-width: fence only the drawn paragraphs
     figures       {"on": true, "dpi": 150}
@@ -72,21 +87,28 @@ How it decides:
   it is kept as it is, and its new conversion goes to .convert/<stem>/fresh/, to be merged by
   hand: the new edition's text, with the hand edits kept. A file the record lists that is no
   longer produced is removed when its body is untouched, and kept and named when not.
+- Headings without numbers: pdf_survey.py <pdf> --lines lists the short lines by left edge,
+  size and font, with examples; write rules from them, then try them with --headings. --init
+  names both when short lines that stand apart from the body are caught by no rule it proposes.
 - A figure is written as its image link, its caption, and the line "*Figure words, page N of
-  the original:* ..." (or "*Figure, page N of the original.*"). What stands between the image
-  link and that line is the figure's own text: the caption, and a paragraph on what the figure
-  shows written there. It and the alt text are carried to the new conversion while the image
-  renders the same (its sha256); text written after that line is not.
+  the original:* ..." (or "*Figure, page N of the original.*"; in Korean "*그림 속 글자, 원본
+  N쪽:* ..." and "*그림, 원본 N쪽.*"; both forms are read in either). What stands between
+  the image link and that line is the figure's own text: the caption, and a paragraph on what
+  the figure shows written there. It and the alt text are carried to the new conversion while
+  the image renders the same (its sha256); text written after that line is not.
 - A scanned page (no text, an image over half the page) gets no image in the pack: the original
   in sources/ is its image. It is rendered to .convert/<stem>/pages/<stem>-pageNNN.png, and the
-  Markdown gets the line "*Transcribed from the image of page N of the original.*" and a comment
-  where its text goes. The text written under that line, headings written there included, up to
-  an image link, such a line or a heading the converter writes itself, is carried to the next run
-  when the page renders the same (its sha256 in the record); its render is then removed.
+  Markdown gets the line "*Transcribed from the image of page N of the original.*" (in Korean
+  "*원본 N쪽의 이미지에서 옮겨 적은 글.*") and a comment where its text goes. The text written
+  under that line, headings written there included, up to an image link, such a line or a
+  heading the converter writes itself, is carried to the next run when the page renders the same
+  (its sha256 in the record); its render is then removed. A heading the page starts with (a
+  chapter) goes in scan_headings, so that it stands above the line, in the file it starts; a
+  first line under the line that repeats it is left out.
 - --init proposes: running lines as margin-bound drop_lines; heading rules from the survey,
   numbered so that a file's title is its only level 1 (with split_level 0 the document's title,
   from the largest text of page 1, held to page 1, and the chapters at level 2); a title from the
-  PDF's metadata only when the first pages show it.
+  PDF's metadata only when the first pages show it; the language.
 
 Exit 0, or 2 on a usage error (a profile that does not parse, a bad regex). Needs pdfplumber
 (MIT), and pypdfium2 (Apache/BSD) for the images. Reads only the PDF, the profile and the set
@@ -103,14 +125,15 @@ import shutil
 import statistics
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fixed_width_text as fwt  # noqa: E402
 import pdf_figures  # noqa: E402
 import pdfpack_common as common  # noqa: E402
 
-DEFAULTS = {"source": "", "title": "", "name": "", "title_prefix": "", "drop_pages": "", "toc_pages": "", "drop_lines": [], "headings": [],
-            "split_level": 0, "splits": [],
+DEFAULTS = {"source": "", "title": "", "name": "", "title_prefix": "", "language": "", "drop_pages": "", "toc_pages": "", "drop_lines": [], "headings": [],
+            "scan_headings": [], "split_level": 0, "splits": [],
             "fixed_width": {"mono_font": [], "by_width": True, "drawn_only": False}, "figures": {"on": True, "dpi": 150},
             "tables": True, "accept_loss": []}
 LIST_START = re.compile(r"^([•·▪○●■□◦‣\-*–]\s|\d{1,3}[.)]\s|\(\d{1,3}\)|[가-하][.)]\s|\([가-하]\)|[\u2460-\u2473])")
@@ -132,10 +155,8 @@ def load_profile(path: Path) -> dict:
     prof = {k: (dict(v, **raw.get(k, {})) if isinstance(v, dict) else raw.get(k, v)) for k, v in DEFAULTS.items()}
     try:
         prof["_drop"] = [(re.compile(d), "anywhere") if isinstance(d, str) else (re.compile(d["pattern"]), d.get("where", "anywhere")) for d in prof["drop_lines"]]
+        prof["headings"] = compile_rules(prof["headings"])
         for h in prof["headings"]:
-            h["_rx"] = re.compile(h["pattern"])
-            h["_font"] = re.compile(h["font"]) if h.get("font") else None
-            h["_pages"] = common.page_set(h["pages"], 10000) if h.get("pages") else None
             int(h["level"])
         for r in prof["splits"]:
             r["_rx"] = re.compile(r["pattern"])
@@ -144,6 +165,11 @@ def load_profile(path: Path) -> dict:
             if folder and (".." in folder.split("/") or "\\" in folder or folder.startswith(".")):
                 raise ValueError(f"folder {folder!r}: a plain path inside the set")
             r["folder"] = folder
+        if prof["language"] and prof["language"] not in common.LANGUAGES:
+            raise ValueError(f"language {prof['language']!r}: one of {', '.join(common.LANGUAGES)}, or left out")
+        prof["_scan_heads"] = {}
+        for h in prof["scan_headings"]:
+            prof["_scan_heads"].setdefault(int(h["page"]), []).append((int(h["level"]), str(h["text"]).strip()))
         prof["_mono"] = [fwt.MONO_FONT, *(re.compile(p, re.I) for p in prof["fixed_width"].get("mono_font", []))]
     except (re.error, KeyError, TypeError, ValueError) as e:
         raise UsageError(f"profile {path}: {e}")
@@ -208,9 +234,10 @@ def read_pdf(pdf_path: Path, prof: dict, skip: set[int]) -> tuple[list[dict], di
 # --- writing -------------------------------------------------------------------------------------
 
 
-def heading_level(line, prof: dict) -> int | None:
+def heading_rule(line, prof: dict) -> int | None:
+    """The index of the first heading rule that catches the line; None when none does."""
     font = max(line.fonts, key=line.fonts.get) if line.fonts else ""
-    for h in prof["headings"]:
+    for i, h in enumerate(prof["headings"]):
         if not h["_rx"].search(line.text):
             continue
         if ("min_size" in h and line.size < float(h["min_size"])) or ("max_size" in h and line.size > float(h["max_size"])):
@@ -219,8 +246,20 @@ def heading_level(line, prof: dict) -> int | None:
             continue
         if h.get("_pages") is not None and line.page not in h["_pages"]:
             continue
-        return int(h["level"])
+        return i
     return None
+
+
+def compile_rules(rules: list[dict]) -> list[dict]:
+    """Heading rules as load_profile makes them, from copies."""
+    out = []
+    for h in rules:
+        h = dict(h)
+        h["_rx"] = re.compile(h["pattern"])
+        h["_font"] = re.compile(h["font"]) if h.get("font") else None
+        h["_pages"] = common.page_set(h["pages"], 10000) if h.get("pages") else None
+        out.append(h)
+    return out
 
 
 def join_lines(lines: list[str], vocab: set[str]) -> str:
@@ -291,6 +330,8 @@ def build_blocks(pages: list[dict], prof: dict, carry: dict, fig_dir: str) -> tu
     for p in pages:
         if p["scan"]:
             flush()
+            for level, text in prof.get("_scan_heads", {}).get(p["page"], []):  # headings the page starts with, from the profile
+                out.append({"kind": "heading", "page": p["page"], "level": level, "text": text, "_rule": "scan"})
             out.append({"kind": "scan", "page": p["page"]})
             counts["scans"] += 1
             continue
@@ -326,7 +367,8 @@ def build_blocks(pages: list[dict], prof: dict, carry: dict, fig_dir: str) -> tu
                     out.append({"kind": "figure", "page": p["page"], "fig": obj})
                     counts["figures"] += 1
                 continue
-            level = heading_level(obj, prof)
+            rule = heading_rule(obj, prof)
+            level = int(prof["headings"][rule]["level"]) if rule is not None else 0
             if level:
                 flush()
                 prev = out[-1] if out else None
@@ -335,7 +377,7 @@ def build_blocks(pages: list[dict], prof: dict, carry: dict, fig_dir: str) -> tu
                     prev["text"] += " " + obj.text  # a heading set over two lines
                     prev["_last"] = obj
                     continue
-                out.append({"kind": "heading", "page": obj.page, "level": level, "text": obj.text.strip(), "_last": obj})
+                out.append({"kind": "heading", "page": obj.page, "level": level, "text": obj.text.strip(), "_last": obj, "_rule": rule, "x0": obj.x0, "size": obj.size})
                 continue
             if para:
                 last = para[-1]
@@ -381,18 +423,42 @@ def cut_files(blocks: list[dict], prof: dict, stem: str) -> list[dict]:
     files: list[dict] = []
     path: dict[int, str] = {}
     cur, region, slot, used = None, None, 0, set()
+    pending = None  # a folder's chapter heading, until what follows it names the folder's first file
 
-    def new_file(folder: str, name: str, title: str) -> dict:
+    def new_file(folder: str, name: str, title: str, below: int = 99) -> dict:
         n, stem_name = 2, name[:-3]
         while f"{folder}/{name}" in used:
             name, n = f"{stem_name}-{n}.md", n + 1
         used.add(f"{folder}/{name}")
-        f = {"folder": folder, "name": name, "title": title, "body": [], "parents": [(lv, path[lv]) for lv in sorted(path)]}
+        f = {"folder": folder, "name": name, "title": title, "body": [], "parents": [(lv, path[lv]) for lv in sorted(path) if lv < below]}
         files.append(f)
         return f
 
+    def given_name(rule: dict | None, given: str = "") -> str:
+        given = given or (rule or {}).get("name") or ""
+        return given if not given or given.endswith(".md") else given + ".md"
+
+    def folder_file(head: dict, rule: dict | None, below: int = 99) -> dict:
+        """A file of the folder, named and titled by the first heading it holds: a rule's name
+        takes no number."""
+        name = given_name(rule)
+        if not name:
+            region["n"] += 1
+            name = f"{region['n']:03d}-{file_slug(head['text'], base)}.md"
+        return new_file(region["folder"], name, prof["title_prefix"] + head["text"], below)
+
+    def chapter_file() -> dict:
+        """The folder's first file when text stands under the chapter's heading before its first
+        section: the chapter's own, its heading at its top."""
+        f = folder_file(pending, None, below=region["level"])
+        f["body"].append(pending)
+        return f
+
     for b in blocks:
-        if b["kind"] == "heading":
+        head = b["kind"] == "heading"
+        if pending is not None and not (head and region["level"] < b["level"] <= region["split"]):
+            cur, pending = chapter_file(), None
+        if head:
             for lv in [k for k in path if k >= b["level"]]:
                 del path[lv]
             empty = cur is not None and all(x["kind"] == "heading" for x in cur["body"])
@@ -405,30 +471,34 @@ def cut_files(blocks: list[dict], prof: dict, stem: str) -> list[dict]:
                 if empty and all(x["text"] in path.values() for x in cur["body"]):
                     files.remove(cur)  # only its parent headings, which the folder's files repeat
                 slot += 1
-                region = {"folder": rule["folder"], "level": b["level"], "split": int(rule.get("split_level") or b["level"]), "n": 1}
-                cur = new_file(region["folder"], f"001-{file_slug(b['text'], base)}.md", title)
-            elif region is not None:
-                if b["level"] <= region["split"] and not empty:
-                    region["n"] += 1
-                    cur = new_file(region["folder"], f"{region['n']:03d}-{file_slug(b['text'], base)}.md", title)
-            elif (rule and rule.get("name")) or ((split and b["level"] <= split or ended) and (cur is None or not empty)):
-                slot += 1
-                given = rule.get("name") if rule else ""
-                cur = new_file("", given if given.endswith(".md") else f"{given}.md" if given else f"{slot:03d}-{file_slug(b['text'], base)}.md", title)
+                region = {"folder": rule["folder"], "level": b["level"], "split": int(rule.get("split_level") or b["level"]), "n": 0}
+                pending, cur = b, None
+                path[b["level"]] = b["text"]
+                continue
+            if region is not None:
+                if b["level"] <= region["split"] and (cur is None or not empty):
+                    cur, pending = folder_file(b, rule if rule and not rule["folder"] else None), None
+            elif (rule and rule.get("name")) or ended or (split and b["level"] <= split and (cur is None or not empty)):
+                name = given_name(rule)
+                if not name:
+                    slot += 1
+                cur = new_file("", name or f"{slot:03d}-{file_slug(b['text'], base)}.md", title)
         if cur is None:
-            slot += 1
-            given = prof["name"]
-            name = given if given.endswith(".md") else f"{given}.md" if given else (f"{slot:03d}-" if split else "") + common.slug(prof["title"], base) + ".md"
-            cur = new_file("", name, prof["title"] or stem)
-        if b["kind"] == "heading":
+            name = given_name(None, prof["name"])
+            if not name and split:
+                slot += 1
+            cur = new_file("", name or (f"{slot:03d}-" if split else "") + common.slug(prof["title"], base) + ".md", prof["title"] or stem)
+        if head:
             path[b["level"]] = b["text"]
         cur["body"].append(b)
+    if pending is not None:  # the document ends under the chapter's heading
+        chapter_file()
     return files
 
 
-def render_markdown(blocks: list[dict], prof: dict, stem: str, carry: dict) -> dict[str, str]:
+def render_markdown(blocks: list[dict], prof: dict, stem: str, carry: dict, lang: str = "en") -> dict[str, str]:
     """Blocks to files: path in the set -> Markdown with front-matter. A file in a folder links its
-    source and images with ../ before them."""
+    source and images with ../ before them; the lines the converter writes are in lang."""
     out: dict[str, str] = {}
     for f in cut_files(blocks, prof, stem):
         up = "../" * (f["folder"].count("/") + 1 if f["folder"] else 0)
@@ -445,10 +515,10 @@ def render_markdown(blocks: list[dict], prof: dict, stem: str, carry: dict) -> d
                 parts.append(md_table(b["rows"]))
             elif k == "figure":
                 alt, para = carry.get(b["fig"].sha, ("", None)) if getattr(b["fig"], "sha", None) else ("", None)
-                parts.append(pdf_figures.snippet(b["fig"], up + "images", alt, para))
+                parts.append(pdf_figures.snippet(b["fig"], up + "images", alt, para, lang))
             elif k == "scan":
                 n = b["page"]
-                parts.append(common.transcribed_line(n) + "\n\n" + (b.get("text") or f"<!-- page {n} of the original has no text layer: read .convert/{stem}/pages/"
+                parts.append(common.transcribed_line(n, lang) + "\n\n" + (b.get("text") or f"<!-- page {n} of the original has no text layer: read .convert/{stem}/pages/"
                              f"{stem}-page{n:03d}.png, write its text here in place of this comment, and add {{\"pages\": \"{n}\", \"reason\": \"...\"}} to accept_loss -->"))
         front = f"---\ntitle: {json.dumps(f['title'], ensure_ascii=False)}\ndescription: \"\"\nsource: {json.dumps(up + (prof['source'] or stem + '.pdf'), ensure_ascii=False)}\n---\n\n"
         out[(f["folder"] + "/" if f["folder"] else "") + f["name"]] = front + "\n\n".join(parts) + "\n"
@@ -458,9 +528,7 @@ def render_markdown(blocks: list[dict], prof: dict, stem: str, carry: dict) -> d
 # --- keeping hand edits --------------------------------------------------------------------------
 
 IMAGE_LINK = re.compile(r"^!\[(.*)\]\(((?:\.\./)*images/[^)\s]+)\)\s*$")
-
-
-FIGURE_END = re.compile(r"^\*Figure (words, page \d+ of the original:\*.*|, page \d+ of the original\.\*)$")
+FIGURE_END = common.FIGURE_END  # the figure's last line, in either language
 
 
 def hand_written(set_dir: Path) -> dict[str, tuple[str, str | None]]:
@@ -494,27 +562,32 @@ def hand_written(set_dir: Path) -> dict[str, tuple[str, str | None]]:
     return out
 
 
-def transcriptions(set_dir: Path, scans: dict[str, str], headings: set[str]) -> dict[str, str]:
+def transcriptions(set_dir: Path, scans: dict[str, str], headings: set[str], scan_heads: dict | None = None) -> dict[str, str]:
     """For each scanned page the record names: its render's sha256 -> the text written under its
     transcription line, headings written there included, up to an image link, a transcription
-    line or a heading the converter writes itself."""
+    line or a heading the converter writes itself. A first line that is the page's heading in
+    the profile's scan_headings is left out: the converter writes it above the line."""
     out: dict[str, str] = {}
     for md in set_dir.rglob("*.md"):
         if ".convert" in md.parts:
             continue
         lines = md.read_text(encoding="utf-8").splitlines()
         for i, ln in enumerate(lines):
-            m = common.TRANSCRIBED.match(ln.strip())
-            if not m or m.group(1) not in scans:
+            page = common.transcribed_page(ln)
+            if page is None or page not in scans:
                 continue
+            own = {t for _, t in (scan_heads or {}).get(int(page), [])}
             body = []
             for l in lines[i + 1:]:
-                if (l.startswith("#") and l.lstrip("#").strip() in headings) or IMAGE_LINK.match(l.strip()) or common.TRANSCRIBED.match(l.strip()):
+                s = l.strip()
+                if s.startswith("#") and s.lstrip("#").strip() in own and not any(x.strip() for x in body):
+                    continue
+                if (l.startswith("#") and l.lstrip("#").strip() in headings) or IMAGE_LINK.match(s) or common.TRANSCRIBED.match(s):
                     break
                 body.append(l)
             text = "\n".join(body).strip()
             if text and not re.fullmatch(r"<!--.*?-->", text, re.S):
-                out[scans[m.group(1)]] = text
+                out[scans[page]] = text
     return out
 
 
@@ -661,9 +734,10 @@ def convert(pdf_path: Path, prof: dict, set_dir: Path) -> dict:
         doc.close()
     if not prof["title"]:
         prof["title"] = counts["meta_title"] or stem
+    lang = prof["language"] or common.language_of(" ".join(l.text for p in pages for l in p["lines"]))
     blocks, made = build_blocks(pages, prof, carry, "images")
     heads = {b["text"] for b in blocks if b["kind"] == "heading"}
-    written = transcriptions(set_dir, old_scans, heads) if set_dir.is_dir() else {}
+    written = transcriptions(set_dir, old_scans, heads, prof["_scan_heads"]) if set_dir.is_dir() else {}
     for i, b in enumerate(blocks):
         if b["kind"] == "scan" and written.get(scan_sha.get(b["page"])):
             text = written[scan_sha[b["page"]]]
@@ -671,7 +745,7 @@ def convert(pdf_path: Path, prof: dict, set_dir: Path) -> dict:
             if nxt and nxt["kind"] == "para" and nxt["text"][:60] in text:  # the converter's next paragraph, taken in with it
                 text = text[:text.index(nxt["text"][:60])].rstrip()
             b["text"] = text
-    for name, text in render_markdown(blocks, prof, stem, carry).items():
+    for name, text in render_markdown(blocks, prof, stem, carry, lang).items():
         outputs[name] = text.encode("utf-8")
     result = write_set(set_dir, stem, outputs, {str(k): v for k, v in sorted(scan_sha.items())})
     shutil.rmtree(stage, ignore_errors=True)
@@ -681,17 +755,51 @@ def convert(pdf_path: Path, prof: dict, set_dir: Path) -> dict:
     for d in (page_dir, work / "fresh", work):  # scratch left empty
         if d.is_dir() and not any(d.iterdir()):
             d.rmdir()
-    result.update(made, dropped_lines=counts["dropped_lines"], pages=total, skipped_pages=len(skip), rotated_chars=counts["rotated"],
+    result.update(made, language=lang, dropped_lines=counts["dropped_lines"], pages=total, skipped_pages=len(skip), rotated_chars=counts["rotated"],
                   carried=sum(1 for f in figures if f.sha in carry and (carry[f.sha][0] or (carry[f.sha][1] or f.caption) != f.caption))
                   + sum(1 for b in blocks if b["kind"] == "scan" and b.get("text")))
     return result
+
+
+def try_headings(pdf_path: Path, prof: dict) -> dict:
+    """What the heading rules catch, rule by rule, and the files the cut makes; writes nothing."""
+    import pdfplumber
+
+    with pdfplumber.open(str(pdf_path)) as pdf:
+        total = len(pdf.pages)
+    skip = common.page_set(prof["drop_pages"], total) | common.page_set(prof["toc_pages"], total)
+    pages, counts = read_pdf(pdf_path, prof, skip)  # figures found as the conversion finds them, none rendered
+    if not prof["title"]:
+        prof["title"] = counts["meta_title"] or pdf_path.stem
+    blocks, _ = build_blocks(pages, prof, {}, "images")
+    heads = [b for b in blocks if b["kind"] == "heading"]
+    rules = [{"rule": i + 1, **{k: v for k, v in h.items() if not k.startswith("_")},
+              "lines": [{"page": b["page"], "x0": round(b["x0"], 1), "size": round(b["size"], 1), "text": b["text"]} for b in heads if b.get("_rule") == i]}
+             for i, h in enumerate(prof["headings"])]
+    files = [(f["folder"] + "/" if f["folder"] else "") + f["name"] for f in cut_files(blocks, prof, pdf_path.stem)]
+    return {"rules": rules, "scan_headings": [{"page": b["page"], "level": b["level"], "text": b["text"]} for b in heads if b.get("_rule") == "scan"], "files": files}
+
+
+def headings_report(r: dict, limit: int = 60) -> str:
+    out = []
+    for h in r["rules"]:
+        rule = json.dumps({k: v for k, v in h.items() if k not in ("rule", "lines")}, ensure_ascii=False)
+        out.append(f"rule {h['rule']} {rule}: {len(h['lines'])} line" + ("" if len(h["lines"]) == 1 else "s"))
+        for l in h["lines"][:limit]:
+            out.append(f"  p. {l['page']:>4}  x0 {l['x0']:>6}  size {l['size']:>5}  {l['text']}")
+        if len(h["lines"]) > limit:
+            out.append(f"  ... {len(h['lines']) - limit} more (--json prints all)")
+    for l in r["scan_headings"]:
+        out.append(f"scan_headings: p. {l['page']} level {l['level']} {l['text']}")
+    out.append(f"files the cut makes ({len(r['files'])}): " + ", ".join(r["files"]))
+    return "\n".join(out)
 
 
 def init_profile(pdf_path: Path, set_dir: Path | None = None) -> dict:
     import pdf_survey
     import pdfplumber
 
-    s = pdf_survey.survey(pdf_path, show_repeats=True)
+    s = pdf_survey.survey(pdf_path, show_repeats=True, with_lines=True)
     with pdfplumber.open(str(pdf_path)) as pdf:
         meta = meta_title_of(pdf)
         first = [common.upright(pdf.pages[i]).extract_text_lines(**common.WORD_GAP) for i in range(min(3, len(pdf.pages)))]  # not a stamp set sideways
@@ -732,12 +840,24 @@ def init_profile(pdf_path: Path, set_dir: Path | None = None) -> dict:
     look = {k: common.ranges(v) for k, v in s["look_here"].items() if v}
     if not cover:
         look["title"] = "no line of page 1 stands out by size: write the title, and a heading rule with \"pages\": \"1\" if it should be one"
+    # short lines that stand apart (larger, bold or left of the body) and that no proposed rule catches
+    rules = compile_rules(heads)
+    loose = []
+    for g in s.get("short_lines", []):
+        apart = g["size"] >= s["body_size"] + 0.5 or g["bold"] or g["x0"] <= s["body_x0"] - 3
+        missed = [pg for pg, text in g.get("_lines", []) if heading_rule(SimpleNamespace(text=text, size=g["size"], x0=g["x0"], fonts={g["font"]: 1}, page=pg), {"headings": rules}) is None]
+        if apart and len(missed) >= 3:
+            loose.append(f"x0 {g['x0']} size {g['size']:g} {g['font']}: {len(missed)} of its {g['count']} lines, p. {common.ranges(sorted(set(missed)))}")
+    if loose:
+        look["headings"] = (f"short lines no heading rule catches, apart from the body: {'; '.join(loose[:6])}. If they are headings without numbers, "
+                            f"see them with pdf_survey.py {pdf_path.name} --lines, write a rule for them, and try the rules with "
+                            f"pdf_convert.py {pdf_path.name} --profile <profile> --headings")
     return {
         "_save_as": f"{set_dir.as_posix() if set_dir else '<set dir>'}/.convert/{pdf_path.stem}.profile.json (kept with the pack, beside the record)",
-        "source": f"sources/{pdf_path.name}", "title": title.strip(), "name": "", "title_prefix": "",
+        "source": f"sources/{pdf_path.name}", "title": title.strip(), "name": "", "title_prefix": "", "language": s["language"],
         "drop_pages": "", "toc_pages": common.ranges(s["toc_pages"]),
         "drop_lines": [{"pattern": common.as_pattern(t), "where": "margin"} for t in s["running_lines"].get("text", [])],
-        "headings": heads, "split_level": split, "splits": [],
+        "headings": heads, "scan_headings": [], "split_level": split, "splits": [],
         "fixed_width": {"mono_font": [], "by_width": True, "drawn_only": s["body_fixed_width"]},
         "figures": {"on": True, "dpi": 150}, "tables": True, "accept_loss": [],
         "_look_here": look,
@@ -752,9 +872,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--init", action="store_true", help="print a starter profile and stop")
     ap.add_argument("--json", action="store_true", help="print the summary as JSON")
     ap.add_argument("--clean", action="store_true", help="remove the scratch .convert/<stem>/ of --out, keep the record and the profile")
+    ap.add_argument("--headings", action="store_true", help="with --profile: print the lines each heading rule catches and the files the cut makes; write nothing")
     args = ap.parse_args(argv)
     if not args.pdf.is_file():
         ap.error(f"no such file: {args.pdf}")
+    if args.headings:
+        if not args.profile:
+            ap.error("--headings needs --profile")
+        try:
+            prof = load_profile(args.profile)
+        except UsageError as e:
+            ap.error(str(e))
+        r = try_headings(args.pdf, prof)
+        print(json.dumps(r, ensure_ascii=False, indent=1) if args.json else headings_report(r))
+        return 0
     if args.clean:
         if not args.out:
             ap.error("--clean needs --out")
@@ -784,7 +915,7 @@ def main(argv: list[str] | None = None) -> int:
     for t in r["touched"]:
         print(f"touched, kept: {t}; fresh conversion in {args.out / '.convert' / args.pdf.stem / 'fresh'}")
     if r["scans"]:
-        print(f"scanned pages rendered for reading in {args.out / '.convert' / args.pdf.stem / 'pages'}; write each page's text under its 'Transcribed from' line")
+        print(f"scanned pages rendered for reading in {args.out / '.convert' / args.pdf.stem / 'pages'}; write each page's text under its transcription line")
     return 0
 
 

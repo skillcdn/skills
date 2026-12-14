@@ -278,12 +278,35 @@ def slug(text: str, fallback: str = "section") -> str:
 
 # --- scanned pages ---------------------------------------------------------------------------
 
-TRANSCRIBED = re.compile(r"^\*Transcribed from the image of page (\d+) of the original\.\*\s*$")
+# The lines the converter writes, in the document's language; both forms are read in either.
+MARKS = {
+    "en": {"transcribed": "*Transcribed from the image of page {n} of the original.*",
+           "figure_words": "*Figure words, page {n} of the original:* {words}", "figure": "*Figure, page {n} of the original.*"},
+    "ko": {"transcribed": "*\uc6d0\ubcf8 {n}\ucabd\uc758 \uc774\ubbf8\uc9c0\uc5d0\uc11c \uc62e\uaca8 \uc801\uc740 \uae00.*",
+           "figure_words": "*\uadf8\ub9bc \uc18d \uae00\uc790, \uc6d0\ubcf8 {n}\ucabd:* {words}", "figure": "*\uadf8\ub9bc, \uc6d0\ubcf8 {n}\ucabd.*"},
+}
+LANGUAGES = tuple(MARKS)
+TRANSCRIBED = re.compile(r"^\*(?:Transcribed from the image of page (\d+) of the original|\uc6d0\ubcf8 (\d+)\ucabd\uc758 \uc774\ubbf8\uc9c0\uc5d0\uc11c \uc62e\uaca8 \uc801\uc740 \uae00)\.\*\s*$")
+FIGURE_END = re.compile(r"^\*(?:Figure words, page \d+ of the original:\*.*|Figure, page \d+ of the original\.\*|"
+                        r"\uadf8\ub9bc \uc18d \uae00\uc790, \uc6d0\ubcf8 \d+\ucabd:\*.*|\uadf8\ub9bc, \uc6d0\ubcf8 \d+\ucabd\.\*)$")
 
 
-def transcribed_line(page: int) -> str:
+def transcribed_line(page: int, lang: str = "en") -> str:
     """The line a scanned page's text is written under, in place of an image of the page."""
-    return f"*Transcribed from the image of page {page} of the original.*"
+    return MARKS.get(lang, MARKS["en"])["transcribed"].format(n=page)
+
+
+def transcribed_page(line: str) -> str | None:
+    """The page number a transcription line names, in either language; None for another line."""
+    m = TRANSCRIBED.match(line.strip())
+    return (m.group(1) or m.group(2)) if m else None
+
+
+def language_of(text: str) -> str:
+    """ko when Hangul syllables make three in ten of the letters, else en."""
+    hangul = len(re.findall("[\uac00-\ud7a3]", text))
+    latin = len(re.findall("[A-Za-z]", text))
+    return "ko" if hangul and hangul >= 0.3 * (hangul + latin) else "en"
 
 
 # --- fonts ---------------------------------------------------------------------------------------

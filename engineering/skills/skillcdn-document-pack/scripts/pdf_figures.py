@@ -12,6 +12,7 @@ words inside the region in reading order, marked as the figure's words.
     python pdf_figures.py <pdf> --out <dir> --dpi 200       sharper (default 150)
     python pdf_figures.py <pdf> --out <dir> --page 6        the whole page 6, for a scan read by vision
     python pdf_figures.py <pdf> --out <dir> --json          the figures as data
+    python pdf_figures.py <pdf> --out <dir> --language ko   the last line of each in Korean
 
 How it decides:
 
@@ -30,6 +31,9 @@ How it decides:
 - Panels side by side under one caption are one figure. The PNG is the region with a 6 pt
   margin, rendered by pypdfium2; files are named
   <pdf stem>-p<page>-<n>.png, so a second run writes the same names.
+- The figure's last line is "*Figure words, page N of the original:* ..." (or "*Figure, page N
+  of the original.*"), in Korean when the figures' text is mostly Hangul (--language sets it):
+  "*\uadf8\ub9bc \uc18d \uae00\uc790, \uc6d0\ubcf8 N\ucabd:* ...".
 
 Exit 0, or 2 on a usage error. Needs pdfplumber (MIT) and pypdfium2 (Apache/BSD) to render.
 Reads nothing but the PDF; runs nothing from it.
@@ -471,14 +475,16 @@ def render_all(pdf_path: Path, figures: list[Figure], out_dir: Path, dpi: int = 
     doc.close()
 
 
-def snippet(f: Figure, link_dir: str = "images", alt: str = "", caption: str | None = None) -> str:
-    """The Markdown for a figure: the image, the caption, the figure's words and its page."""
+def snippet(f: Figure, link_dir: str = "images", alt: str = "", caption: str | None = None, lang: str = "en") -> str:
+    """The Markdown for a figure: the image, the caption, the figure's words and its page, the
+    last line in the document's language (en, ko)."""
     parts = [f"![{alt}]({link_dir}/{f.file})"]
     cap = f.caption if caption is None else caption
     if cap:
         parts.append(cap)
     words = " · ".join(f.words)
-    parts.append(f"*Figure words, page {f.page} of the original:* {words}" if words else f"*Figure, page {f.page} of the original.*")
+    marks = common.MARKS.get(lang, common.MARKS["en"])
+    parts.append(marks["figure_words"].format(n=f.page, words=words) if words else marks["figure"].format(n=f.page))
     return "\n\n".join(parts)
 
 
@@ -490,6 +496,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--page", type=int, default=None, help="render this whole page, nothing else")
     ap.add_argument("--dpi", type=int, default=150)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--language", choices=common.LANGUAGES, help="the language of the figure-words line (default: ko when the figures' text is mostly Hangul, else en)")
     args = ap.parse_args(argv)
     if not args.pdf.is_file():
         ap.error(f"no such file: {args.pdf}")
@@ -515,9 +522,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps({"figures": [asdict(f) for f in figures], "scans": scans}, ensure_ascii=False, indent=1))
         return 0
+    lang = args.language or common.language_of(" ".join([f.caption or "" for f in figures] + [w for f in figures for w in f.words]))
     for f in figures:
         print(f"<!-- {f.kind}, page {f.page}, {args.out / f.file} -->")
-        print(snippet(f))
+        print(snippet(f, lang=lang))
         print()
     tail = f"; pages without a text layer: {common.ranges(scans)} (render with --page N and read)" if scans else ""
     print(f"{len(figures)} figures ({sum(f.kind == 'raster' for f in figures)} raster, {sum(f.kind != 'raster' for f in figures)} vector), {sum(1 for f in figures if f.caption)} with a caption{tail}", file=sys.stderr)

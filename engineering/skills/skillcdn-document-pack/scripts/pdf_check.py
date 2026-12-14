@@ -18,11 +18,13 @@ How it decides:
   across files does not matter. A page is also asked about when seven of ten words in a row are
   missing (words of three letters or more; a formula's symbols do not count). The words of a
   table drawn with rules count as a bag against the Markdown's tables, as cells are read across
-  in the PDF and whole in the Markdown. A word hyphenated at a line end, or two words set without a space, is found joined
-  or split. Lines are read per column, as pdf_convert reads them.
+  in the PDF and whole in the Markdown. A word hyphenated at a line end, or two words set
+  without a space, is found joined or split. Lines are read per column, as pdf_convert reads
+  them.
 - A scanned page stays a page with no text layer, its transcription written or not: accept_loss
-  it once its text is written. The line "*Transcribed from the image of page N ...*" is neither
-  a word of the pack nor an image.
+  it once its text is written. The line "*Transcribed from the image of page N ...*" (in Korean
+  "*\uc6d0\ubcf8 N\ucabd\uc758 \uc774\ubbf8\uc9c0\uc5d0\uc11c \uc62e\uaca8 \uc801\uc740 \uae00.*") is neither a word of the pack nor an
+  image.
 - A page under the threshold gets the reasons the checker can see: no text layer (a scan), most
   words inside a figure, a contents page, only running lines. A page in the profile's accept_loss
   is not asked again; every other page under the threshold is an unexplained loss.
@@ -294,7 +296,7 @@ def check(pdf_path: Path, files: list[Path], prof: dict | None, threshold: float
 
 
 ADVICE = {
-    "no text layer": "read its render (pdf_convert puts it in .convert/<stem>/pages/), write its text under its 'Transcribed from' line, then accept_loss it",
+    "no text layer": "read its render (pdf_convert puts it in .convert/<stem>/pages/), write its text under its transcription line, then accept_loss it",
     "most words inside a figure": "check the figure's words were written, or accept_loss it",
     "looks like a contents page": "add it to toc_pages",
     "only running lines": "check drop_lines is not too wide",
