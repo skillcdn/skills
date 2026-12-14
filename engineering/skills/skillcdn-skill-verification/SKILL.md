@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a checkout of the repository the skill lives in, with git and Node.js, the SkillCDN connection to that repository, and a way to start a fresh agent (a subagent tool, or a second session the user starts). The run of the skill under test needs that skill's own tools. Works in any agent that can read files, run a shell and call MCP tools.
 metadata:
   author: skillcdn
-  version: "1.10"
+  version: "1.11"
   tools: skillcdn
 skillcdn:
   include:
@@ -48,14 +48,14 @@ The checkout's own conventions decide how a fix is written and where it goes: it
 
 | Input | Source |
 |---|---|
-| The skill | Required, except for a pack review, and a release review, which finds its own: a path (`<area>/skills/<name>`), a name, or "this skill" in a session that has just worked on one. Asked only when missing or ambiguous: "Which skill should I verify? A path like `<area>/skills/<name>`, or its name." |
+| The skill | Required, except for a pack review, a release review and a round of notes, which find their own: a path (`<area>/skills/<name>`), a name, or "this skill" in a session that has just worked on one. Asked only when missing or ambiguous: "Which skill should I verify? A path like `<area>/skills/<name>`, or its name." |
 | The mode | Derived from the request: a dry read alone when only that is asked; a pack review when it is about the repository's skills together, or what changed in them ("review our skill pack", "is anything we changed this week unsafe?"), for which [pack-review.md](references/pack-review.md) is the run, and says what it takes from the phases below; a round of notes when it is about what the people and agents who used the skills reported of them ("work through the notes on our skills", a keeper woken for its round), for which [notes-round.md](references/notes-round.md) is the run up to the findings, and says how the phases below go on from them; otherwise a full verification (dry read, fresh run, fold-in). A full one is also a change review when the checkout holds an unpushed change to the skill or to a page it reads, or the user says a tool, a model or a shared page changed under it; and a release review when the user says SkillCDN, the console or another service the skills state facts about shipped a version. |
 | The request for the run | Optional: the user's own words for what the skill under test should be asked. Derived otherwise in phase 1. |
 | Everything else | Derived and shown at the plan checkpoint: the order, the answers, how far the run goes, the runner, the outputs folder, the time and the spend, any rerun. |
 
 ## Workflow
 
-Each phase produces a named artifact. The findings, the plan and the run record are scratch files outside the repository ([findings.example.json](assets/findings.example.json) shows the findings' shape); nothing of a run is committed.
+Each phase produces a named artifact. The findings, the plan and the run record are scratch files outside the repository ([findings.example.json](assets/findings.example.json) shows the findings' shape); none of them is committed.
 
 ### Phase 1: Frame
 
@@ -110,7 +110,7 @@ Deliver in one message: the skill's address and the served commit; what the dry 
 | A release changed what a sentence states of the service, or made a rule of the format the skill restates in its own form stale | Fix | The sentence, with the version and the month; a rule of the format changed in the skill's own form, and the manifests reported to the user where the release moves a rule of theirs |
 | A one-time slip of the run, or an answer in another language | No change | The maintainer list |
 | A rule of the format or of a manifest | No change | Reported to the user |
-| A fix that fits only the run's subject, or tightens a near miss no user would notice | Not made | Generalized, or dropped |
+| A fix that fits only the run's subject, or tightens a near miss no user would notice | Not made (hard rule 6 has the one exception) | Generalized, or dropped |
 | The agent did not pick the skill, or strayed from it | Fix | The description, or the phase it left |
 
 ## Hard rules
@@ -120,7 +120,7 @@ Deliver in one message: the skill's address and the served commit; what the dry 
 3. Each stop of the run is answered in one line with the answer the user approved. A stop nobody foresaw, and an estimate above the approved one, go to the user: the approval covered only what the plan showed.
 4. The fresh run is a spend of its own, a model's time and the skill's own costs: it is estimated and confirmed at the plan in every mode, a rerun with it, and every push is confirmed, one at a time. A round that only confirms starts with three runs at most; more are said as such at the plan, with what they could find that the first three could not. In a round of notes a keeper's standing word confirms what notes-round.md says it may, a run that costs a model's time alone and a push of a change that was dry-read, and nothing else.
 5. A finding changes the sentence it bears on. A one-time slip goes to the maintainer list; no rule is made from one slip, and nothing is fitted to the run's subject, because every later run of the skill would carry it.
-6. Nothing of a run enters the repository: its subject, its people, its lines, the references and the sites it used, local paths, its outputs. Behavior goes in and words stay out; the diff is read for it before every commit, because a push is public.
+6. Nothing of a run enters the repository but its behavior: its subject, its people, its lines, the references and the sites it used, local paths and its outputs stay out, and the diff is read for it before every commit, because a push is served to every reader of the pack. The one exception, to this rule, the one before it and the verdict on a fix that fits only the run's subject: an example the checkout's agreement keeps beside the behavior it shows, a private pack's own figures and cases among them, never a secret, a customer's material or a real person.
 7. At most one rerun, and only as the plan approved it; then say what the last change was not exercised on, and offer another round without starting it. Each run costs the user time and money, and the user decides on the next.
 8. Verified means what a fresh run reached. What no run reached is said so, in the delivery and in the coverage notes, so that the next maintainer knows what is still untried.
 
@@ -135,7 +135,7 @@ Deliver in one message: the skill's address and the served commit; what the dry 
 | Change review | A dry read that also compares the old text of a change with the new. |
 | Pack review | The skills that changed since the last review, each read for gaps and for unsafe steps; nothing run or changed. |
 | Release review | A verification after a service shipped a version: its findings are the sentences the release made stale. |
-| Round of notes | What the skills' users reported, read together by the pack's keeper: a verdict for each note, one skill changed, every note closed with what became of it. |
+| Round of notes | What the skills' users reported, read together by the pack's keeper: a verdict for each note, the skills changed one at a time, every note closed with what became of it. |
 | Standing word | What a keeper may do without asking again, said once by whoever named it: by a console for an agent account that keeps a pack, or by the checkout's agreement. |
 | Findings | The dry read's numbered list: each quoted sentence with its file and line, its phase and its tag, and from phase 5 its verdict. |
 | Request for the run | What a user would say to the skill under test, on a subject that is neither a customer's nor this session's. |
