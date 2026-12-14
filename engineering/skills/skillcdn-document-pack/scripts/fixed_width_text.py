@@ -30,9 +30,14 @@ How it decides:
   as it stands: the gap is counted, not the column, so a line that mixes both widths keeps its
   cells. The characters are still matched to the extracted text: a ligature or characters in
   another order leave the line with its words as the extractor gave them.
-- A line's indentation is counted from the leftmost fixed-width line of the document.
+- A line's indentation is counted from the leftmost fixed-width line of the document. This
+  script reads a page across; pdf_convert.py and pdf_check.py read a two-column page column by
+  column, and count a right column's lines from the leftmost of those.
 - An empty line between two lines stays, at most two: it parts the rows of a table. How far
   apart two lines stand is measured against how far the page's fixed-width lines usually stand.
+  On a page of short paragraphs that usual step crosses an empty line: where it is 1.8 line
+  heights or more, the measure is a smaller step an eighth of the lines share and the usual one
+  is a whole number of, or else the document's usual step, where the page's is 1.8 times that.
 - Lines inside a table the PDF draws with rules are left to the table (--in-tables keeps them).
   --drop-line REGEX leaves out a running header or footer, so that a block goes on over a page.
 - --drawn-only is for a document whose body itself is set in a fixed-width font: of each block it
@@ -62,6 +67,7 @@ import argparse
 import json
 import re
 import sys
+from bisect import bisect_left
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -86,6 +92,7 @@ class Line:
     mono: bool = False
     grid: str = ""  # the line with as many spaces between its words as stand there
     unit: float = 0.0  # how far apart the line's half-width characters stand: the width of one column
+    col: int = 0  # 1 for a line read in the right column of a two-column page
     fonts: dict[str, int] = field(default_factory=dict)  # the line's characters by font name
 
 
@@ -215,6 +222,21 @@ def fixed_width_fonts(measures: dict[str, dict[float, set[str]]]) -> list[str]:
     return sorted(out)
 
 
+def page_fixed_fonts(page, named: list[re.Pattern], by_width: bool = True) -> set[str]:
+    """The fixed-width fonts among those of one page, by name or by the measure of the page's own
+    letters: what a reader of columns needs to know before the whole document is read."""
+    measures: dict[str, dict[float, set[str]]] = {}
+    names: set[str] = set()
+    for c in page.chars:
+        name = str(c.get("fontname", ""))
+        names.add(name)
+        ch, size = str(c.get("text") or ""), float(c.get("size") or 0)
+        if by_width and size and len(ch) == 1 and ch.isascii() and ch.isalpha():
+            measures.setdefault(name, {}).setdefault(round((float(c["x1"]) - float(c["x0"])) / size, 2), set()).add(ch)
+    measured = set(fixed_width_fonts(measures))
+    return {n for n in names if n in measured or any(p.search(n) for p in named)}
+
+
 def mark_fixed_width(pages: list[list[Line]], measured: list[str], named: list[re.Pattern]) -> None:
     """A line is fixed-width when six in ten of its characters are set in a fixed-width font, by
     the font's name or by its measure. A line wholly in such fonts is written on its grid."""
@@ -235,10 +257,23 @@ def mark_fixed_width(pages: list[list[Line]], measured: list[str], named: list[r
 
 
 def line_pitch(lines: list[Line]) -> float | None:
-    """How far apart the fixed-width lines stand, top to top: the median over the lines that follow
-    one another down a page. None when fewer than four pairs say."""
-    steps = sorted(b.top - a.top for a, b in zip(lines, lines[1:]) if a.mono and b.mono and b.top > a.top)
-    return steps[len(steps) // 2] if len(steps) >= 4 else None
+    """How far apart the fixed-width lines stand, top to top, where no line is left empty between
+    them: the median step. On a page of short paragraphs most steps cross an empty line: where
+    the median is 1.8 line heights or more and a whole number of a smaller step that an eighth
+    of the pairs share, that smaller step. None when fewer than four pairs say."""
+    steps = sorted(b.top - a.top for a, b in zip(lines, lines[1:]) if a.mono and b.mono and b.top - a.top >= 0.5 * (b.bottom - b.top))
+    if len(steps) < 4:
+        return None
+    usual = steps[len(steps) // 2]
+    heights = sorted(l.bottom - l.top for l in lines if l.mono)
+    if usual < 1.8 * heights[len(heights) // 2]:
+        return usual
+    for i, s in enumerate(steps):
+        j = bisect_left(steps, 1.25 * s)
+        if j - i >= max(2, len(steps) // 8):
+            times = usual / steps[(i + j) // 2]
+            return steps[(i + j) // 2] if round(times) >= 2 and abs(times - round(times)) <= 0.15 else usual
+    return usual
 
 
 def dropped(text: str, top: float, height: float, drop: list) -> bool:
@@ -257,12 +292,15 @@ def dropped(text: str, top: float, height: float, drop: list) -> bool:
 def make_blocks(read_pages: list[list[Line]]) -> tuple[list[Block], list[Line]]:
     """The blocks of fixed-width lines, in reading order, from lines already marked; and every line."""
     every = [l for lines in read_pages for l in lines]
-    left = min((l.x0 for l in every if l.mono), default=0.0)
+    left = {col: min((l.x0 for l in every if l.mono and l.col == col), default=0.0) for col in (0, 1)}  # a right column has its own left edge
     usual = line_pitch(every)
     blocks: list[Block] = []
     open_block: Block | None = None
     for lines in read_pages:
         pitch = line_pitch(lines)
+        heights = sorted(l.bottom - l.top for l in lines if l.mono)
+        if pitch and usual and pitch >= 1.8 * max(usual, heights[len(heights) // 2]):
+            pitch = usual  # every line of this page stands apart from the next: the document says how far one line is
         prev: Line | None = None
         for line in lines:
             if not line.mono:
@@ -276,7 +314,7 @@ def make_blocks(read_pages: list[list[Line]]) -> tuple[list[Block], list[Line]]:
                 open_block.lines += [""] * max(0, min(2, round((line.top - prev.top) / step) - 1))
             # on the grid a column is as wide as the line's characters stand apart; off it, as wide as the font's
             width = (line.unit if line.grid else 0.0) or (line.size or 8.0) * 0.6
-            open_block.lines.append(" " * max(0, round((line.x0 - left) / width)) + (line.grid or line.text))
+            open_block.lines.append(" " * max(0, round((line.x0 - left[line.col]) / width)) + (line.grid or line.text))
             open_block.src.append(line)
             open_block.last_page = line.page
             prev = line
@@ -308,10 +346,13 @@ def drawn_only(blocks: list[Block]) -> list[Block]:
 
 
 def read(pdf_path: Path, pages: tuple[int, int] | None, drop: list, named: list[re.Pattern], by_width: bool, in_tables: bool, drawn_paragraphs: bool = False,
-         skip: set[int] | None = None, text_opts: dict | None = None, upright_only: bool = False) -> tuple[list[Block], dict]:
+         skip: set[int] | None = None, text_opts: dict | None = None, upright_only: bool = False, columns=None) -> tuple[list[Block], dict]:
     """The blocks of fixed-width lines of the document, in reading order, and what was counted.
     skip: pages (counted from 1) left out, as a converter leaves out a dropped page; text_opts:
-    pdfplumber's options for the text of a line; upright_only: rotated characters left out."""
+    pdfplumber's options for the text of a line; upright_only: rotated characters left out;
+    columns: a function that gives the parts of a page a converter reads one after another,
+    each with 1 where it is a right column (else 0), so that a line is one column's; without
+    it a page is read across."""
     import pdfplumber
 
     measures: dict[str, dict[float, set[str]]] = {}
@@ -322,7 +363,12 @@ def read(pdf_path: Path, pages: tuple[int, int] | None, drop: list, named: list[
             if (pages is None or pages[0] <= index + 1 <= pages[1]) and not (skip and index + 1 in skip):
                 view = page.filter(lambda o: o.get("object_type") != "char" or o.get("upright", True)) if upright_only else page
                 boxes = [] if in_tables else table_boxes(view)
-                lines = [l for l in page_lines(view, index + 1, measures, text_opts) if not any(top - 1 <= l.top and l.bottom <= bottom + 1 for top, bottom in boxes)]
+                lines = []
+                for part, col in columns(view) if columns else [(view, 0)]:
+                    for l in page_lines(part, index + 1, measures, text_opts):
+                        if not any(top - 1 <= l.top and l.bottom <= bottom + 1 for top, bottom in boxes):
+                            l.col = col
+                            lines.append(l)
                 read_pages.append([l for l in lines if not dropped(l.text, l.top - float(page.bbox[1]), float(page.height), drop)])
             page.close()  # the library keeps a page's objects otherwise: gigabytes over a thousand pages
     measured = fixed_width_fonts(measures) if by_width else []

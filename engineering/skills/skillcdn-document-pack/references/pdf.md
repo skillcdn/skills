@@ -29,7 +29,9 @@ Converting again keeps what was done by hand:
 - a figure whose picture did not change keeps its alternative text and what stands between its image link and its line of words;
 - a scanned page whose image did not change keeps its transcription, headings typed in it included.
 
-Two-column pages, ruled tables with merged cells, tables without rules, and mathematics are where conversion goes wrong. Read those pages against the original, and leave an equation as the note "Keeping the structure" in conversion.md says.
+A figure's words and a transcription stand in a file's body, and the record learns of them at the next conversion. So once they are written, run the same conversion command again, before the page check: it changes no file of the pack, says how many figures and scanned pages it carried, and records them; a file mended by hand it names as touched again, with nothing new for it in `fresh/`. Without that run, a new edition finds those files mended by hand and keeps them at the old text.
+
+Two-column pages, ruled tables with merged cells, tables without rules, and mathematics are where conversion goes wrong, and a page of two columns with little but fixed-width text in both is read across. Read those pages against the original, and leave an equation as the note "Keeping the structure" in conversion.md says.
 
 ## Figures drawn with lines
 
@@ -39,7 +41,7 @@ Under each figure stand its caption and the words inside it, in reading order, s
 
 - looks at each picture;
 - writes its alternative text and, where the figure carries meaning, what it shows ("Figures and images" in conversion.md), between the image link and the line "*Figure words, page N …*", where a new conversion keeps it;
-- drops a region that is no figure.
+- drops a region that is no figure: deletes its file in `images/` and its lines in the Markdown (the link, the caption, the line of words), and writes there the text the region holds on the page. The converter then leaves the picture out while it renders the same, and that file is one mended by hand.
 
 ## Fixed-width text
 
@@ -47,4 +49,4 @@ Under each figure stand its caption and the words inside it, in reading order, s
 
 ## The page check
 
-`python pdf_check.py <pdf> <set> --profile <profile>` measures, page by page, the share of the words found in the files whose `source` names the PDF, by runs of five words, so a lost paragraph shows even where its words recur elsewhere; and each caption against an image or a code fence, the bookmarks against the headings, and the fixed-width lines. A page under 90% is listed with the reasons the check can see: a scan, a figure, a contents page, running lines alone. What is explained goes into the profile's `accept_loss` with its reason and is not asked again: a contents page or running lines at once, a scanned page once its transcription is written, a loss of text left unmended only on the user's word, or on a go-ahead as a loss the delivery reports. The check exits 1 while a loss is unexplained.
+`python pdf_check.py <pdf> <set> --profile <profile>`, run after the conversion that recorded the figures' words and the transcriptions, measures, page by page, the share of the words found in the files whose `source` names the PDF, by runs of five words, so a lost paragraph shows even where its words recur elsewhere; and each figure caption against an image or a code fence, each table caption against a table, a code fence or an image, the bookmarks and the entries of the contents pages against the headings, and the fixed-width lines. A page under 90% is listed with the reasons the check can see: a scan, a figure, a contents page, running lines alone. What is explained goes into the profile's `accept_loss` with its reason and is not asked again: a contents page or running lines at once, a scanned page once its transcription is written, a loss of text left unmended only on the user's word, or on a go-ahead as a loss the delivery reports. The check exits 1 while a loss is unexplained, a figure caption has no image, or a fixed-width line is not kept. A table caption with none of those near it, and a bookmark or a contents entry with no heading, are named and are no loss. Read the page of the first: where a table without rules was written as paragraphs, rebuild it as a table in its file. For the others, see whether a heading rule is missing.

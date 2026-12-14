@@ -1,6 +1,6 @@
 # Layout: how a pack of documents is cut and described
 
-The format says what is served and searched ([the format](skill://gh/skillcdn/skillcdn/docs/specs/skill-repo.md), "Document packs", with its page for authors, [writing documents](skill://gh/skillcdn/skillcdn/docs/guide/write-documents.md): files of the pack `skillcdn/skillcdn`, under `github.com/skillcdn/skillcdn/blob/main/docs/` on the git host). This page says how to cut a body of documents into files that an agent finds and reads well, and how to describe them.
+The format says what is served and searched ([the format](skill://gh/skillcdn/skillcdn/docs/specs/skill-repo.md), "Document packs", with its page for authors, [writing documents](skill://gh/skillcdn/skillcdn/docs/guide/write-documents.md): files of the pack `skillcdn/skillcdn`, under `github.com/skillcdn/skillcdn/blob/main/docs/` on the git host; where those files are out of reach, `skillcdn help pack` says what a pack is made of). This page says how to cut a body of documents into files that an agent finds and reads well, and how to describe them.
 
 ## Document sets
 

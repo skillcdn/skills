@@ -71,12 +71,13 @@ Where things live in the set dir (<stem> is the PDF's name without .pdf):
 
 How it decides:
 
-- Lines are read per column (a two-column page is read left column, then right) and joined into
-  paragraphs; a paragraph ends at a wider gap, a change of size, a list marker or numbering at
-  the line start, or a short line that ends a sentence. Over a page or a column it goes on only
-  mid-sentence, from a line near its column's full width, and not over a page between (a blank
-  one). A word hyphenated at a line end is joined when the joined word is found elsewhere in the
-  document, or neither part is a word of it.
+- Lines are read per column (a two-column page is read left column, then right; rows of
+  fixed-width text with a gap in them are no sign of columns, as a table drawn with characters
+  has them) and joined into paragraphs; a paragraph ends at a wider gap, a change of size, a
+  list marker or numbering at the line start, or a short line that ends a sentence. Over a page
+  or a column it goes on only mid-sentence, from a line near its column's full width, and not
+  over a page between (a blank one). A word hyphenated at a line end is joined when the joined
+  word is found elsewhere in the document, or neither part is a word of it.
 - Lines in a fixed-width font are fenced as fixed_width_text.py writes them; tables drawn with
   rules become Markdown tables; a figure becomes its image, caption and words. The text of
   tables and figures is left out of the paragraphs.
@@ -86,7 +87,11 @@ How it decides:
   by hand; the record holds the converter's). A file whose body was edited by hand is touched:
   it is kept as it is, and its new conversion goes to .convert/<stem>/fresh/, to be merged by
   hand: the new edition's text, with the hand edits kept. A file the record lists that is no
-  longer produced is removed when its body is untouched, and kept and named when not.
+  longer produced is removed when its body is untouched, and kept and named when not. The
+  words written for a figure and under a transcription line are in the body too: the record
+  has them from the next run on, which finds those files as it would write them and counts
+  them unchanged. So run once more after writing them; a new edition converted before that
+  run finds those files touched.
 - Headings without numbers: pdf_survey.py <pdf> --lines lists the short lines by left edge,
   size and font, with examples; write rules from them, then try them with --headings. --init
   names both when short lines that stand apart from the body are caught by no rule it proposes.
@@ -95,13 +100,16 @@ How it decides:
   N쪽:* ..." and "*그림, 원본 N쪽.*"; both forms are read in either). What stands between
   the image link and that line is the figure's own text: the caption, and a paragraph on what
   the figure shows written there. It and the alt text are carried to the new conversion while
-  the image renders the same (its sha256); text written after that line is not.
+  the image renders the same (its sha256); text written after that line is not. A picture
+  deleted by hand with every link to it is not written again while it renders the same; the
+  file its lines were deleted from is touched.
 - A scanned page (no text, an image over half the page) gets no image in the pack: the original
   in sources/ is its image. It is rendered to .convert/<stem>/pages/<stem>-pageNNN.png, and the
   Markdown gets the line "*Transcribed from the image of page N of the original.*" (in Korean
   "*원본 N쪽의 이미지에서 옮겨 적은 글.*") and a comment where its text goes. The text written
-  under that line, headings written there included, up to an image link, such a line or a
-  heading the converter writes itself, is carried to the next run when the page renders the same
+  under that line, headings written there included, up to an image link, such a line, a
+  heading the converter writes itself or the block it writes next, is carried to the next run
+  when the page renders the same
   (its sha256 in the record); its render is then removed. A heading the page starts with (a
   chapter) goes in scan_headings, so that it stands above the line, in the file it starts; a
   first line under the line that repeats it is left out.
@@ -211,7 +219,7 @@ def read_pdf(pdf_path: Path, prof: dict, skip: set[int]) -> tuple[list[dict], di
                     rec["tables"] = [t for t in ruled if t["rows"]]
                 if prof["figures"].get("on", True):
                     rec["figures"] = pdf_figures.page_figures(whole, n, rep, tb, mono=mono_name)
-                rec["regions"] = common.reading_regions(page)
+                rec["regions"] = common.reading_regions(page, fwt.page_fixed_fonts(page, prof["_mono"], prof["fixed_width"].get("by_width", True)))
                 cut = [t["bbox"] for t in rec["tables"]] + [f.bbox for f in rec["figures"]] + [f.caption_bbox for f in rec["figures"] if f.caption_bbox]
                 for ri, region in enumerate(rec["regions"]):
                     view = common.region_view(page, rec["regions"], region)
@@ -222,7 +230,7 @@ def read_pdf(pdf_path: Path, prof: dict, skip: set[int]) -> tuple[list[dict], di
                         lb = (line.x0, line.top, line.x1, line.bottom)
                         if any(pdf_figures.inside(lb, b, 1.0) for b in cut):
                             continue
-                        line.region = ri
+                        line.region, line.col = ri, common.right_column(page, region)
                         rec["lines"].append(line)
             pages.append(rec)
             whole.close()
@@ -401,6 +409,11 @@ def build_blocks(pages: list[dict], prof: dict, carry: dict, fig_dir: str) -> tu
     return out, counts
 
 
+def md_para(text: str) -> str:
+    """A paragraph as it is written: one that would read as a heading, a quote or a table row is escaped."""
+    return ("\\" + text) if text.startswith(("#", ">", "|")) else text
+
+
 def md_table(rows: list[list]) -> str:
     cells = [[re.sub(r"\s+", " ", str(c or "")).replace("|", "\\|").strip() for c in r] for r in rows]
     width = max(len(r) for r in cells)
@@ -508,7 +521,7 @@ def render_markdown(blocks: list[dict], prof: dict, stem: str, carry: dict, lang
             if k == "heading":
                 parts.append(f"{'#' * min(6, b['level'])} {b['text']}")
             elif k == "para":
-                parts.append(("\\" + b["text"]) if b["text"].startswith(("#", ">", "|")) else b["text"])
+                parts.append(md_para(b["text"]))
             elif k == "fixed":
                 parts.append("```\n" + "\n".join(b["lines"]) + "\n```")
             elif k == "table":
@@ -646,10 +659,15 @@ def write_set(set_dir: Path, stem: str, outputs: dict[str, bytes], scans: dict[s
     fresh = set_dir / ".convert" / stem / "fresh"
     if fresh.exists():
         shutil.rmtree(fresh)
-    new_record, new_titles, written, touched, same, removed = {}, {}, [], [], [], []
+    new_record, new_titles, written, touched, same, removed, left_out = {}, {}, [], [], [], [], []
+    linked = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in set_dir.rglob("*.md") if ".convert" not in p.parts) if record else ""
     for name, data in outputs.items():
         target = set_dir / name
         sha = body_sha(name, data)
+        if not name.endswith(".md") and not target.is_file() and record.get(name) == sha and name not in linked:
+            left_out.append(name)  # a figure dropped by hand, its picture and its lines: it stays dropped
+            new_record[name] = sha
+            continue
         if name.endswith(".md"):
             new_titles[name] = title_line(data)
         if target.is_file():
@@ -692,7 +710,7 @@ def write_set(set_dir: Path, stem: str, outputs: dict[str, bytes], scans: dict[s
     rec_path.parent.mkdir(parents=True, exist_ok=True)
     rec = {"files": new_record, "scans": scans, "titles": {k: v for k, v in new_titles.items() if v is not None}}
     rec_path.write_bytes(json.dumps(rec, ensure_ascii=False, indent=1, sort_keys=True).encode("utf-8"))
-    return {"written": written, "unchanged": same, "touched": touched, "removed": removed}
+    return {"written": written, "unchanged": same, "touched": touched, "removed": removed, "left_out": left_out}
 
 
 def convert(pdf_path: Path, prof: dict, set_dir: Path) -> dict:
@@ -741,9 +759,11 @@ def convert(pdf_path: Path, prof: dict, set_dir: Path) -> dict:
     for i, b in enumerate(blocks):
         if b["kind"] == "scan" and written.get(scan_sha.get(b["page"])):
             text = written[scan_sha[b["page"]]]
-            nxt = blocks[i + 1] if i + 1 < len(blocks) else None
-            if nxt and nxt["kind"] == "para" and nxt["text"][:60] in text:  # the converter's next paragraph, taken in with it
-                text = text[:text.index(nxt["text"][:60])].rstrip()
+            nxt = blocks[i + 1] if i + 1 < len(blocks) else {"kind": ""}
+            start = (md_para(nxt["text"])[:60] if nxt["kind"] == "para" else "```\n" + nxt["lines"][0] if nxt["kind"] == "fixed"
+                     else md_table(nxt["rows"]).split("\n")[0] if nxt["kind"] == "table" else "")
+            if start and start in text:  # the converter's next block, taken in with it
+                text = text[:text.index(start)].rstrip()
             b["text"] = text
     for name, text in render_markdown(blocks, prof, stem, carry, lang).items():
         outputs[name] = text.encode("utf-8")
@@ -756,8 +776,9 @@ def convert(pdf_path: Path, prof: dict, set_dir: Path) -> dict:
         if d.is_dir() and not any(d.iterdir()):
             d.rmdir()
     result.update(made, language=lang, dropped_lines=counts["dropped_lines"], pages=total, skipped_pages=len(skip), rotated_chars=counts["rotated"],
-                  carried=sum(1 for f in figures if f.sha in carry and (carry[f.sha][0] or (carry[f.sha][1] or f.caption) != f.caption))
-                  + sum(1 for b in blocks if b["kind"] == "scan" and b.get("text")))
+                  carried=sum(1 for f in figures if f.sha in carry and (carry[f.sha][0] or (carry[f.sha][1] or f.caption) != f.caption)),
+                  transcribed=sum(1 for b in blocks if b["kind"] == "scan" and b.get("text")),
+                  to_transcribe=[b["page"] for b in blocks if b["kind"] == "scan" and not b.get("text")])
     return result
 
 
@@ -890,10 +911,12 @@ def main(argv: list[str] | None = None) -> int:
         if not args.out:
             ap.error("--clean needs --out")
         work = args.out / ".convert" / args.pdf.stem
-        files = [p for p in work.rglob("*") if p.is_file()] if work.is_dir() else []
-        if work.is_dir():
-            shutil.rmtree(work)
-        print(f"removed {work}: {len(files)} files" + (f", {sum('fresh' in p.relative_to(work).parts for p in files)} of them in fresh/" if files else "") if files or not work.exists() else f"nothing at {work}")
+        if not work.is_dir():
+            print(f"nothing at {work}")
+            return 0
+        files = [p for p in work.rglob("*") if p.is_file()]
+        shutil.rmtree(work)
+        print(f"removed {work}: {len(files)} files, {sum('fresh' in p.relative_to(work).parts for p in files)} of them in fresh/")
         return 0
     if args.init:
         print(json.dumps(init_profile(args.pdf, args.out), ensure_ascii=False, indent=1))
@@ -910,12 +933,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     print(f"{args.pdf.name}: {len(r['written'])} files written, {len(r['unchanged'])} unchanged, {len(r['touched'])} touched kept, {len(r['removed'])} removed; "
           f"{r['figures']} figures ({r['carried']} with hand-written text carried), {r['fixed']} fixed-width blocks, {r['tables']} tables, "
-          f"{r['scans']} scanned pages, {r['dropped_lines']} lines dropped, {r['skipped_pages']} pages left out"
+          f"{r['scans']} scanned pages ({r['transcribed']} with their transcription carried), {r['dropped_lines']} lines dropped, {r['skipped_pages']} pages left out"
           + (f", {r['rotated_chars']} rotated characters left out" if r["rotated_chars"] else ""))
     for t in r["touched"]:
-        print(f"touched, kept: {t}; fresh conversion in {args.out / '.convert' / args.pdf.stem / 'fresh'}")
-    if r["scans"]:
-        print(f"scanned pages rendered for reading in {args.out / '.convert' / args.pdf.stem / 'pages'}; write each page's text under its transcription line")
+        gone = " (no longer produced)"
+        print(f"touched, kept: {t.removesuffix(gone)}; " + ("the conversion no longer produces it" if t.endswith(gone) else f"fresh conversion in {args.out / '.convert' / args.pdf.stem / 'fresh'}"))
+    for name in r["left_out"]:
+        print(f"left out: {name}, dropped by hand with its lines")
+    if r["to_transcribe"]:
+        print(f"p. {common.ranges(r['to_transcribe'])}: scanned, rendered for reading in {args.out / '.convert' / args.pdf.stem / 'pages'}; write each page's text under its transcription line")
     return 0
 
 

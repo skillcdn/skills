@@ -122,7 +122,7 @@ def survey(pdf_path: Path, show_repeats: bool = False, with_lines: bool = False)
         n_pages = len(pdf.pages)
         for i, whole in enumerate(pdf.pages):
             page = common.upright(whole)
-            regions = common.reading_regions(page)  # lines are read per column, as pdf_convert reads them
+            regions = common.reading_regions(page, fwt.page_fixed_fonts(page, [fwt.MONO_FONT]))  # lines are read per column, as pdf_convert reads them
             lines = []
             for r in regions:
                 got = fwt.page_lines(common.region_view(page, regions, r), i + 1, measures, common.WORD_GAP)

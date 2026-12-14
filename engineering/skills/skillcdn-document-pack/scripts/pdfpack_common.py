@@ -337,34 +337,40 @@ def outline(pdf) -> list[tuple[int, str]]:
 # --- columns -------------------------------------------------------------------------------------
 
 
-def reading_regions(page) -> list[tuple]:
-    """The page cut into regions read in order: one, or bands of one or two columns."""
+def reading_regions(page, fixed: set[str] | frozenset = frozenset()) -> list[tuple]:
+    """The page cut into regions read in order: one, or bands of one or two columns. fixed: the
+    page's fixed-width fonts by name. A row with characters of such a font on both sides of a
+    gap may be a row of a table drawn with characters, so it says nothing of columns: twelve
+    other rows have to show them."""
     x0p, y0p, x1p, y1p = (float(v) for v in page.bbox)
     whole = [(x0p, y0p, x1p, y1p)]
     chars = [c for c in page.chars if str(c.get("text") or "").strip()]
-    rows: dict[int, list[tuple[float, float]]] = {}
+    rows: dict[int, list[tuple[float, float, bool]]] = {}
     for c in chars:
-        rows.setdefault(int(float(c["top"]) // 3), []).append((float(c["x0"]), float(c["x1"])))
+        rows.setdefault(int(float(c["top"]) // 3), []).append((float(c["x0"]), float(c["x1"]), str(c.get("fontname", "")) in fixed))
     if len(rows) < 12:
         return whole
     w = x1p - x0p
     best = None
     for x in range(int(x0p + 0.3 * w), int(x0p + 0.7 * w), 2):
-        blocked = left = right = 0
+        blocked = left = right = n = 0
         for spans in rows.values():
-            if any(a - 3 < x < b + 3 for a, b in spans):
+            if any(a - 3 < x < b + 3 for a, b, _ in spans):
                 blocked += 1
+            elif any(m and b < x for a, b, m in spans) and any(m and a > x for a, b, m in spans):
+                continue
             else:
-                left += any(b < x for a, b in spans)
-                right += any(a > x for a, b in spans)
-        if blocked <= 0.05 * len(rows) and min(left, right) >= 0.3 * len(rows) and (best is None or blocked < best[0]):
+                left += any(b < x for a, b, _ in spans)
+                right += any(a > x for a, b, _ in spans)
+            n += 1
+        if n >= 12 and blocked <= 0.05 * len(rows) and min(left, right) >= 0.3 * n and (best is None or blocked < best[0]):
             best = (blocked, x)
     if not best:
         return whole
     gx = best[1]
     bands: list[list] = []  # [spanning, top, bottom]
     for key in sorted(rows):
-        span = any(a - 3 < gx < b + 3 for a, b in rows[key])
+        span = any(a - 3 < gx < b + 3 for a, b, _ in rows[key])
         top, bottom = key * 3.0, key * 3.0 + 3.0
         if bands and bands[-1][0] == span:
             bands[-1][2] = bottom
@@ -376,6 +382,11 @@ def reading_regions(page) -> list[tuple]:
         bottom = y1p if i == len(bands) - 1 else (bottom + bands[i + 1][1]) / 2
         out += [(x0p, top, x1p, bottom)] if span else [(x0p, top, gx, bottom), (gx, top, x1p, bottom)]
     return out
+
+
+def right_column(page, r: tuple) -> int:
+    """1 for a region that is the right column of a two-column band, else 0."""
+    return int(r[0] > float(page.bbox[0]) + 1)
 
 
 def region_of(regions: list[tuple], b: tuple) -> int:

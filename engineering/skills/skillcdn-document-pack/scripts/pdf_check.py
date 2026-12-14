@@ -30,10 +30,16 @@ How it decides:
   is not asked again; every other page under the threshold is an unexplained loss.
 - Figures: each caption Figure N / Fig. N / 그림 N must stand in the Markdown within eight lines
   of an image link or a code fence (a figure drawn with characters); the counts are shown.
+- Tables: each caption Table N / 표 N is looked for within eight lines of a Markdown table, a
+  code fence or an image link; one that stands alone is named (not a loss: a table without rules
+  is written as paragraphs, its words kept and its columns gone).
 - Rotated characters (a margin stamp) are left out on both sides, as pdf_convert leaves them out.
-- Bookmarks: the ones whose title stands in no Markdown heading are named (not a loss).
+- Bookmarks, and the entries of the contents pages (the profile's toc_pages; without a profile
+  the pages that look like one; an entry is a line of such a page, read without its leaders and
+  its page number): the ones whose title stands in no Markdown heading are named (not a loss).
 - Fixed-width lines: fixed_width_text.py --check over the same files, with the profile's
-  fixed-width options; lines inside a figure or on a page left out are not counted.
+  fixed-width options and each page read column by column; lines inside a figure or on a page
+  left out are not counted.
 
 Exit 1 when a loss is unexplained, a figure caption has no image, or a fixed-width line is not
 kept; 0 otherwise; 2 on a usage error. Needs pdfplumber (MIT). Reads only the PDF, the profile
@@ -56,6 +62,8 @@ import pdf_figures  # noqa: E402
 import pdfpack_common as common  # noqa: E402
 
 IMAGE = re.compile(r"!\[[^\]]*\]\([^)]+\)")
+CAPTION_WORD = re.compile(r"(?:Figure|FIGURE|Fig\.|FIG\.|Table|TABLE|\uadf8\ub9bc|\ud45c)[>\]]?\s*\d")  # a line that may name a caption, as common.CAPTION has them
+CONTENTS_ENTRY = re.compile(r"^(\S.*?)(?:[\s.\u2026\u00b7]*\s|[.\u2026\u00b7]{2,})(?:\d{1,4}|[ivxl]+)$")  # a title, its leaders, its page number
 FRONT = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
 
 
@@ -77,8 +85,11 @@ def source_of(text: str) -> str:
     return s.group(1).strip("\"'") if s else ""
 
 
-def pdf_pages(pdf_path: Path, drop: list | None, skip: set[int], tables: bool = True) -> tuple[list[dict], list[tuple[int, str]], list]:
-    """Each page's lines (with places) and tokens, the bookmarks, the running lines as patterns."""
+def pdf_pages(pdf_path: Path, drop: list | None, skip: set[int], tables: bool = True, named: list | None = None, by_width: bool = True,
+              toc: set[int] | frozenset = frozenset()) -> tuple[list[dict], list[tuple[int, str]], list]:
+    """Each page's lines (with places) and tokens, the bookmarks, the running lines as patterns.
+    named, by_width: what makes a font fixed-width, as the profile says it; toc: the contents
+    pages among skip, whose lines are read for their entries only."""
     import pdfplumber
 
     pages = []
@@ -87,12 +98,12 @@ def pdf_pages(pdf_path: Path, drop: list | None, skip: set[int], tables: bool = 
         for i, whole in enumerate(pdf.pages):
             rec = {"page": i + 1, "lines": [], "chars": 0, "skip": i + 1 in skip, "height": 0.0,
                    "drawn": len(whole.images) + len(whole.curves) + len(whole.rects) + len(whole.lines)}
-            if not rec["skip"]:
+            if not rec["skip"] or i + 1 in toc:
                 page = common.upright(whole)
                 rec["chars"] = sum(1 for c in page.chars if str(c.get("text") or "").strip())
                 h, top0 = float(page.height), float(page.bbox[1])
                 rec["height"] = h
-                regions = common.reading_regions(page)
+                regions = common.reading_regions(page, fwt.page_fixed_fonts(page, named or [fwt.MONO_FONT], by_width))
                 ruled = pdf_figures.table_bboxes(page) if tables else []
                 items = [it for r in regions for it in common.region_view(page, regions, r).extract_text_lines(layout=False, strip=True, **common.WORD_GAP)]
                 for item in items:
@@ -171,10 +182,12 @@ def check(pdf_path: Path, files: list[Path], prof: dict | None, threshold: float
         for item in prof.get("accept_loss") or []:
             for n in common.page_set(item.get("pages"), total):
                 accepted[n] = str(item.get("reason") or "accepted")
-    pages, marks, drop = pdf_pages(pdf_path, prof["_drop"] if prof else None, dropped, bool(prof["tables"]) if prof else True)
+    fw = (prof or {}).get("fixed_width", {})
+    named = prof["_mono"] if prof else [fwt.MONO_FONT]
+    pages, marks, drop = pdf_pages(pdf_path, prof["_drop"] if prof else None, dropped, bool(prof["tables"]) if prof else True, named, fw.get("by_width", True), toc_profile)
 
     for p in pages:
-        p["tokens"], p["in_table"] = page_tokens([l for l in p["lines"] if not l["running"]], supply)
+        p["tokens"], p["in_table"] = page_tokens([l for l in p["lines"] if not l["running"] and not p["skip"]], supply)
     need = Counter(t for p in pages for t in p["tokens"])
     # a table's cells are read across in the PDF and whole in the Markdown: its words count as a bag
     need_t = Counter(t for p in pages for t, b in zip(p["tokens"], p["in_table"]) if b)
@@ -239,34 +252,49 @@ def check(pdf_path: Path, files: list[Path], prof: dict | None, threshold: float
         if not row["reasons"] or row["reasons"] == ["a passage missing"] and row["found"] is not None and row["found"] < threshold:
             row["reasons"].append("words missing from the Markdown")
 
-    # figures: every caption next to an image
+    # figures and tables: every caption next to what it names
     md_lines = [l for f in files for l in body_of(texts[f]).splitlines()]
     image_at = [i for i, l in enumerate(md_lines) if IMAGE.search(l)]
-    fence_at = [i for i, l in enumerate(md_lines) if l.lstrip().startswith(("```", "~~~"))]  # a figure drawn with characters
-    captions, lonely = 0, []
+    fence_at = [i for i, l in enumerate(md_lines) if l.lstrip().startswith(("```", "~~~"))]  # a figure or a table drawn with characters
+    table_at = [i for i, l in enumerate(md_lines) if l.lstrip().startswith("|")]
+    named_at = [i for i, l in enumerate(md_lines) if CAPTION_WORD.search(l)]
+    captions, lonely, table_captions, bare = 0, [], 0, []
     for p in pages:
         if p["skip"]:
             continue
         for l in p["lines"]:
             cap = common.caption(l["text"])
-            if not cap or cap[0] != "figure":
+            if not cap:
                 continue
-            captions += 1
-            rx = re.compile(re.escape(cap[2]) + r"\s*" + re.escape(cap[1]) + r"(?![\d])")
-            hits = [i for i, m in enumerate(md_lines) if rx.search(m)]
-            if not any(abs(i - j) <= 8 for i in hits for j in image_at + fence_at):
-                lonely.append({"page": p["page"], "caption": f"{cap[2]} {cap[1]}", "accepted": accepted.get(p["page"], "")})
+            rx = re.compile(re.escape(cap[2]) + r"\s*" + re.escape(cap[1]) + r"(?!\d|[-.]\d)")  # Table 1, not Table 1.2
+            hits = [i for i in named_at if rx.search(md_lines[i])]
+            if cap[0] == "figure":
+                captions += 1
+                if not any(abs(i - j) <= 8 for i in hits for j in image_at + fence_at):
+                    lonely.append({"page": p["page"], "caption": f"{cap[2]} {cap[1]}", "accepted": accepted.get(p["page"], "")})
+            else:
+                table_captions += 1
+                if not any(abs(i - j) <= 8 for i in hits for j in table_at + fence_at + image_at):
+                    bare.append({"page": p["page"], "caption": f"{cap[2]} {cap[1]}"})
 
-    # bookmarks against headings
+    # bookmarks and contents entries against headings
     norm = lambda s: re.sub(r"[^\w]+", "", s.casefold())  # noqa: E731
     heads = [norm(l.lstrip("#")) for l in md_lines if re.match(r"^#{1,6}\s", l)]
-    unmatched = [t for _, t in marks if norm(t) and not any(norm(t) in h or (h and h in norm(t)) for h in heads)]
+    headed = lambda t: not norm(t) or any(norm(t) in h or (h and h in norm(t)) for h in heads)  # noqa: E731
+    unmatched = [t for _, t in marks if not headed(t)]
+    entries: list[str] = []
+    for p in pages:
+        if p["page"] in toc_profile if prof else common.looks_like_toc([l["text"] for l in p["lines"]]):
+            entries += [l["text"] for l in p["lines"] if not l["running"] and not common.TOC_TITLE.match(l["text"]) and re.search(r"[^\W\d_]", l["text"])]
+    paged = {t: m.group(1) for t in entries for m in [CONTENTS_ENTRY.match(t)] if m}  # an entry without its leaders and its page number
 
     # fixed-width lines
-    fw = (prof or {}).get("fixed_width", {})
-    named = prof["_mono"] if prof else [fwt.MONO_FONT]
     skip = dropped | set(accepted)
-    blocks, fw_counts = fwt.read(pdf_path, None, drop, named, fw.get("by_width", True), False, fw.get("drawn_only", False), skip, common.WORD_GAP, True)
+    def columns(page) -> list:  # a line is one column's, as pdf_convert reads it
+        regions = common.reading_regions(page, fwt.page_fixed_fonts(page, named, fw.get("by_width", True)))
+        return [(common.region_view(page, regions, r), common.right_column(page, r)) for r in regions]
+
+    blocks, fw_counts = fwt.read(pdf_path, None, drop, named, fw.get("by_width", True), False, fw.get("drawn_only", False), skip, common.WORD_GAP, True, columns)
     on_pages = {l.page for b in blocks for l in b.src}
     if on_pages and (not prof or prof["figures"].get("on", True)):
         with pdfplumber.open(str(pdf_path)) as pdf:
@@ -289,7 +317,9 @@ def check(pdf_path: Path, files: list[Path], prof: dict | None, threshold: float
         "found_overall": round(overall, 3), "threshold": threshold,
         "low_pages": sorted(low, key=lambda r: (bool(r["accepted"]), r["found"] or 0)), "unexplained": len(unexplained),
         "captions": captions, "image_links": len(image_at), "captions_without_image": lonely, "captions_open": len(lonely_open),
+        "table_captions": table_captions, "table_captions_without_table": bare,
         "bookmarks": len(marks), "bookmarks_without_heading": unmatched,
+        "contents_entries": len(entries), "contents_entries_without_heading": [paged.get(t, t) for t in entries if not headed(t) and not headed(paged.get(t, t))],
         "fixed_width": {"lines": fw_total, **fw_found, "first": {k: {"page": p, "line": t} for k, (p, t) in fw_first.items()}},
         "ok": not unexplained and not lonely_open and fw_found["kept"] == fw_total,
     }
@@ -310,7 +340,9 @@ def report(r: dict) -> str:
     out = [f"{r['pdf']}: {r['pages_checked']} pages checked in {len(r['files'])} files, {r['found_overall']:.1%} of words found; "
            f"{len(r['low_pages'])} pages under {r['threshold']:.0%} ({r['unexplained']} unexplained); "
            f"figure captions {r['captions']}, image links {r['image_links']}, {r['captions_open']} captions without an image; "
-           f"bookmarks {r['bookmarks'] - len(r['bookmarks_without_heading'])}/{r['bookmarks']} with a heading; "
+           f"table captions {r['table_captions']}, {len(r['table_captions_without_table'])} without a table; "
+           f"bookmarks {r['bookmarks'] - len(r['bookmarks_without_heading'])}/{r['bookmarks']} and contents entries "
+           f"{r['contents_entries'] - len(r['contents_entries_without_heading'])}/{r['contents_entries']} with a heading; "
            f"fixed-width lines kept {fw['kept']}/{fw['lines']}" + ("" if r["ok"] else " -> NOT OK")]
     for row in r["low_pages"][:20]:
         found = "-" if row["found"] is None else f"{row['found']:.0%}"
@@ -321,8 +353,13 @@ def report(r: dict) -> str:
         out.append(f"  ... {len(r['low_pages']) - 20} more pages under the threshold (--json lists them)")
     for c in r["captions_without_image"][:10]:
         out.append(f"  p. {c['page']:>4} {c['caption']}: no image link or code fence within eight lines of it" + (f" (accepted: {c['accepted']})" if c["accepted"] else ""))
-    if r["bookmarks_without_heading"]:
-        out.append(f"  bookmarks without a heading: {len(r['bookmarks_without_heading'])} (first: {r['bookmarks_without_heading'][0]}); a heading rule may be missing")
+    for c in r["table_captions_without_table"][:10]:
+        out.append(f"  p. {c['page']:>4} {c['caption']}: no table, code fence or image link within eight lines of it (not a loss); read the page: a table without rules is written as paragraphs")
+    if len(r["table_captions_without_table"]) > 10:
+        out.append(f"  ... {len(r['table_captions_without_table']) - 10} more table captions without a table (--json lists them)")
+    for what in ("bookmarks", "contents_entries"):
+        if r[what + "_without_heading"]:
+            out.append(f"  {what.replace('_', ' ')} without a heading: {len(r[what + '_without_heading'])} (first: {r[what + '_without_heading'][0]}); a heading rule may be missing")
     for kind in ("indent", "unfenced", "collapsed", "missing"):
         if kind in fw["first"]:
             out.append(f"  fixed-width {kind}: {fw[kind]} lines, first on p. {fw['first'][kind]['page']}: {fw['first'][kind]['line'].strip()[:70]}")
