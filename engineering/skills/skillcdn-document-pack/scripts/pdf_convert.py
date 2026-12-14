@@ -1,0 +1,663 @@
+#!/usr/bin/env python3
+"""Convert one PDF to Markdown files by a profile the agent writes, the same way every run.
+
+    python pdf_convert.py <pdf> --init > <set dir>/.convert/<stem>.profile.json   a starter profile
+    python pdf_convert.py <pdf> --profile <set dir>/.convert/<stem>.profile.json --out <set dir>
+
+The profile (JSON; keys starting with _ are notes and ignored):
+
+    source        the path written into each file's front-matter: "sources/x.pdf"
+    title         the document's title
+    drop_pages    pages left out: "1, 40-42"
+    toc_pages     contents pages, left out the same way
+    drop_lines    a line matching one is left out (running headers, footers, page numbers): a
+                  regex, or {"pattern": regex, "where": "margin"} to match only in the top 15%
+                  or the bottom 20% of the page ("top", "bottom", "anywhere" also)
+    headings      in order, the first that matches wins: {"level": 1, "pattern": "^제\\d+장",
+                  "min_size": 15, "max_size": 17, "font": "(?i)bold", "min_x0": 0, "max_x0": 80};
+                  only level and pattern are needed. Sizes and x0 (the line's left edge) are in
+                  points, as pdf_survey.py --json gives them.
+    split_level   headings of this level or above start a new file NNN-<slug>.md; 0: one file
+    fixed_width   {"mono_font": [regex...], "by_width": true, "drawn_only": false}; drawn_only
+                  when the body itself is fixed-width: fence only the drawn paragraphs
+    figures       {"on": true, "dpi": 150}
+    tables        true: tables drawn with rules become Markdown tables
+    accept_loss   [{"pages": "6", "reason": "scan, read by vision"}], read by pdf_check.py
+
+Where things live in the set dir (<stem> is the PDF's name without .pdf):
+
+    *.md, images/                 the pack: Markdown with front-matter title, description ""
+                                  (for the agent to write) and source, a split file starting
+                                  with its parent headings; images/ holds the figures only
+    .convert/<stem>.json          the record (sha256 of each file's body, after its front-matter,
+                                  and of each scanned page's render): keep it with the pack
+                                  (hidden files are not served)
+    .convert/<stem>.profile.json  the profile, best kept here, with the pack
+    .convert/<stem>/              scratch: fresh/ (the new conversion of a touched file), pages/
+                                  (scanned pages rendered to read by vision), render/ (images
+                                  while they are made); delete it once its work is done, and
+                                  before a commit or a publish, which sends hidden folders
+
+How it decides:
+
+- Lines are read per column (a two-column page is read left column, then right) and joined into
+  paragraphs; a paragraph ends at a wider gap, a change of size, a list marker or numbering at
+  the line start, or a short line that ends a sentence. A word hyphenated at a line end is joined
+  when the joined word is found elsewhere in the document, or neither part is a word of it.
+- Lines in a fixed-width font are fenced as fixed_width_text.py writes them; tables drawn with
+  rules become Markdown tables; a figure becomes its image, caption and words. The text of
+  tables and figures is left out of the paragraphs.
+- Re-running keeps hand edits. A file whose body (all after its front-matter) is as the record
+  has it is overwritten by the new conversion, keeping the description and any key added to its
+  front-matter. A file whose body was edited by hand is touched: it is kept as it is, and its new
+  conversion goes to .convert/<stem>/fresh/, to be merged by hand: the new edition's text, with
+  the hand edits kept. A file the record lists that is no longer produced is removed when its
+  body is untouched, and kept and named when not.
+- A figure is written as its image link, its caption, and the line "*Figure words, page N of
+  the original:* ..." (or "*Figure, page N of the original.*"). What stands between the image
+  link and that line is the figure's own text: the caption, and a paragraph on what the figure
+  shows written there. It and the alt text are carried to the new conversion while the image
+  renders the same (its sha256); text written after that line is not.
+- A scanned page (no text, an image over half the page) gets no image in the pack: the original
+  in sources/ is its image. It is rendered to .convert/<stem>/pages/<stem>-pageNNN.png, and the
+  Markdown gets the line "*Transcribed from the image of page N of the original.*" and a comment
+  where its text goes. The text written under that line (to the next heading, image link or such
+  line) is carried to the next run when the page renders the same (its sha256 in the record).
+
+Exit 0, or 2 on a usage error (a profile that does not parse, a bad regex). Needs pdfplumber
+(MIT), and pypdfium2 (Apache/BSD) for the images. Reads only the PDF, the profile and the set
+dir; runs nothing from them.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import statistics
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fixed_width_text as fwt  # noqa: E402
+import pdf_figures  # noqa: E402
+import pdfpack_common as common  # noqa: E402
+
+DEFAULTS = {"source": "", "title": "", "drop_pages": "", "toc_pages": "", "drop_lines": [], "headings": [], "split_level": 0,
+            "fixed_width": {"mono_font": [], "by_width": True, "drawn_only": False}, "figures": {"on": True, "dpi": 150},
+            "tables": True, "accept_loss": []}
+LIST_START = re.compile(r"^([•·▪○●■□◦‣\-*–]\s|\d{1,3}[.)]\s|\(\d{1,3}\)|[가-하][.)]\s|\([가-하]\)|[\u2460-\u2473])")
+SENTENCE_END = re.compile(r"[.!?:;。다요)]$")
+CJK = re.compile("[\u3040-\u30ff\u4e00-\u9fff]")
+SCHEME_SLUG = [(re.compile(r"^제\s*(\d+)\s*장"), "chapter-{}"), (re.compile(r"^제\s*(\d+)\s*절"), "section-{}"),
+               (re.compile(r"^제\s*(\d+)\s*조"), "article-{}"), (re.compile(r"^부록\s*([A-Z0-9]+)"), "appendix-{}")]
+
+
+class UsageError(Exception):
+    pass
+
+
+def load_profile(path: Path) -> dict:
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise UsageError(f"profile {path}: {e}")
+    prof = {k: (dict(v, **raw.get(k, {})) if isinstance(v, dict) else raw.get(k, v)) for k, v in DEFAULTS.items()}
+    try:
+        prof["_drop"] = [(re.compile(d), "anywhere") if isinstance(d, str) else (re.compile(d["pattern"]), d.get("where", "anywhere")) for d in prof["drop_lines"]]
+        for h in prof["headings"]:
+            h["_rx"] = re.compile(h["pattern"])
+            h["_font"] = re.compile(h["font"]) if h.get("font") else None
+            int(h["level"])
+        prof["_mono"] = [fwt.MONO_FONT, *(re.compile(p, re.I) for p in prof["fixed_width"].get("mono_font", []))]
+    except (re.error, KeyError, TypeError, ValueError) as e:
+        raise UsageError(f"profile {path}: {e}")
+    return prof
+
+
+# --- reading -------------------------------------------------------------------------------------
+
+
+def meta_title_of(pdf) -> str:
+    title = str((pdf.metadata or {}).get("Title") or "").strip()
+    return "" if re.match(r"(?i)^(untitled|microsoft (word|powerpoint)|document\d*$)", title) else title
+
+
+def read_pdf(pdf_path: Path, prof: dict, skip: set[int]) -> tuple[list[dict], dict]:
+    """Every kept page: its lines (fixed-width marked), tables, figures, regions; and counts."""
+    import pdfplumber
+
+    measures: dict = {}
+    pages: list[dict] = []
+    dropped = rotated = 0
+    mono_name = lambda name: any(p.search(name) for p in prof["_mono"])  # noqa: E731
+    with pdfplumber.open(str(pdf_path)) as pdf:
+        rep = pdf_figures.repeated_objects(pdf)
+        total = len(pdf.pages)
+        meta_title = meta_title_of(pdf)
+        for i, whole in enumerate(pdf.pages):
+            n = i + 1
+            if n in skip:
+                whole.close()
+                continue
+            page = common.upright(whole)
+            rotated += len(whole.chars) - len(page.chars)
+            rec = {"page": n, "scan": pdf_figures.is_scan(page), "lines": [], "tables": [], "figures": [], "regions": [tuple(float(v) for v in page.bbox)]}
+            if not rec["scan"]:
+                ruled = pdf_figures.ruled_tables(page)
+                tb = [t["bbox"] for t in ruled]
+                if prof["tables"]:
+                    rec["tables"] = [t for t in ruled if t["rows"]]
+                if prof["figures"].get("on", True):
+                    rec["figures"] = pdf_figures.page_figures(whole, n, rep, tb, mono=mono_name)
+                rec["regions"] = common.reading_regions(page)
+                cut = [t["bbox"] for t in rec["tables"]] + [f.bbox for f in rec["figures"]] + [f.caption_bbox for f in rec["figures"] if f.caption_bbox]
+                for ri, region in enumerate(rec["regions"]):
+                    view = common.region_view(page, rec["regions"], region)
+                    for line in fwt.page_lines(view, n, measures, common.WORD_GAP):
+                        if fwt.dropped(line.text, line.top - float(page.bbox[1]), float(page.height), prof["_drop"]):
+                            dropped += 1
+                            continue
+                        lb = (line.x0, line.top, line.x1, line.bottom)
+                        if any(pdf_figures.inside(lb, b, 1.0) for b in cut):
+                            continue
+                        line.region = ri
+                        rec["lines"].append(line)
+            pages.append(rec)
+            whole.close()
+    measured = fwt.fixed_width_fonts(measures) if prof["fixed_width"].get("by_width", True) else []
+    fwt.mark_fixed_width([p["lines"] for p in pages], measured, prof["_mono"])
+    return pages, {"total": total, "dropped_lines": dropped, "meta_title": meta_title, "rotated": rotated}
+
+
+# --- writing -------------------------------------------------------------------------------------
+
+
+def heading_level(line, prof: dict) -> int | None:
+    font = max(line.fonts, key=line.fonts.get) if line.fonts else ""
+    for h in prof["headings"]:
+        if not h["_rx"].search(line.text):
+            continue
+        if ("min_size" in h and line.size < float(h["min_size"])) or ("max_size" in h and line.size > float(h["max_size"])):
+            continue
+        if (h["_font"] and not h["_font"].search(font)) or ("max_x0" in h and line.x0 > float(h["max_x0"])) or ("min_x0" in h and line.x0 < float(h["min_x0"])):
+            continue
+        return int(h["level"])
+    return None
+
+
+def join_lines(lines: list[str], vocab: set[str]) -> str:
+    out = lines[0].strip()
+    for nxt in lines[1:]:
+        nxt = nxt.strip()
+        m = re.search(r"([^\W\d_]+)-$", out)
+        if m and nxt[:1].isalpha() and nxt[:1].islower():
+            first, second = m.group(1), re.match(r"[^\W\d_]+", nxt).group(0)
+            joined = (first + second).lower()
+            known = lambda w: w.lower() in vocab  # noqa: E731
+            if joined in vocab or f"{first}-{second}".lower() in vocab or not (known(first) and known(second)):
+                keep = f"{first}-{second}".lower() in vocab and joined not in vocab
+                out = out[:-1] + ("-" if keep else "") + nxt
+            else:
+                out = out + nxt
+            continue
+        sep = "" if CJK.search(out[-1:]) and CJK.search(nxt[:1]) else " "
+        out += sep + nxt
+    return out
+
+
+def line_gaps(lines) -> dict[float, float]:
+    """The usual gap between two lines of a paragraph, by size: the median over the page's lines
+    that follow one another in one region, fixed-width lines aside."""
+    by: dict[float, list[float]] = {}
+    for a, b in zip(lines, lines[1:]):
+        if b.top > a.bottom and abs(a.size - b.size) < 0.6 and a.region == b.region and not (a.mono or b.mono):
+            by.setdefault(round(a.size), []).append(b.top - a.bottom)
+    return {k: statistics.median(v) for k, v in by.items()}
+
+
+def vocabulary(pages: list[dict]) -> set[str]:
+    """The words of the document, less the halves of words hyphenated at a line end."""
+    out: set[str] = set()
+    for p in pages:
+        prev_cut = False
+        for l in p["lines"]:
+            words = re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*", l.text)
+            cut = l.text.rstrip().endswith("-")
+            out.update(w.lower() for w in words[1 if prev_cut else 0:len(words) - (1 if cut else 0)])
+            prev_cut = cut
+    return out
+
+
+def build_blocks(pages: list[dict], prof: dict, carry: dict, fig_dir: str) -> tuple[list[dict], dict]:
+    """The document as blocks: heading, para, fixed, table, figure, scan; each with its page."""
+    blocks, chains = fwt.make_blocks([p["lines"] for p in pages])
+    if prof["fixed_width"].get("drawn_only"):
+        blocks = fwt.drawn_only(blocks)
+    first_of = {id(b.src[0]): b for b in blocks if b.src}
+    in_block = {id(l) for b in blocks for l in b.src}
+    vocab = vocabulary(pages)
+    out: list[dict] = []
+    counts = {"figures": 0, "fixed": 0, "tables": 0, "scans": 0}
+    para: list = []
+
+    def flush():
+        if para:
+            out.append({"kind": "para", "page": para[0].page, "text": join_lines([l.text for l in para], vocab)})
+            para.clear()
+
+    for p in pages:
+        if p["scan"]:
+            flush()
+            out.append({"kind": "scan", "page": p["page"]})
+            counts["scans"] += 1
+            continue
+        items = []
+        for line in p["lines"]:
+            key = (line.region, line.top)
+            if id(line) in first_of:
+                items.append((key, "fixed", first_of[id(line)]))
+            elif id(line) not in in_block:
+                items.append((key, "line", line))
+        for t in p["tables"]:
+            items.append(((common.region_of(p["regions"], t["bbox"]), t["bbox"][1]), "table", t))
+        for f in p["figures"]:
+            items.append(((common.region_of(p["regions"], f.bbox), f.bbox[1]), "figure", f))
+        items.sort(key=lambda it: it[0])
+        gaps = line_gaps(p["lines"])
+        right = {}
+        for line in p["lines"]:
+            right[line.region] = max(right.get(line.region, 0.0), line.x1)
+        for _, kind, obj in items:
+            if kind != "line":
+                flush()
+                if kind == "fixed":
+                    lines = list(obj.lines)
+                    while lines and not lines[-1].strip():
+                        lines.pop()
+                    out.append({"kind": "fixed", "page": obj.page, "lines": lines})
+                    counts["fixed"] += 1
+                elif kind == "table":
+                    out.append({"kind": "table", "page": p["page"], "rows": obj["rows"]})
+                    counts["tables"] += 1
+                else:
+                    out.append({"kind": "figure", "page": p["page"], "fig": obj})
+                    counts["figures"] += 1
+                continue
+            level = heading_level(obj, prof)
+            if level:
+                flush()
+                prev = out[-1] if out else None
+                if prev and prev["kind"] == "heading" and prev["level"] == level and prev["page"] == obj.page and prev.get("_last") is not None \
+                        and abs(prev["_last"].size - obj.size) < 0.3 and 0 <= obj.top - prev["_last"].bottom < 0.6 * obj.size and not SENTENCE_END.search(prev["text"]):
+                    prev["text"] += " " + obj.text  # a heading set over two lines
+                    prev["_last"] = obj
+                    continue
+                out.append({"kind": "heading", "page": obj.page, "level": level, "text": obj.text.strip(), "_last": obj})
+                continue
+            if para:
+                last = para[-1]
+                ends = SENTENCE_END.search(last.text.strip())
+                if last.page != obj.page or last.region != obj.region:  # over a page or a column: goes on mid-sentence only
+                    stop = ends or abs(last.size - obj.size) >= 0.6
+                else:
+                    width = right.get(last.region, last.x1) - min(l.x0 for l in para if l.page == last.page)
+                    # a short line ends a paragraph after a sentence; in fixed-width prose, a list item too
+                    short = (last.x1 < right.get(last.region, last.x1) - 0.15 * max(width, 1.0) and ends) or (last.mono and last.x1 < right.get(last.region, last.x1) - 0.35 * max(width, 1.0))
+                    gap = gaps.get(round(obj.size), 0.3 * obj.size)
+                    stop = abs(last.size - obj.size) >= 0.6 or obj.top - last.bottom > max(1.6 * gap, gap + 2.5) or obj.top < last.top or short
+                if not stop and common.caption(para[0].text) and obj.page == last.page:
+                    stop = last.x1 < right.get(last.region, last.x1) - 0.15 * max(right.get(last.region, last.x1) - last.x0, 1.0)  # a caption ends at its short line
+                if stop or LIST_START.match(obj.text) or common.caption(obj.text):
+                    flush()
+            para.append(obj)
+    flush()
+    return out, counts
+
+
+def md_table(rows: list[list]) -> str:
+    cells = [[re.sub(r"\s+", " ", str(c or "")).replace("|", "\\|").strip() for c in r] for r in rows]
+    width = max(len(r) for r in cells)
+    cells = [r + [""] * (width - len(r)) for r in cells]
+    return "\n".join(["| " + " | ".join(cells[0]) + " |", "|" + " --- |" * width] + ["| " + " | ".join(r) + " |" for r in cells[1:]])
+
+
+def file_slug(text: str) -> str:
+    for rx, form in SCHEME_SLUG:
+        m = rx.match(text.strip())
+        if m:
+            return form.format(m.group(1).lower())
+    return common.slug(text)
+
+
+def render_markdown(blocks: list[dict], prof: dict, stem: str, carry: dict) -> dict[str, str]:
+    """Blocks to files: name -> Markdown with front-matter."""
+    split = int(prof.get("split_level") or 0)
+    files: list[dict] = []
+    path: dict[int, str] = {}
+    cur = None
+    for b in blocks:
+        if b["kind"] == "heading":
+            for lv in [k for k in path if k >= b["level"]]:
+                del path[lv]
+            if split and b["level"] <= split and (cur is None or any(x["kind"] != "heading" for x in cur["body"])):
+                cur = {"title": b["text"], "slug": file_slug(b["text"]), "body": [], "parents": [(lv, path[lv]) for lv in sorted(path)]}
+                files.append(cur)
+            path[b["level"]] = b["text"]
+        if cur is None:
+            cur = {"title": prof["title"] or stem, "slug": common.slug(prof["title"] or stem, "document"), "body": [], "parents": []}
+            files.append(cur)
+        cur["body"].append(b)
+    out: dict[str, str] = {}
+    for i, f in enumerate(files, 1):
+        parts = [f"{'#' * lv} {text}" for lv, text in f["parents"]]
+        for b in f["body"]:
+            k = b["kind"]
+            if k == "heading":
+                parts.append(f"{'#' * min(6, b['level'])} {b['text']}")
+            elif k == "para":
+                parts.append(("\\" + b["text"]) if b["text"].startswith(("#", ">", "|")) else b["text"])
+            elif k == "fixed":
+                parts.append("```\n" + "\n".join(b["lines"]) + "\n```")
+            elif k == "table":
+                parts.append(md_table(b["rows"]))
+            elif k == "figure":
+                alt, para = carry.get(b["fig"].sha, ("", None)) if getattr(b["fig"], "sha", None) else ("", None)
+                parts.append(pdf_figures.snippet(b["fig"], "images", alt, para))
+            elif k == "scan":
+                n = b["page"]
+                parts.append(common.transcribed_line(n) + "\n\n" + (b.get("text") or f"<!-- page {n} of the original has no text layer: read .convert/{stem}/pages/"
+                             f"{stem}-page{n:03d}.png, write its text here in place of this comment, and add {{\"pages\": \"{n}\", \"reason\": \"...\"}} to accept_loss -->"))
+        name = f"{f['slug']}.md" if not split else f"{i:03d}-{f['slug']}.md"
+        front = f"---\ntitle: {json.dumps(f['title'], ensure_ascii=False)}\ndescription: \"\"\nsource: {json.dumps(prof['source'] or stem + '.pdf', ensure_ascii=False)}\n---\n\n"
+        out[name] = front + "\n\n".join(parts) + "\n"
+    return out
+
+
+# --- keeping hand edits --------------------------------------------------------------------------
+
+IMAGE_LINK = re.compile(r"^!\[(.*)\]\((images/[^)\s]+)\)\s*$")
+
+
+FIGURE_END = re.compile(r"^\*Figure (words, page \d+ of the original:\*.*|, page \d+ of the original\.\*)$")
+
+
+def hand_written(set_dir: Path) -> dict[str, tuple[str, str | None]]:
+    """For each image the set's Markdown links: sha256 -> (alt text, the figure's own text: all
+    between the link and its "*Figure words, page N ...*" line; without that line, the paragraph
+    under the link)."""
+    out: dict[str, tuple[str, str | None]] = {}
+    for md in set_dir.rglob("*.md"):
+        if ".convert" in md.parts:
+            continue
+        lines = md.read_text(encoding="utf-8").splitlines()
+        for i, ln in enumerate(lines):
+            m = IMAGE_LINK.match(ln.strip())
+            if not m or not (set_dir / m.group(2)).is_file():
+                continue
+            own, closed = [], False
+            for line in lines[i + 1:]:
+                s = line.strip()
+                if FIGURE_END.match(s):
+                    closed = True
+                    break
+                if line.startswith("#") or IMAGE_LINK.match(s) or common.TRANSCRIBED.match(s):
+                    break
+                own.append(line)
+            if not closed:  # the closing line is gone: the first paragraph only
+                own = "\n".join(own).strip().split("\n\n")[:1]
+            text = "\n".join(own).strip() or None
+            if text and not closed and text.startswith(("```", "<!--")):
+                text = None
+            out[common.sha256_file(set_dir / m.group(2))] = (m.group(1), text)
+    return out
+
+
+def transcriptions(set_dir: Path, scans: dict[str, str]) -> dict[str, str]:
+    """For each scanned page the record names: its render's sha256 -> the text written under its
+    transcription line, to the next heading, image link or transcription line."""
+    out: dict[str, str] = {}
+    for md in set_dir.rglob("*.md"):
+        if ".convert" in md.parts:
+            continue
+        lines = md.read_text(encoding="utf-8").splitlines()
+        for i, ln in enumerate(lines):
+            m = common.TRANSCRIBED.match(ln.strip())
+            if not m or m.group(1) not in scans:
+                continue
+            body = []
+            for l in lines[i + 1:]:
+                if l.startswith("#") or IMAGE_LINK.match(l.strip()) or common.TRANSCRIBED.match(l.strip()):
+                    break
+                body.append(l)
+            text = "\n".join(body).strip()
+            if text and not re.fullmatch(r"<!--.*?-->", text, re.S):
+                out[scans[m.group(1)]] = text
+    return out
+
+
+FRONT = re.compile(r"\A---[ \t]*\n(.*?)^---[ \t]*\n", re.S | re.M)
+
+
+def front_and_body(text: str) -> tuple[list[list[str]], str]:
+    """A Markdown file's front-matter as [key, its lines] in order, and its body (line ends as
+    LF, so an editor that writes CRLF does not make a file touched)."""
+    text = text.replace("\r\n", "\n")
+    m = FRONT.match(text)
+    if not m:
+        return [], text
+    entries: list[list[str]] = []
+    for line in m.group(1).splitlines(keepends=True):
+        k = re.match(r"([A-Za-z_][\w-]*)\s*:", line)
+        if k:
+            entries.append([k.group(1), line])
+        elif entries:
+            entries[-1][1] += line
+    return entries, text[m.end():]
+
+
+def body_sha(name: str, data: bytes) -> str:
+    """What the record holds: of a Markdown file its body, so the front-matter the agent fills
+    in does not make a file touched; of an image the whole file."""
+    if name.endswith(".md"):
+        data = front_and_body(data.decode("utf-8"))[1].encode("utf-8")
+    return hashlib.sha256(data).hexdigest()
+
+
+def keep_front(new: bytes, old: bytes) -> bytes:
+    """The new conversion with the old file's description and the keys the agent added."""
+    new_front, body = front_and_body(new.decode("utf-8"))
+    old_front = front_and_body(old.decode("utf-8", errors="replace"))[0]
+    if not new_front:
+        return new
+    new_by_key, old_keys = dict(new_front), {k for k, _ in old_front}  # in the old file's order
+    lines = [new_by_key[k] if k in new_by_key and k != "description" else v for k, v in old_front] + [v for k, v in new_front if k not in old_keys]
+    return ("---\n" + "".join(l if l.endswith("\n") else l + "\n" for l in lines) + "---\n" + body).encode("utf-8")
+
+
+def write_set(set_dir: Path, stem: str, outputs: dict[str, bytes], scans: dict[str, str]) -> dict:
+    """Write files unless touched since the record; keep the record. Returns what happened."""
+    rec_path = set_dir / ".convert" / f"{stem}.json"
+    record = json.loads(rec_path.read_text(encoding="utf-8")).get("files", {}) if rec_path.is_file() else {}
+    fresh = set_dir / ".convert" / stem / "fresh"
+    if fresh.exists():
+        shutil.rmtree(fresh)
+    new_record, written, touched, same, removed = {}, [], [], [], []
+    for name, data in outputs.items():
+        target = set_dir / name
+        sha = body_sha(name, data)
+        if target.is_file():
+            old = target.read_bytes()
+            now = body_sha(name, old)
+            if name.endswith(".md"):
+                data = keep_front(data, old)
+            if old == data or name.endswith(".md") and old.replace(b"\r\n", b"\n") == data:
+                same.append(name)
+                new_record[name] = sha
+                continue
+            if now != sha and record.get(name) != now:  # its body changed by hand, or never written by this script
+                (fresh / name).parent.mkdir(parents=True, exist_ok=True)
+                (fresh / name).write_bytes(data)
+                touched.append(name)
+                new_record[name] = record.get(name, "")
+                continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        written.append(name)
+        new_record[name] = sha
+    for name, sha in record.items():
+        if name in outputs:
+            continue
+        target = set_dir / name
+        if target.is_file() and body_sha(name, target.read_bytes()) == sha:
+            target.unlink()
+            removed.append(name)
+        elif target.is_file():
+            touched.append(name + " (no longer produced)")
+            new_record[name] = sha
+    rec_path.parent.mkdir(parents=True, exist_ok=True)
+    rec_path.write_bytes(json.dumps({"files": new_record, "scans": scans}, ensure_ascii=False, indent=1, sort_keys=True).encode("utf-8"))
+    return {"written": written, "unchanged": same, "touched": touched, "removed": removed}
+
+
+def convert(pdf_path: Path, prof: dict, set_dir: Path) -> dict:
+    import pdfplumber
+
+    with pdfplumber.open(str(pdf_path)) as pdf:
+        total = len(pdf.pages)
+    skip = common.page_set(prof["drop_pages"], total) | common.page_set(prof["toc_pages"], total)
+    pages, counts = read_pdf(pdf_path, prof, skip)
+    stem = pdf_path.stem
+    rec_path = set_dir / ".convert" / f"{stem}.json"
+    old_scans = json.loads(rec_path.read_text(encoding="utf-8")).get("scans", {}) if rec_path.is_file() else {}
+    carry = hand_written(set_dir) if set_dir.is_dir() else {}
+    written = transcriptions(set_dir, old_scans) if set_dir.is_dir() else {}
+    work = set_dir / ".convert" / stem
+    stage, page_dir = work / "render", work / "pages"  # scratch
+    for d in (stage, page_dir):
+        if d.exists():
+            shutil.rmtree(d)
+    figures = [f for p in pages for f in p["figures"]]
+    dpi = int(prof["figures"].get("dpi", 150))
+    outputs: dict[str, bytes] = {}
+    if figures:
+        pdf_figures.render_all(pdf_path, figures, stage, dpi)
+        for png in sorted(stage.glob("*.png")):
+            outputs[f"images/{png.name}"] = png.read_bytes()
+        for f in figures:
+            f.sha = hashlib.sha256(outputs[f"images/{f.file}"]).hexdigest()
+    scan_sha: dict[int, str] = {}
+    if any(p["scan"] for p in pages):  # rendered for reading by vision, never into the pack
+        import pypdfium2 as pdfium
+
+        doc = pdfium.PdfDocument(str(pdf_path))
+        page_dir.mkdir(parents=True, exist_ok=True)
+        for p in pages:
+            if p["scan"]:
+                png = page_dir / f"{stem}-page{p['page']:03d}.png"
+                pdf_figures.render(doc, p["page"], png, dpi)
+                scan_sha[p["page"]] = common.sha256_file(png)
+        doc.close()
+    if not prof["title"]:
+        prof["title"] = counts["meta_title"] or stem
+    blocks, made = build_blocks(pages, prof, carry, "images")
+    for i, b in enumerate(blocks):
+        if b["kind"] == "scan" and written.get(scan_sha.get(b["page"])):
+            text = written[scan_sha[b["page"]]]
+            nxt = blocks[i + 1] if i + 1 < len(blocks) else None
+            if nxt and nxt["kind"] == "para" and nxt["text"][:60] in text:  # the converter's next paragraph, taken in with it
+                text = text[:text.index(nxt["text"][:60])].rstrip()
+            b["text"] = text
+    for name, text in render_markdown(blocks, prof, stem, carry).items():
+        outputs[name] = text.encode("utf-8")
+    result = write_set(set_dir, stem, outputs, {str(k): v for k, v in sorted(scan_sha.items())})
+    shutil.rmtree(stage, ignore_errors=True)
+    result.update(made, dropped_lines=counts["dropped_lines"], pages=total, skipped_pages=len(skip), rotated_chars=counts["rotated"],
+                  carried=sum(1 for f in figures if f.sha in carry and (carry[f.sha][0] or (carry[f.sha][1] or f.caption) != f.caption))
+                  + sum(1 for b in blocks if b["kind"] == "scan" and b.get("text")))
+    return result
+
+
+def init_profile(pdf_path: Path, set_dir: Path | None = None) -> dict:
+    import pdf_survey
+    import pdfplumber
+
+    s = pdf_survey.survey(pdf_path, show_repeats=True)
+    with pdfplumber.open(str(pdf_path)) as pdf:
+        title = meta_title_of(pdf)
+        if not title and pdf.pages:
+            lines = common.upright(pdf.pages[0]).extract_text_lines(**common.WORD_GAP)  # not a margin stamp set sideways
+            title = max(lines, key=lambda l: max((c.get("size", 0) for c in l.get("chars", [])), default=0))["text"] if lines else ""
+    heads = []
+    for h in s["headings"]:
+        rule = {"level": h["level"], "pattern": h["pattern"]}
+        if h["by"] == "size":
+            rule.update(min_size=h["size"] - 0.3, max_size=h["size"] + 0.3)
+            if h["bold"]:
+                rule["font"] = "(?i)bold|black|heavy|demi|medi"
+        elif h["x0_max"] < h["body_x0"]:
+            rule["max_x0"] = round(h["x0_max"] + 1, 1)
+        else:
+            rule["min_x0"] = round(h["x0_min"] - 1, 1)
+        heads.append(rule)
+    # then any line in a heading style larger than the body, numbered or not (Abstract, Acknowledgments)
+    seen = set()
+    for h in s["headings"]:
+        key = (h["size"], h["bold"])
+        if h["by"] == "size" and h["size"] >= s["body_size"] + 0.5 and key not in seen:
+            seen.add(key)
+            rule = {"level": h["level"], "pattern": r"^\S", "min_size": h["size"] - 0.3, "max_size": h["size"] + 0.3}
+            if h["bold"]:
+                rule["font"] = "(?i)bold|black|heavy|demi|medi"
+            heads.append(rule)
+    level1 = sum(h["count"] for h in s["headings"] if h["level"] == 1)
+    return {
+        "_save_as": f"{set_dir.as_posix() if set_dir else '<set dir>'}/.convert/{pdf_path.stem}.profile.json (kept with the pack, beside the record)",
+        "source": f"sources/{pdf_path.name}", "title": title.strip() or pdf_path.stem,
+        "drop_pages": "", "toc_pages": common.ranges(s["toc_pages"]),
+        "drop_lines": [{"pattern": common.as_pattern(t), "where": "margin"} for t in s["running_lines"].get("text", [])],
+        "headings": heads, "split_level": 1 if s["pages"] >= 20 and level1 >= 3 else 0,
+        "fixed_width": {"mono_font": [], "by_width": True, "drawn_only": s["body_fixed_width"]},
+        "figures": {"on": True, "dpi": 150}, "tables": True, "accept_loss": [],
+        "_look_here": {k: common.ranges(v) for k, v in s["look_here"].items() if v},
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("pdf", type=Path)
+    ap.add_argument("--profile", type=Path)
+    ap.add_argument("--out", type=Path, help="the set dir")
+    ap.add_argument("--init", action="store_true", help="print a starter profile and stop")
+    ap.add_argument("--json", action="store_true", help="print the summary as JSON")
+    args = ap.parse_args(argv)
+    if not args.pdf.is_file():
+        ap.error(f"no such file: {args.pdf}")
+    if args.init:
+        print(json.dumps(init_profile(args.pdf, args.out), ensure_ascii=False, indent=1))
+        return 0
+    if not args.profile or not args.out:
+        ap.error("--profile and --out are needed (or --init)")
+    try:
+        prof = load_profile(args.profile)
+    except UsageError as e:
+        ap.error(str(e))
+    r = convert(args.pdf, prof, args.out)
+    if args.json:
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        return 0
+    print(f"{args.pdf.name}: {len(r['written'])} files written, {len(r['unchanged'])} unchanged, {len(r['touched'])} touched kept, {len(r['removed'])} removed; "
+          f"{r['figures']} figures ({r['carried']} with hand-written text carried), {r['fixed']} fixed-width blocks, {r['tables']} tables, "
+          f"{r['scans']} scanned pages, {r['dropped_lines']} lines dropped, {r['skipped_pages']} pages left out"
+          + (f", {r['rotated_chars']} rotated characters left out" if r["rotated_chars"] else ""))
+    for t in r["touched"]:
+        print(f"touched, kept: {t}; fresh conversion in {args.out / '.convert' / args.pdf.stem / 'fresh'}")
+    if r["scans"]:
+        print(f"scanned pages rendered for reading in {args.out / '.convert' / args.pdf.stem / 'pages'}; write each page's text under its 'Transcribed from' line")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

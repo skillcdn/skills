@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Survey the shape of PDFs as counts, before a profile for pdf_convert is written.
+
+The output never holds the documents' body text, so it can be shared with someone who may not
+read them: pages, bookmarks, numbering schemes, font sizes and fonts, pictures, tables and scans,
+all as counts and page numbers. Running headers and footers are counted; --show-repeats prints
+their text (it may hold a title).
+
+    python pdf_survey.py <pdf>...                    a page of text per document
+    python pdf_survey.py <pdf>... --json             the same, with every page, as data
+    python pdf_survey.py <pdf> --show-repeats        also the running lines' text
+
+How it decides:
+
+- Numbering at line starts: 1. 1.2 5.2.1 1.2.3.4, "1 Title", 1) (1), 가. (가) 가), 제1장 제1절
+  제1조, Chapter N, Appendix A / 부록 A, Roman I. Each scheme is counted by the size and weight
+  of its lines, with the share that follows in sequence (the next number, or 1 under a new
+  parent) and the first pages where it breaks. Lines on contents pages and running lines are left
+  out. A scheme is taken for headings when its lines are larger than the body or bold (or stand
+  apart from the body's left edge, outdented or centred, in a body of one size and one column)
+  and seven in ten follow in sequence; levels go by size, then depth. Lines are read per column,
+  as pdf_convert reads them: a page whose text has a clear gutter is read in two columns.
+- Contents pages: most lines end in a page number after leaders, or most lines are numbered (a
+  contents list without page numbers).
+- Body size: the size most characters are set in. A font is fixed-width by name or by measure
+  (the rule of fixed_width_text.py), counted in lines.
+- A page is a scan when it has no text and an image over half the page. Vector figures are
+  groups of drawn shapes that are not table rules or running rules, and ruled tables are those
+  pdfplumber finds less the grids of plots (the rules of pdf_figures.py).
+- Glyphs a font gives no text for come out as (cid:N); they are counted, as the text there is
+  garbled (often brackets or symbols drawn from a math font).
+- Captions: lines starting Figure N, Fig. N, Table N, 그림 N, 표 N (N may be 2-1 or 2.1).
+- A running line stands in the top 15% or bottom 20% of four in ten pages, at one place, digits
+  aside.
+- "look here" lists the pages to read before writing a profile: breaks in the heading numbering,
+  scans, pages with vector figures.
+
+Exit 0, or 2 on a usage error. Needs pdfplumber (MIT). Reads nothing but the PDFs; runs nothing
+from them.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import statistics
+import sys
+import time
+from collections import Counter, defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fixed_width_text as fwt  # noqa: E402
+import pdf_figures  # noqa: E402
+import pdfpack_common as common  # noqa: E402
+
+DEPTH = {"decimal2": 2, "decimal3": 3, "decimal4": 4}
+LIST_SCHEMES = {"paren", "paren_close", "hangul_paren", "hangul_close", "bare"}
+
+
+def survey(pdf_path: Path, show_repeats: bool = False) -> dict:
+    """The shape of one PDF as counts."""
+    import pdfplumber
+
+    started = time.time()
+    measures: dict = {}
+    pages_lines: list[list] = []
+    per_page: list[dict] = []
+    sizes, fonts = Counter(), Counter()
+    with pdfplumber.open(str(pdf_path)) as pdf:
+        marks = common.outline(pdf)
+        rep_objects = pdf_figures.repeated_objects(pdf)
+        n_pages = len(pdf.pages)
+        for i, whole in enumerate(pdf.pages):
+            page = common.upright(whole)
+            regions = common.reading_regions(page)  # lines are read per column, as pdf_convert reads them
+            lines = []
+            for r in regions:
+                got = fwt.page_lines(common.region_view(page, regions, r), i + 1, measures, common.WORD_GAP)
+                for line in got:
+                    line.cols = len(regions) > 1
+                lines += got
+            chars = [c for c in page.chars if str(c.get("text") or "").strip()]
+            for c in chars:
+                sizes[round(float(c.get("size") or 0) * 2) / 2] += 1
+                fonts[common.base_font(str(c.get("fontname", "")))] += 1
+            tables = pdf_figures.table_bboxes(page)
+            scan = pdf_figures.is_scan(page)
+            figs = [] if scan else pdf_figures.page_figures(whole, i + 1, rep_objects, tables)
+            height = float(page.height)
+            per_page.append({
+                "page": i + 1, "chars": len(chars), "images": len(page.images),
+                "vector_objects": len(page.lines) + len(page.rects) + len(page.curves),
+                "vector_figures": sum(1 for f in figs if f.kind != "raster"), "raster_figures": sum(1 for f in figs if f.kind == "raster"),
+                "tables": len(tables), "scan": scan, "no_text": not chars, "columns": len(regions) > 1,
+                "unmapped": sum(1 for c in chars if str(c.get("text")).startswith("(cid:")),
+                "toc": common.looks_like_toc([l.text for l in lines]),
+                "repeat_keys": [common.repeat_key(l.text, l.top - float(page.bbox[1]), height) for l in lines],
+            })
+            pages_lines.append(lines)
+            whole.close()
+    measured = fwt.fixed_width_fonts(measures)
+    fwt.mark_fixed_width(pages_lines, measured, [fwt.MONO_FONT])
+    rep = common.repeated([set(p["repeat_keys"]) for p in per_page])
+    body = sizes.most_common(1)[0][0] if sizes else 0.0
+
+    fixed_fonts = sorted({f for f in fonts if fwt.MONO_FONT.search(f)} | {common.base_font(m) for m in measured})
+    body_font = fonts.most_common(1)[0][0] if fonts else ""
+    body_mono = body_font in fixed_fonts
+    font_lines, mono_lines, numbered, captions = Counter(), Counter(), [], defaultdict(list)
+    repeat_lines, repeat_text = 0, Counter()
+    for p, lines in zip(per_page, pages_lines):
+        for line, key in zip(lines, p["repeat_keys"]):
+            main = common.base_font(max(line.fonts, key=line.fonts.get)) if line.fonts else ""
+            font_lines[main] += 1
+            if line.mono:
+                mono_lines[main] += 1
+            if key in rep:
+                repeat_lines += 1
+                repeat_text[key[0]] += 1
+                continue
+            cap = common.caption(line.text)
+            if cap:
+                captions[cap[0] + ":" + cap[2]].append(p["page"])
+            if p["toc"] or (line.mono and not body_mono):
+                continue  # a contents page, or a character-drawn block in a proportional body
+            num = common.numbering(line.text)
+            if num:
+                bold = bool(common.BOLD.search(main))
+                numbered.append({"scheme": num[0], "value": num[1], "size": round(line.size * 2) / 2, "bold": bold, "page": p["page"], "x0": round(line.x0, 1), "len": len(line.text), "cols": line.cols,
+                                 "text": " ".join(line.text.casefold().split())})
+        del p["repeat_keys"]
+
+    # numbering: by scheme, then by the size and weight its lines are set in
+    single = [l.x0 for lines in pages_lines for l in lines if not l.cols]
+    body_x0 = statistics.median(single) if single else 0.0
+    left_x0 = min((l.x0 for lines in pages_lines for l in lines), default=0.0)
+    schemes: dict[str, dict] = {}
+    for item in numbered:
+        s = schemes.setdefault(item["scheme"], {"label": common.SCHEME_LABEL[item["scheme"]], "count": 0, "styles": {}})
+        s["count"] += 1
+        style = f"{item['size']:g}{'b' if item['bold'] else ''}"
+        g = s["styles"].setdefault(style, {"size": item["size"], "bold": item["bold"], "count": 0, "next": 0, "restart": 0, "break": 0, "break_pages": [], "_prev": None, "_x0": [], "_len": [], "_text": set(), "_cols": 0})
+        g["_text"].add(item["text"])
+        how = common.step(g["_prev"], item["value"])
+        g["_prev"] = item["value"]
+        g["count"] += 1
+        g[how] += 1
+        g["_x0"].append(item["x0"])
+        g["_cols"] += item["cols"]
+        g["_len"].append(item["len"])
+        if how == "break" and len(g["break_pages"]) < 5:
+            g["break_pages"].append(item["page"])
+    headings = []
+    for key, s in schemes.items():
+        for style, g in s["styles"].items():
+            share = (g["next"] + g["restart"]) / g["count"]
+            g["in_sequence"] = round(share, 2)
+            xs = g.pop("_x0")
+            x0, length = statistics.median(xs), statistics.median(g.pop("_len"))
+            g.pop("_prev")
+            larger = g["size"] >= body + 0.5 or g["bold"]
+            # same size as the body: a heading stands apart by its place (outdented or centred)
+            moved = not larger and abs(g["size"] - body) < 0.5 and key not in LIST_SCHEMES and length <= 50 and abs(x0 - body_x0) >= 3 and not g.pop("_cols")
+            g.pop("_cols", None)
+            enough = g["count"] >= 2 or (g["next"] == 1 and (larger or moved))  # one Appendix A, one 1.1.1
+            if enough and share >= 0.7 and length <= 90 and (larger or moved):
+                headings.append({"scheme": key, "label": s["label"], "size": g["size"], "bold": g["bold"], "by": "size" if larger else "position",
+                                 "count": g["count"], "break_pages": g["break_pages"], "pattern": common.SCHEME_PATTERN[key],
+                                 "x0_min": min(xs), "x0_max": max(xs), "body_x0": body_x0, "_text": g["_text"]})
+            g.pop("_text")
+    # a group placed apart whose lines repeat the headings set by size is a contents list
+    styled = set().union(*[h["_text"] for h in headings if h["by"] == "size"])
+    headings = [h for h in headings if h["by"] == "size" or len(h["_text"] & styled) < 0.5 * len(h["_text"])]
+    for h in headings:
+        h.pop("_text")
+    headings.sort(key=lambda h: (-h["size"], not h["bold"], DEPTH.get(h["scheme"], 1)))
+    level, last = 0, None
+    for h in headings:
+        k = (h["size"], h["bold"], DEPTH.get(h["scheme"], 1))
+        if k != last:
+            level, last = level + 1, k
+        h["level"] = level
+
+    scans = [p["page"] for p in per_page if p["scan"]]
+    no_text = [p["page"] for p in per_page if p["no_text"] and not p["scan"]]
+    vec = [p["page"] for p in per_page if p["vector_figures"]]
+    breaks = sorted({pg for h in headings for pg in h["break_pages"]})
+    out = {
+        "file": pdf_path.name, "pages": n_pages, "chars": sum(p["chars"] for p in per_page),
+        "bookmarks": {"count": len(marks), "depth": max((m[0] for m in marks), default=0)},
+        "sizes": [{"size": s, "chars": n} for s, n in sizes.most_common()], "body_size": body,
+        "fonts": [{"font": f, "chars": n, "lines": font_lines.get(f, 0), "fixed_width": f in fixed_fonts,
+                   "by": ("name" if fwt.MONO_FONT.search(f) else "measure") if f in fixed_fonts else "", "fixed_width_lines": mono_lines.get(f, 0)} for f, n in fonts.most_common()],
+        "body_fixed_width": body_mono,
+        "numbering": schemes, "headings": headings,
+        "toc_pages": [p["page"] for p in per_page if p["toc"]],
+        "scan_pages": scans, "no_text_pages": no_text,
+        "raster_pages": [p["page"] for p in per_page if p["raster_figures"]], "raster_figures": sum(p["raster_figures"] for p in per_page),
+        "vector_figure_pages": vec, "vector_figures": sum(p["vector_figures"] for p in per_page),
+        "table_pages": [p["page"] for p in per_page if p["tables"]], "tables": sum(p["tables"] for p in per_page),
+        "column_pages": [p["page"] for p in per_page if p["columns"]],
+        "unmapped_glyphs": {"count": sum(p["unmapped"] for p in per_page), "pages": [p["page"] for p in per_page if p["unmapped"]]},
+        "captions": {k: {"count": len(v), "pages": common.ranges(v)} for k, v in sorted(captions.items())},
+        "running_lines": {"kinds": len(rep), "lines": repeat_lines},
+        "look_here": {"numbering_breaks": breaks, "scans": scans, "vector_figures": vec},
+        "per_page": per_page, "seconds": round(time.time() - started, 1),
+    }
+    if show_repeats:
+        out["running_lines"]["text"] = sorted(repeat_text)
+    return out
+
+
+def text_report(s: dict) -> str:
+    r = common.ranges
+    lines = [f"{s['file']}: {s['pages']} pages, {s['chars']:,} characters, bookmarks {s['bookmarks']['count']} (depth {s['bookmarks']['depth']}); {s['seconds']} s"]
+    sz = s["sizes"]
+    lines.append("sizes by characters: " + ", ".join(f"{x['size']:g}{' body' if x['size'] == s['body_size'] else ''} ({x['chars']:,})" for x in sz[:8]) + (f", {len(sz) - 8} more" if len(sz) > 8 else ""))
+    fl = []
+    for f in s["fonts"][:8]:
+        mono = f", fixed-width by {f['by']}, {f['fixed_width_lines']} lines" if f["fixed_width"] else ""
+        fl.append(f"{f['font']} {f['chars']:,} chars in {f['lines']} lines{mono}")
+    lines.append("fonts: " + "; ".join(fl) + (f"; {len(s['fonts']) - 8} more" if len(s["fonts"]) > 8 else ""))
+    if s["body_fixed_width"]:
+        lines.append("the body itself is set in a fixed-width font: convert with fixed_width.drawn_only")
+    if s["numbering"]:
+        lines.append("numbering at line starts (size, b = bold: lines, in sequence, restarts):")
+        for key, n in sorted(s["numbering"].items(), key=lambda kv: -kv[1]["count"]):
+            parts = []
+            for style, g in sorted(n["styles"].items(), key=lambda kv: -kv[1]["count"])[:4]:
+                brk = f", breaks p. {', '.join(map(str, g['break_pages']))}" if g["break_pages"] else ""
+                parts.append(f"{style}: {g['count']}, {g['in_sequence']:.0%}" + (f", {g['restart']} restarts" if g["restart"] else "") + brk)
+            lines.append(f"  {n['label']:<10} {n['count']:>5}  " + "; ".join(parts))
+    if s["headings"]:
+        lines.append("headings, as the survey reads them: " + "; ".join(f"{h['label']} at {h['size']:g}{' bold' if h['bold'] else ''}{' by position' if h['by'] == 'position' else ''} = level {h['level']}" for h in s["headings"]))
+    else:
+        lines.append("headings: no numbering scheme stands out by size, weight or position")
+    lines.append(f"contents pages: {r(s['toc_pages']) or 'none'}; pages read in two columns: {r(s['column_pages']) or 'none'}")
+    lines.append(f"pictures: raster figures {s['raster_figures']} on p. {r(s['raster_pages']) or '-'}; vector figures {s['vector_figures']} on p. {r(s['vector_figure_pages']) or '-'}; ruled tables {s['tables']} on p. {r(s['table_pages']) or '-'}")
+    lines.append(f"no text layer: scans p. {r(s['scan_pages']) or '-'}" + (f"; empty p. {r(s['no_text_pages'])}" if s["no_text_pages"] else ""))
+    if s["unmapped_glyphs"]["count"]:
+        lines.append(f"glyphs with no text mapping, read as (cid:N): {s['unmapped_glyphs']['count']} on p. {r(s['unmapped_glyphs']['pages'])}")
+    if s["captions"]:
+        lines.append("captions: " + "; ".join(f"{k.split(':')[1]} {v['count']} (p. {v['pages']})" for k, v in s["captions"].items()))
+    rl = s["running_lines"]
+    lines.append(f"running lines: {rl['kinds']} kinds, {rl['lines']} lines" + ("" if "text" in rl else " (--show-repeats prints them)"))
+    for t in rl.get("text", []):
+        lines.append(f"  {t}")
+    lh = s["look_here"]
+    look = []
+    if lh["numbering_breaks"]:
+        look.append(f"heading numbering breaks on p. {r(lh['numbering_breaks'])}")
+    if lh["scans"]:
+        look.append(f"scans p. {r(lh['scans'])} (pdf_figures.py --page N, read by vision)")
+    if lh["vector_figures"]:
+        look.append(f"vector figures p. {r(lh['vector_figures'])}")
+    lines.append("look here: " + ("; ".join(look) if look else "nothing stands out"))
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("pdf", type=Path, nargs="+")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--show-repeats", action="store_true", help="print the running lines' text")
+    args = ap.parse_args(argv)
+    for p in args.pdf:
+        if not p.is_file():
+            ap.error(f"no such file: {p}")
+    results = [survey(p, args.show_repeats) for p in args.pdf]
+    if args.json:
+        print(json.dumps(results if len(results) > 1 else results[0], ensure_ascii=False, indent=1))
+    else:
+        print("\n\n".join(text_report(s) for s in results))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

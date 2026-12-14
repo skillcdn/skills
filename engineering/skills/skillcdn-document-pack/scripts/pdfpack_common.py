@@ -1,0 +1,339 @@
+"""What the pdf_* scripts share: page ranges, numbering schemes, captions, running lines, tokens.
+
+Not run on its own. Standard library only; the scripts import it from their own folder.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+
+
+# pdfplumber parts two words where the gap is over 0.15 of the font size, not over 3 pt: a
+# justified line of a TeX paper has narrower gaps than 3 pt between its words.
+WORD_GAP = {"x_tolerance_ratio": 0.15}
+
+
+def upright(page):
+    """The page without its rotated characters (a margin stamp, a sideways label)."""
+    return page.filter(lambda o: o.get("object_type") != "char" or o.get("upright", True))
+
+
+# --- pages -------------------------------------------------------------------------------------
+
+
+def page_set(spec, total: int) -> set[int]:
+    """Pages counted from 1 from "1-3, 7, 10-" or a list of such strings and numbers."""
+    if spec is None or spec == "":
+        return set()
+    items = spec if isinstance(spec, (list, tuple)) else [spec]
+    out: set[int] = set()
+    for item in items:
+        for part in str(item).split(","):
+            part = part.strip()
+            if not part:
+                continue
+            lo, dash, hi = part.partition("-")
+            a = int(lo) if lo.strip() else 1
+            b = (int(hi) if hi.strip() else total) if dash else a
+            out.update(range(max(1, a), min(total, b) + 1))
+    return out
+
+
+def ranges(pages) -> str:
+    """1, 2, 3, 5, 7, 8 -> "1-3, 5, 7-8"."""
+    nums = sorted(set(pages))
+    out, i = [], 0
+    while i < len(nums):
+        j = i
+        while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1:
+            j += 1
+        out.append(str(nums[i]) if i == j else f"{nums[i]}-{nums[j]}")
+        i = j + 1
+    return ", ".join(out)
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+# --- numbering at line starts --------------------------------------------------------------------
+
+HANGUL_ORDER = "가나다라마바사아자차카타파하"
+_H = f"[{HANGUL_ORDER}]"
+ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
+
+# key, how it is shown, the pattern at a line start (groups: the number), the pattern a profile uses
+SCHEMES = [
+    ("chapter_ko", "제N장", r"^제\s*(\d+)\s*장", r"^제\s*\d+\s*장"),
+    ("section_ko", "제N절", r"^제\s*(\d+)\s*절", r"^제\s*\d+\s*절"),
+    ("article_ko", "제N조", r"^제\s*(\d+)\s*조(?!의)", r"^제\s*\d+\s*조"),
+    ("chapter", "Chapter N", r"^(?:Chapter|CHAPTER)\s+(\d+)\b", r"^(?:Chapter|CHAPTER)\s+\d+\b"),
+    ("appendix", "Appendix A", r"^(?:Appendix|APPENDIX|부록)\s*([A-Z]|\d{1,2})\b", r"^(?:Appendix|APPENDIX|부록)\s*(?:[A-Z]|\d{1,2})\b"),
+    ("roman", "I.", r"^([IVXLC]{1,6})\.\s+\S", r"^[IVXLC]{1,6}\.\s"),
+    ("decimal4", "N.N.N.N", r"^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.?\s+\S", r"^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\.?\s"),
+    ("decimal3", "N.N.N", r"^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.?\s+\S", r"^\d{1,3}\.\d{1,3}\.\d{1,3}\.?\s"),
+    ("decimal2", "N.N", r"^(\d{1,3})\.(\d{1,3})\.?\s+\S", r"^\d{1,3}\.\d{1,3}\.?\s"),
+    ("decimal1", "N.", r"^(\d{1,3})\.\s+\S", r"^\d{1,3}\.\s"),
+    ("bare", "N Title", r"^(\d{1,2})\s+[A-Z가-힣]", r"^\d{1,2}\s+[A-Z가-힣]"),
+    ("paren_close", "N)", r"^(\d{1,3})\)\s*\S", r"^\d{1,3}\)"),
+    ("paren", "(N)", r"^\((\d{1,3})\)\s*\S", r"^\(\d{1,3}\)"),
+    ("hangul_dot", "가.", rf"^({_H})\.\s*\S", rf"^{_H}\.\s"),
+    ("hangul_paren", "(가)", rf"^\(({_H})\)\s*\S", rf"^\({_H}\)"),
+    ("hangul_close", "가)", rf"^({_H})\)\s*\S", rf"^{_H}\)"),
+]
+_COMPILED = [(k, label, re.compile(p), prof) for k, label, p, prof in SCHEMES]
+SCHEME_LABEL = {k: label for k, label, _, _ in SCHEMES}
+SCHEME_PATTERN = {k: prof for k, _, _, prof in SCHEMES}
+
+
+def roman_value(s: str) -> int | None:
+    total, prev = 0, 0
+    for ch in reversed(s):
+        v = ROMAN[ch]
+        total = total - v if v < prev else total + v
+        prev = max(prev, v)
+    return total if 0 < total < 200 and _to_roman(total) == s else None
+
+
+def _to_roman(n: int) -> str:
+    out = ""
+    for v, s in ((100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= v:
+            out += s
+            n -= v
+    return out
+
+
+def numbering(text: str) -> tuple[str, tuple[int, ...]] | None:
+    """The scheme a line starts with and its number as a tuple, or None."""
+    t = text.strip()
+    for key, _, rx, _ in _COMPILED:
+        m = rx.match(t)
+        if not m:
+            continue
+        vals: list[int] = []
+        for g in m.groups():
+            if g.isdigit():
+                vals.append(int(g))
+            elif g in HANGUL_ORDER:
+                vals.append(HANGUL_ORDER.index(g) + 1)
+            elif key == "roman":
+                v = roman_value(g)
+                if v is None:
+                    break
+                vals.append(v)
+            elif len(g) == 1 and g.isupper():
+                vals.append(ord(g) - 64)
+        else:
+            return key, tuple(vals)
+    return None
+
+
+def step(prev: tuple[int, ...] | None, cur: tuple[int, ...]) -> str:
+    """How a number follows the one before it in the same scheme: next, restart or break."""
+    if prev is None:
+        return "next" if cur[-1] == 1 else "break"
+    if cur[:-1] == prev[:-1]:
+        if cur[-1] == prev[-1] + 1:
+            return "next"
+        return "restart" if cur[-1] == 1 else "break"
+    if cur[:-1] > prev[:-1] and cur[-1] == 1:
+        return "next"  # a new parent, counted from one
+    return "restart" if cur[-1] == 1 else "break"
+
+
+# --- captions ------------------------------------------------------------------------------------
+
+CAPTION = re.compile(r"^(Figure|FIGURE|Fig\.|FIG\.|Table|TABLE|그림|표|<그림>|<표>|\[그림\]|\[표\])\s*(\d+(?:[-.]\d+)?)(?![\d])")
+FIGURE_KINDS = {"Figure": "figure", "FIGURE": "figure", "Fig.": "figure", "FIG.": "figure", "그림": "figure", "<그림>": "figure", "[그림]": "figure"}
+
+
+def caption(text: str) -> tuple[str, str, str] | None:
+    """(kind, label, word) for a caption line: ("figure", "3-1", "그림"); None when it is not one.
+    A line that goes on in lower case after the number is a sentence that names a figure."""
+    m = CAPTION.match(text.strip())
+    if not m:
+        return None
+    rest = text.strip()[m.end():]
+    if "\uac00" <= rest[:1] <= "\ud7a3":
+        return None  # 그림 3과 같이: a sentence
+    rest = rest.lstrip(" .:-")
+    if rest[:1].isalpha() and rest[:1].islower():
+        return None  # Figure 3 shows: a sentence
+    return FIGURE_KINDS.get(m.group(1), "table"), m.group(2), m.group(1)
+
+
+# --- lines that repeat on most pages -------------------------------------------------------------
+
+
+def repeat_key(text: str, top: float, height: float) -> tuple[str, int] | None:
+    """A line in the top 15% or the bottom 20% of a page (the margins of fixed_width_text.dropped),
+    by its text with digits as # and its place."""
+    if height <= 0 or 0.15 * height < top < 0.8 * height:
+        return None
+    norm = re.sub(r"\d+", "#", re.sub(r"\s+", " ", text.strip()))
+    return (norm, int(round(top / 6.0))) if norm else None
+
+
+def repeated(keys_by_page: list[set]) -> set:
+    """The keys found on at least four in ten pages (and three pages at least)."""
+    n = len(keys_by_page)
+    if n < 3:
+        return set()
+    count = Counter(k for keys in keys_by_page for k in set(keys) if k is not None)
+    return {k for k, c in count.items() if c >= max(3, 0.4 * n)}
+
+
+def as_pattern(norm: str) -> str:
+    """A running line's normalized text as a regex for drop_lines."""
+    return "^" + re.escape(norm).replace("\\#", r"\d+").replace("\\ ", r"\s*").replace("#", r"\d+") + "$"
+
+
+# --- tables of contents --------------------------------------------------------------------------
+
+TOC_LINE = re.compile(r"\S.*?(?:\.{3,}|\u2026{2,}|·{3,}|\s{2,}|\s)\s*\d{1,4}\s*$")
+TOC_TITLE = re.compile(r"^\s*(contents|table of contents|목\s*차|차\s*례)\s*$", re.I)
+
+
+def looks_like_toc(lines: list[str]) -> bool:
+    """A page whose lines end in page numbers, most of them after leaders."""
+    lines = [l for l in lines if l.strip()]
+    if len(lines) < 4:
+        return False
+    ends = sum(1 for l in lines if TOC_LINE.match(l))
+    leaders = sum(1 for l in lines if re.search(r"\.{3,}|\u2026{2,}|·{3,}", l))
+    titled = any(TOC_TITLE.match(l) for l in lines[:5])
+    numbered = sum(1 for l in lines if numbering(l))
+    if len(lines) >= 8 and (numbered >= 0.8 * len(lines) or (titled and numbered >= 0.4 * len(lines))):
+        return True  # a contents list without page numbers, as HTML-made PDFs have
+    return ends >= 0.5 * len(lines) and (leaders >= 0.3 * len(lines) or (titled and ends >= 0.6 * len(lines)))
+
+
+# --- tokens --------------------------------------------------------------------------------------
+
+TOKEN = re.compile(r"[가-힣]+|[^\W\d_]+|\d+")
+
+
+def tokens(text: str) -> list[str]:
+    """Words, Hangul runs and numbers, case folded."""
+    return [t.casefold() for t in TOKEN.findall(text)]
+
+
+def slug(text: str, fallback: str = "section") -> str:
+    words = re.findall(r"[A-Za-z0-9]+", text.lower())
+    if words and any(re.search(r"[a-z]", w) for w in words):
+        return "-".join(words)[:48].strip("-")
+    nums = re.findall(r"\d+", text)
+    return f"{fallback}-{'-'.join(nums[:3])}" if nums else fallback
+
+
+# --- scanned pages ---------------------------------------------------------------------------
+
+TRANSCRIBED = re.compile(r"^\*Transcribed from the image of page (\d+) of the original\.\*\s*$")
+
+
+def transcribed_line(page: int) -> str:
+    """The line a scanned page's text is written under, in place of an image of the page."""
+    return f"*Transcribed from the image of page {page} of the original.*"
+
+
+# --- fonts ---------------------------------------------------------------------------------------
+
+BOLD = re.compile(r"bold|black|heavy|semibold|demi|medi|,b$|-b$|bd$", re.I)
+
+
+def base_font(name: str) -> str:
+    """A font's name without its subset tag: ABCDEF+Gulim -> Gulim."""
+    return re.sub(r"^[A-Z]{6}\+", "", name or "")
+
+
+def outline(pdf) -> list[tuple[int, str]]:
+    """The bookmarks of an open pdfplumber document: (depth from 1, title)."""
+    try:
+        from pdfminer.utils import decode_text
+
+        out = []
+        for level, title, *_ in pdf.doc.get_outlines():
+            if isinstance(title, bytes):
+                title = decode_text(title)
+            out.append((int(level), str(title or "").strip()))
+        return out
+    except Exception:
+        return []
+
+
+# --- columns -------------------------------------------------------------------------------------
+
+
+def reading_regions(page) -> list[tuple]:
+    """The page cut into regions read in order: one, or bands of one or two columns."""
+    x0p, y0p, x1p, y1p = (float(v) for v in page.bbox)
+    whole = [(x0p, y0p, x1p, y1p)]
+    chars = [c for c in page.chars if str(c.get("text") or "").strip()]
+    rows: dict[int, list[tuple[float, float]]] = {}
+    for c in chars:
+        rows.setdefault(int(float(c["top"]) // 3), []).append((float(c["x0"]), float(c["x1"])))
+    if len(rows) < 12:
+        return whole
+    w = x1p - x0p
+    best = None
+    for x in range(int(x0p + 0.3 * w), int(x0p + 0.7 * w), 2):
+        blocked = left = right = 0
+        for spans in rows.values():
+            if any(a - 3 < x < b + 3 for a, b in spans):
+                blocked += 1
+            else:
+                left += any(b < x for a, b in spans)
+                right += any(a > x for a, b in spans)
+        if blocked <= 0.05 * len(rows) and min(left, right) >= 0.3 * len(rows) and (best is None or blocked < best[0]):
+            best = (blocked, x)
+    if not best:
+        return whole
+    gx = best[1]
+    bands: list[list] = []  # [spanning, top, bottom]
+    for key in sorted(rows):
+        span = any(a - 3 < gx < b + 3 for a, b in rows[key])
+        top, bottom = key * 3.0, key * 3.0 + 3.0
+        if bands and bands[-1][0] == span:
+            bands[-1][2] = bottom
+        else:
+            bands.append([span, top, bottom])
+    out = []
+    for i, (span, top, bottom) in enumerate(bands):
+        top = y0p if i == 0 else (bands[i - 1][2] + top) / 2
+        bottom = y1p if i == len(bands) - 1 else (bottom + bands[i + 1][1]) / 2
+        out += [(x0p, top, x1p, bottom)] if span else [(x0p, top, gx, bottom), (gx, top, x1p, bottom)]
+    return out
+
+
+def region_of(regions: list[tuple], b: tuple) -> int:
+    cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+    for i, r in enumerate(regions):
+        if r[0] <= cx <= r[2] and r[1] <= cy <= r[3]:
+            return i
+    return min(range(len(regions)), key=lambda i: abs((regions[i][1] + regions[i][3]) / 2 - cy))
+
+
+def region_view(page, regions: list[tuple], r: tuple):
+    """The page with only the characters whose centre is in region r (a crop would keep a line
+    that crosses the region's edge in both regions)."""
+    if len(regions) == 1:
+        return page
+
+    def keep(o) -> bool:
+        if o.get("object_type") != "char":
+            return True
+        cx, cy = (float(o["x0"]) + float(o["x1"])) / 2, (float(o["top"]) + float(o["bottom"])) / 2
+        return r[0] <= cx < r[2] and r[1] <= cy < r[3]
+
+    return page.filter(keep)
