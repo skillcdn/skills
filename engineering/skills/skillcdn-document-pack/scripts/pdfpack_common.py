@@ -176,12 +176,18 @@ def caption(text: str) -> tuple[str, str, str] | None:
 # --- lines that repeat on most pages -------------------------------------------------------------
 
 
+ROMAN_PAGE = re.compile(r"(?i)(\bpage\s+)[ivxlcdm]+\b|^(\W*)[ivxlcdm]+(\W*)$")
+PAGE_NUMBER = r"(?:\d+|[ivxlcdmIVXLCDM]+)"
+
+
 def repeat_key(text: str, top: float, height: float) -> tuple[str, int] | None:
     """A line in the top 15% or the bottom 20% of a page (the margins of fixed_width_text.dropped),
-    by its text with digits as # and its place."""
+    by its text with digits as # and its place; a page number in roman numerals ([Page ii], - iv -)
+    is a # too."""
     if height <= 0 or 0.15 * height < top < 0.8 * height:
         return None
     norm = re.sub(r"\d+", "#", re.sub(r"\s+", " ", text.strip()))
+    norm = ROMAN_PAGE.sub(lambda m: (m.group(1) or m.group(2) or "") + "#" + (m.group(3) or ""), norm)
     return (norm, int(round(top / 6.0))) if norm else None
 
 
@@ -194,9 +200,42 @@ def repeated(keys_by_page: list[set]) -> set:
     return {k for k, c in count.items() if c >= max(3, 0.4 * n)}
 
 
+def repeated_in_runs(pages: list[list[tuple[float, tuple | None]]], known: set, run: int = 3) -> set:
+    """Keys at the edge of the page on `run` pages in a row or more (two, where two other texts
+    do so at the same place), outside the four-in-ten share: a section's name over its pages. pages: per page, (top, key) of each line. A key counts
+    on a page only when nothing but running lines stands between it and the page's edge."""
+    edge_pages: dict[tuple, list[int]] = {}
+    for n, lines in enumerate(pages):
+        ordered = sorted(lines, key=lambda x: x[0])
+        for seq in (ordered, ordered[::-1]):
+            for _, key in seq:
+                if key is None:
+                    break
+                if key not in known and len(key[0]) <= 60:
+                    edge_pages.setdefault(key, []).append(n)
+                    break
+    best: dict[tuple, int] = {}
+    for key, ns in edge_pages.items():
+        ns = sorted(set(ns))
+        longest = cur = 1
+        for a, b in zip(ns, ns[1:]):
+            cur = cur + 1 if b == a + 1 else 1
+            longest = max(longest, cur)
+        best[key] = longest
+    # two pages in a row are enough where two other texts do the same at that place: a slot of section names
+    slot = Counter(k[1] for k, n in best.items() if n >= 2)
+    return {k for k, n in best.items() if n >= run or (n >= 2 and slot[k[1]] >= 3)}
+
+
 def as_pattern(norm: str) -> str:
-    """A running line's normalized text as a regex for drop_lines."""
-    return "^" + re.escape(norm).replace("\\#", r"\d+").replace("\\ ", r"\s*").replace("#", r"\d+") + "$"
+    """A running line's normalized text as a regex for drop_lines: # a number, a page number in
+    roman numerals too where it stands after "Page" or alone."""
+    parts = norm.split("#")
+    out = re.escape(parts[0])
+    for i, part in enumerate(parts[1:], 1):
+        page = re.search(r"(?i)page\s*$", parts[i - 1]) or not re.sub(r"[\W#]", "", norm)
+        out += (PAGE_NUMBER if page else r"\d+") + re.escape(part)
+    return "^" + out.replace("\\ ", r"\s*") + "$"
 
 
 # --- tables of contents --------------------------------------------------------------------------

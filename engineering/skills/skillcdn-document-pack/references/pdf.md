@@ -1,12 +1,12 @@
 # PDF: the scripts, and the page check
 
-Read before the survey of a PDF source; phases 3 and 5 come back to it. The skill's [`scripts/`](../scripts/) folder holds the help for PDFs: `pdf_survey.py`, `pdf_convert.py`, `pdf_figures.py`, `fixed_width_text.py`, `pdf_check.py`, and `pdfpack_common.py`, which the others import. They need Python 3.9 or newer with pdfplumber (MIT), and pypdfium2 to render pictures, and read only the PDF and the files named. Copy the folder outside the repository (over a connection, each file read with `read_repo_file` and written as it is), read each script's `--help` before its first run, and run them on the PDFs in `sources/`, so that `source` names those copies. Where they cannot run, the same steps are done with what the machine has, and the checks by hand.
+Read before the survey of a PDF source; phases 3 and 5 come back to it. The skill's [`scripts/`](../scripts/) folder holds the help for PDFs: `pdf_survey.py`, `pdf_convert.py`, `pdf_figures.py`, `fixed_width_text.py`, `pdf_check.py`, and `pdfpack_common.py`, which the others import. They need Python 3.9 or newer with pdfplumber (MIT), and pypdfium2 to render pictures, and read only the PDF and the files named. Copy the folder outside the repository byte for byte: from a connection, save the JSON of `npx @skillcdn/cli@latest file gh/skillcdn/skills engineering/skills/skillcdn-document-pack/scripts/<file> --json --limit 100000` for each of the six and write its `content` as UTF-8 with its line ends as they are; a file typed out from a read loses its escapes. Then read each script's `--help` before its first run, and run them on the PDFs in `sources/`, so that `source` names those copies. Where they cannot run, the same steps are done with what the machine has, and the checks by hand.
 
 The agent judges what is a heading and where a file splits, and the user which loss of text stays. The scripts carry those decisions, so the same document gives the same pack on every run.
 
 ## Survey
 
-`python pdf_survey.py <pdf>...` prints each document's shape as counts, never its text, so its output may go to someone who may not read the document. It gives the pages, the bookmarks, each numbering scheme at the start of lines with how many follow in order and where the order breaks, sizes and fonts, fixed-width lines, contents pages, two-column pages, figures drawn with lines, ruled tables, scans, captions and running lines. It ends with a verdict on the heading levels and a list of pages to look at. The inventory takes the verdict, and the agent looks only at the listed pages, the scans first. `--json` gives the same as data, the positions of the heading candidates with it.
+`python pdf_survey.py <pdf>...` prints each document's shape as counts, never its text, so its output may go to someone who may not read the document. It gives the pages, the bookmarks, each numbering scheme at the start of lines with how many follow in order and where the order breaks, sizes and fonts, fixed-width lines, contents pages, two-column pages, figures drawn with lines, ruled tables, scans, captions and running lines. It ends with a verdict on the heading levels and a list of pages to look at. The inventory takes the verdict, and the agent looks only at the listed pages, the scans first. `--json` gives the same as data, the positions of the heading candidates with it, and `--lines` lists the short lines by left edge, size, font and weight, with examples, where headings without numbers, terms and field names are found.
 
 ## The profile and the conversion
 
@@ -15,17 +15,18 @@ The agent judges what is a heading and where a file splits, and the user which l
 - the heading rules by level: a number pattern, a size, a weight, a position;
 - the running lines to drop, bound to the margins;
 - the pages to drop and the contents pages;
-- the level at which files split;
+- the level at which files split, and in `splits` a chapter too long for one file made a folder of its sections (`{"pattern": "^3\\.\\s", "folder": "specification", "split_level": 2}`), whose map, `README.md`, the agent writes, as the converter does not;
+- the file names the layout plan gave (`name`, and `name` in a split rule), since a name changed by hand is undone by the next conversion, and a `title_prefix` where a chapter's heading alone would not say what it belongs to;
 - whether only fixed-width blocks drawn with characters are fenced (`drawn_only`), for a document whose body is set in a fixed-width font.
 
-Then `python pdf_convert.py <pdf> --profile <profile> --out <set>` writes the files, with front-matter and an empty description that phase 4 fills. It also writes the figures into `images/` and the record `.convert/<stem>.json`. A scanned page is rendered under `.convert/<stem>/pages/` and marked where its transcription goes. The profile and the record stay with the pack: they are hidden and not served, and a new edition is converted by the same decisions. The rest of `.convert/<stem>/` is scratch, deleted once its work is done and before the commit or the publish, which sends hidden folders too.
+Then `python pdf_convert.py <pdf> --profile <profile> --out <set>` writes the files, with front-matter and an empty description that phase 4 fills. It also writes the figures into `images/` and the record `.convert/<stem>.json`. A scanned page is rendered under `.convert/<stem>/pages/` and marked where its transcription goes. The profile and the record stay with the pack: they are hidden and not served, and a new edition is converted by the same decisions. The rest of `.convert/<stem>/` is scratch: `--clean` deletes it once its work is done, before the commit or the publish, which sends hidden folders too.
 
 Converting again keeps what was done by hand:
 
-- a file whose body is as the record has it is overwritten, its description and any key added to its front-matter kept;
+- a file whose body is as the record has it is overwritten, its description, a title edited by hand and any key added to its front-matter kept;
 - a file whose body was mended by hand is kept, and its new conversion goes to `.convert/<stem>/fresh/`, to be merged by hand: the new edition's text with the mends kept;
 - a figure whose picture did not change keeps its alternative text and what stands between its image link and its line of words;
-- a scanned page whose image did not change keeps its transcription.
+- a scanned page whose image did not change keeps its transcription, headings typed in it included.
 
 Two-column pages, ruled tables with merged cells, tables without rules, and mathematics are where conversion goes wrong. Read those pages against the original, and leave an equation as the note "Keeping the structure" in conversion.md says.
 

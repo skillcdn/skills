@@ -4,11 +4,16 @@
 The output never holds the documents' body text, so it can be shared with someone who may not
 read them: pages, bookmarks, numbering schemes, font sizes and fonts, pictures, tables and scans,
 all as counts and page numbers. Running headers and footers are counted; --show-repeats prints
-their text (it may hold a title).
+their text (it may hold a title). --lines prints text too, at the agent's asking.
 
     python pdf_survey.py <pdf>...                    a page of text per document
     python pdf_survey.py <pdf>... --json             the same, with every page, as data
     python pdf_survey.py <pdf> --show-repeats        also the running lines' text
+    python pdf_survey.py <pdf> --lines               also the short lines (60 characters or fewer)
+                                                     grouped by left edge, size, font and weight,
+                                                     with counts, pages, where the next line
+                                                     starts and a few examples: candidates for
+                                                     headings without numbers, terms, field names
 
 How it decides:
 
@@ -31,7 +36,12 @@ How it decides:
   garbled (often brackets or symbols drawn from a math font).
 - Captions: lines starting Figure N, Fig. N, Table N, 그림 N, 표 N (N may be 2-1 or 2.1).
 - A running line stands in the top 15% or bottom 20% of four in ten pages, at one place, digits
-  aside.
+  and page numbers in roman numerals aside; or it stands there on three pages in a row or more
+  (two, where two other texts do so at the same place), with only running lines between it and
+  the page's edge (a section's name over its pages), unless the same text is set larger or bold
+  elsewhere (a heading).
+- --lines leaves out running lines, contents pages, and a line that ends a paragraph (under a
+  long line at the same left edge).
 - "look here" lists the pages to read before writing a profile: breaks in the heading numbering,
   scans, pages with vector figures.
 
@@ -43,6 +53,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import statistics
 import sys
 import time
@@ -58,7 +69,40 @@ DEPTH = {"decimal2": 2, "decimal3": 3, "decimal4": 4}
 LIST_SCHEMES = {"paren", "paren_close", "hangul_paren", "hangul_close", "bare"}
 
 
-def survey(pdf_path: Path, show_repeats: bool = False) -> dict:
+def short_lines(per_page: list[dict], pages_lines: list[list], skip: set) -> list[dict]:
+    """Short lines grouped by left edge, size, font and weight, with where the next line starts."""
+    groups: dict[tuple, dict] = {}
+    lengths = sorted(len(l.text) for lines in pages_lines for l in lines)
+    long = 0.75 * lengths[int(0.9 * (len(lengths) - 1))] if lengths else 0
+    for p, lines in zip(per_page, pages_lines):
+        if p["toc"]:
+            continue
+        for i, (line, key) in enumerate(zip(lines, p["repeat_keys"])):
+            text = " ".join(line.text.split())
+            if key in skip or not text or len(text) > 60:
+                continue
+            prev = lines[i - 1] if i else None
+            if prev is not None and abs(prev.x0 - line.x0) < 2 and len(prev.text) >= long and 0 < line.top - prev.bottom < prev.size:
+                continue  # the end of a paragraph
+            font = common.base_font(max(line.fonts, key=line.fonts.get)) if line.fonts else ""
+            g = groups.setdefault((round(line.x0), round(line.size * 2) / 2, font), {
+                "x0": round(line.x0), "size": round(line.size * 2) / 2, "font": font, "bold": bool(common.BOLD.search(font)),
+                "count": 0, "pages": [], "next_x0": Counter(), "examples": []})
+            g["count"] += 1
+            g["pages"].append(p["page"])
+            nxt = next((l for l, k in zip(lines[i + 1:], p["repeat_keys"][i + 1:]) if k not in skip), None)
+            if nxt is not None:
+                g["next_x0"][round(nxt.x0 - line.x0)] += 1
+            if len(g["examples"]) < 3:
+                g["examples"].append({"page": p["page"], "text": text, "next": " ".join(nxt.text.split())[:40] if nxt is not None else ""})
+    out = sorted((g for g in groups.values() if g["count"] >= 2), key=lambda g: (-g["count"], g["x0"]))[:25]
+    for g in out:
+        g["pages"] = common.ranges(sorted(set(g["pages"])))
+        g["next_x0"] = [{"dx": dx, "count": n} for dx, n in g["next_x0"].most_common(2)]
+    return out
+
+
+def survey(pdf_path: Path, show_repeats: bool = False, with_lines: bool = False) -> dict:
     """The shape of one PDF as counts."""
     import pdfplumber
 
@@ -102,6 +146,17 @@ def survey(pdf_path: Path, show_repeats: bool = False) -> dict:
     measured = fwt.fixed_width_fonts(measures)
     fwt.mark_fixed_width(pages_lines, measured, [fwt.MONO_FONT])
     rep = common.repeated([set(p["repeat_keys"]) for p in per_page])
+    runs = common.repeated_in_runs([[(l.top, k) for l, k in zip(lines, p["repeat_keys"])] for p, lines in zip(per_page, pages_lines)], rep)
+    if runs:  # not a section's name set larger or bold elsewhere, where it is a heading
+        size_of = {k: max(l.size for ls, p in zip(pages_lines, per_page) for l, kk in zip(ls, p["repeat_keys"]) if kk == k) for k in runs}
+        for ls, p in zip(pages_lines, per_page):
+            for l, kk in zip(ls, p["repeat_keys"]):
+                if kk in runs:
+                    continue
+                norm = re.sub(r"\d+", "#", " ".join(l.text.split()))
+                font = max(l.fonts, key=l.fonts.get) if l.fonts else ""
+                for k in [k for k in runs if k[0] == norm and (l.size > size_of[k] + 0.5 or common.BOLD.search(font))]:
+                    runs.discard(k)
     body = sizes.most_common(1)[0][0] if sizes else 0.0
 
     fixed_fonts = sorted({f for f in fonts if fwt.MONO_FONT.search(f)} | {common.base_font(m) for m in measured})
@@ -109,13 +164,14 @@ def survey(pdf_path: Path, show_repeats: bool = False) -> dict:
     body_mono = body_font in fixed_fonts
     font_lines, mono_lines, numbered, captions = Counter(), Counter(), [], defaultdict(list)
     repeat_lines, repeat_text = 0, Counter()
+    lines_found = short_lines(per_page, pages_lines, rep | runs) if with_lines else None
     for p, lines in zip(per_page, pages_lines):
         for line, key in zip(lines, p["repeat_keys"]):
             main = common.base_font(max(line.fonts, key=line.fonts.get)) if line.fonts else ""
             font_lines[main] += 1
             if line.mono:
                 mono_lines[main] += 1
-            if key in rep:
+            if key in rep or key in runs:
                 repeat_lines += 1
                 repeat_text[key[0]] += 1
                 continue
@@ -202,12 +258,14 @@ def survey(pdf_path: Path, show_repeats: bool = False) -> dict:
         "column_pages": [p["page"] for p in per_page if p["columns"]],
         "unmapped_glyphs": {"count": sum(p["unmapped"] for p in per_page), "pages": [p["page"] for p in per_page if p["unmapped"]]},
         "captions": {k: {"count": len(v), "pages": common.ranges(v)} for k, v in sorted(captions.items())},
-        "running_lines": {"kinds": len(rep), "lines": repeat_lines},
+        "running_lines": {"kinds": len(rep | runs), "lines": repeat_lines, "on_runs_of_pages": len(runs)},
         "look_here": {"numbering_breaks": breaks, "scans": scans, "vector_figures": vec},
         "per_page": per_page, "seconds": round(time.time() - started, 1),
     }
     if show_repeats:
         out["running_lines"]["text"] = sorted(repeat_text)
+    if lines_found is not None:
+        out["short_lines"] = lines_found
     return out
 
 
@@ -243,9 +301,17 @@ def text_report(s: dict) -> str:
     if s["captions"]:
         lines.append("captions: " + "; ".join(f"{k.split(':')[1]} {v['count']} (p. {v['pages']})" for k, v in s["captions"].items()))
     rl = s["running_lines"]
-    lines.append(f"running lines: {rl['kinds']} kinds, {rl['lines']} lines" + ("" if "text" in rl else " (--show-repeats prints them)"))
+    lines.append(f"running lines: {rl['kinds']} kinds, {rl['lines']} lines" + (f", {rl['on_runs_of_pages']} kinds on runs of pages" if rl["on_runs_of_pages"] else "")
+                 + ("" if "text" in rl else " (--show-repeats prints them)"))
     for t in rl.get("text", []):
         lines.append(f"  {t}")
+    if "short_lines" in s:
+        lines.append("short lines by left edge, size and font (text printed as --lines asks):")
+        for g in s["short_lines"]:
+            nxt = ", ".join(f"{n['dx']:+d} in {n['count']}" for n in g["next_x0"])
+            lines.append(f"  x0 {g['x0']:>4} {g['size']:g} {g['font']}: {g['count']} lines, p. {g['pages']}" + (f"; next line x0 {nxt}" if nxt else ""))
+            for e in g["examples"]:
+                lines.append(f"      p. {e['page']}: {e['text']!r}" + (f" -> {e['next']!r}" if e["next"] else ""))
     lh = s["look_here"]
     look = []
     if lh["numbering_breaks"]:
@@ -263,11 +329,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("pdf", type=Path, nargs="+")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--show-repeats", action="store_true", help="print the running lines' text")
+    ap.add_argument("--lines", action="store_true", help="print the short lines grouped by left edge, size and font")
     args = ap.parse_args(argv)
     for p in args.pdf:
         if not p.is_file():
             ap.error(f"no such file: {p}")
-    results = [survey(p, args.show_repeats) for p in args.pdf]
+    results = [survey(p, args.show_repeats, args.lines) for p in args.pdf]
     if args.json:
         print(json.dumps(results if len(results) > 1 else results[0], ensure_ascii=False, indent=1))
     else:
