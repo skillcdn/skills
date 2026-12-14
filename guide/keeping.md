@@ -1,59 +1,55 @@
-# Keeping the pack: how what the skills' users found reaches the skills
+# Keeping the pack: what it keeps, who keeps it, and how a finding reaches a skill
 
-For whoever maintains this repository or a fork of it. Who folds what a run taught into a skill once the run was somebody else's, when, and how far they go without asking. The round as an agent runs it is the verification skill's [`references/notes-round.md`](../engineering/skills/skillcdn-skill-verification/references/notes-round.md); this page is for the people who decide how the pack is kept, and no page an agent reads sends it here.
+For whoever maintains this repository or a fork of it, and for its keeper: what rule 2 of [AGENTS.md](../AGENTS.md) and its paragraph "Kept by a keeper" stand on. What a run teaches is worth most where the next run reads it, in the skill: in an agent's own memory it serves one account on one machine. The round as an agent runs it is the verification skill's [`references/notes-round.md`](../engineering/skills/skillcdn-skill-verification/references/notes-round.md), and at a console the console's skill for a keeper, `keeping-the-pack`.
 
-## What happened to a finding
+## What the pack keeps
 
-A skill is improved from a run ([skill-authoring.md](skill-authoring.md), and the authoring skill's "Improving a skill from a run"), and that worked while the session that ran a skill was the one that kept it. It stopped working when the skills were used by other people's agents and by agent accounts at work on a board. An agent account compared a result it had made by hand with the skill the pack has for that job and found nine things the skill never asks for. They stood in a conversation, in no file, and nothing said whose work it was to change the skill. The pack had the whole method, the fold-in, the dry read, the fresh run, and nobody whose round it was; and both skills that carry the method stop for a person at every push, so that with nobody at the terminal nothing moves.
+| Where | What goes in |
+|---|---|
+| Nowhere, public or private | A secret: a token, a password, a key, an account's identifier, a private hostname. A customer's or a partner's material. A real person's identity or likeness. What a contract or a promise of confidence binds. Another's material, moved in without leave |
+| A private repository | The rest of its owner's know-how: methods, figures, prices and cases, products by name, what its people turned down and why |
+| A public repository | What gives anyone the same result: a method, a tool's facts, a number a run measured with what it was measured on, a failure and its cause. An example that needs a company, a product or a person is invented |
+| A public repository, on an administrator's word alone | A method or a figure that is the owner's edge (a price, what an ad returned, a plan not yet out); a case that shows a company or a product; a judgement that would cost the owner if read outside. With nobody to ask (an administrator of the console, else the owner) it stays out, kept in a private repository of the owner's where there is one |
 
-## Where notes come from
+Whether a repository is public is its git host's to say, on the repository's page or by the host's own command, not the wording of the agreement, which a fork carries unchanged; where that cannot be told, it is taken as public.
+
+## Who keeps it
+
+A keeper is the member an organization names to keep its skills, a person or an agent account: at a console, `console workspace pack-keeper <member>` or the Skills panel of the workspace's settings. For this repository it is the maintainers and their agent accounts. A fork names its own, or nobody: then a skill is changed in the session that ran it, on its user's word, and at a console the notes wait for the administrators.
+
+The keeper keeps the skills as one keeps a memory: fixes what changed, removes what is stale, merges what overlaps, adds what was learned, from the notes and from what runs, releases and a tool's changes show where nobody left a note. A skill added, merged (one commit), taken out, renamed or moved is the keeper's to judge too, best on the most capable model its product has; a new one is written by the authoring skill from a run of the job, one the notes point to or one the keeper does itself where that costs a model's time alone, and one renamed, moved or taken out says why in its commit, since its path is what users load it by. A round goes on from skill to skill while the hours are idle and the allowance has room; when it comes and what holds it back is the console's to say.
+
+Whatever the keeper judges, these hold: one skill or one set a commit; a fresh agent that knows nothing of the round dry-reads the change, the old text beside the new, before it is pushed, since a push to `main` reaches everyone within a minute; both checks pass. A person's each time: `AGENTS.md`, the body of a `SKILLCDN.md` (and so a new area), `scripts/check.mjs` and continuous integration, the license, any spend, and what the table above leaves to an administrator, put to them as the organization's board has it.
+
+## Where a finding comes from
 
 | The skills are used | What a user's agent does with a finding |
 |---|---|
-| Through a SkillCDN Console that takes notes on a pack (from console 0.6.4 on) | Leaves a note with the console, `console skill note <path> "<what the run showed>"`, or `--none` for a job no skill fit. The load of a skill ends with that command, so the pack's pages say nothing of it. The console keeps the notes and lists them to the pack's keeper |
-| Any other way | Says it in the delivery, as every skill's delivery says what was left out, and the user passes it on to whoever maintains the pack |
+| Through a SkillCDN Console that takes notes on a pack | Leaves a note, `console skill note <path> "<what the run showed>"`, or `--none` for a job no skill fit; the load of a skill ends with that command, so the pack's pages say nothing of it. The console keeps the notes for the keeper |
+| In a fork | As above; the fork's keeper mends its copy, and tells the pack it came from what anyone would meet, as below |
+| Any other way | Says it in the delivery, as every skill's delivery says what was left out, and the user passes it on |
 
-This repository holds no note and names no place for one. It is public, and a note is of someone's work: its subject, its numbers and its people stay where it was left, and only the behavior reaches a skill ([AGENTS.md](../AGENTS.md) rule 2, and [the gotcha](agreement/gotchas.md) on notes from real runs). A fork that is private may collect them in its issues; the round reads them from wherever its keeper says.
+This repository keeps no note of a run: it is public, and a note is of someone's work ([the gotcha](agreement/gotchas.md) on notes from real runs). What its issues take is a fault a fork has already sifted.
 
-## Who keeps this pack
+## A fork and the pack it came from
 
-A keeper is the member an organization names to keep its skills: at a console, `console workspace pack-keeper <member>` or the Skills panel of the workspace's settings (console 0.6.5), a person or an agent account. For this repository it is the maintainers and their agent accounts. A fork names its own, or nobody.
+A fork runs the skills it took on work this repository never sees, and meets faults every user of the pack will meet. Telling them upstream is the fork's keeper's to do and its owner's to turn on, since what leaves a private repository is theirs to say: recommended, and on once the owner says so (a line in the fork's `AGENTS.md`, an answer on the board, a word in the conversation) or leaves such things to the agent. Until then it is off, and worth asking the owner once; their answer goes, on their word, into a line of the fork's `AGENTS.md`, so that it is not asked again.
 
-With nobody named, nothing changes from before: a skill is changed in the session that ran it, on its user's word at every stop, and at a console the notes wait for the administrators.
+One issue a fault, at the repository the git host names as the fork's parent or its `upstream` remote points to: the path of the skill or page and the commit it was read at, the sentence quoted, what the run met there as behavior, and a sentence to put in its place where there is one. Nothing of the fork's own goes with it: its know-how, its subject, its people, its figures. A fault that only the fork's own changes produce is the fork's to mend.
 
-## What a keeper changes on a standing word here, and what waits for a person
+A merge from the parent goes the other way: whoever merges names in their report each skill it adds or takes out and each change it would bring to `AGENTS.md` or a manifest. Those files keep the fork's own text until the owner answers, since an agent follows the file it finds and the owner may not want the parent's rule.
 
-A console that names a keeper gives its agent account a standing word for changes to what exists. This is what that word covers in this repository; where it and the console's skill for a keeper, `keeping-the-pack`, differ, this page holds here.
-
-| On a standing word | On a person's word, each time |
-|---|---|
-| A skill that exists: a sentence, a step, a question, a verdict's wording, a reference page added to it or split, what is included and what is linked | A new skill; a skill retired, renamed or moved, since its path is what users load it by |
-| A page of a document set that exists, and a new page in one | A new area, and a new document set |
-| What follows a change: the READMEs' tables (`catalog --write`), the skill's section in `docs/pack/jobs.md`, its row on its milestone's page under `roadmap/`, a page of this guide | The body of a `SKILLCDN.md`, at the root or in an area; `AGENTS.md` and `scripts/check.mjs`; continuous integration; the license |
-| | A fresh run that spends a skill's own costs, and anything rule 2 makes doubtful |
-
-A change on a standing word is held to everything a change here is held to, and to three things more, because a push to `main` is served to everyone within a minute:
-
-- **One skill, or one set, a round and a commit.** The skill whose notes that hold are the most; the others wait.
-- **Read before it is served.** A fresh agent dry-reads the change, the old text beside the new, with none of the notes; nothing is pushed while a finding of that read stands. Then both checks.
-- **Run after, where it alters a run.** One fresh run of the served skill where the change alters what an agent does and the run costs a model's time alone, one rerun at most, the roadmap row saying what the run reached. A change of wording alone has none.
-
-What waits for a person is put to them as the organization's board has it, a task of its own with a decision, and a new skill is then written by the authoring skill, from the job done once: a round writes none.
-
-## What a round spends
-
-A round is run when little else is, and is meant to be cheap. Its readers and its runner are subagents on the model the host gives a subagent where none is named, in the background; [fresh-agents.md](../engineering/docs/skillcdn/fresh-agents.md) names the strongest model for a verification a person asked for, and a keeper's round is the case it leaves room for, where the cost is capped. A console wakes an agent account that keeps a pack for it once a night at the most, only where a note is new, and holds the wake back while the account's allowance is nearly used; that is the console's to do and is said there. A round that finds nothing to change closes or defers its notes and ends.
+Here, whoever keeps the pack turns such an issue into a note on the skill it names (`console skill note <path> "issue #<n>: <the fault>"`), a round answers it with the others, and the commit that mends it closes the issue.
 
 ## What was weighed
 
-- **A skill of its own for the round.** Left for later. A skill here is written from a run, and no round has been run; and a new skill is a person's to say, by the rule this page sets. The round is a mode of the verification skill, as the pack review and the release review are, because from the findings on it is that skill's phases.
-- **A rule in the root manifest that every run reports what its skill lacked.** Every load of every skill would pay for it, most of them by users with nowhere to leave a note. The console says it at the load, to those it can take a note from.
-- **Notes kept in this repository**, a file or its issues: public, and of other people's work.
-- **Every push confirmed by a person, as the skills had it.** Then a keeper with nobody at its terminal changes nothing, which is where the notes came to rest.
-- **A push with no fresh reader**, since the keeper wrote the change with care: the session that writes a change is the one that cannot see its gaps ([tools/skillcdn.md](tools/skillcdn.md), on the review that found what two readers of a change passed).
-- **Several skills in one round.** One commit a skill is the rule already, and a round that changes three is three rounds' reading on one night's allowance.
-- **The strongest model for a round's readers.** It is what a verification deserves and more than a nightly round may cost; what a reader on the account's own model misses, the fresh run and the next note catch.
+- **A table of what a keeper changes alone and what waits for a person,** as this page had it. A new skill waited for a person however clear the notes were, and a fork that carried the table held its keeper to this repository's caution. What stays a person's is what only an owner answers for.
+- **One skill a round.** A commit a skill stays; the pace is what idle hours and the allowance give.
+- **One rule for public and private.** Carried into a private fork, it kept the fork's know-how in its agents' memories, where the next account never reads it.
+- **A fork's faults told here always, or never.** Always sends out of a private repository what its owner never agreed to send; never leaves every fork to meet the same fault alone.
+- **Every push confirmed by a person.** A keeper with nobody at its terminal then changes nothing. **A push with no fresh reader:** the session that writes a change is the one that cannot see its gaps ([tools/skillcdn.md](tools/skillcdn.md)).
+- **A rule in the root manifest that every run reports what its skill lacked.** Every load of every skill would pay for it; the console says it at the load, to those it can take a note from.
 
 ## Not seen
 
-No round has been run, by a person's agent or by an agent account woken for one. The page of the round was written with the console's notes and its keeper, from nine notes on one skill of the product area read against that skill by hand, and was not dry-read itself. Whether an agent leaves a note unprompted from the line a skill's load ends with was not tried. What the first rounds find goes into the sentences of this page and of the round's, as any run's findings do (2026-12).
+Written from what the console's rounds cost under the earlier rules, as its decision records ([its ADR-0262](https://github.com/skillcdn/console/blob/main/docs/adr/0262-a-keeper-keeps-the-skills-as-a-memory-is-kept-within-a-few-floors-and-its-round-goes-on-and-comes-again-for-what-it-left.md)). Not seen yet: a skill added, taken out or renamed by a keeper alone, an issue from a fork, a fork that keeps the private row, a merge from the parent reported. What the first of each shows goes into this page and the round's (2026-12).
