@@ -44,7 +44,7 @@ One account goes through these in order. Several go through them side by side, a
 
 ## A person's part
 
-Everything else is the administrator's and the agents'. One message a sitting carries every account's step of a kind. It reaches a person through the user or, where the user says so, as a decision for them, the plan says which. A decision is asked on the run of the setup's own task in a project the person is in (`console task new "<title>" --take`, then `console ask --to <login>`), or about a task it holds no run on (`--task <n>`; console 0.7.0, checked 2026-12).
+Everything else is the administrator's and the agents'. One message a sitting carries every account's step of a kind. It reaches a person through the user or, where the user says so, as a decision for them; the plan says which. A decision is asked on the run of the setup's own task in a project the person is in (`console task new "<title>" --take`, then `console ask --to <login>`), or about a task it holds no run on (`--task <n>`; console 0.7.0, checked 2026-12).
 
 | The step | Why a person | They are handed | They hand back |
 |---|---|---|---|
