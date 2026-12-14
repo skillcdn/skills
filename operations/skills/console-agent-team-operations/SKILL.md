@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as a member of the project; an owner of the project for its rules, its goals and its members. Agent accounts that are set up and running, and for the channels a messenger the console is connected to with someone who may make channels there. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.4"
+  version: "1.5"
   tools: console
 skillcdn:
   translations:
@@ -99,7 +99,7 @@ For a team that runs. Three phases, the first two by reading alone.
 Read board-and-pace.md "What holds a team up" and "Counting again", and reviews.md "The look over what has waited", before this phase. Produces the **standing**:
 
 1. The decisions that wait: `console decisions --open`, each with whom it is for, since when and the address of its page (`console decision <id>`).
-2. The tasks in review: `console tasks --state in_review`, and for each its judge and when its last run ended (`console task <n> --brief`).
+2. The tasks in review, each with its judge, the decisions that wait on it and when its last run ended, read as reviews.md "The look over what has waited" says.
 3. Each account: `console agent <handle>`, for how it stands, when it was last heard from and, for a supervisor, how much of each usage window is used; where the user supervises none, the briefing says the allowance was not read.
 4. The plan: `console goals`, and under each goal its tasks done and open (`console tasks --goal <id>`), and the ready tasks nobody works on (`console tasks --unassigned`).
 

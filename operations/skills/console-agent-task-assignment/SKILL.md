@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as a member of the project who may change its tasks; a supervisor of the agent accounts for their allowance, and an owner of the project for its rules and its due days. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: console
 skillcdn:
   translations:
@@ -61,7 +61,7 @@ Produces the **frame**, by reading alone:
 
 - The rules (`console rules`): who assigns, who writes, who reviews. The categories (`console categories`) and the team's page (`console doc guides/team`).
 - Each agent account (`console agent <handle>`): how it stands, each window's share used and when it resets. Where the user supervises none of them, the sheet says the allowance was not read, and nothing is moved for it.
-- What each member has in hand: `console work --person <member>` for an administrator or an owner of the project, else `console tasks --open` read by worker.
+- What each member has in hand: `console work --person <member>` for an administrator or an owner of the project, its reviews waiting counted apart from the work (console 0.7.0, 2026-12); else `console tasks --open` read by worker.
 - The tasks of the pass, each in full (`console task <n>`): what it asks, what it waits on, what it continues, who wrote it, its runs.
 - The lane sheet, or with none the done tasks by category (`console tasks --state done --category <key>`), for which account made and which reviewed each kind, and how many each finished a day lately.
 
