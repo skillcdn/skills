@@ -102,7 +102,7 @@ A finding changes the sentence it bears on; nothing is appended as a log. A step
 Read the draft as a fresh agent, and fix:
 
 - A value where a discovery instruction should be, or a dated fact without its source and month.
-- Instance material: a product, a person, a line, a reference, a customer, a number that was paid.
+- Instance material that hard rule 2 does not let in: a product, a person, a line, a reference, a customer, a number that was paid.
 - A sentence that restates the repository's or the area's manifest.
 - A tool name that is one product's and will not carry over to another host, where a capability was meant.
 - A link that leaves the skill's directory for anything but a page of the repository's document sets (the root's or any area's) or another skill of the pack; another skill named as a step to run and not linked; a link into another skill's references; an include of a page outside the root's and the skill's own area's sets; a link to a page that does not exist.

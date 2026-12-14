@@ -21,7 +21,7 @@ The pages do not restate how the service works: where a sentence rests on SkillC
 - **A fresh agent gets only its brief: the request and the facts of its environment.** Nothing of the session that wrote or changed the skill, and no hint; what its host hands every agent (a memory index, a working agreement) is named in the brief as not to be used. A fresh run loads the skill through the connection, never the checkout's files; a dry read of a change that is not pushed yet reads the checkout, which alone holds it.
 - **Its stops are answered as the user would, in one short line**, with the answers the user approved; a stop nobody foresaw goes to the user.
 - **Every push is confirmed, one at a time**, because a push to the default branch is a public release. **A fresh run is a spend**, a model's time and the tested skill's own costs, estimated and confirmed first; a dry read, minutes of a model and nothing else, starts without a stop.
-- **Nothing of a run is committed.** Its subject, its people, its lines, its references, local paths and its outputs stay out; the behavior goes in.
+- **A skill says behavior, not a run's story,** since whoever does the job next reads it, and no record of a run is committed. A run's subject, its people, its lines, its references, local paths and its outputs stay out, but for an example the checkout's agreement keeps beside the behavior it shows: a measured number or a failure in a public pack, the owner's own figures and cases too in a private one. A secret, a customer's material and a real person go in none.
 - **A finding changes the sentence it bears on.** A one-time slip goes to the maintainer list, not into a skill.
 - **One rerun at most without being asked**, and a rerun that spends is confirmed like any spend.
 

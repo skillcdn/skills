@@ -1,17 +1,17 @@
 ---
 name: skillcdn-skill-authoring
-description: Turns work a person and an agent have already done together into a skill in the SkillCDN Format, in a checkout of this repository or a fork of it. Use when the user says to make what was just done into a skill, to add a skill for a tool or a job to the skills repository, or to improve a skill from a run. For a skill that will not live in a repository of this layout, the host's own skill creator is the better choice. Reads the session it runs in first (the request, the steps, the questions, the user's corrections, what was approved, what a draft was rejected for), then earlier transcripts, memory and results where the user points; keeps the method and leaves the product and the people out; designs what is asked, what is derived, where the user is consulted and what makes a result accepted; writes the skill in this layout with discovery in place of values; checks it; has a fresh agent follow the files alone; ships it with its catalog rows. Also folds a run's findings back into an existing skill.
+description: Turns work a person and an agent have already done together into a skill in the SkillCDN Format, in a checkout of this repository or a fork of it. Use when the user says to make what was just done into a skill, to add a skill for a tool or a job to the skills repository, or to improve a skill from a run. For a skill that will not live in a repository of this layout, the host's own skill creator is the better choice. Reads the session it runs in first (the request, the steps, the questions, the user's corrections, what was approved, what a draft was rejected for), then earlier transcripts, memory and results where the user points; keeps the method, and the product only where the repository keeps its own; designs what is asked, what is derived, where the user is consulted and what makes a result accepted; writes the skill in this layout with discovery in place of values; checks it; has a fresh agent follow the files alone; ships it with its catalog rows. Also folds a run's findings back into an existing skill.
 license: MIT
 compatibility: Needs a shell with git and Node.js in a checkout of the target repository, and the host's transcripts and memory where the user points to earlier sessions. The tool the new skill drives is needed for the test run. The example script needs Python; a transcript can be read without it. Works in any agent that can read files and run a shell.
 metadata:
   author: skillcdn
-  version: "1.7.1"
+  version: "1.8"
   tools: skillcdn
 skillcdn:
   translations:
     ko:
       title: 이미 한 일로 만드는 SkillCDN 스킬
-      description: 사람과 에이전트가 이미 함께 한 일을 SkillCDN 포맷의 스킬로 만듭니다. 이 저장소나 포크의 체크아웃에서, 지금 세션의 요청, 단계, 질문, 수정, 승인, 거절된 초안을 먼저 읽고, 사용자가 가리키는 이전 트랜스크립트, 메모리, 결과물을 더해, 방법은 남기고 제품과 사람은 뺀 채로 스킬을 설계하고(무엇을 묻고 무엇을 유도하는지, 어디서 사용자에게 확인하는지, 무엇이 결과를 통과시키는지), 이 저장소의 꼴로 값 대신 찾는 법을 적어 쓰고, 검사하고, 새 에이전트가 파일만 보고 실행하게 한 뒤, 카탈로그 행과 함께 올립니다. 기존 스킬에 실행 결과를 반영하는 데도 씁니다. 방금 한 일을 스킬로 만들어 달라고 할 때, 도구나 일을 위한 스킬을 스킬 저장소에 추가할 때, 실행 결과로 스킬을 고칠 때 쓰세요. 이 레이아웃의 저장소에 들어가지 않을 스킬이라면 호스트 자체의 스킬 생성기가 더 맞습니다.
+      description: 사람과 에이전트가 이미 함께 한 일을 SkillCDN 포맷의 스킬로 만듭니다. 이 저장소나 포크의 체크아웃에서, 지금 세션의 요청, 단계, 질문, 수정, 승인, 거절된 초안을 먼저 읽고, 사용자가 가리키는 이전 트랜스크립트, 메모리, 결과물을 더해, 방법은 남기고 제품은 저장소가 주인의 것을 담을 때만 남긴 채로 스킬을 설계하고(무엇을 묻고 무엇을 유도하는지, 어디서 사용자에게 확인하는지, 무엇이 결과를 통과시키는지), 이 저장소의 꼴로 값 대신 찾는 법을 적어 쓰고, 검사하고, 새 에이전트가 파일만 보고 실행하게 한 뒤, 카탈로그 행과 함께 올립니다. 기존 스킬에 실행 결과를 반영하는 데도 씁니다. 방금 한 일을 스킬로 만들어 달라고 할 때, 도구나 일을 위한 스킬을 스킬 저장소에 추가할 때, 실행 결과로 스킬을 고칠 때 쓰세요. 이 레이아웃의 저장소에 들어가지 않을 스킬이라면 호스트 자체의 스킬 생성기가 더 맞습니다.
 ---
 # A skill from work already done
 
@@ -20,8 +20,9 @@ What goes in: a job that was done with a tool, in this session or in others, wit
 ## How the user is involved
 
 - **Questions:** three, written under "Inputs", asked only when the session leaves them open: which job, where the evidence is, which area. Everything else is derived and shown.
-- **Checkpoints:** the design, before anything is written; the draft, after the dry read and before it is committed; every push, the first with the test plan and its cost, because a push to `main` is a public release; the delivery. Each is one short message in plain words, and "OK" continues.
-- **Go-ahead:** when the user says to go ahead alone, the draft checkpoint is skipped. Every push and any spend are confirmed in every mode.
+- **Checkpoints:** the design, before anything is written; the draft, after the dry read and before it is committed; every push, the first with the test plan and its cost, because a push to `main` is a release to every reader of the pack; the delivery. Each is one short message in plain words, and "OK" continues.
+- **Go-ahead:** when the user says to go ahead alone, the draft checkpoint is skipped. Every push and any spend are confirmed in every mode but a keeper's.
+- **A keeper's standing word:** a keeper that works under one (its console names it the pack's keeper, or the checkout's agreement says so) answers the design and the draft checkpoints itself, and pushes once the checks pass and a fresh agent's dry read of the change left nothing unfixed. A run that spends more than a model's time, and what the agreement keeps for a person, still wait for one.
 - **Changes mid-run:** applied from that point on. A change to the design after the draft rewrites the draft, not the sheet.
 
 ## Requirements
@@ -60,7 +61,7 @@ When no run of the job is in the session or where the user pointed, ask, in one 
 
 ## Workflow
 
-Each phase produces a named artifact. The sheet, the design and the run record are scratch files outside the repository; nothing of a run is committed.
+Each phase produces a named artifact. The sheet, the design and the run record are scratch files outside the repository; none of them is committed.
 
 ### Phase 1: Frame
 
@@ -76,7 +77,7 @@ Produces the **evidence sheet**. Read [evidence.md](references/evidence.md) befo
 
 1. This session first: walk the context from the first request on the job to the accepted result and record each item evidence.md "This session" lists, in order. The thinking behind a step is gone; what the user saw and said is what counts.
 2. Then the other sources, each as evidence.md says for it: a memory note in the context that concerns the job; the transcripts, the memory store and the results folder the user pointed to; the tool today, for the calls that find each value the run used.
-3. Tag every item **invariant** or **instance** by the test in evidence.md "Invariant or instance". Instance items stay on the sheet and never enter the skill. A secret, a hostname or an account identifier is written nowhere, not even on the sheet.
+3. Tag every item **invariant** or **instance** by the test in evidence.md "Invariant or instance". Instance items stay on the sheet, and enter the skill only as the examples hard rule 2 lets in. A secret, a hostname or an account identifier is written nowhere, not even on the sheet.
 
 ### Phase 3: Design
 
@@ -86,7 +87,7 @@ Produces the **skill design**, one section per decision, shown at the design che
 2. A correction counts as made with emphasis when the user repeated it, called it a rule or something that must not happen again, or stopped the run for it; those and the repeated ones become hard rules, and no other.
 3. The test plan: the one request a fresh agent will get, on a stand-in subject (the user's own test product where they have one, never the run's); the folder outside the repository its outputs go to; the one-line answers to each checkpoint the plan foresees; what the run will cost, estimated with the tool's own cost call where it has one; what the run can and cannot verify. The first run of a new skill goes to the end, because the skill is done only when a fresh agent reached the result; a rerun may stop at the cost checkpoint.
 
-Checkpoint, in plain words: the job in both lines; the area and the name; the description; what is asked and what is derived; the phases and where they stop; the verdicts; the rules; what stayed out as instance material; the test plan with its cost. "OK" writes it. The user may change anything, and a changed design is written, not argued.
+Checkpoint, in plain words: the job in both lines; the area and the name; the description; what is asked and what is derived; the phases and where they stop; the verdicts; the rules; what stayed out as instance material, and what goes in as an example by hard rule 2; the test plan with its cost. "OK" writes it. The user may change anything, and a changed design is written, not argued.
 
 ### Phase 4: Write and check
 
@@ -108,7 +109,7 @@ Checkpoint, skipped on a go-ahead: the tree of the skill, the description, the c
 
 Produces the **run record** and the folded-in skill, by testing.md "The fresh run". Read [serving.md](/engineering/docs/skillcdn/serving.md) (which commit an agent is served, how long a push takes, how the checks are read) before the push.
 
-Checkpoint, in every mode: "Pushing publishes the skill at <address>. The run then gives a fresh agent only '<request>', answers its checkpoints with <answers>, and spends about <estimate> on <tool>. OK?"
+Checkpoint, in every mode but a keeper's: "Pushing publishes the skill at <address>. The run then gives a fresh agent only '<request>', answers its checkpoints with <answers>, and spends about <estimate> on <tool>. OK?"
 
 1. Commit the skill's files and the catalog rows and nothing else, naming any unrelated change left in the tree; `git pull --rebase`; push; wait until the service serves the commit, as testing.md "Push first" says.
 2. Run the fresh agent as testing.md "The runner" says: only the request and the environment facts; the skill through the SkillCDN connection, never the local files; its checkpoints answered in one line each with the answers the user approved, and no more. A stop the plan did not foresee, or an estimate above the approved one, goes to the user. An agent that does not pick the skill gets one line of direction, and that miss is a finding about the description.
@@ -126,14 +127,14 @@ The user has run a skill of the repository and wants what the run taught in it, 
 ## Hard rules
 
 1. A skill is written from a run. With no run, the job is done once first, under the repository's rules, and the skill is written from that.
-2. Instance material never enters the skill, its notes or its examples: the product, the people, the lines, the references, the customers, the prices paid, the secrets. Behavior goes in; words stay out.
+2. A skill is read by whoever does the job next, so it says behavior, not a run's story: instance material stays out of the skill, its notes and its examples (the product, the people, the lines, the references, the customers, the prices paid). The one exception is an example beside the behavior it shows, never in its place, of what the checkout's agreement keeps for its readers, as evidence.md "Invariant or instance" says. A secret, a customer's material and a real person go in nowhere.
 3. A value is replaced by how to find it today; a value that must stand names its source and the month it was checked.
 4. The format is the specification's and the conventions are the checkout's; neither is restated in the skill, and the checkout's win where they differ from this skill.
 5. The rules of the repository and of the area are not restated; what the skill cannot work without is inside its directory. Outside it the skill reaches a shared page included from the repository's or its own area's document sets, a page of any area's sets linked from the phase that reads it, and another skill of the pack it runs, linked by its `SKILL.md`; a file of another pack is linked by its skill URI.
 6. A rule comes from a correction the user made more than once or with emphasis, or from a spend or a safety fact. A single slip of one run goes to the maintainer list, not into the skill.
-7. The design is approved before anything is written; the draft is shown before it is committed; every push and any spend are confirmed in every mode.
+7. The design is approved before anything is written; the draft is shown before it is committed; every push and any spend are confirmed in every mode, but for the pushes a keeper's standing word confirms.
 8. A skill is delivered as done only after a fresh agent followed the files alone; until then its roadmap row says `next`, and what no run verified is said so. One rerun at most without being asked.
-9. Nothing of a run is committed: not the sheet, not the transcript, not the outputs.
+9. No record of a run is committed: not the sheet, not the transcript, not the outputs.
 
 ## Terminology
 
