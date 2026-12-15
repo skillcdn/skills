@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a checkout of the repository the skill lives in, with git and Node.js, the SkillCDN connection to that repository, and a way to start a fresh agent (a subagent tool, or a second session the user starts). The run of the skill under test needs that skill's own tools. Works in any agent that can read files, run a shell and call MCP tools.
 metadata:
   author: skillcdn
-  version: "1.11"
+  version: "1.12"
   tools: skillcdn
 skillcdn:
   include:
@@ -59,7 +59,7 @@ Each phase produces a named artifact. The findings, the plan and the run record 
 
 ### Phase 1: Frame
 
-Produces the **frame**: the skill, its address, the served commit against the checkout, what changed, the mode, the order and the request for the run. For a release review, read [release-review.md](references/release-review.md) first: the release is read before a skill is chosen, and the sentences it made stale, in every skill and shared page, are the findings.
+Produces the **frame**: the skill, its address, the served commit against the checkout, what changed, the mode, the order and the request for the run. For a release review, read [release-review.md](references/release-review.md) first: the release is read before a skill is chosen, and the sentences it made stale, in every skill and shared page, are the findings (its steps 5 and 7 are done in phases 6 and 5).
 
 1. Find the skill: its directory, its `SKILL.md`, the manifests above it, the files its `skillcdn.include` lists and the pages its phases link. Its address is the repository's (`skillcdn.ai/gh/<owner>/<repo>`, from the root README or the git remote). Check the tools its Requirements name.
 2. Compare what is served with the checkout, as [serving.md](/engineering/docs/skillcdn/serving.md) "Which commit an agent gets" says, for the skill's directory, the manifests above it and every page it includes or links. Read what changed since the skill was last verified: the git log of those paths, and the **coverage notes**, wherever the checkout records what no run has reached (in this repository, the skill's row on its milestone's page under `guide/roadmap/` and its tool notes).
@@ -134,7 +134,7 @@ Deliver in one message: the skill's address and the served commit; what the dry 
 | Dry read | A fresh agent reading the skill's files without running anything, for every place it would guess. |
 | Change review | A dry read that also compares the old text of a change with the new. |
 | Pack review | The skills that changed since the last review, each read for gaps and for unsafe steps; nothing run or changed. |
-| Release review | A verification after a service shipped a version: its findings are the sentences the release made stale. |
+| Release review | A verification after a service shipped a version. |
 | Round of notes | What the skills' users reported, read together by the pack's keeper: a verdict for each note, the skills changed one at a time, every note closed with what became of it. |
 | Standing word | What a keeper may do without asking again, said once by whoever named it: by a console for an agent account that keeps a pack, or by the checkout's agreement. |
 | Findings | The dry read's numbered list: each quoted sentence with its file and line, its phase and its tag, and from phase 5 its verdict. |
