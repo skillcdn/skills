@@ -40,7 +40,7 @@
     {
       "name": "operations",
       "source": "./operations",
-      "description": "Running the company's and its clients' work day to day: the minutes of a meeting sent the same day, status reports, visit logs, handovers, the records an engagement keeps. The minutes of a client meeting as one HTML file and an A4 PDF from the notes a person brings back, split into decisions, questions and answers, items to confirm and actions with what stays internal kept out, rendered in grayscale with the client's logo first, checked against the house style and looked at before delivery.",
+      "description": "Running the company's and its clients' work day to day: the minutes of a meeting sent the same day, status reports, visit logs, handovers, the records an engagement keeps. The minutes of a client meeting as one HTML file and an A4 PDF from the notes a person brings back, split into decisions, questions and answers, items to confirm and actions with what stays internal kept out, rendered in grayscale with the client's logo first, checked against the house style and looked at before delivery. A Korean quotation as an A4 PDF from a customer's request, on one page or as a cover sheet with a detail sheet, every amount worked out again and the VAT basis said, with what to decide before it is sent.",
       "license": "MIT"
     },
     {

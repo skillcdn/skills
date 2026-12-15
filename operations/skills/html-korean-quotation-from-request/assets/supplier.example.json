@@ -1,0 +1,10 @@
+{
+  "regNo": "000-00-00000",
+  "name": "주식회사 예시공급",
+  "ceo": "홍길동",
+  "address": "예시도 예시시 예시로 1",
+  "phone": "000-0000-0000",
+  "email": "quote@example.com",
+  "logo": "<path to the wordmark, relative to this file; leave the key out when there is none>",
+  "seal": "<path to the seal image the person gave, relative to this file; leave the key out when there is none>"
+}

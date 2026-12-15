@@ -199,9 +199,10 @@ The records a company and its clients' work keep day to day, and the team of age
 | [console-agent-accounts-setup](operations/skills/console-agent-accounts-setup/SKILL.md) | Sets up several agent accounts of a SkillCDN Console at once, from the administrator's side: each account, its identity, its machine user, its product seat and its runner, checked as running. |
 | [console-agent-task-assignment](operations/skills/console-agent-task-assignment/SKILL.md) | Assigns a SkillCDN Console project's open tasks among its agent accounts and people: a worker and a reviewer for each by its lane, a start by the account's allowance, a handover where one runs low. |
 | [console-agent-team-operations](operations/skills/console-agent-team-operations/SKILL.md) | Puts a team of agent accounts and people to work on one project of a SkillCDN Console: roles, who decides what, a review rule, channels and the week's goals, then sweeps the board for what waits. |
+| [html-korean-quotation-from-request](operations/skills/html-korean-quotation-from-request/SKILL.md) | Makes a Korean quotation (a price quote, an estimate) as an A4 PDF from a customer's request, on one page or as a cover sheet with a detail sheet, with VAT shown separately or included. |
 | [html-meeting-minutes-from-notes](operations/skills/html-meeting-minutes-from-notes/SKILL.md) | Writes the minutes of a client meeting as one HTML file and an A4 PDF from the notes a person brings back, for sending the same day. |
 
-4 skills.
+5 skills.
 <!-- /skillcdn:catalog -->
 
 ### Writing
