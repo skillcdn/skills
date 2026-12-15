@@ -47,6 +47,7 @@ When the plan needs it:
 | Account | Email Routing Addresses | Edit | Email Service sending or routing mail for the app |
 | Account | Cloudflare Images | Edit | Images transformed or stored with Images |
 | Account | Queues, Workers AI, Turnstile | Edit | When the app uses them; Turnstile is user-token only |
+| Account | Workers Observability | Read | Reading Workers Logs through the telemetry query ([logs.md](logs.md)); the API reference lists the names it accepts (checked 2026-12) |
 | Zone | Zone Settings | Edit | SSL mode, always-HTTPS |
 | Zone | Single Redirect | Edit | A www-to-apex redirect rule instead of a redirect in code |
 | Zone | Email Routing Rules | Edit | Inbound mail routing |
