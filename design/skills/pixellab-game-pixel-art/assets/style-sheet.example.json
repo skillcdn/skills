@@ -25,7 +25,7 @@
     "avoid": ["<words that pull the wrong way>"]
   },
   "references": [
-    { "kind": "<figure | building | ground | ui | scene>", "file": "<path in the game>", "picked_by": "<role>", "status": "<picked | recommended>" }
+    { "kind": "<figure | building | emblem | ground | ui | scene>", "file": "<path in the game>", "picked_by": "<role>", "status": "<picked | recommended>" }
   ],
   "statuses": ["draft", "cleaned", "approved"]
 }

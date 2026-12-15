@@ -101,9 +101,9 @@ What you can ask for, in your own words, and which skill does it. One section pe
 
 ### "Make the pixel art for our game."
 
-- You get: the style the game's art shares (one view, one grid, one palette, a reference picture per kind) and finished sprite sheets in the game's format: characters in eight directions with their walks and attacks, buildings and their states, tiles and map backdrops, effects, UI pieces and scenes, each looked at enlarged and in the game before it is shown, with the PixelLab generations spent against the approved estimate.
+- You get: the style the game's art shares (one view, one grid, one palette, a reference picture per kind) and finished sprite sheets in the game's format: characters in eight directions with their walks and attacks, buildings and their states, emblems and icons, tiles and map backdrops, effects, UI pieces, scenes and mock-ups of a screen, each held to the picture you settled and looked at enlarged, moving and in the game before it is shown, with the PixelLab generations spent against the approved estimate.
 - Skill: [`design/skills/pixellab-game-pixel-art/`](/design/skills/pixellab-game-pixel-art/SKILL.md)
-- Also asked as: "a pixel-art style sheet for our game", "draw this unit in eight directions with a walk and an attack", "a tileset and a map backdrop", "redraw the buildings in the new style", "make our sprites with PixelLab".
+- Also asked as: "a pixel-art style sheet for our game", "draw this unit in eight directions with a walk and an attack", "a tileset and a map backdrop", "redraw the buildings in the new style", "a new unit from the one I approved", "mock up this screen with the new unit", "make our sprites with PixelLab".
 - Not this one when: you want how the whole game is made, who decides what and how the week is cut into tasks (game production under Engineering), or looks for a page, a deck or a post (four looks above).
 
 ## Product
