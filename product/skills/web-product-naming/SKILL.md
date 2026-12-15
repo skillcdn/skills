@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a web search tool, a way to read a store's search (a shell with curl or a fetch tool, or a browser the agent drives) and a file tool. The first look at a trademark register, taken only on request, needs a browser the agent drives. Any agent with the first three can run it.
 metadata:
   author: skillcdn
-  version: "1.1"
+  version: "1.2"
   tools: web
 skillcdn:
   translations:

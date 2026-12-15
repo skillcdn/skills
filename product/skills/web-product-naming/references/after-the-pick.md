@@ -47,9 +47,13 @@ Taken on the user's word: in the request, at the pick, or under a go-ahead. It n
 | A mark that has ended or expired | A lead, with its status | The same |
 | Nothing by the exact expression and by sound, in the classes and markets searched, the control having brought marks | "None found in <the searches>, on <the day>" | Into the record, with the searches listed |
 
-A national office's own register is searched only where the user asks for it by name. Each is its own form, found by search as above and worked in the browser; what it shows is written the same way.
+A national office's own register is searched only where the user asks for it by name, beside the first look above and not in its place. Each has a search page of its own, found by search as above and worked in the browser by the same six steps, and what it shows is written the same way. Three things some of them did ([tool-notes.md](tool-notes.md) "A register's search", read before one is worked) are written so:
 
-A register that puts up a check that the visitor is a person is carried through as [walls.md](/docs/browser/walls.md) says; one the host cannot read leaves the first look undone, said so, and the brief stands without it.
+- **A register that splits a query into single characters** brings marks for any word, so the control of step 1 passes only where the marks it brings hold the word itself. Where they do not, that form is written "not searched here" on that register.
+- **A register with no search by sound**: the spellings of the sound are searched by what the register's own help gives on the day (an expression over the spellings), and the record names that search in place of "by sound".
+- **A register that refuses the host** is written "not searched here" for that office alone, with what answered and by which route; the other offices' first look stands, and the brief names that office's search for whoever runs it.
+
+A register that puts up a check that the visitor is a person is carried through as [walls.md](/docs/browser/walls.md) says; one the host cannot read leaves its first look undone, written "not searched here" for that register, and the brief stands without it.
 
 ## The delivery
 
