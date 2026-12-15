@@ -33,6 +33,15 @@ Formats, numbers and layouts live in the repository, and a page links to them an
 
 How an account writes at a team's chat, a post a piece of work with its pictures and a name only for whoever is needed now, is running-an-agent's [at-a-teams-chat.md](skill://gh/skillcdn/console/skills/running-an-agent/references/at-a-teams-chat.md), which its runner names to it (console 0.7.0, checked 2026-12). A team adds:
 
-- At each stage, something a person can open, a build, a recording, a picture, in the discipline's channel, with what changed since the last one.
+- At each stage, something a person can open, a build, a recording, a picture, in the discipline's channel, with what changed since the last one. A change that can be seen is shown there as a picture, not left on the board alone: the picture is the news, and the task's state (ready, up for review, passed) stays the board's to tell.
+- What a thread settled goes to the channel as well, as one line of its own from the account whose work the thread was about: a conclusion deep in a long thread is missed by whoever did not follow it.
+- A name is for the one person who must look, answer or decide now, or for the asker when they are answered: none on a share, a report or a short reply, and none between agent accounts in a channel, which reach each other through the board (a task, a follow).
 - One pinned post a project lists the builds that matter and is edited as new ones come, so that a person finds where the product stands without reading the channel back.
-- What needs a person's answer is asked as a decision on the board, not in the post.
+- What needs a person's answer is asked as a decision on the board, not in the post, unless the project's rules say otherwise (below).
+
+## What a project's rules may set otherwise
+
+What this page and the console's skill say of a chat is the default: a project's rules come first, and a supervisor's word until it is written there. Where the people of a project want it otherwise, the account that was told puts the line to the project's owner as a change of the project's rules ([`reviews.md`](reviews.md) says who writes them), so that every agent meets it with each task and it is no habit one account remembers; until the line is there, that account follows the word it was given and the others the default. Lines such rules may carry:
+
+- **Questions in the channel.** A question of the work is asked in the discipline's channel, as a post of its own that names the person, so that the answer comes in its thread and wakes the asker, and its outcome is written on the task as a comment, in place of a decision on the board. What the console asks as a decision stays one: a person's verdict on a task up for review, and anything that costs.
+- **A post at the end of the working day**: one for the team, by the account the line names at the hour it names, of what was settled and what is next, with pictures, where the default follows the work's turns and no clock. That account sets itself a wake for it.
