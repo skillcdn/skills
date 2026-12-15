@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the game's repository or the folder of its design, a shell with Python 3 for the helper, a Chromium-family browser (an installed Chrome, Chromium or Edge) for the PNGs, and a way to look at an image. Without a browser the pages are still built and the user opens them; without Python the page format is enough to write the builder in the repository's own language. Works in any agent that can write files, run a shell and look at an image.
 metadata:
   author: skillcdn
-  version: "1.0.1"
+  version: "1.1"
   tools: browser
 skillcdn:
   translations:
@@ -30,9 +30,9 @@ A game that is being made goes in: its repository, with the data its build reads
 |---|---|
 | The game's repository, or the folder of its design where nothing is built yet | The data the build reads, the art, the documents of the design. With no build, nothing is marked built and the pictures show the design alone. |
 | A shell with Python 3 | The helper [`scripts/pictures.py`](scripts/pictures.py): the pages filled from the data, the labels kept, each picture shot. Without it, [pages.md](references/pages.md) "What a builder does" is enough to write one in the repository's own language. |
-| A Chromium-family browser (an installed Chrome, Chromium or Edge) | The PNGs, and the findings read back from the laid-out page. Checked before the first message by one empty launch ([headless.md](/docs/browser/headless.md) "The check before the first message"). This skill goes on without one: the pages are built as HTML in the output folder, the user opens them in a browser, and the delivery says that nothing was shot or checked. |
+| A Chromium-family browser (Chrome, Chromium or Edge) | The PNGs, and the findings read back from the laid-out page. Checked before the first message by one empty launch ([headless.md](/docs/browser/headless.md) "The check before the first message"). This skill goes on without one: on macOS WebKit shoots the built pages (pages.md "The draw"); else they are built as HTML for the user to open, and the delivery says that nothing was shot or checked. |
 | A way to look at an image | Every picture is looked at before it is shown ([rendering-html.md](/docs/browser/rendering-html.md) "Looking at a render"). |
-| Optional: the engine's command line | Art that exists only inside the engine (an atlas, a shape drawn by code), exported to image files before a draw. |
+| Optional: the engine's command line | Art that exists only inside the engine (an atlas, a shape drawn by code), exported to image files first. |
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -43,11 +43,11 @@ The area's rules take this form here: the marks keep what the build holds apart 
 | Input | Source |
 |---|---|
 | The game | The repository the session is in, or the one the request names. Its own agreement (an `AGENTS.md`, a contributing page) is read first and wins on where tools live and what is committed. |
-| What is built | The data files the build reads, found by reading how the game loads them, and the art folders. Never the documents: a document says what was meant. |
+| What is built | The data files the build reads, found by reading how the game loads them, and the art folders. Never the documents, which say what was meant. |
 | What is decided, open, proposed | The documents of the design (a design page with its marks, as [web-game-design-document-prototype-test-plan](/product/skills/web-game-design-document-prototype-test-plan/SKILL.md) writes one), a task board's decisions, the notes the request names; else asked. |
 | Who decides | The repository's agreement or the request; else asked. Unanswered: the user. |
 | The language | The language of the design documents; the labels stay capital letters and digits. |
-| The tool folder | Where the repository keeps its tools (`tools/design-pictures/` where it has no such place; beside the design where there is no repository). The pictures go to an output folder that git ignores (`out/design-pictures/`). Said in the first message. |
+| The tool folder | Where the repository keeps its tools (`tools/design-pictures/` where it has no such place; beside the design where there is no repository). The pictures go to an output folder that git ignores (`out/design-pictures/`), said in the first message. |
 | Everything else | Derived: the list of pictures, the boxes, the labels, the look. |
 
 ## Workflow
@@ -76,7 +76,7 @@ Produces the tool's **README** from [README.example.md](assets/README.example.md
 
 ### Phase 5: Deliver
 
-Produces the **delivery**, in one message: the pictures with their paths, attached where the host can; the counts by mark over the set, as the last draw printed them, with the marked lines inside boxes it counted apart; the open boxes by label, as the questions the person can now answer one by one; the proposals by label, each waiting for a yes; where the build and a recorded decision differ, by label; the facts a draw does not refresh; the command that draws again; what was not verified (a picture not looked at at reading size, art not exported, a document not found, no browser).
+Produces the **delivery**, in one message: the pictures with their paths, attached where the host can; the counts by mark over the set, as the last draw printed them, with the marked lines inside boxes it counted apart; the open boxes by label, as the questions the person can now answer one by one; the proposals by label, each waiting for a yes; where the build and a recorded decision differ, by label; the facts a draw does not refresh; the command that draws again; what was not verified (a picture not looked at at reading size, art not exported, a document not found, no browser, or WebKit's draw).
 
 ### Phase 6: A correction, or a change
 
@@ -102,10 +102,10 @@ Read before each checkpoint and before the delivery.
 
 ## Hard rules
 
-1. A fact of the build is read from the game's data and art when a picture is drawn, and is not written into a page by hand: a number written by hand is right on its day, and nobody can tell when it stopped being right.
+1. A fact of the build is read from the game's data and art when a picture is drawn, and is not written into a page by hand: a number written by hand is right on its day, and nobody can tell when that ended.
 2. Every box has a label and a mark, and a label means one box for good. People correct by label, in messages that are read weeks later; a label that moved makes every old message point at the wrong box.
 3. Decided is the word of the person who decides, with a record. The run marks nothing decided on its own reading, and built does not mean agreed.
-4. No picture is shown that was not looked at as last drawn, at full size and at the size it will be read at.
+4. No picture is shown that was not looked at as last drawn, at full size and at reading size.
 5. A picture is corrected in its page and drawn again. A PNG is never edited and never committed: it is output, drawn from the commit it names.
 6. The run shows the game's own art or an empty frame, and makes no art.
 7. The run changes the pictures and their tool. A box that is built changes when the game does: that is a task for whoever makes the game, and the picture follows at the next draw.
