@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js, npm, git and curl in a checkout of a project that runs on Cloudflare Workers with a D1 database, the Cloudflare API token the deploy skill uses, network access to the Cloudflare API, and a person who can enable Cloudflare Access in the dashboard once. The read-only keys of the integrations the admin shows are created by that person; a chat bot token is optional, for alerts. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.4.1"
+  version: "1.5"
   tools: cloudflare
 skillcdn:
   include:
@@ -103,9 +103,9 @@ One message: the address and how to sign in, the panels and what each shows, wha
 1. The admin serves nothing until Access protects it and the Worker's own check passes: the Access secrets unset or the operators' list empty means 503 and no page, every request is verified and its email checked against the list, and the only exception is the development switch of `admin/.dev.vars`, which the production configuration cannot carry.
 2. The admin is its own Worker with its own secrets: the public site never holds the admin's keys, the admin never holds the public site's signing secrets, runtime key or dataset tokens, and a key the admin holds is read-only unless the user chose a control that needs more.
 3. Every action that changes something (a refund, a pause, a budget, a setting) is confirmed with its exact effect, bounded by the caps of the plan, and written to the audit log and the Worker's logs with the operator's email, the figures and the result; a read is never a write.
-4. Pages read the project's tables and the admin's own caches only; external APIs are called by the syncs and the actions, never on view, and a sync that fails or reads a partial window leaves the cache as it was and says `partial`.
-5. No third-party script, no analytics, no pixel runs on the admin; no raw HTML from data; no message to a chat and no page carries a link that opens a customer's content or a key.
-6. Figures that carry a date are in the business time zone, windows are cut by date and filled with empty days, every label says its window, and zero-amount orders and opted-out visitors are excluded and counted apart, because dashboards misread each of these when they do not.
+4. Pages read the project's tables and the admin's caches only, by light reads (tool-notes.md); external APIs are called by the syncs and the actions, never on view, and a sync that fails or reads a partial window leaves the cache as it was and says `partial`.
+5. No third-party script, no analytics, no pixel runs on the admin; no raw HTML from data; no chat message and no page carries a link that opens a customer's content or a key.
+6. Figures that carry a date are in the business time zone, windows are cut by date and filled with empty days, every label says its window, and zero-amount orders and opted-out visitors are excluded and counted apart: dashboards otherwise misread each.
 7. Deploying the admin and pushing follow the deploy skill's stops; a CLI secret change on a Worker that builds deploy is followed by a check of the active deployment.
 
 ## Terminology

@@ -10,6 +10,10 @@ By topic, in the order a run meets them. A fact that can go stale names where it
 
 ## Workers and D1
 
+- Every read of the project's tables (a panel's at each view, a sync's, a rule's, the digest's) runs on the live database beside the customers' requests, so it is a light read ([d1.md](/engineering/docs/cloudflare/d1.md) "Reads on a live database"): bounded by the primary key or an indexed column (a date range, a status), no indexed column wrapped in a function, and no scan of a heavy table, one that holds large JSON or text columns or grows by visit or event. Heavy tables are named when the tables are inventoried. One wide `JOIN` run for an analysis failed customers' requests at the same moment (seen 2026-12).
+- What no index serves stays off a heavy table: an all-time or wide-window figure over one is read from the admin's cache, which a sync adds to by day; a "contains" search (`instr()`, below) runs over the rows an indexed range has already narrowed, or on a table that is not heavy. A table that lacks the index a panel needs gets none from the admin, whose migrations add only its own tables: the figure is cached by a sync, or the index is put to the site's owner as a migration of the site's.
+- Each statement's plan is checked before it ships, by `EXPLAIN QUERY PLAN` on the local database the tests build from the migrations: `SEARCH` by an index passes, a `SCAN` of a heavy table fails, and a scan of a covering index, which reads no row, passes.
+- A figure taken from Workers Logs is counted in short windows, never from one call ([logs.md](/engineering/docs/cloudflare/logs.md)); the admin's own panels take none from there.
 - Two Workers bind the same D1 database by id; the admin's `database_name` and `database_id` are copied from the site's configuration, and `npx wrangler d1 migrations apply` with the admin's configuration keeps its own migrations folder and table apart from the site's.
 - D1 refuses a `LIKE` or `GLOB` pattern longer than 50 bytes and fails the whole query; "contains" search uses `instr()` (seen 2026-09 on a list that answered 500 for long search terms).
 - Local development never fires a cron; `curl "http://localhost:8788/cdn-cgi/local/scheduled?cron=*+*+*+*+*"` against the dev server runs the scheduled handler by hand, and an empty `crons` array in the configuration removes every trigger on deploy (cron triggers page, checked 2026-10).
@@ -22,6 +26,7 @@ By topic, in the order a run meets them. A fact that can go stale names where it
 ## Dashboards in production
 
 - Figures bucketed by UTC in one place and by the business day in another made two tabs disagree by a day; one zone in one helper used everywhere was the fix.
+- A column means what its writers made it: before a panel or a report reads a pattern from stored rows, check the field's default and any later step that rewrites it (d1.md "Before a pattern in stored rows is reported").
 - A chart cut by row count instead of by date hid the empty days and shifted the x axis; filling empty days and cutting by date fixed it.
 - A revenue sync that wrote a partial result at the page cap zeroed the oldest days, so the reader throws at the cap.
 - A `'use client'` dashboard component that imported a value from a server module threw in production and worked in development; the admin here renders on the server and ships no client component, which removes the class of bug (seen 2026-10).
