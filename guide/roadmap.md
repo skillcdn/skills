@@ -24,15 +24,15 @@ What to build: where demand is moving, what people complain about, what is worth
 
 ## M2: Definition and validation
 
-Deciding what it is, and finding out cheaply whether anyone wants it. [The stage's rows](roadmap/m2-definition-and-validation.md): 2 done, 2 next, 4 candidate.
+Deciding what it is, and finding out cheaply whether anyone wants it. [The stage's rows](roadmap/m2-definition-and-validation.md): 1 done, 1 next, 3 candidate.
 
 ## M3: Brand and design
 
-The `design` area was created with its first skill. [The stage's rows](roadmap/m3-brand-and-design.md): 5 done, 1 next, 2 candidate.
+The `design` area was created with its first skill. [The stage's rows](roadmap/m3-brand-and-design.md): 4 done, 1 next, 2 candidate.
 
 ## M4: Engineering, documents and continuous development
 
-Keeping a codebase one that an agent can keep working in: its documents true to the code, its agreement with agents written down, each session able to pick up where the last one ended. [The stage's rows](roadmap/m4-engineering-documents-and-continuous-development.md): 9 done, 4 candidate.
+Keeping a codebase one that an agent can keep working in: its documents true to the code, its agreement with agents written down, each session able to pick up where the last one ended. [The stage's rows](roadmap/m4-engineering-documents-and-continuous-development.md): 8 done, 4 candidate.
 
 ## M5: Launch
 
@@ -61,3 +61,7 @@ What a person learns themselves over weeks and months, a short sitting on most d
 ## M11: Life
 
 A person's own everyday matters, in the AI app they already use: beauty and skin first, then health habits, cooking, travel and the household. The result is advice that fits one person, with how well it is supported, and what they do about it day by day. The `life` area was created before its first skill; a matter enters the table as a row when its job is known as a user would say it. [The stage's rows](roadmap/m11-life.md): 1 done.
+
+## M12: Games
+
+A small team's game, from its design on a page to its demo video and the words for its store page, the jobs in the order a team first meets them. A job that is a game's own has its row here; one that any product shares keeps its row in its stage and is named here in its place. The stage ends before the store page. [The stage's rows](roadmap/m12-games.md): 5 done, 1 next, 6 candidate, two of the done being skills whose own rows are in M2 and M7.
