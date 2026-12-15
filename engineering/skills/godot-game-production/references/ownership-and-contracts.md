@@ -38,12 +38,18 @@ Where the project's rules name no reviewer for a kind of task, a member of anoth
 - Every entry has its name in one text table (`<id>.name`), so that translation is one file.
 - The data's check reports each fault as one line, `file: id: field: what is wrong`; an unknown field is an error, so a typo does not pass silently, and a field that begins with `_` is a note for people.
 - What the format cannot say yet is a list in the data's guide, each asked of development as a task when it is needed.
-- Balance is judged by a headless run of the rules: many matches per change, the numbers in the commit. A decided change of the rules that upsets the balance is kept, and the balance is fixed in data.
+- Balance is judged by a headless run of the rules: many matches per change, the numbers in the commit ("Balance is measured, by players of two strengths", below). A decided change of the rules that upsets the balance is kept, and the balance is fixed in data.
+
+## Balance is measured, by players of two strengths
+
+- Against the computer, an even win rate is not the aim, and one share of wins shows no curve. The headless runs play two simulated players of different strength, a careless one and a good one, each a script kept with the runs, and each difficulty is set by both: at normal the good player wins narrowly and the careless one often loses. The gap between the two is the measure that skill matters.
+- What the person disliked in a clip becomes a number every run reports, with its target on the task: for example the units alive on each side at set times, the median length of a match, how long a match lasts once one side is through, the share of a match spent at a limit.
+- A target met in the median and missed on the seed of the clip the person watched is reported with both.
 
 ## Art reaches the game by its id
 
 - A picture is found by its id and a spec file beside it (its cells, its anchor, its frames, its grid, its status, its source); no code names a picture file. A missing picture is drawn as a placeholder, so code and data do not wait for art.
-- The format page says the sheet's layout (rows of directions in a fixed order, columns of frames), the cell and anchor sizes, and the picture check (alpha, palette, rim, cell edges, the engine's largest texture). The check runs on every commit; a status of `draft`, `cleaned` and `approved` tells everyone what a picture still lacks.
+- The format page says the sheet's layout (rows of directions in a fixed order, columns of frames), the cell and anchor sizes, and the picture check (alpha, palette, rim, cell edges, the engine's largest texture). The check runs on every commit, on the member's own machine ("The check, on each machine and on the host", below); a status of `draft`, `cleaned` and `approved` tells everyone what a picture still lacks.
 - Variants by colour (a faction, a state, a level's light) are tables in data applied by the game, not new pictures.
 - Each picture names its own grid, so the game can move from one grid to another piece by piece.
 - Effects that leave a figure's cell are played by the game as particles from points the spec names, not baked into frames.
@@ -63,6 +69,18 @@ Where the project's rules name no reviewer for a kind of task, a member of anoth
 - Development proposes starting values, with its guesses in the notes, and commits the file apart from its code; art tunes it from clips, and the person who decides the look judges the clips.
 - A threshold is tuned against measured values, not guessed: a pause on hits above a damage no attack reaches never plays, and smoke on every hit plays a hundred times in a clip.
 - Effects of the look never touch the rules: they run on the screen's clock, and a match replays the same.
+
+## The check, on each machine and on the host
+
+- One command runs the whole check, and a member runs it before every push: the git host's continuous integration runs that command and nothing a member cannot run.
+- On a private repository the host's check is a budget. A team of agents that pushed after every commit, each run taking about fifteen minutes, used most of a month's included minutes within days (GitHub Actions, 2026-12; illustrative, the minutes go by the plan). What triggers the check today and how long a run takes are read from the workflow file and the run list (`gh run list`).
+- So the agreement's section on the commands says, from the start and not after the bill:
+  - The host's check runs on the main branch and on pull requests only.
+  - A newer push to the same branch cancels the run it replaces (in GitHub Actions, a `concurrency` group keyed by the branch, with `cancel-in-progress`; one group for the whole workflow would let one member's push cancel another's run). The run of the newest commit stands for the commits before it.
+  - A change to documents or pictures alone is skipped there (`paths-ignore`), the pictures still held by the check each member runs. A run is skipped only when every changed file matches, so the patterns cover what comes with a picture (its `.import` and spec files); and a check a protected branch requires stays pending when it is skipped this way, so a required check is not filtered by path.
+  - A member pushes a task's commits together, once, at the task's end or at a review round, with the check green on its own machine first, by the route the agreement already has (straight to the main branch, or a branch and a pull request). Work that must leave the machine earlier (a handover, a member that must stop) is pushed as a branch with no pull request, which runs nothing under the first line.
+- Where the host's workflow does not say this yet, changing it is a task for the owner of the checks (development), first among the contract tasks; until it lands, the push rule alone holds the budget.
+- A review's green is the host's run on the commit the verdict names or, where the host skipped or cancelled that run, the reviewer's own run of the command on that commit.
 
 ## What goes where
 

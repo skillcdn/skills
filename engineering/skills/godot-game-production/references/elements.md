@@ -4,7 +4,7 @@ Phases 4 and 5 read this page, the section of each kind of piece the week touche
 
 ## Art
 
-Pixel art is made as [pixellab-game-pixel-art](/design/skills/pixellab-game-pixel-art/SKILL.md) says: a style sheet first, generation over edits, regular shapes in code, every sheet finished by script and looked at in the game. Art drawn another way keeps the same contracts and reviews. What the production adds:
+Pixel art is made as [pixellab-game-pixel-art](/design/skills/pixellab-game-pixel-art/SKILL.md) says: a style sheet first; what a person judges as art is generated, and code draws only the regular in-game parts; a picture the person settled is the standard for its sheet and its variants, and before that a picture is generated again rather than edited twice; every sheet is finished by script and looked at in the game. Art drawn another way keeps the same contracts and reviews. What the production adds:
 
 - The view, the grid, the palette and the reference pictures are fixed before pieces are made in number: a change of the view or the resolution after that redraws everything made before it.
 - A new piece follows the outline, the detail and the pixel size of the art it sits beside; one that is finer or rougher stands out more than one that is plain.
@@ -41,7 +41,8 @@ Pixel art is made as [pixellab-game-pixel-art](/design/skills/pixellab-game-pixe
 - Effects of the look (a pause on a heavy hit, shakes, particles) never touch the rules; particles are seeded from the match's seed.
 - A clip of a named moment (a start, a seed, a length) comes out the same every time, and is how a change is shown: a still of the mock-up, the main branch and the change side by side, and a strip of every state.
 - A new renderer or a new way of drawing runs behind a setting until it is compared pixel for pixel with the old, and the setting is then removed rather than kept working.
-- The check fails when the test runner reports no tests run; a check that a page claims and nothing runs is a check that does not exist.
+- The check fails when the test runner reports no tests run; a check that a page claims and nothing runs is a check that does not exist. Where the git host skipped or cancelled its run, the review's green is the reviewer's own run of the command on the commit.
+- What scripts cost and carry (a packed array written through a property, a script's `.gd.uid` file, a split as a pure move) is [godot-notes.md](godot-notes.md) "Scripts".
 
 ## Review
 

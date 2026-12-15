@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git in the game's repository, a Godot project (another engine keeps the contracts and replaces the engine notes), and the board the team works on, a SkillCDN Console's through the `console` command where there is one. Recording clips needs Godot with a display. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.2"
+  version: "1.3"
   tools: godot
 skillcdn:
   translations:
@@ -35,7 +35,7 @@ A game in a Godot repository and the team that makes it go in: one or two people
 | [console-agent-team-operations](/operations/skills/console-agent-team-operations/SKILL.md), where the board is a console | The team's roles, who decides and reviews, and channels, in the project's rules: run first where the rules hold no team yet |
 | ffmpeg, where it is installed | A clip's frames made into a video; without it the frames are the clip |
 
-Before the first message: `git status` and the project's engine version (`project.godot`, or a version file the repository pins); `console whoami` where there is a console. Without a board, the week is written as a plan file in the repository's documents and the delivery says that nothing tracks it. Without Godot, the sheet and the week are written and the clip command is a task for development, said so. How Godot behaved for clips, pixel-exact display and checks is [godot-notes.md](references/godot-notes.md), read before phase 2.
+Before the first message: `git status` and the project's engine version (`project.godot`, or a version file the repository pins); `console whoami` where there is a console. Without a board, the week is written as a plan file in the repository's documents and the delivery says that nothing tracks it. Without Godot, the sheet and the week are written and the clip command is a task for development, said so. How Godot behaved (clips, pixel-exact display, checks, scripts) is [godot-notes.md](references/godot-notes.md), read before phase 2.
 
 The project's owner is the person who owns the project on the board: the user, or whom the board names. Where it is not the user, the sheet and the week go to the owner as one decision with their text, and the checkpoint says so.
 
@@ -48,7 +48,7 @@ The area's rule on showing a change before it lands takes this form here: the pr
 | Input | Source |
 |---|---|
 | The game | The repository the session is in, or the one the request names. Read: its agreement (`AGENTS.md`), its folders, its data and assets, its documents, its checks, the last weeks of its history. |
-| The team | The board's members and accounts with what each does, or the request; each member's role is derived from what it does and shown in the sheet. |
+| The team | The board's members and accounts with what each does, or the request; each member's role is derived from what it does, and shown in the sheet. |
 | Who decides | The request, the project's rules, the board's decisions; else asked (above). |
 | The data's format | The game's own; for a new game, JSON the game reads at start, a file a kind, which every member edits as text. |
 | What the week ends with | The board's goal for the week, or the request; else asked (above). |
@@ -69,7 +69,7 @@ Read [ownership-and-contracts.md](references/ownership-and-contracts.md) before 
 1. **Who decides what**: a row a kind of question (the direction, the scope and cost; how it looks; the story's words; a technical choice), with its person, and that a disagreement goes to the person who decides the direction.
 2. **Roles and folders**: a row a role (planning, art, development; art direction where a member other than the art worker holds it; operations where an account coordinates), its member, the folders it owns and changes directly, and what it asks of others as tasks.
 3. **The contracts**: for each one the game lacks or breaks (content as data, art by its id with a placeholder, the layout file, the look file), its file, its owner, its reader in the code, and the task that makes it, with the order that keeps the check green.
-4. **What every review stands on**: the one check command, the clip command with a start and a seed, the art's statuses, the headless runs that measure balance; for each the game lacks, the development task that makes it, since this run writes none of the game's code.
+4. **What every review stands on**: the one check command and when the git host runs it, the clip command with a start and a seed, the art's statuses, the headless runs that measure balance; for each the game lacks, the development task that makes it: this run writes none of the game's code.
 5. **The review route**: who reviews each kind of task (the project's review rule, else ownership-and-contracts.md "Who reviews"), what goes to the person who decides the look and how it is recorded, and the handover rule.
 6. **The text** that will be written: the agreement's sections on the folder map, the owners, the contracts and the commands, whole; where the board is a console, the sheet as the project's page `guides/production`, linking the agreement, while who decides and reviews stays in the project's rules.
 
@@ -89,12 +89,12 @@ Checkpoint, skipped on a go-ahead: "This week ends with <what is seen>. <n> task
 
 Entered on its own, on any day of the week: a task that is done or a member that must stop. A run that sets up goes from phase 4 to phase 6. Read [elements.md](references/elements.md) for the kind of piece. Produces the **review** or the **handover**:
 
-- **A review**, by another member than the worker, on the game's screen: the task's body read against the result, the checks green on the main branch, the element's checklist, the whole picture each round and not only the part fixed, a measurement before any "too big" or "too dark". What fixes how the game looks (a new reference, a new kind, the style, a screen's look) goes to the person who decides it as one decision with the picture and two answers ("good, put it in" or "something to fix"), and waits in review; a piece of a kind whose reference is fixed is judged by its reviewer in the game. The verdict names the commit and the decision it followed.
+- **A review**, by another member than the worker, on the game's screen: the task's body read against the result, the check green on its commit, the element's checklist, the whole picture each round, not only the part fixed, a measurement before any "too big" or "too dark". What fixes how the game looks (a new reference, a new kind, the style, a screen's look) goes to the person who decides it as one decision with the picture and two answers ("good, put it in" or "something to fix"), and waits in review; a piece of a kind whose reference is fixed is judged by its reviewer in the game. The verdict names the commit and the decision it followed.
 - **A handover**, when a member's allowance or time ends: a comment on the task with the state, the files (the branch pushed, the originals, the scripts, the run's notes with what was spent), exactly the next step, what must be kept and what was rejected and must not be used again; the next member says back what it understood before it starts.
 
 ### Phase 6: Deliver
 
-Produces the **delivery**, in one message: who decides and owns what, as written; the agreement's version (its commit) and the format pages; the contract tasks and the week's tasks by number; what waits and on whom; the clip command and the check; and what is not tracked anywhere, if the board was missing.
+Produces the **delivery**, in one message: who decides and owns what, as written; the agreement's version (its commit) and the format pages; the contract tasks and the week's tasks by number; what waits and on whom; the clip command and the check; and what nothing tracks, if the board was missing.
 
 ## Verdicts
 
@@ -105,7 +105,7 @@ Produces the **delivery**, in one message: who decides and owns what, as written
 | A piece shown to the person who decides the look before an agent reviewed it in the game | Taken back, reviewed by the checklist, then shown |
 | A mock-up approved, and the game showing it otherwise | The game's screen is what is judged; the mock-up is made again from the game |
 | A task as large as a screen and its art and its code | Split into the chain, one owner each |
-| A small change of look asked for by the person who decides it | One small task with a screenshot and a decision; several a day are normal |
+| A small change of look asked for by the person who decides it | One small task, a screenshot, a decision; several a day |
 | A decided change of the rules that breaks the balance | Kept; the balance fixed in a data task of its own, measured by the headless runs |
 | A week that will not reach what it ends with | The scope narrowed to fewer pieces at the quality asked for, said to the person who decides the direction, before the last day |
 | A review that found the same fault twice | The checklist gains its line |
