@@ -6,7 +6,7 @@ What an organization already holds that a quote is built from, and how each is r
 
 - A PDF is read with the host's own file reader or a PDF text tool, a CSV as text, a spreadsheet with whatever the host has for one. Where the text cannot be had (a scan, a picture of a sheet), the pages are looked at as pictures, and every figure read that way is listed for confirmation at the preview. A figure that cannot be read is asked for.
 - From an earlier quote come the recipient's name, the attention line, the job's name, the lines with their names, quantities, units and prices, the terms, the validity as a number of days, the VAT basis, and how the file is named. Its layout, its columns and the images on it do not: the form is this skill's, and the logo and the seal come from the supplier record.
-- The earlier quote's total goes in `total`, so that the helper checks what was read against it.
+- The earlier quote's total goes in `total` and each line's printed amount in its `amount`, so that the helper checks what was read against them.
 
 ## An earlier quote's names
 
@@ -34,7 +34,8 @@ What an organization already holds that a quote is built from, and how each is r
 
 A quote that was sent is asked for again, with the other VAT basis or with a correction.
 
-- The lines, the prices and the terms are the earlier quote's, on the user's word that it is the same quote; they are not listed again for confirmation, except a figure read from a picture.
+- The recipient, the attention line, the job's name, the lines, the prices and the terms are the earlier quote's, on the user's word that it is the same quote; they are not listed again for confirmation, except a figure read from a picture.
+- Where the VAT basis changes, the preview names both quote amounts, the earlier one and the new one: a user who meant the earlier figure to become the amount with tax says so there, and the prices are then asked for.
 - The new sheet is dated today, and its validity is the earlier quote's period counted from today. The preview names both and the earlier quote's last day, since the customer will hold two sheets, and keeping the earlier date and last day is the user's to choose.
 - The earlier file stays as it was sent. The new one carries its own date in its name, and nothing else is added to it. Only where that name is already taken, the earlier quote being of the same day, the preview asks whether the new file replaces it; where both are kept, what differs is typed at the end of `file`: ` (부가세 포함)` or ` (부가세 별도)` for the basis, ` (수정)` for a correction.
 - The delivery says what differs from the earlier quote: the basis and the quote amount, the date and the last day of validity, and anything corrected.

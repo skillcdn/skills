@@ -14,7 +14,7 @@ One JSON file holds a quotation. The helper `scripts/render.py` reads exactly th
 | `supplier` | The supplier record: a path to its JSON file, relative to the quote file, or the object itself (below). |
 | `buyer` | `{"name": "<the recipient company's official name>"}`; printed with 귀하 after it. No registration number and no address: the receiver does not read their own. |
 | `attn` | The person the quote goes to, a name and a title with no honorific after it (`김예시 과장`, not `김예시 과장님 귀하`). Optional. |
-| `title` | The job's name (건명), as the customer would name it. |
+| `title` | The job's name (건명), as the customer would name it: the earlier quote's where there is one, else the request's subject without its words for asking (견적 요청) and without the customer's own name. |
 | `items` | The lines (below). |
 | `terms` | The terms (견적 조건), a list of `{"label", "text"}` printed as `1. 납기 : …`: what the person decided, and what the request or the earlier quote states, in its own words, which the preview lists until the person confirms it. With none, the box is left out. |
 | `seal` | Optional, `false`: the seal image is left out and 인 stands alone, for a copy that is sealed on paper. The flag `--no-seal` does the same for one render. |
@@ -25,7 +25,7 @@ One JSON file holds a quotation. The helper `scripts/render.py` reads exactly th
 
 ## The supplier record
 
-What an organization writes once and every quote names: `regNo` (the business registration number), `name` (the trade name, the one key the helper requires), `ceo` (the representative), `address`, `phone`, `email`, and two optional paths relative to the record, `logo` (a wordmark for the top left) and `seal` (the seal image the person gave, drawn over 인). A key that is absent leaves its row out, so a line the person does not give is left out and listed to decide; a path that names no file is reported and the image left out. A logo or a seal image handed over in the conversation is saved beside the record, and the record names it; one found beside the record that the record does not name is added to it, and the preview says so. Example: [supplier.example.json](../assets/supplier.example.json).
+What an organization writes once and every quote names: `regNo` (the business registration number), `name` (the trade name, the one key the helper requires), `ceo` (the representative), `address`, `phone`, `email`, `taxpayer` (optional, read by no helper: the person's own words where the business does not charge VAT at 10 percent, so that the next run says so and does not ask), and two optional paths relative to the record, `logo` (a wordmark for the top left) and `seal` (the seal image the person gave, drawn over 인). A key that is absent leaves its row out, so a line the person does not give is left out and listed to decide; a path that names no file is reported and the image left out. A logo or a seal image handed over in the conversation is saved beside the record, and the record names it; one found beside the record that the record does not name is added to it, and the preview says so. Example: [supplier.example.json](../assets/supplier.example.json).
 
 ## Items
 
@@ -52,7 +52,7 @@ Example: [quote.example.json](../assets/quote.example.json), an invented supplie
 - The supply total (공급가액) is the sum of the items. The tax is 10 percent of the supply total (부가가치세법 제30조, checked 2026-12), rounded down to the won, worked out once and never per line. The total is the two together.
 - `separate`: the quote amount (견적금액) is the supply total, marked (부가세 별도), and the table ends in one row, 합 계 (부가가치세 별도). `included`: the quote amount is the total with tax, marked (부가세 포함), and the table ends in three rows, 공급가액, 부가가치세 and 합 계 (부가가치세 포함). Unit prices and line amounts are before tax in both.
 - The quote amount is also written in words, `일금 이백사십육만 원정`, beside the figure with the won sign.
-- A supply that is tax-exempt or zero-rated has no place in this form: say so instead of printing a tax that is not owed.
+- A supply that is tax-exempt or zero-rated has no place in this form: say so instead of printing a tax that is not owed. A supplier record with no `taxpayer` key is a general taxpayer's.
 
 ## Output names
 
@@ -64,7 +64,7 @@ What the helper renders, for a reviewer and for writing the HTML by hand where t
 
 - **Page.** A4 with no page margin (`@page { size: A4; margin: 0 }`); each page is a box of 210 by 297 mm with 13 mm of padding at the top, 15 mm at the sides and 12 mm at the bottom, and `break-after: page`. One self-contained file: the stylesheet inline, the logo and the seal as data URLs.
 - **Colors and type.** Black type and gray rules only: `#111` text, `#444` cell borders of 0.25 mm, a 0.5 mm `#111` frame round each table, `#f3f3f3` in the header cells and the grand total row, `#555` for labels and descriptions. The logo and the seal keep their own colors. Body 9.5 pt; `word-break: keep-all` in every cell that holds a sentence or a name.
-- **Head, 21 mm.** The logo at the top left, 30 mm wide at most. The title 견적서 centered, 21 pt bold over a double rule, its letters 9 mm apart; on a detail sheet 견적내역서, 4 mm apart. Under it, on a split quote only, `(갑 지)` or `(을 지)` in 8.5 pt.
+- **Head, 21 mm.** The logo at the top left, 30 mm wide at most. The title 견적서 centered, 21 pt bold over a double rule of 0.7 mm, which reads as one heavy line at page size, its letters 9 mm apart; on a detail sheet 견적내역서, 4 mm apart. Under it, on a split quote only, `(갑 지)` or `(을 지)` in 8.5 pt.
 - **Recipient and supplier, side by side.** Left: the recipient's name in 13.5 pt bold with 귀하 after it in regular weight, over a rule; then 참 조, 견적일자 and 유효기간 as a small list; then, at the foot of the block, 아래와 같이 견적합니다. Right, 99 mm wide: a table with 공급자 written down its first cell and the rows 등록번호, 상 호, 대표자 (with 인 after the name, the seal over it), 주 소, 전 화, 이메일.
 - **Job and amount.** A two-row table: 건 명 and the job's name in bold; 견적금액, the amount in words with the VAT basis after it, and the figure at the right in 13 pt bold.
 - **The lines.** A caption row, 견적 내역 at the left and 단위 : 원 at the right (on a cover sheet, 세부 내역은 을지 참조, 단위 : 원). Columns: NO 9 mm, 품 명 the rest, 규 격 28 mm where shown, 수 량 13 mm, 단 위 13 mm, 단 가 25 mm, 공급가액 28 mm, 비 고 18 mm where shown; amounts right-aligned in tabular figures. No empty rows after the last line.

@@ -16,6 +16,7 @@ How `scripts/render.py` and the browser behaved in this skill's own phases, by t
 
 ## The files
 
+- Through SkillCDN the helper comes in more than one page, some 32,000 characters in all, each page under a header that is no part of the file: save the text alone, the pages joined in order with nothing added between them (the reading command's JSON output gives a page's text by itself, and takes a limit that holds the whole file). The copy is whole when it has as many characters as the read says the file has; run with no argument, it prints its usage and exits 2.
 - A file name with spaces, Hangul and parentheses, which the output-name pattern and `vat: both` produce, loads and prints: the helper passes the browser a percent-encoded file URL.
 - Paths in the supplier record (`logo`, `seal`) are relative to the record, and a path in a supplier object written into the quote file is relative to the quote file. A file that is not there is reported and left out, and the render goes on: read the helper's output for the line.
 - The pictures are taken of each page box at twice the page's pixel size, 1588 pixels wide, so that small type can be read; they show exactly what the PDF's pages show, the foot included.
