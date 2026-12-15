@@ -7,7 +7,8 @@
 //   PLAYWRIGHT_FROM  a package.json of a project that has playwright-core installed, to borrow it;
 //                    else playwright-core is resolved from this folder (npm install playwright-core).
 import { createRequire } from "node:module";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,11 +24,20 @@ if (!folders.length) {
   process.exit(1);
 }
 
+// Chrome on macOS keeps its app data under this folder, so it does not wait for an on-screen approval in an account with no screen.
+function browserEnv() {
+  if (process.platform !== "darwin" || process.env.CFFIXED_USER_HOME) return undefined;
+  const home = join(homedir(), ".cache", "chrome-devtools-mcp", "home");
+  mkdirSync(home, { recursive: true, mode: 0o700 });
+  return { ...process.env, CFFIXED_USER_HOME: home };
+}
+
 async function launch() {
+  const env = browserEnv();
   // An installed browser by channel first; playwright-core's own Chromium last, where one is installed.
   for (const channel of ["chrome", "msedge", "chromium"]) {
     try {
-      return await chromium.launch(channel === "chromium" ? {} : { channel });
+      return await chromium.launch(channel === "chromium" ? { env } : { channel, env });
     } catch {
       // try the next one
     }

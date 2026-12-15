@@ -29,10 +29,20 @@ def shoot(page, path, file, w, h):
     page.screenshot(path=file, clip={"x": 0, "y": 0, "width": w, "height": h})
 
 
+def browser_env():
+    # Chrome on macOS keeps its app data under this folder, so it does not wait for an on-screen approval in an account with no screen.
+    if sys.platform != "darwin" or os.environ.get("CFFIXED_USER_HOME"):
+        return None
+    home = os.path.join(os.path.expanduser("~"), ".cache", "chrome-devtools-mcp", "home")
+    os.makedirs(home, mode=0o700, exist_ok=True)
+    return {**os.environ, "CFFIXED_USER_HOME": home}
+
+
 def launch(p):
+    env = browser_env()
     for channel in ("chrome", "msedge", None):
         try:
-            return p.chromium.launch(channel=channel) if channel else p.chromium.launch()
+            return p.chromium.launch(channel=channel, env=env) if channel else p.chromium.launch(env=env)
         except Exception:
             continue
     raise SystemExit("no Chromium-family browser found: install Chrome or Edge, or run playwright install chromium (a download; ask first)")

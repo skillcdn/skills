@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the game's repository or the folder of its design, a shell with Python 3 for the helper, a Chromium-family browser (an installed Chrome, Chromium or Edge) for the PNGs, and a way to look at an image. Without a browser the pages are still built and the user opens them; without Python the page format is enough to write the builder in the repository's own language. Works in any agent that can write files, run a shell and look at an image.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.0.1"
   tools: browser
 skillcdn:
   translations:

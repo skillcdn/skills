@@ -12,6 +12,7 @@
 // beside this file; without ffmpeg the PNG with the poster stands and a line says so.
 import { createRequire } from "node:module";
 import { mkdirSync, rmSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -27,11 +28,20 @@ const height = Number(process.env.HEIGHT) || 1350;
 const outDir = join(here, "out");
 mkdirSync(outDir, { recursive: true });
 
+// Chrome on macOS keeps its app data under this folder, so it does not wait for an on-screen approval in an account with no screen.
+function browserEnv() {
+  if (process.platform !== "darwin" || process.env.CFFIXED_USER_HOME) return undefined;
+  const home = join(homedir(), ".cache", "chrome-devtools-mcp", "home");
+  mkdirSync(home, { recursive: true, mode: 0o700 });
+  return { ...process.env, CFFIXED_USER_HOME: home };
+}
+
 async function launch() {
+  const env = browserEnv();
   // An installed browser by channel first; playwright-core's own Chromium last, where one is installed.
   for (const channel of ["chrome", "msedge", "chromium"]) {
     try {
-      return await chromium.launch(channel === "chromium" ? {} : { channel });
+      return await chromium.launch(channel === "chromium" ? { env } : { channel, env });
     } catch {
       // try the next one
     }

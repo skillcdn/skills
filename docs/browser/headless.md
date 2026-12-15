@@ -2,6 +2,8 @@
 
 A shell with Node.js or Python and an installed Chrome, Edge or Chromium renders pages, prints PDFs, takes screenshots and dumps a page's DOM with no window opening. Skills that render their own HTML and skills that read a site that answers only a browser engine both launch it this way. Nothing here costs money; a browser download is the one step that is asked first.
 
+On macOS, every route below gives the browser process, and it alone, `CFFIXED_USER_HOME` set to `~/.cache/chrome-devtools-mcp/home`, made for its owner alone where it is missing, unless the variable is set already: Playwright's launch option `env`, which replaces the browser's whole environment, so the script's own goes in beside the variable (`{ ...process.env, CFFIXED_USER_HOME }` in Node.js, `{**os.environ, "CFFIXED_USER_HOME": home}` in Python); a subprocess's own environment; in a shell, before the browser's name in that one command (`mkdir -p -m 700 ~/.cache/chrome-devtools-mcp/home`, then `CFFIXED_USER_HOME="$HOME/.cache/chrome-devtools-mcp/home" "<browser>" ...`). Chrome makes a folder for its data as an app in the account's home whatever profile it is given, and in an OS account with no screen session the system allows that only once a person at a screen approves it, so Chrome waits without a word until the launch times out; with the variable it keeps that data under the folder and starts (Chrome 159 on macOS 27, checked 2026-12). The folder is the one a SkillCDN Console's runner gives its own browser tool (console 0.7.1). Never export the variable to the shell or set it for the whole script: every other tool there would look for its own files and keychain in that folder.
+
 ## playwright-core from Node.js
 
 - `playwright-core` is the driver without the browsers. Require it from where it is installed, in this order: a neighbouring project's `node_modules`, through `createRequire` of that project's `package.json`, named in the environment variable `PLAYWRIGHT_FROM` (no install); else `npm install playwright-core` once into a tools folder outside what is handed over, so that no `node_modules` lands in a deliverable, with `PLAYWRIGHT_FROM` pointing at its `package.json` (no browser download, a few seconds, said in a line rather than asked).
@@ -12,13 +14,25 @@ A shell with Node.js or Python and an installed Chrome, Edge or Chromium renders
 
 ```js
 import { createRequire } from "node:module";
+import { mkdirSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
 const require = createRequire(process.env.PLAYWRIGHT_FROM || new URL("./package.json", import.meta.url));
 const { chromium } = require("playwright-core");
 
+// Chrome on macOS keeps its app data under this folder, so it does not wait for an on-screen approval in an account with no screen.
+function browserEnv() {
+  if (process.platform !== "darwin" || process.env.CFFIXED_USER_HOME) return undefined;
+  const home = join(homedir(), ".cache", "chrome-devtools-mcp", "home");
+  mkdirSync(home, { recursive: true, mode: 0o700 });
+  return { ...process.env, CFFIXED_USER_HOME: home };
+}
+
 async function launch(args = []) {
+  const env = browserEnv();
   for (const channel of ["chrome", "msedge", "chromium"]) {
     try {
-      return await chromium.launch(channel === "chromium" ? { args } : { channel, args });
+      return await chromium.launch(channel === "chromium" ? { args, env } : { channel, args, env });
     } catch {
       // try the next one
     }
@@ -29,7 +43,7 @@ async function launch(args = []) {
 
 ## Playwright from Python
 
-`from playwright.sync_api import sync_playwright`, then `p.chromium.launch()` inside `with sync_playwright() as p`; `launch(channel="chrome")` uses the installed Chrome. `pip install playwright` installs the driver, and `playwright install chromium` downloads a browser: ask first. Without Playwright, a skill that prints a PDF writes the HTML and says the PDF is printed from a browser's print dialog at the page size with background graphics on.
+`from playwright.sync_api import sync_playwright`, then `p.chromium.launch()` inside `with sync_playwright() as p`; `launch(channel="chrome")` uses the installed Chrome, with `env=` on macOS as the top of this page says. `pip install playwright` installs the driver, and `playwright install chromium` downloads a browser: ask first. Without Playwright, a skill that prints a PDF writes the HTML and says the PDF is printed from a browser's print dialog at the page size with background graphics on.
 
 ## Driving a page from a script
 
@@ -58,7 +72,7 @@ One run per URL prints the page as the browser built it, with the page's embedde
 "<browser>" --headless=new --disable-gpu --no-first-run --user-data-dir="<a folder kept for the run>" --dump-dom "<url>"
 ```
 
-- Never start the browser without `--headless=new` and that folder, not even to ask its version: on Windows the bare command, `--version` included, opens a window in the user's own browser session (checked 2026-10).
+- Never start the browser without `--headless=new` and that folder, not even to ask its version: on Windows the bare command, `--version` included, opens a window in the user's own browser session (checked 2026-10). On macOS the browser's command alone carries `CFFIXED_USER_HOME`, as the top of this page says.
 - One profile folder per run: the site's cookies live there. Remove it when the run ends; the browser leaves read-only files that Windows will not delete as they are, so clear the attribute first. A profile path near 260 characters makes no profile on Windows and every load runs to the timeout: keep the path short, or put the profile in the system's temporary folder.
 - A timeout of about a minute per run. Quote the URL: it carries `&` and brackets.
 - `--virtual-time-budget=<milliseconds>` lets the page's own scripts finish before the dump, as they would in a window, for a page that is still running when a plain dump returns; on ordinary pages the flag made three runs in twenty hang until killed, against none in a hundred without it, so it is added to such a load only. It gives a page time and nothing else: a check that does not pass on its own in that time ends the dump, and the page is read in a browser where the check can be carried through ([walls.md](walls.md) "A check that the visitor is a person").
@@ -90,4 +104,4 @@ A capture of a clip of several minutes runs for minutes: run it in the backgroun
 
 ## The check before the first message
 
-A skill that needs this names it in its Requirements and checks before its first message: Node.js or Python; `playwright-core` or Playwright, by one `require` where the skill will launch it; and a Chromium-family browser (an installed Chrome or Edge, or Playwright's own), by a launch. Where the driver resolves, launch by channel and close at once (`chromium.launch({ channel: "chrome" })`, then `msedge`); where it does not yet, run the bare browser once on an empty page, `"<browser>" --headless=new --disable-gpu --no-first-run --user-data-dir="<a folder for the check>" --dump-dom about:blank`, and remove the folder. Without a browser, stop and say what to install (Chrome or Edge, or the download above with consent); without `playwright-core`, borrow or install it as above. A browser looked for on the disk and not found proves nothing: the launch is the test.
+A skill that needs this names it in its Requirements and checks before its first message: Node.js or Python; `playwright-core` or Playwright, by one `require` where the skill will launch it; and a Chromium-family browser (an installed Chrome or Edge, or Playwright's own), by a launch. Where the driver resolves, launch by channel and close at once (`chromium.launch({ channel: "chrome" })`, then `msedge`); where it does not yet, run the bare browser once on an empty page, `"<browser>" --headless=new --disable-gpu --no-first-run --user-data-dir="<a folder for the check>" --dump-dom about:blank`, and remove the folder. On macOS both launches carry `CFFIXED_USER_HOME` as the top of this page says, or in an account with no screen session the check waits and finds no browser. Without a browser, stop and say what to install (Chrome or Edge, or the download above with consent); without `playwright-core`, borrow or install it as above. A browser looked for on the disk and not found proves nothing: the launch is the test.

@@ -4,7 +4,7 @@ How `scripts/render.py` and the browser behaved in this skill's own phases, by t
 
 ## The browser launch
 
-- Playwright from Python launches the installed Chrome by channel (`chromium.launch(channel="chrome")`) with no browser download, the driver installed with `pip install playwright` into a virtual environment; the helper tries `chrome`, then `msedge`, then Playwright's own Chromium, and the first that launches prints the PDF (Windows, Chrome, checked 2026-10). `--browser-check` runs that loop alone and names the channel.
+- Playwright from Python launches the installed Chrome by channel (`chromium.launch(channel="chrome")`) with no browser download, the driver installed with `pip install playwright` into a virtual environment; the helper tries `chrome`, then `msedge`, then Playwright's own Chromium, and the first that launches prints the PDF (Windows, Chrome, checked 2026-10). `--browser-check` runs that loop alone and names the channel. On macOS the helper gives the browser alone a home of its own for its data as an app (`CFFIXED_USER_HOME`), without which Chrome waits for a person's approval on a screen in an account with no screen session ([headless.md](/docs/browser/headless.md)).
 - The whole render, check to PDF and preview, took about five seconds for two pages (checked 2026-10).
 
 ## The files

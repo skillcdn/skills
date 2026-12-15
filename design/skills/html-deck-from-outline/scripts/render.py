@@ -1076,13 +1076,22 @@ MEASURE_JS = r"""
 NODE_SCRIPT = r"""// Written by render.py: pdf | report | shot with playwright-core and an installed browser.
 import { createRequire } from "node:module";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 const require = createRequire(process.env.PLAYWRIGHT_FROM);
 const { chromium } = require("playwright-core");
 const [cmd, input, out, extra, extra2, extra3] = process.argv.slice(2);
+// Chrome on macOS keeps its app data under this folder, so it does not wait for an on-screen approval in an account with no screen.
+function browserEnv() {
+  if (process.platform !== "darwin" || process.env.CFFIXED_USER_HOME) return undefined;
+  const home = path.join(os.homedir(), ".cache", "chrome-devtools-mcp", "home");
+  fs.mkdirSync(home, { recursive: true, mode: 0o700 });
+  return { ...process.env, CFFIXED_USER_HOME: home };
+}
 async function launch() {
+  const env = browserEnv();
   for (const channel of ["chrome", "msedge", "chromium"]) {
-    try { return await chromium.launch(channel === "chromium" ? {} : { channel }); } catch {}
+    try { return await chromium.launch(channel === "chromium" ? { env } : { channel, env }); } catch {}
   }
   throw new Error("no Chromium-family browser found: install Chrome or Edge, or run npx playwright install chromium");
 }
@@ -1214,15 +1223,24 @@ def _url(path):
     return pathlib.Path(path).resolve().as_uri()
 
 
+def _browser_env():
+    # Chrome on macOS keeps its app data under this folder, so it does not wait for an on-screen approval in an account with no screen.
+    if sys.platform != "darwin" or os.environ.get("CFFIXED_USER_HOME"):
+        return None
+    home = os.path.join(os.path.expanduser("~"), ".cache", "chrome-devtools-mcp", "home")
+    os.makedirs(home, mode=0o700, exist_ok=True)
+    return {**os.environ, "CFFIXED_USER_HOME": home}
+
+
 def browser_task(route, info, cmd, html_path, out_path, fill=0.55, width=1300, height=900):
     """cmd: pdf | report | shot. Returns True when the file was written."""
     if route == "python":
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
-            b = None
+            b, env = None, _browser_env()
             for channel in ("chrome", "msedge", None):
                 try:
-                    b = p.chromium.launch(channel=channel) if channel else p.chromium.launch()
+                    b = p.chromium.launch(channel=channel, env=env) if channel else p.chromium.launch(env=env)
                     break
                 except Exception:
                     continue
@@ -1265,7 +1283,7 @@ def browser_task(route, info, cmd, html_path, out_path, fill=0.55, width=1300, h
         else:
             args += [f"--window-size={width},{height}", f"--screenshot={os.path.abspath(out_path)}"]
         try:
-            subprocess.run(args + [_url(html_path)], check=False, timeout=180, capture_output=True)
+            subprocess.run(args + [_url(html_path)], check=False, timeout=180, capture_output=True, env=_browser_env())
         finally:
             _rmtree(profile)
         return os.path.exists(out_path)

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Python 3 and a Chromium-family browser the agent can drive for the PDF (the helper script uses Playwright from Python with the Chrome or Edge already installed); without them the amounts are still checked and the HTML delivered, and the user prints the PDF. Works in any agent that can write files and run a shell.
 metadata:
   author: skillcdn
-  version: "1.1"
+  version: "1.1.1"
   tools: browser
 skillcdn:
   translations:

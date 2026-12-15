@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a host tool that starts agents side by side and resumes one with a message, the pack in each of them, and what the research and the build need (a web search tool, a page reader, a shell with Node.js, a Chromium-family browser). Without such a tool the posts are made one after another.
 metadata:
   author: skillcdn
-  version: "1.1"
+  version: "1.1.1"
   tools: browser
 skillcdn:
   include:

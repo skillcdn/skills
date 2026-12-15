@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js, a Chromium-family browser (an installed Chrome or Edge, or Playwright's), a way to read the product's pages and documents, and a way to look at an image. Without the browser or the image reader the skill stops before the first message and says what to add.
 metadata:
   author: skillcdn
-  version: "1.2"
+  version: "1.2.1"
   tools: browser
 skillcdn:
   include:

@@ -263,11 +263,21 @@ def page_count(pdf_path):
         return len(re.findall(rb"/Type\s*/Page\b", f.read()))
 
 
+def browser_env():
+    # Chrome on macOS keeps its app data under this folder, so it does not wait for an on-screen approval in an account with no screen.
+    if sys.platform != "darwin" or os.environ.get("CFFIXED_USER_HOME"):
+        return None
+    home = os.path.join(os.path.expanduser("~"), ".cache", "chrome-devtools-mcp", "home")
+    os.makedirs(home, mode=0o700, exist_ok=True)
+    return {**os.environ, "CFFIXED_USER_HOME": home}
+
+
 def launch(playwright):
     """The first Chromium-family browser that launches, with the name of its channel; the launch is the test."""
+    env = browser_env()
     for channel in CHANNELS:
         try:
-            browser = playwright.chromium.launch(channel=channel) if channel else playwright.chromium.launch()
+            browser = playwright.chromium.launch(channel=channel, env=env) if channel else playwright.chromium.launch(env=env)
             return browser, channel or "chromium"
         except Exception:  # an installed browser that is not there raises here; try the next
             continue

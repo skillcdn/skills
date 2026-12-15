@@ -19,6 +19,7 @@
 // and the frames are taken there; otherwise the clip is listed as a source and the frames are not taken. The install hint below downloads a browser; ask first.
 import { createRequire } from "node:module";
 import { appendFileSync, mkdirSync, unlinkSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -39,10 +40,19 @@ const id = /^[\w-]{6,}$/.test(target) ? target : new URL(target).searchParams.ge
 const watch = (t) => `https://www.youtube.com/watch?v=${id}&t=${Math.floor(t)}s`;
 mkdirSync(outDir, { recursive: true });
 
+// Chrome on macOS keeps its app data under this folder, so it does not wait for an on-screen approval in an account with no screen.
+function browserEnv() {
+  if (process.platform !== "darwin" || process.env.CFFIXED_USER_HOME) return undefined;
+  const home = join(homedir(), ".cache", "chrome-devtools-mcp", "home");
+  mkdirSync(home, { recursive: true, mode: 0o700 });
+  return { ...process.env, CFFIXED_USER_HOME: home };
+}
+
 async function launch() {
+  const env = browserEnv();
   for (const channel of ["chrome", "msedge", "chromium"]) {
     try {
-      return await chromium.launch(channel === "chromium" ? {} : { channel, args: ["--autoplay-policy=no-user-gesture-required"] });
+      return await chromium.launch(channel === "chromium" ? { env } : { channel, env, args: ["--autoplay-policy=no-user-gesture-required"] });
     } catch {
       // try the next one
     }

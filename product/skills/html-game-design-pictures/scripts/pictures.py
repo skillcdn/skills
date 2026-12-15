@@ -647,6 +647,15 @@ class Pictures:
 
 # ---------------------------------------------------------------- the browser
 
+def browser_env():
+    # Chrome on macOS keeps its app data under this folder, so it does not wait for an on-screen approval in an account with no screen.
+    if sys.platform != "darwin" or os.environ.get("CFFIXED_USER_HOME"):
+        return None
+    home = os.path.join(os.path.expanduser("~"), ".cache", "chrome-devtools-mcp", "home")
+    os.makedirs(home, mode=0o700, exist_ok=True)
+    return {**os.environ, "CFFIXED_USER_HOME": home}
+
+
 class Camera:
     NAMES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge", "chrome", "msedge")
     PLACES = {
@@ -659,6 +668,7 @@ class Camera:
 
     def __init__(self, profile):
         self.profile = profile
+        self.env = browser_env()
         named = os.environ.get("BROWSER")
         if named:
             self.program = shutil.which(named) or (named if os.path.isfile(named) else None)
@@ -676,7 +686,7 @@ class Camera:
         command = [self.program, "--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars",
                    "--user-data-dir=" + self.profile] + list(flags) + [url]
         try:
-            return subprocess.run(command, capture_output=True, text=True, timeout=180).stdout
+            return subprocess.run(command, capture_output=True, text=True, timeout=180, env=self.env).stdout
         except subprocess.TimeoutExpired:
             raise Halt("%s: the browser did not finish in three minutes" % url) from None
 

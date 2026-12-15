@@ -30,6 +30,7 @@
 // Exit code 0 with no finding, 1 with findings (the files are written either way), 2 when it cannot run.
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -154,10 +155,19 @@ try {
 } catch {
   stop("playwright-core not found: set PLAYWRIGHT_FROM to the package.json of a project that has it, or run npm install playwright-core in a tools folder and point PLAYWRIGHT_FROM at its package.json");
 }
+// Chrome on macOS keeps its app data under this folder, so it does not wait for an on-screen approval in an account with no screen.
+function browserEnv() {
+  if (process.platform !== "darwin" || process.env.CFFIXED_USER_HOME) return undefined;
+  const home = join(homedir(), ".cache", "chrome-devtools-mcp", "home");
+  mkdirSync(home, { recursive: true, mode: 0o700 });
+  return { ...process.env, CFFIXED_USER_HOME: home };
+}
+
 async function launch() {
+  const env = browserEnv();
   for (const channel of ["chrome", "msedge", "chromium"]) {
     try {
-      return await chromium.launch(channel === "chromium" ? {} : { channel });
+      return await chromium.launch(channel === "chromium" ? { env } : { channel, env });
     } catch {
       // try the next one
     }

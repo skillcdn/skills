@@ -59,6 +59,15 @@ def browser():
     sys.exit("no Chromium-family browser found: set CHROME to its path, or use the driven-browser route")
 
 
+def browser_env():
+    # Chrome on macOS keeps its app data under this folder, so it does not wait for an on-screen approval in an account with no screen.
+    if sys.platform != "darwin" or os.environ.get("CFFIXED_USER_HOME"):
+        return None
+    home = os.path.join(os.path.expanduser("~"), ".cache", "chrome-devtools-mcp", "home")
+    os.makedirs(home, mode=0o700, exist_ok=True)
+    return {**os.environ, "CFFIXED_USER_HOME": home}
+
+
 def address(country, spec):
     """'q=dog treats&sort=recent&before=30d' becomes an Ad Library address; a full address passes through."""
     if spec.startswith("http"):
@@ -87,7 +96,7 @@ def dump(url, patient=False):
         cmd.append("--virtual-time-budget=15000")
     cmd += ["--dump-dom", url]
     try:
-        html = subprocess.run(cmd, capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
+        html = subprocess.run(cmd, capture_output=True, timeout=60, env=browser_env()).stdout.decode("utf-8", "replace")
     except subprocess.TimeoutExpired:
         html = ""
     with open(LOADS, "a", encoding="utf-8") as f:
