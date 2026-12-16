@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js, npm, git and curl in a checkout of the project, network access to the Cloudflare API and to the git host, and a Cloudflare API token the user creates (or a sign-in of the project's CLI, Wrangler or cf). Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.7"
+  version: "1.8"
   tools: cloudflare
 skillcdn:
   include:
