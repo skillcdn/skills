@@ -4,7 +4,7 @@ The skills that take payments with Stripe and read its ledger (`stripe-payments`
 
 | Document | Holds | Read |
 |---|---|---|
-| [`access.md`](access.md) | Access: sandboxes and live mode, the key types and which to ask for, where a key is created and kept, the permissions a restricted key needs for the app and for a read-only dashboard, verification, the Stripe CLI as the reference of the day. | Before the first call to the account; linked from the payments skill's intake and the dashboard's data phase. |
+| [`access.md`](access.md) | Access: sandboxes and live mode, the key types and which to ask for, where a key is created and kept, the permissions a restricted key needs for the app and for a read-only dashboard, verification, what an account several sites share needs, the Stripe CLI as the reference of the day. | Before the first call to the account; linked from the payments skill's intake and the dashboard's data phase. |
 | [`checkout.md`](checkout.md) | The payment flow: a Checkout Session and its parameters, confirming a payment on return, the webhook endpoint and its signature, the events that matter and how to stay idempotent, products and prices by lookup key, promotion codes, subscriptions, refunds and disputes. | When the payment code is written or changed; included with the payments skill. |
 | [`ledger.md`](ledger.md) | Settled revenue: the balance transactions ledger, how it is folded into days and markets, what is excluded, why a partial read must never overwrite a cache, and how the figures differ from the orders table. | When revenue is shown or synced; linked from the payments skill's live phase and from the dashboard's payments panel. |
 

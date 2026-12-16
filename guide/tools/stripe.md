@@ -10,7 +10,7 @@ The skills drive the REST API through `fetch` in Node scripts and in the Worker 
 
 | In `engineering/docs/stripe/` | In the skill |
 |---|---|
-| `access.md`: modes, key types, the permissions of a restricted key for the app and for a reader, where the key is kept, the CLI | What the skill asks the user for and when (the sandbox key at intake, the live key at the switch) |
+| `access.md`: modes, key types, the permissions of a restricted key for the app and for a reader, where the key is kept, several sites on one account, the CLI | What the skill asks the user for and when (the sandbox key at intake, the live key at the switch) |
 | `checkout.md`: the Checkout Session, confirmation, the webhook and its events, idempotency, products and prices, promotion codes, subscriptions, refunds | The code the skill writes (`references/build.md`), the order of the phases, the checks (`references/verification.md`) and the stops |
 | `ledger.md`: the balance ledger, the fold into days, the cache rules | How the payments panel shows it |
 

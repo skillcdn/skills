@@ -32,7 +32,7 @@ By topic, in the order a run meets them. A fact that can go stale names where it
 ## Webhooks
 
 - `stripe trigger` builds its own fixtures: the event reaches the handler with an order id the ledger does not know, so it proves the wiring, not the order path; the order path needs a session the app created and a payment on the hosted page.
-- Events arrive out of order and more than once; a `payment_events` row inserted before any work is what made a resent event a no-op in every run.
+- Events arrive out of order and more than once; the `payment_events` row with its `processed_at` set is what makes a resent event a no-op. A row inserted first and deleted when the handler threw stayed behind when the Worker was stopped between the two, and the retry was answered 200 as a duplicate with the order unsettled (seen 2026-12).
 - A dispute event arrived before the session's completion event in a test and was dropped as an unknown order until the handler settled the order from its session by `payment_intent` first (seen 2026-10).
 - On a Worker that Workers Builds deploys, setting the webhook secret from the CLI created a version from the code that was active at that moment, which once was older than the last build; the deploy status is checked after every CLI secret change and the build rerun when they differ (seen 2026-09 on a connected Worker).
 
