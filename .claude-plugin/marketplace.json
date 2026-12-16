@@ -60,6 +60,12 @@
       "source": "./life",
       "description": "A person's own everyday matters, with advice that says how well it is supported: beauty and skin first, then health habits, cooking, travel and the household. A care plan for the face and skin from a concern, a few answers and the person's own photos: what the photos show area by area with how sure the reading is, a morning and evening routine, ingredients and clinic procedures each with the strength of its evidence, the habits that matter, and the same photos compared some weeks later.",
       "license": "MIT"
+    },
+    {
+      "name": "data",
+      "source": "./data",
+      "description": "What a product's own records say, put before the people who decide on the numbers. A morning report from a live web app's own Cloudflare D1 database: sessions started, checkouts started and orders paid the day before by ad source, campaign and ad, against the same weekday a week earlier, with the purchases the ad platform reports beside the purchases the site recorded and their ratio, every statement proven on a local copy of the schema to stay on an index before it touches the live database, and sent to the team chat on the agent's own schedule.",
+      "license": "MIT"
     }
   ]
 }

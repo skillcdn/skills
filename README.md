@@ -60,6 +60,8 @@ Say it in your own words. Each line is a job the pack does end to end.
 | "Write an anchor report on this." | A news script from a sourced story, written to be heard once. |
 | **Learning** | |
 | "Help me study English on my own, at my level." | A course you keep up: a level check, a plan toward your goal, and a short daily sitting of reading, writing and vocabulary that the next chat goes on with. |
+| **Data** | |
+| "Send the team yesterday's numbers every morning." | A short message each morning from your app's own database: sessions, checkouts and paid orders by ad against the same weekday last week, with the purchases the ad platform reports beside the ones you recorded. |
 | **Life** | |
 | "Look at my skin and tell me what to do about it." | A care plan for your face from your concern and your own photos: what they show, a routine, the ingredients and procedures worth your money with their evidence, and the same photos compared weeks later. |
 
@@ -241,7 +243,19 @@ Your own everyday matters, with advice that says how well it is supported: skin 
 1 skill.
 <!-- /skillcdn:catalog -->
 
-Areas to come, each with its first skill: sales, support, data, finance, legal, people. What is planned is in [guide/roadmap.md](guide/roadmap.md).
+### Data
+
+What a product's own records say, put before the people who decide on the numbers: a daily report from a live app's database first. [`data/`](data/)
+
+<!-- skillcdn:catalog folder=data -->
+| Skill | What it does |
+|---|---|
+| [cloudflare-d1-daily-numbers-report](data/skills/cloudflare-d1-daily-numbers-report/SKILL.md) | Sends a team each morning yesterday's numbers from a live web app's own database, by ad source, campaign and ad, sessions, checkouts and paid orders against the same weekday a week earlier. |
+
+1 skill.
+<!-- /skillcdn:catalog -->
+
+Areas to come, each with its first skill: sales, support, finance, legal, people. What is planned is in [guide/roadmap.md](guide/roadmap.md).
 
 ## Document sets
 

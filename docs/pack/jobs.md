@@ -356,6 +356,15 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - Also asked as: "build me a skincare routine", "what can I do about these wrinkles", "my jawline is sagging", "I keep breaking out", "my skin is red and stings", "is this procedure worth it", "look at my skin again after these weeks", "check my skincare routine", "which of my products should I keep", "a skin consultation", "anti-aging advice for my face".
 - Not this one when: you want a spot or a rash diagnosed, which is a doctor's; you ask one question of fact about an ingredient or a procedure, which is answered without the consultation; the matter is hair, the body or makeup, which this skill does not cover yet.
 
+## Data
+
+### "Send the team yesterday's numbers every morning."
+
+- You get: one short message each morning in the chat your team reads, from your live app's own database: the sessions started, the checkouts started and the orders paid the day before, by where the visit came from (ad platform, campaign and ad; other tagged links; no tag), against the same weekday a week earlier, with the purchases the ad platform reports beside the purchases the site recorded and their ratio for the day and the last seven, notes on what looks off (an ad id with no name yet, orders refunded since, purchase events that were not sent), and the day's rows as a file. The first run maps your tables, proves on a local copy of the schema that every read stays on an index, checks the counts another way, shows you the first report before anyone else sees it, and sets the schedule on your word. Nothing in the app is changed unless you choose to have your admin send it.
+- Skill: [`data/skills/cloudflare-d1-daily-numbers-report/`](/data/skills/cloudflare-d1-daily-numbers-report/SKILL.md)
+- Also asked as: "a daily report for the marketers", "sessions, checkouts and sales by ad every day", "yesterday against the same day last week", "compare the purchases Meta reports with our orders", "why does the ad platform show more sales than we have", "how many orders did each ad really bring".
+- Not this one when: you want screens an operator opens, with the money, the controls and a digest of their own (the admin dashboard under Engineering); you want to decide which ads to pause or scale from the platform's figures (connecting and running Meta ads, under Engineering); your app's database is not Cloudflare D1, which this skill does not cover yet.
+
 ## Jobs with no skill yet
 
 What the pack plans next is kept in its guide on the git host, which the mount does not serve. For a job no section above covers, the agent says so and names the nearest one above. A text asked for as the result itself that no section above covers (an article, a self-introduction, a briefing, a press release, a written report that is neither a deck nor the research a section above delivers) has no skill yet: say so, and where the user wants it written all the same, write it by the pages of [`/docs/writing/`](/docs/writing/README.md), which hold what every text of this pack shares.

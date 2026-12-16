@@ -1,0 +1,81 @@
+{
+  "zone": "<IANA zone of the business day, such as Europe/Berlin>",
+  "timestamp_format": {
+    "session": "<iso-ms-z | iso-s-z | sql-utc | unix-s | unix-ms: how the app writes the session row's time>",
+    "created": "<the same choice, for the order's creation time>",
+    "paid": "<the same choice, for the order's paid time>"
+  },
+  "locales": ["<every locale of the project's configuration>"],
+  "lookback_days": 7,
+  "max_statements": 100,
+  "max_keys_walked": 10000,
+  "max_rows_per_statement": 100000,
+  "pause_seconds": 1,
+  "database": {
+    "configuration": "<wrangler | typed>",
+    "name": "<the database's name, for Wrangler>",
+    "id": "<the database's id, for cf and the query endpoint>",
+    "account": "<the account id, from DEPLOY.md or the configuration>",
+    "route": "<endpoint | wrangler | cf: reads.md \"The live route\", the endpoint first>",
+    "token_file": ".cf-read-token",
+    "migrations_table": "d1_migrations",
+    "migrations_dir": "<the migrations folder from the repository root: the Wrangler file's folder joined with its migrations_dir, migrations by default>"
+  },
+  "sessions": {
+    "table": "<the session table>",
+    "id": "id",
+    "time": "created_at",
+    "locale": "locale",
+    "locale_nullable": "<false where the migrations declare the locale NOT NULL, else true>",
+    "campaign": "campaign_id",
+    "adset": "adset_id",
+    "ad": "ad_id",
+    "source": "utm_source",
+    "medium": "utm_medium",
+    "utm_campaign": "utm_campaign",
+    "utm_content": "utm_content",
+    "optout": { "column": "attribution_version", "value": 2 }
+  },
+  "orders": {
+    "table": "orders",
+    "id": "id",
+    "session": "subject_id",
+    "created": "created_at",
+    "paid": "paid_at",
+    "status": "status",
+    "paid_statuses": ["paid", "refunded", "disputed"],
+    "refunded_statuses": ["refunded"],
+    "amount": "amount",
+    "discount": "discount_amount",
+    "live": { "column": "livemode", "value": 1 }
+  },
+  "sent_events": {
+    "table": "payment_events",
+    "id": "id",
+    "id_prefix": "capi:",
+    "locales": ["<the locales whose market has a dataset id and its token, so sends a purchase event; [] when none does>"]
+  },
+  "platform": {
+    "name": "meta",
+    "token": { "file": "<the project's local secrets file>", "name": "META_ADS_ACCESS_TOKEN" },
+    "accounts": { "file": "<the same file>", "name": "META_AD_ACCOUNT_IDS" },
+    "zones": { "<market>": "<the account's timezone_name>" },
+    "purchase_action": "offsite_conversion.fb_pixel_purchase",
+    "auto_sources": ["fb", "ig", "msg", "an"],
+    "action_report_time": "conversion",
+    "action_attribution_windows": ["7d_click", "1d_view"]
+  },
+  "deliver": {
+    "route": "<agent | admin-worker | on-request>",
+    "chat": "<the channel the readers chose>",
+    "hour": "<HH:MM in the zone>",
+    "language": "<the readers' language>",
+    "run_folder": "<the folder outside the repository, made with mkdir -m 700, where the statements, their answers, each day's numbers and each statement's rows read are kept>"
+  },
+  "proven": {
+    "migrations": ["<every migration file the proof was built from, by its name as d1_migrations lists it: 0001_init.sql, no folder>"],
+    "indexes": [{ "name": "<every index of the sessions, orders and sent marks tables, as the keys' indexes statement answers on the proof's local database>", "tbl_name": "<its table>", "sql": "<its sql, null for an autoindex>" }],
+    "statements": 0,
+    "agreed_with_other_count": false
+  }
+}

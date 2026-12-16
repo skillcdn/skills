@@ -24,6 +24,10 @@ The set sits in the area's `docs/` because all three skills are engineering skil
 
 The new-app skill hands over at its launch phase with the project path, the token, the domain answer, the secrets by name (generated or held by the user, with the steps for each) and the repository answer; the deploy skill stays general and takes any project with a Wrangler configuration or a framework the platform page names. A change to what the deploy skill asks at intake is mirrored in the new-app skill's intake, so that the user is asked once; a change to the agreement's deploy section (`DEPLOY.md`) is made in the deploy skill, which writes it.
 
+## The daily report's seam
+
+`data/skills/cloudflare-d1-daily-numbers-report` reads the tables the engineering skills leave and builds nothing: it links `d1.md`, `tokens.md`, `automation.md` and `platform.md` from the phases that read them (another area's pages are never included) and names the columns and indexes `stripe-payments` and `meta-ads-setup` write in its own `references/reads.md`. A change to those tables (a column, an index, a status, how a time is written) is mirrored there in the same change, since the report's statements are proven against that shape; so is a change to how the CLIs send a statement (`automation.md` "A database"), which its `reads.md` "The live route" names.
+
 ## The admin's seams
 
 The admin skill reads the project, not the other skills: `docs/payments.md` (written by `stripe-payments`) and `docs/ads.md` (written by `meta-ads-setup`) tell it which panels apply and what each shows, and `docs/admin.md` (written by the admin skill) tells a later integration how to add its panel. A change to what a panel shows is made in the skill that writes the spec; a change to the panel contract in the admin skill. The admin's data pages of other families (`engineering/docs/stripe/ledger.md`, `engineering/docs/meta-marketing-api/monitoring.md`) are linked, not included, so that the admin's served digest does not change when those families' pages do.

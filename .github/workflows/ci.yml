@@ -47,7 +47,7 @@ jobs:
       # The skill tables of the READMEs are written by the same command: a table behind the pack fails here.
       - run: >-
           npx --yes @skillcdn/cli@latest catalog
-          --check README.md --check design/README.md --check engineering/README.md
+          --check README.md --check data/README.md --check design/README.md --check engineering/README.md
           --check learning/README.md --check life/README.md --check marketing/README.md
           --check media/README.md --check operations/README.md --check product/README.md
           --check writing/README.md
