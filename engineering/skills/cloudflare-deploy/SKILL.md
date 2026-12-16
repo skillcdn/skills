@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js, npm, git and curl in a checkout of the project, network access to the Cloudflare API and to the git host, and a Cloudflare API token the user creates (or a sign-in of the project's CLI, Wrangler or cf). Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.6"
+  version: "1.7"
   tools: cloudflare
 skillcdn:
   include:
@@ -124,7 +124,7 @@ Produces **`DEPLOY.md`** in the project (the template in resources.md) and the d
 | Zone | A domain managed by Cloudflare DNS; a custom domain for a Worker lives in one. |
 | Binding | The name the code uses for a resource (`DB`, `BUCKET`, `KV`, `EMAIL`), declared in the configuration (a Wrangler file's binding arrays, or `worker.env` of `cloudflare.config.ts`). |
 | Secret | A value the Worker reads at run time and nobody can read back; set with the project's CLI, declared in a typed configuration as `bindings.secret()`, mirrored in the local `.dev.vars`. |
-| Typed configuration | `cloudflare.config.ts`, the TypeScript configuration whose CLI is `cf`; its Build Output is `.cloudflare/output/v0/`. A Wrangler file (`wrangler.jsonc`, `.json`, `.toml`) is the other generation, whose CLI is Wrangler. |
+| Typed configuration | `cloudflare.config.ts`, the TypeScript configuration whose CLI is `cf`; its Build Output is `.cloudflare/output/v1/` (cf 1.1, checked 2026-12). A Wrangler file (`wrangler.jsonc`, `.json`, `.toml`) is the other generation, whose CLI is Wrangler. |
 | Secrets file | The JSON file outside the repository that carries every secret to the Worker in one call, deleted afterwards. |
 | Custom domain | A hostname attached to the Worker with its DNS record and certificate made by Cloudflare. |
 | Builds, trigger | Workers Builds, the service that builds and deploys the repository on push; a trigger is its rule for one branch set. |

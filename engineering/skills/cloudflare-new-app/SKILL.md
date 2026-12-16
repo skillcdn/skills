@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js (the current LTS; at least 22.18 for the typed Cloudflare configuration the scaffold writes), npm and git, network access to the npm registry and to Cloudflare's documentation, and, for the launch, what cloudflare-deploy needs. A browser the agent can drive is optional, for looking at the pages. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.20"
+  version: "1.21"
   tools: cloudflare
 skillcdn:
   include:
@@ -31,7 +31,7 @@ What goes in: an idea in the user's words and the answers to a few plain questio
 
 | What | Used for |
 |---|---|
-| A shell with Node.js (the current LTS, or an older LTS the tools accept: the LTS list is `nodejs.org/dist/index.json`, a tool's floor is `npm view <package> engines` for cf, vinext, vite and wrangler; the typed Cloudflare configuration the scaffold writes loads on 22.18 or later, checked 2026-11, and below it the scaffold stops before its first commit; a machine below the floor is upgraded first, by the user, with the LTS installer from `nodejs.org` or the machine's package manager; say which major in the plan and pin it in `.node-version` and in `@types/node`), npm and git | Scaffolding, running, checking, committing |
+| A shell with Node.js (the current LTS, or an older LTS the tools accept: the LTS list is `nodejs.org/dist/index.json`, a tool's floor is `npm view <package> engines` for cf, vinext, vite, wrangler and miniflare (5.x asks for 22.19, checked 2026-12); the typed Cloudflare configuration the scaffold writes loads on 22.18 or later, checked 2026-11, and below it the scaffold stops before its first commit; a machine below the floor is upgraded first, by the user, with the LTS installer from `nodejs.org` or the machine's package manager; say which major in the plan and pin it in `.node-version` and in `@types/node`), npm and git | Scaffolding, running, checking, committing |
 | Network access to the npm registry and to `developers.cloudflare.com` | Packages, and the framework guide that names the path of the day |
 | Optional: a browser the agent can drive, or a screenshot tool | Looking at the pages at the design checkpoint and for the layout verdicts; without one, the user looks at the local address on a phone-width window and the layout verdicts are reported as not run |
 | Optional: a design skill the host has installed (one that reviews or crafts interfaces) | The look; without one, [stack.md](references/stack.md) "The look" carries the method |
