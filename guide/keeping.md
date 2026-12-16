@@ -41,7 +41,7 @@ One issue a fault, at the repository the git host names as the fork's parent or 
 
 A merge from the parent goes the other way: whoever merges names in their report each skill it adds or takes out and each change it would bring to `AGENTS.md` or a manifest. Those files keep the fork's own text until the owner answers, since an agent follows the file it finds and the owner may not want the parent's rule.
 
-Here, whoever keeps the pack turns such an issue into a note on the skill it names (`console skill note <path> "issue #<n>: <the fault>"`), a round answers it with the others, and the commit that mends it closes the issue.
+Here, whoever keeps the pack turns such an issue into a note on the skill it names (`console skill note <path> "issue #<n>: <the fault>"`), and a round answers it with the others. A point the keeper cannot see for itself without a spend goes in where it is general to the tool, in the sentence it bears on, unverified here and marked "(a fork's report, <month>)", the fork itself unnamed ([skill-authoring.md](skill-authoring.md) "Knowledge pages" on a fact's source and month); a point whose call or behavior the issue does not make plain is left out and asked on the issue, which then stays open. The commit that mends the last of its points closes it.
 
 ## What was weighed
 
@@ -54,4 +54,4 @@ Here, whoever keeps the pack turns such an issue into a note on the skill it nam
 
 ## Not seen
 
-Written from what the console's rounds cost under the earlier rules, as its decision records ([its ADR-0262](https://github.com/skillcdn/console/blob/main/docs/adr/0262-a-keeper-keeps-the-skills-as-a-memory-is-kept-within-a-few-floors-and-its-round-goes-on-and-comes-again-for-what-it-left.md)). Not seen yet: a skill added, taken out or renamed by a keeper alone, an issue from a fork, a fork that keeps the private row, a merge from the parent reported. What the first of each shows goes into this page and the round's (2026-12).
+Written from what the console's rounds cost under the earlier rules, as its decision records ([its ADR-0262](https://github.com/skillcdn/console/blob/main/docs/adr/0262-a-keeper-keeps-the-skills-as-a-memory-is-kept-within-a-few-floors-and-its-round-goes-on-and-comes-again-for-what-it-left.md)). Not seen yet: a skill added, taken out or renamed by a keeper alone, a fork that keeps the private row, a merge from the parent reported. What the first of each shows goes into this page and the round's (2026-12).
