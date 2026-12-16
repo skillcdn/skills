@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git, and the runtime of the stack the repository will hold (Node.js, Python, Go, Rust) where it holds code. The console command, signed in, for the console project (recommended; without it the repository tracks its work in a file). The git host's command (gh for GitHub), signed in, to create the remote and give teammates access. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.20"
+  version: "1.21"
   tools: git
 skillcdn:
   translations:
@@ -94,7 +94,7 @@ Produces the **repository**. Read the pages of the files, and, before the first 
 1. The stack's skeleton, for an empty folder with a stack: the package manager's own init, and the tools and the runtime version file testing.md names, each at the version it says how to find. A scaffold keeps its own choices, and a file already there is kept and completed, never replaced. The repository alone of a web app skips this step and says so: its code is scaffolded in later (agreement.md "Code that arrives later").
 2. The files of the root: `.gitignore` (with `.skillcdn-console.json` in it for a public repository), `.gitattributes` (`* text=auto eol=lf`), `.editorconfig`, `.env.example` where the code reads an environment.
 3. The check as testing.md "The check" says, and `.github/workflows/check.yml`.
-4. The documents of layout.md, with content from the answers and the code: `docs/README.md`, `docs/brief.md` (what was answered, and an "Open" list of what was not), `docs/architecture.md` (for an empty folder, the parts the stack implies and "nothing else yet"), `docs/decisions.md` with the setup's choices as its first lines.
+4. The documents of layout.md, with content from the answers and the code: `docs/README.md`, `docs/brief.md` (what was answered, and an "Open" list of what was not), `docs/architecture.md` (for an empty folder, the parts the stack implies and "nothing else yet"), `docs/decisions.md` with the setup's choices as its first lines, `docs/agreement/pushing.md` with the push steps agreement.md gives.
 5. `AGENTS.md` by agreement.md, section by section, with the binding sentence `console use` printed at the head of its workflow and its Skills section for the project's pack, and `CLAUDE.md` importing it; a folder's own as agreement-growth.md says.
 6. `README.md` by readme-guide.md, in the readers' language.
 7. Only where the user asked for the skills in their tools through a connection of the host's, or the plan showed it: the connection files of agreement.md "A host's own connection, on request".

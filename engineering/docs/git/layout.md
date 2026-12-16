@@ -13,6 +13,7 @@ docs/
   brief.md             what is built, for whom, scope and non-goals, the domain's words
   architecture.md      how it is built now: parts, data, boundaries, outside services, main flows
   decisions.md         one dated line per decision, with its reason
+  agreement/pushing.md the agreement's push steps, read before a push (agreement.md)
   guides/<topic>.md    how a thing is done here, added the first time it is needed
   assets/              the pictures the README and the documents show
 <code>                 the stack's own layout (src/, app/, cmd/, a package per folder)
@@ -61,7 +62,7 @@ A file is added when its first content exists, never as an empty placeholder:
 | `docs/specs/<name>.md` | A contract has a caller outside the repository (a public API, a file format, a protocol) | Whoever publishes the contract |
 | `docs/guides/<topic>.md` | A procedure was done once and will be done again | Whoever did it |
 | A folder's own `AGENTS.md`, and `.claude/rules/folders.md` naming it | A folder has rules or gotchas of its own (a package of a monorepo, a generated folder), as agreement-growth.md says | Whoever writes its first rule |
-| `docs/agreement/<topic>.md`, or a page beside a folder's `AGENTS.md`; `docs/architecture/<area>.md` | The agreement, or the architecture, would pass 8 KiB (agreement-growth.md) | Whoever adds what would take it past |
+| `docs/agreement/<topic>.md`, the root's or a folder's (`<folder>/docs/agreement/`); `docs/architecture/<area>.md` | The agreement, or the architecture, would pass 8 KiB (agreement-growth.md), or a skill writes a part there from the start (a web app's localization) | Whoever adds what would take it past |
 | `SKILLCDN.md`, `studio.json`, `skills/<job>/`, `docs/start.md`, `docs/policy.md`, `docs/trials.md`, `formats/`, the unit's folder, the ledger, `scripts/` | The repository is a studio, one that keeps producing one kind of thing, running one kind of round, or both ([studio.md](studio.md)) | `git-studio-setup` |
 | `.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml` | The user asks for the skills in their tools through a connection of the host's own (agreement.md "The skills section") | `git-repo-setup`, on request |
 

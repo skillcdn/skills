@@ -34,7 +34,7 @@ The repository's framework decides first: when a scaffold or the framework's own
 
 A stack the table lacks gets the same shape: one `check`, unit tests next to the code, and the agreement's command table saying which command does what.
 
-A formatter that rewrites Markdown leaves out the files an agent is handed without asking (Biome's `files.includes` with `"!**/AGENTS.md"`, `"!**/CLAUDE.md"` and `"!**/.claude"`, Prettier's ignore file with the same): it pads every cell of a table to its column's width, and Biome rewrote a rule's front matter as Markdown (Biome 2.6, checked 2026-12).
+A formatter that rewrites Markdown leaves out the files an agent is handed without asking and the pages of the agreement it is sent to (`docs/agreement/`, the root's and a folder's): it pads every cell of a table to its column's width, which took a page of the agreement from 1,118 to 2,346 bytes, and Biome rewrote a rule's front matter as Markdown (Biome 2.6, checked 2026-12). Biome 2.x: `files.includes` is `["**", "!**/AGENTS.md", "!**/CLAUDE.md", "!**/.claude", "!**/docs/agreement"]`, the negations after `"**"`, a folder named without a trailing `/**`, beside `"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true }` so that what git ignores (a build's output) is left alone too; another major is read in its own configuration reference before it is written. Prettier: `.prettierignore`, in gitignore's syntax, where `!` brings a file back rather than leaving it out, holds the lines `AGENTS.md`, `CLAUDE.md`, `.claude/` and `**/docs/agreement/` (Biome 2.6.11 and Prettier 3.10, checked 2026-12).
 
 ## Versions
 

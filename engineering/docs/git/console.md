@@ -125,4 +125,4 @@ The `console` command is installed with npm (`npm install -g @skillcdn/console`,
 
 ## Binding later
 
-When a console comes to a repository set up without one: the project made or chosen as above, `console use <key>`, the binding file committed or ignored, the sentence put at the head of the agreement's workflow and the tracking line replaced, the agreement's Skills section rewritten for the project's pack, what `docs/status.md` lists as next and open written as tasks, the file deleted, all in one commit (`chore(repo): work the repository through the console`).
+When a console comes to a repository set up without one: the project made or chosen as above, `console use <key>`, the binding file committed or ignored, the sentence put at the head of the agreement's workflow, and its tracking, What goes where, Start and End lines and its Skills paragraph replaced by their bound wording (agreement.md), what `docs/status.md` lists as next and open written as tasks, the file deleted, all in one commit (`chore(repo): work the repository through the console`).
