@@ -65,5 +65,17 @@ How `create_image_pro`, `create_image_pixflux` and `inpaint_image_pro_flash` too
 
 - `inpaint_image_pro_flash` with a black-and-white mask and no context image draws inside the mask and keeps every byte outside it, which an edit does not: on tiles up to 256 px it drew at once what image-to-image refused (ruins, riveted plates, shading on a plain surface), for about $0.04 a tile (illustrative), and it puts a dropped glow back. Build the mask from the layout's geometry, by script.
 - Given a context image, it redrew a masked band as a miniature of the whole picture: leave the context out when a part of a large picture is drawn.
+- Tiles drawn apart share no perspective. The background of a room drawn again tile by tile came with its beams, pipes and shelves each in its own tile's perspective, and the room did not read: a region drawn from nothing whose lines must meet (an interior, a street in depth) is one call. A band holds in tiles because each tile continues the old picture's lines across its unmasked border ("A band added to a finished picture", below).
+- A part drawn anew can come in finer pixels than the picture round it: a regenerated part came back in 1 px pixels inside a picture of 2 px pixels, and the person who decides the look saw it at a glance. Before any part of a picture is generated again (an inpaint, an edit of a crop, a band), measure the kept area's pixel size: the median run of same-coloured pixels along its rows, or the share of aligned 2 × 2 blocks that are one colour, which is near the whole in 2 px art and far lower in 1 px art, read against the kept area's own share and no fixed number. Generate at that scale (for 2 px pixels, on the crop reduced to half, the result doubled by nearest neighbour), and measure the result the same way before it is shown.
 - `inpaint_image` with a large mask returned its pre-fill almost unchanged and still charged. It is for small masks inside a tile (tool-notes.md "Tiles and ground"), not for a region of a picture.
 - Where a part must vanish into shadow, pick the seed by how even the band is as well as how dark: a band of mean brightness 57 and spread 31 of 255 still showed faintly what lay under it and was turned down; mean 37 with spread 19 hid it.
+
+## A band added to a finished picture
+
+A finished backdrop that must show more on one side keeps its pixels and gets a band generated onto that edge, by `inpaint_image_pro_flash` with no context image:
+
+- In tiles of about 208 px along the edge, one after another. Each tile's canvas holds, unmasked, the rows of the old picture next to the band and the columns of the tile before it: they are what the new part continues.
+- What lies under the mask steers the result. Over a flat fill the generator cut buildings off flat at the seam; with the 12 masked rows nearest the old picture filled with each column's old edge colour, repeated, the forms ran on across it.
+- An edge row of the old picture that was itself a flat line 1 px high reads as a seam inside the larger picture: put it under the mask, drawn again with the band.
+- Look at every tile boundary at 1× in the game: one boundary cut a roof straight down, and one patch of 128 px across it mended it.
+- Price a tile with its rerolls: an edge of eleven tiles took six rerolls and the patch, 108 generations, about $0.55 of credits (illustrative).

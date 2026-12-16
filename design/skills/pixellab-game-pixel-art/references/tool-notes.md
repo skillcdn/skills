@@ -18,9 +18,9 @@ What PixelLab did when game art was made with it, by topic. How descriptions, re
 ## Options sheets of different designs
 
 - `create_1_direction_object` with `item_descriptions` makes one candidate per description on one sheet, each a different design, for one call's price; fewer descriptions than slots fill the rest from `description`. At a 64-pixel candidate one call gave 16 truly different figures, every pixel on the palette passed and none half transparent (10 generations, 2026-12). The size sets how many candidates come; the tool's description gives the bands.
-- `style_images` there take base64 only, and the largest style image sets the candidates' size: quantize a style image to a few kilobytes, and crop a large reference to the size wanted.
+- `style_images` there take base64 only, and the largest style image sets the candidates' size, so one is cropped to the size wanted, never enlarged to get larger candidates: quantize a style image to a few kilobytes. Style images of 22 pixels gave 64 candidates of that size for 10 generations (2026-12).
 - The candidates come in review: `get_object` shows them numbered on one picture, `select_object_frames` keeps the picks as objects of their own, `dismiss_review` drops the rest.
-- A style image carries outline, shading and light without its subject when the description says so ("match this sprite's outline, shading and light; do not copy its subject"); in a scene it can leak objects of its own into the new picture, which a look catches.
+- A style image carries outline, shading and light without its subject when the description says so ("match this sprite's outline, shading and light; do not copy its subject"); in a scene it can leak objects of its own into the new picture, which a look catches. At an icon's size it gave its subject too: with another unit's 22-pixel icon as the style, a figure described with another weapon came back as the icon's figure, that icon's weapon in its hands, twice of two, and the unit's own sprite cropped to that size gave the unit (2026-12).
 
 ## Eight directions from a pick
 
@@ -75,4 +75,5 @@ What PixelLab did when game art was made with it, by topic. How descriptions, re
 - Each side of the picture is 32 to 256 px (tool description, checked 2026-12): a larger picture is cropped to the part that changes, and the rest is kept from the source. One call at 224 × 256 was 9 generations (illustrative, 2026-12).
 - An edit keeps the pose and the background, and what it was not asked to touch still drifts: in the box of a head that the prompt left alone, 800 to 1,150 of 11,000 pixels moved by more than 24 levels of 255 (2026-12). settled-pictures.md "A part changed, the rest kept" puts the source's pixels back.
 - What belongs to a part being replaced stays unless the prompt removes it: the gloves and sleeves of an old outfit came back as their colour on bare skin until the words said they were gone and the skin bare (2026-12).
+- A line drawn into the source steers an edit: thin lines drawn by script where outlines were wanted came back as crisp outlines that swell and taper, the shading kept, where the untouched source gave weaker ones and a stray seam line (2026-12; settled-pictures.md "Outlines on a soft part").
 - An edit drew at once what the words of a new generation did not: a shadow across a figure's eyes came in none of four `create_image_pro` tries and in the first edit of the picture with the same words (2026-12).

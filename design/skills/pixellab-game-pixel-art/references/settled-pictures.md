@@ -23,12 +23,13 @@ The turn that makes a character from a first frame with the palette passed ([too
 
 ## A word about a picture
 
-Before a picture is settled, a word about it sends it back to be generated again, with the whole list of what was asked. Once it is settled, the word is taken by what it names:
+Before a picture is settled, a word about it sends it back to be generated again, whole, with the whole list of what was asked: from the call that made the candidate the word is about (its guide, references and seed, kept in the run's notes), with only the asked changes: each painted into the guide as a flat shape where it has a shape or a place, since the reference wins over the words (prompts-and-guides.md "The reference wins over the words"), and said in the words only where it has neither (a material, a mood). Another candidate's parts wanted in it (its furniture, a prop) are such changes, painted into the guide: pasting them in from the other candidate, the joins inpainted, was turned down at once, a limb of two candidates' pieces not running as one arm. The result is laid beside the candidate for what else moved. Once it is settled, the word is taken by what it names:
 
 | The word names | What is done | What was seen (2026-12) |
 |---|---|---|
 | A little more or less of size or place ("a little bigger", "off the hand") | The settled pixels moved, or scaled by a whole number, by script | A newly generated part was worse than the original in each of four rounds and some eighty generations, and the person pointed back to the original |
 | One fault in the picture (the floor, a cut edge) | Mended in its own pixels and nothing else touched: a masked inpaint of that spot (prompts-and-guides.md "Masked inpaint"), or a few pixels moved or recoloured | Regenerating the picture's parts changed the rendering, and it read as another picture |
+| Crisper outlines on a soft part of it | Generated over a guide line and put back inside that part alone ("Outlines on a soft part", below) | Outlines drawn by code were refused: of one even width, they read as drawn over the painting |
 | "Redraw", "draw it again" | A new generation | A reduced or hand-fixed copy is not a redraw |
 | One part of a figure changed: an outfit, which side a detail is on, the head's size | "A part changed, the rest kept", below | A patch pasted in, or a face painted over, is spotted |
 | A settled face: more detail, another colour | "A settled face", below | Each regeneration drew another person |
@@ -45,6 +46,17 @@ Two routes held. In both the changed part is generated, and what the person sett
 2. **Change a guide, then generate the whole figure anew**, for a change no line bounds: which side a detail is on, a smaller head, a longer body, a face not yet settled that must be redrawn. Words lose to the reference (prompts-and-guides.md "The reference wins over the words"), so the change is made in a guide first: the part moved by a masked inpaint, the head shrunk or the body stretched by script, a face to be redrawn covered by a flat grey oval ("the grey oval is where the face goes"). The guide goes to `create_image_pro` as the reference and the style image and nothing else, and the whole figure is generated anew: a detail came out on the asked side in eight of eight, where words alone failed in eleven of eleven, and the untouched face came within 2 levels of 255 of the settled one (2026-12). The guide is never what is shown.
 
 After either: measure the changed part before and after, and show the two side by side at the same scale. A change of size once claimed because the prompt asked for it was not there when measured. A face that route 2 moved is rolled again. The line that says how the picture was made names the edit or the guide (finishing.md "Showing it").
+
+## Outlines on a soft part
+
+A part of a settled painting that reads soft gets its outlines from a generation; code draws only the guide for them, which is never shown.
+
+1. Reduce the picture to its pixel unit (to half, where its pixels are 2 px; prompts-and-guides.md "Masked inpaint" measures it) and crop the part with room round it, about 160 × 100, inside the edit's size limits.
+2. Draw thin dark lines on that crop by script, where the form's outlines run.
+3. `edit_image_pro_flash` with that crop as the source, `method` `text`, `use_color_palette_correction=true`, and a description that asks for crisp dark outlines that swell and taper with the line of the form, everything else kept.
+4. Scale the result back by nearest neighbour and paste it only inside the part's mask: every pixel outside it stays the settled one.
+
+The generated lines taper and the shading stays. With the untouched crop as the source the outlines came too, weaker and with a stray seam line; asked to outline a soft round form that had no guide line on it, the edit only flattened its highlight.
 
 ## A new unit or a variant
 

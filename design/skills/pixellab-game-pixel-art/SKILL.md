@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a PixelLab account with an API token, reached through PixelLab's MCP server (or its REST API from a shell); a shell with Python and Pillow, or another image library, for the finishing scripts; a way to look at an image; the game's repository or asset folder. Running the game for the in-game look needs its engine. Works in any agent that can call MCP tools or HTTP and run a shell.
 metadata:
   author: skillcdn
-  version: "1.3"
+  version: "1.4"
   tools: pixellab
 skillcdn:
   translations:
@@ -60,7 +60,7 @@ Produces the **frame**: the balance, the game's style rules and format as read, 
 
 | The piece | Route | Why |
 |---|---|---|
-| Whatever the person judges as art: a figure, a creature, a building, a prop, a scene, a texture, and equally a symbol, a logo, an emblem, an icon, smoke, lit windows, paving, any anatomy | Generated | Code-drawn marks read flat beside generated art, and a hand or a railing drawn by code made a painted scene read cheap |
+| Whatever the person judges as art: a figure, a creature, a building, a prop, a scene, a texture, and equally a symbol, a logo, an emblem, an icon, smoke, lit windows, paving, any anatomy | Generated | Code-drawn marks read flat beside generated art and made a painted scene read cheap |
 | A regular in-game part nobody judges as art: a counter's body, a bar, a pip, a grid line, the cut of a 9-slice, and what the game computes (a shadow, a flash, a shake) | Code | Exact at any size, its states free once drawn |
 | Anything else code could draw: a geometric mark, a panel, a puff of dust, rails on a projection | Code only where the person said they take code-drawn parts; unanswered, generated | Theirs to say, asked once |
 | A faction's version, a state (lit, pressed, damaged colours), a night version | Mapped from a finished piece by colour tables | No new generation, and the shapes stay identical |
@@ -86,7 +86,7 @@ Produces the **raw pieces**, each by its kind's route in kinds.md. For every gen
 2. Start small: a scene as a composition at half size, without colour, before the full picture; a new design at the size it will be drawn; a whole set with one piece end to end.
 3. Every call carries the kind's reference picture as its style image and the palette where the tool takes them (tool-notes.md says which do not), so that every result is already in the style; a call from a settled picture or a guide goes by settled-pictures.md.
 4. Look at each result before the next call, and roll again only what a look says is wrong, by itself.
-5. Record each call, its generations and its result id in the run's notes (`notes.md`); the ids open downloads without a sign-in, so they stay in private notes.
+5. Record each call with its inputs (words, guide, references, seed), its generations and its result id in the run's notes (`notes.md`), so that a candidate is generated again from its own call; the ids open downloads without a sign-in, so the notes stay private.
 
 A brief that hands a piece to another agent says in its own words what is generated and what code may do, names the folder of settled pictures and lists the piece's open fixes: an agent briefed without the split drew a hand in code.
 
@@ -96,7 +96,7 @@ Read finishing.md before this phase. Produces the **sheets**, in the game's form
 
 ### Phase 6: Look, then show
 
-Produces the **verdict** of each piece, by finishing.md "Before it is shown": the sheet enlarged, every figure in the frame and every frame of every animation; motion over its whole cycle, in play order; what came from a settled picture beside that picture; then the game's own check of its art; then the piece in the game at 1×, on the screen it is for. A piece that fails goes back to its step under the verdicts below; only one that passed is shown.
+Produces the **verdict** of each piece, by finishing.md "Before it is shown", every look in its order, the last in the game at 1× on the screen it is for. A piece that fails goes back to its step under the verdicts below; only one that passed is shown.
 
 Checkpoint, each finished piece or set once: the picture in the game and the enlarged sheet, a line of what it is and how it was made, and what was left for the hand, where the team shares pictures, else the chat. "Good" settles it; a word about it re-enters at its step.
 
@@ -115,7 +115,7 @@ Produces the **delivery**: the sheets in the game's asset folder with their spec
 | A walk that marches in place, resets its legs or jerks at the loop | Made again as a full cycle of both legs; never passed from two stills |
 | Wrong anatomy on any figure in the frame, a line broken where a part was moved, a wrong composition, a focus that reads as something else at 1× | Redo before anything is shown; never shown with a note beside the flaw |
 | Off-palette or half-transparent pixels, a grey halo, a rim not in the outline colour, on a piece that is no settled picture | The finishing script, not a redo |
-| A new piece whose outline, detail or pixel size differs from the art beside it | Redo with the neighbouring art as the style image, or finish it to the same rule |
+| A new piece, or a part drawn anew in a picture, whose outline, detail or pixel size differs from the art beside it | Redo: a piece with the neighbouring art as the style image, or finished to the same rule; a part at the kept area's pixel size (prompts-and-guides.md "Masked inpaint") |
 | Close but not perfect in a way the person would not see at 1× in the game | Accept, listed as left for the hand |
 
 The reserve pays for the rerolls; a piece that needs more than its share stops for the person with what failed.
