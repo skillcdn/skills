@@ -105,6 +105,10 @@ for (const file of markdown) {
 // every page of docs/ is linked from somewhere, and the start page routes to every skill and every guide page.
 // The bounds are bytes: a page costs a reader its bytes, whatever language it is written in.
 // Until the agreement, the start page and the documents' map are written, their checks are skipped with a warning each.
+// The agreement, like every file an agent is handed without asking, is noted past 8 KiB before it fails past its bound,
+// in the words of git-repo-setup's size check (engineering/docs/git/testing.md).
+const AGENT_NOTE = 8192;
+const AGENT_REMEDY = "move the gotchas first, then what serves one part of the work only, whole, to a page the file's last table names with when to read it";
 const limits = { "AGENTS.md": 12288, "docs/start.md": 4096, "SKILLCDN.md": 3072, "docs/policy.md": 8192, skill: 8192, page: 16384, ...config.limits };
 const pages = markdown.map(rel);
 const read = (path) => readFileSync(join(root, path), "utf8");
@@ -131,7 +135,9 @@ for (const path of pages) {
 for (const path of pages) {
   const limit = limits[path] ?? (/^skills\/[^/]+\/SKILL\.md$/.test(path) ? limits.skill : path.startsWith("docs/") ? limits.page : 0);
   const size = Buffer.byteLength(read(path));
-  if (limit && size > limit) error(path, `${size} bytes, over its ${limit}: move what one phase reads to the page of that step`);
+  const agentFile = /(^|\/)(AGENTS|CLAUDE)\.md$/.test(path);
+  if (limit && size > limit) error(path, agentFile ? `${size} bytes, above ${limit}; ${AGENT_REMEDY}` : `${size} bytes, over its ${limit}: move what one phase reads to the page of that step`);
+  else if (agentFile && size > AGENT_NOTE) warn(path, `${size} bytes, above ${AGENT_NOTE}; ${AGENT_REMEDY}`);
   if (map && path.startsWith("docs/") && path !== "docs/README.md" && !linked.has(path)) error(path, "no page links it: give it a row in docs/README.md, or link it from the phase that reads it");
 }
 

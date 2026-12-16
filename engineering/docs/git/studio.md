@@ -57,7 +57,7 @@ Most studios hold one kind. A studio holds several where one works on another: c
 | `shows` | The record's fields the review screen prints beside the title: a round's change, its readings in a line, its decision. |
 | `large` | The subfolders of a unit whose files go to large-file storage (`img`, `out`). |
 
-`limits` holds the bounds the check keeps, in bytes, which is what a page costs a reader in any language, named only where a default does not fit: `AGENTS.md` 12,288, `docs/start.md` 4,096, `SKILLCDN.md` 3,072, `docs/policy.md` 8,192, `skill` (each studio skill) 8,192, `page` (each page of `docs/`) 16,384.
+`limits` holds the bounds the check keeps, in bytes, which is what a page costs a reader in any language, named only where a default does not fit: `AGENTS.md` 12,288 (an `AGENTS.md` or `CLAUDE.md` past 8,192 is a warning first, in the words of the size check testing.md gives), `docs/start.md` 4,096, `SKILLCDN.md` 3,072, `docs/policy.md` 8,192, `skill` (each studio skill) 8,192, `page` (each page of `docs/`) 16,384.
 
 ## A unit's record
 
@@ -98,7 +98,7 @@ One command, the same before a commit and in continuous integration, where the c
 - **The ledger:** a row for every unit, its state equal to the record's, its `what` and `keys` filled from the first person state on, no key held twice without a note.
 - **Storage:** every file under a `large` subfolder is tracked by git LFS.
 - **The pages:** every relative link resolves; every page stays within its bound of `limits`; every page of `docs/` is linked from another; the manifest's `start` names a page that is there, the agreement names that page, and the page names every folder under `skills/` and every page of `docs/guides/`.
-- **Warnings**, which a session deals with before anything else: a unit in the filed state that is not filed, and one whose `<state>_for` has passed while it still stands in that state. Until `AGENTS.md`, the start page and `docs/README.md` are written, a warning says that the routes and the orphan pages are not checked; from then on they fail the check.
+- **Warnings**, which a session deals with before anything else: a unit in the filed state that is not filed, one whose `<state>_for` has passed while it still stands in that state, and an agent file past 8,192 bytes. Until `AGENTS.md`, the start page and `docs/README.md` are written, a warning says that the routes and the orphan pages are not checked; from then on they fail the check.
 - **Where the studio stands**, its last lines: each kind's open units by state, the slugs that wait for a person, the times that come next. A session starts from these.
 - **A kind's own rules** are the default export of `scripts/check-<unit>.mjs`, called with that kind's units where the file exists: a caption's length, a slide's fact, at most one round running on one market. A rule that runs kept breaking moves here from its sentence.
 
