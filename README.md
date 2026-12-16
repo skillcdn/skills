@@ -62,6 +62,8 @@ Say it in your own words. Each line is a job the pack does end to end.
 | "Help me study English on my own, at my level." | A course you keep up: a level check, a plan toward your goal, and a short daily sitting of reading, writing and vocabulary that the next chat goes on with. |
 | **Data** | |
 | "Send the team yesterday's numbers every morning." | A short message each morning from your app's own database: sessions, checkouts and paid orders by ad against the same weekday last week, with the purchases the ad platform reports beside the ones you recorded. |
+| **Support** | |
+| "Look this customer up and draft the reply." | What the customer bought, entered and got and which ad brought them, read from your app's own database, then a reply in their language that concludes, sounds and leaves out what you chose, for you to send. |
 | **Life** | |
 | "Look at my skin and tell me what to do about it." | A care plan for your face from your concern and your own photos: what they show, a routine, the ingredients and procedures worth your money with their evidence, and the same photos compared weeks later. |
 
@@ -255,7 +257,19 @@ What a product's own records say, put before the people who decide on the number
 1 skill.
 <!-- /skillcdn:catalog -->
 
-Areas to come, each with its first skill: sales, support, finance, legal, people. What is planned is in [guide/roadmap.md](guide/roadmap.md).
+### Support
+
+A product's customers answered for the operator who speaks to them: a customer looked up in a live app's records and the reply drafted first. [`support/`](support/)
+
+<!-- skillcdn:catalog folder=support -->
+| Skill | What it does |
+|---|---|
+| [sql-customer-lookup-reply](support/skills/sql-customer-lookup-reply/SKILL.md) | Looks a customer up in a live web app's own database from their email and drafts the reply for the operator to send, with what they bought, entered and got, and which ad brought them. |
+
+1 skill.
+<!-- /skillcdn:catalog -->
+
+Areas to come, each with its first skill: sales, finance, legal, people. What is planned is in [guide/roadmap.md](guide/roadmap.md).
 
 ## Document sets
 
@@ -310,6 +324,7 @@ The same folders work without SkillCDN. Copy `<area>/skills/<name>/` into any ag
 | Cloudflare | Workers with D1, R2, KV, custom domains, builds, the Registrar and mail. | A Cloudflare account and an API token you create with the steps the skills give. |
 | Stripe | Checkout, products and prices, webhooks, refunds, subscriptions, the balance ledger. | A Stripe account and a restricted key, sandbox first. |
 | Meta Marketing API | Datasets and the Conversions API, campaigns, ad sets, creatives, insights. | A business portfolio with an ad account and a Page, and a system user token. |
+| SQL database | A live app's own database, Cloudflare D1 or another, read for one customer's records by light statements on its indexes. | Read access the app's keeper gives: for D1 a Cloudflare token with D1 Read alone, for another database a read-only role. |
 | Git | git, a git host, and the console's board where a repository's work is tracked. | git and the host's command signed in; the `console` command where there is a console. |
 | Folder | A folder an AI app writes to and a later session opens again: on your computer, in a cloud drive, or carried as a file. | Nothing where the app works in a folder you choose; the app's connection to your drive for a folder there. |
 | SkillCDN | A pack in the SkillCDN Format, this one or a fork, with its check. | A checkout with git and Node.js, and the pack's connection for a fresh agent. |

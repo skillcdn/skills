@@ -28,6 +28,10 @@ The new-app skill hands over at its launch phase with the project path, the toke
 
 `data/skills/cloudflare-d1-daily-numbers-report` reads the tables the engineering skills leave and builds nothing: it links `d1.md`, `tokens.md`, `automation.md` and `platform.md` from the phases that read them (another area's pages are never included) and names the columns and indexes `stripe-payments` and `meta-ads-setup` write in its own `references/reads.md`. A change to those tables (a column, an index, a status, how a time is written) is mirrored there in the same change, since the report's statements are proven against that shape; so is a change to how the CLIs send a statement (`automation.md` "A database"), which its `reads.md` "The live route" names.
 
+## The support lookup's seam
+
+`support/skills/sql-customer-lookup-reply` reads one customer's rows in the tables the engineering skills leave (`members` from the new-app skill, `orders` from `stripe-payments`, the ad columns `meta-ads-setup` adds to the usage row) and changes them only in a deletion the customer asked for. It links `d1.md` and `tokens.md` from the phases that read them and names those tables, their indexes and the one that is missing (`orders.buyer_email`) in its own `references/lookups.md`. A change to those tables (a column, an index, how an address is written) is mirrored there in the same change, since the lookup's statements are planned against that shape.
+
 ## The admin's seams
 
 The admin skill reads the project, not the other skills: `docs/payments.md` (written by `stripe-payments`) and `docs/ads.md` (written by `meta-ads-setup`) tell it which panels apply and what each shows, and `docs/admin.md` (written by the admin skill) tells a later integration how to add its panel. A change to what a panel shows is made in the skill that writes the spec; a change to the panel contract in the admin skill. The admin's data pages of other families (`engineering/docs/stripe/ledger.md`, `engineering/docs/meta-marketing-api/monitoring.md`) are linked, not included, so that the admin's served digest does not change when those families' pages do.

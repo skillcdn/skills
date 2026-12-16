@@ -44,7 +44,7 @@ Keeping a codebase one that an agent can keep working in: its documents true to 
 
 ## M7: Operations, support and data
 
-The `operations` and `data` areas were each created with their first skill; `support` is created with its own. After the minutes and the quotation, `operations` is to take status reports, visit logs and handovers, as its README names them; each enters the table as a row when its job is known as a user would say it. It also holds the skills for the team of agent accounts an organization runs at a console. [The stage's rows](roadmap/m7-operations-support-and-data.md): 6 done, 1 next, 7 candidate.
+The `operations`, `data` and `support` areas were each created with their first skill. After the minutes and the quotation, `operations` is to take status reports, visit logs and handovers, as its README names them; each enters the table as a row when its job is known as a user would say it. It also holds the skills for the team of agent accounts an organization runs at a console. [The stage's rows](roadmap/m7-operations-support-and-data.md): 6 done, 2 next, 6 candidate.
 
 ## M8: Content
 

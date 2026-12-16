@@ -66,6 +66,12 @@
       "source": "./data",
       "description": "What a product's own records say, put before the people who decide on the numbers. A morning report from a live web app's own Cloudflare D1 database: sessions started, checkouts started and orders paid the day before by ad source, campaign and ad, against the same weekday a week earlier, with the purchases the ad platform reports beside the purchases the site recorded and their ratio, every statement proven on a local copy of the schema to stay on an index before it touches the live database, and sent to the team chat on the agent's own schedule.",
       "license": "MIT"
+    },
+    {
+      "name": "support",
+      "source": "./support",
+      "description": "A product's customers answered for the operator who speaks to them. A customer looked up from their email in a live web app's own database (what they bought, entered and got, and which ad brought them, its copy read from the ad platform), a short report to the operator, the conclusion, the tone and what not to say asked before a word is drafted, a reply ready to send in the customer's language, a deletion they asked for made as its own step under the operator's rule, and the customer's material removed when the case closes.",
+      "license": "MIT"
     }
   ]
 }

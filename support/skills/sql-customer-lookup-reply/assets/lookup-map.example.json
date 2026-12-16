@@ -1,0 +1,79 @@
+{
+  "app": "<the app's name>",
+  "route": {
+    "kind": "d1",
+    "database": "<database name>",
+    "secrets": "~/.config/sql-customer-lookup-reply/<app>/",
+    "tokenFile": ".cf-read-token",
+    "migrationsSeen": "<the last migration's file name>"
+  },
+  "zones": {
+    "operator": "<IANA zone the operator lives in>",
+    "stored": "UTC, ISO 8601 with milliseconds and Z",
+    "adminScreen": "UTC",
+    "adAccount": "<the ad account's zone>"
+  },
+  "address": "lowercased at sign-in; as typed at checkout for a guest; <id>@<provider>.local where the sign-in gave none",
+  "roles": {
+    "member": {
+      "table": "members",
+      "byAddress": "SELECT id, provider, created_at FROM members WHERE email = ?",
+      "plan": "SEARCH members USING INDEX sqlite_autoindex_members_2 (email=?)"
+    },
+    "order": {
+      "table": "orders",
+      "byMember": "SELECT id, member_id, subject_id, product_id, product_name, amount, discount_amount, currency, status, refunded_amount, livemode, paid_at FROM orders WHERE member_id = ?",
+      "plan": "SEARCH orders USING INDEX idx_orders_member (member_id=?)",
+      "byAddress": "none: no index on buyer_email; a guest's order through the payment provider, then by id or by payment_key",
+      "toUsage": "subject_id"
+    },
+    "usage": {
+      "table": "<usage table>",
+      "byId": "SELECT <columns> FROM <usage table> WHERE id = ?",
+      "byMember": "SELECT id FROM <usage table> WHERE member_id = ?",
+      "columns": ["<input>", "<result>", "utm_source", "utm_campaign", "campaign_id", "adset_id", "ad_id", "<lock>", "<how far used>"]
+    },
+    "message": {
+      "table": "<message table>",
+      "byUsage": "SELECT role, content, created_at FROM <message table> WHERE <usage id column> = ? ORDER BY created_at",
+      "plan": "SEARCH <message table> USING INDEX <index> (<usage id column>=?)"
+    },
+    "otherRows": {
+      "entitlements": "member_id, device_id, order_id; idx_entitlements_owner",
+      "subscriptions": "member_id, not indexed, NOT NULL; by stripe_subscription_id (unique) from a session's subscription",
+      "payment_events": "order_id; idx_payment_events_order"
+    }
+  },
+  "references": "<each REFERENCES clause on these tables, with its ON DELETE or ON UPDATE action or none, and each trigger; or none>",
+  "stores": {
+    "<binding, e.g. BUCKET>": "<bucket name>, <its jurisdiction where the binding has one>: <each key form and the column or id it is made from, e.g. uploads/<usage id>.png from <usage table>.image_key>; listed for the operator to delete, never deleted by the agent"
+  },
+  "meanings": {
+    "orders.status": "pending | paid | refunded | disputed | canceled; stays paid on a partial refund (refunded_amount set), refunded once refunded in full",
+    "orders.amount": "the price in whole units; paid = amount - discount_amount",
+    "<usage table>.<lock>": "<what it locks, and which step sets it>"
+  },
+  "refund": "<what a full and a partial refund take back, read in the code that settles it>",
+  "ads": {
+    "platform": "meta",
+    "tokenFiles": [".meta-read-token"]
+  },
+  "standingAnswers": {
+    "<kind of case>": {
+      "conclusion": "<grant | refuse | comfort only>",
+      "tone": "<explain | ask understanding | apologize>",
+      "notSaid": ["<what the reply leaves out>"],
+      "signOff": "<the sign-off the operator gave>"
+    }
+  },
+  "changeRules": {
+    "<kind of change>": {
+      "delete": ["<table>"],
+      "unlink": ["<table>: <column> emptied"],
+      "keep": "<what, for how long, under which law>",
+      "optOut": "<the list the address goes on, or none>",
+      "elsewhere": "<copies at other services, and who removes them>",
+      "confirmation": "<how the person who asked is confirmed as the holder of the address>"
+    }
+  }
+}
