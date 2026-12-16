@@ -15,7 +15,7 @@ The conventions are listed once, for agents, in the set's [README](../../docs/hi
 | In `docs/higgsfield/` | In the skill |
 |---|---|
 | `models.md`: reading the catalog and the roles seen, the tier table, the preflight and its answers, presets, `use_unlim`, one job per call, refused jobs, a higher resolution, the prices and times seen | Which models qualify for this skill and why, the reserve, the estimate's shape, the recommendation order, the fallback |
-| `cast.md`: the image models and how they behave, the style line, the portrait prompt, the approval loop, frame to take, reuse by id | Who is cast (a site's own person, a voice with no face, one portrait per look, sets), what the skill's record keeps |
+| `cast.md`: the image models and how they behave, the style line, the portrait prompt, the approval loop, frame to take and a take that continues another, reuse by id | Who is cast (a site's own person, a voice with no face, one portrait per look, sets), what the skill's record keeps |
 | `sandbox.md`: lease and polls, commands and scripts, uploads, files in, images, fonts, ffmpeg, verification | The skill's own passes (the analysis of a reference, an assembly's steps), its example scripts |
 | `decodes.md`: the review pass and how its output is read, what the decodes cannot settle | The verdict table, the retry budget, how lines are written and retried |
 | `pronunciation.md`: the sounds per language, by kind, with what fixed each | Nothing |
