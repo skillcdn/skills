@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js, npm, git and curl in a checkout of the project, network access to graph.facebook.com, a Meta business portfolio with an ad account, a Page and the system user tokens the user creates, the project deployed with cloudflare-deploy (its address, its token file) for the live events and the domain, and finished creative files for the campaign phase. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.4"
+  version: "1.5"
   tools: meta-marketing-api
 skillcdn:
   include:
@@ -87,7 +87,7 @@ Read [wiring.md](references/wiring.md) "Secrets" and "Local development and test
 
 ### Phase 5: Campaign
 
-Produces the **campaign record**, as [campaign.md](references/campaign.md) and [campaigns.md](/engineering/docs/meta-marketing-api/campaigns.md) say: the creatives uploaded and ready, the campaign with its spend cap, one ad set per creative, one creative and one ad each, all paused, named by date, market and creative, with the URL tags, the enhancements and the multi-advertiser setting the plan chose, each creative read back against them; then the checkpoint with the exact objects and the estimate: "Created paused: <campaign> with <n> ad sets at <budget> a day each, <daily total> a day, about <week total> this week, capped at <cap>, optimizing for <event> in <country>. Turn them on?" On the word, activate in order and record the ids, the budgets and the time in `docs/ads.md`. Without creatives, the phase ends with what a creative must be (vertical video or image, the texts, the landing) and the skill that makes one, [higgsfield-shorts-ad](/marketing/skills/higgsfield-shorts-ad/SKILL.md).
+Produces the **campaign record**, as [campaign.md](references/campaign.md) and [campaigns.md](/engineering/docs/meta-marketing-api/campaigns.md) say: the creatives uploaded and ready, the campaign with its spend cap, one ad set per creative, one creative and one ad each, all paused, named by date, market and creative, with the URL tags and the creative settings the plan chose; then the checkpoint with the exact objects and the estimate: "Created paused: <campaign> with <n> ad sets at <budget> a day each, <daily total> a day, about <week total> this week, capped at <cap>, optimizing for <event> in <country>. Turn them on, or will you switch them on yourself in Ads Manager?" On the word, activate in order, or for the second answer set the ads alone active as campaign.md says, and record the ids, the budgets and the time in `docs/ads.md`. Without creatives, the phase ends with what a creative must be (vertical video or image, the texts, the landing) and the skill that makes one, [higgsfield-shorts-ad](/marketing/skills/higgsfield-shorts-ad/SKILL.md).
 
 ### Phase 6: Monitor and optimize
 

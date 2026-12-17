@@ -8,7 +8,7 @@ How finished creatives become running ads, in the shape a working account runs t
 
 ## The script
 
-`scripts/meta/campaign.mjs <spec> [--apply] [--activate]`, run with the token from `.meta-token` read by path:
+`scripts/meta/campaign.mjs <spec> [--apply] [--activate | --activate-ads]`, run with the token from `.meta-token` read by path:
 
 1. Probe: the account's currency, time zone, status and `min_daily_budget`; refuse a budget below the minimum; the dataset and the Page exist and are assigned.
 2. Validate: every body with `execution_options=["validate_only"]` first; a validation error names the field and stops the run before anything is created.
@@ -16,12 +16,13 @@ How finished creatives become running ads, in the shape a working account runs t
 4. Create, all `PAUSED`: the campaign (ABO: no budget on it, `spend_cap` from the spec; the winners' campaign: `daily_budget` and `bid_strategy`), one ad set per creative with the budget, the optimization, the audience and the window, one creative per ad set with `object_story_spec`, `url_tags`, `degrees_of_freedom_spec` and `contextual_multi_ads`, one ad per ad set. Names `<YYMMDD>-<market>-<creative name>`. Then read each creative back (`degrees_of_freedom_spec`, `contextual_multi_ads`): a made creative cannot be changed, so one whose value differs from the spec is replaced by a new creative and its ad pointed at it, while everything is still paused; an `OPT_IN` that Meta dropped because the ad is not eligible for it is recorded, not replaced.
 5. Print the plan: the objects with their ids, the daily total (`ad sets × daily budget`), the first week's spend (`daily total × 7`), the cap, the optimization event and the audience; write them into the spec's `created` block and into `docs/ads.md` "Campaigns".
 6. `--activate`, only after the user's word: `status=ACTIVE` on the ads, then the ad sets, then the campaign; record the time.
+7. `--activate-ads`, when the person will turn the campaign on by hand in Ads Manager: `status=ACTIVE` on the ads alone, under ad sets and a campaign still paused, which spends nothing; print the switches left to them (each ad set, and the campaign when it is new). An ad set switched on over ads still paused shows as on and delivers nothing. Once they say it is done, read each ad's `effective_status`: `PAUSED`, `ADSET_PAUSED` or `CAMPAIGN_PAUSED` names the switch still off; record the time when every ad reads `ACTIVE` or is in review; an ad that reads `DISAPPROVED` is reported with the reason its `issues_info` names (campaigns.md "Ad").
 
 Without `--apply` the script stops after validation and prints what it would create, which is what the plan checkpoint shows when the user wants to see the exact objects first.
 
 ## The estimate and the stop
 
-The checkpoint message names the exact numbers from the spec and the account: "Created paused: <campaign> with <n> ad sets at <budget> <currency> a day each, <daily total> a day, about <week total> this week, capped at <cap>, optimizing for <event> in <country>, 18 to 65, automatic placements. Turn them on?" Delivery starts within hours of activation and the first day spends a fraction of the budget; the first review is three full days later, and the plan's weekly total is what the operator watches on the panel against the cap.
+The checkpoint message names the exact numbers from the spec and the account: "Created paused: <campaign> with <n> ad sets at <budget> <currency> a day each, <daily total> a day, about <week total> this week, capped at <cap>, optimizing for <event> in <country>, 18 to 65, automatic placements. Turn them on, or will you switch them on yourself in Ads Manager? Then I set the ads ready under the paused sets, which spends nothing, and you switch on each ad set and the campaign." The second answer runs `--activate-ads`. Delivery starts within hours of activation and the first day spends a fraction of the budget; the first review is three full days later, and the plan's weekly total is what the operator watches on the panel against the cap.
 
 ## Winners
 

@@ -11,7 +11,7 @@ campaign (objective, budget when CBO, status)
       creative (page, video or image, texts, call to action, link, URL tags, enhancements)
 ```
 
-Every object is created with `status=PAUSED` and the whole tree is activated at once after the user's word; an object created `ACTIVE` would start spending as soon as its parents are active.
+Every object is created with `status=PAUSED` and the whole tree is activated at once after the user's word; an object created `ACTIVE` would start spending as soon as its parents are active. An object delivers only when it and every parent are `ACTIVE`: an ad set switched on by hand in Ads Manager over ads still `PAUSED` shows as on and delivers nothing, for days if nobody looks (a fork's report, 2026-12). So where the person will turn the campaign on by hand, the ads are set `ACTIVE` first, under their ad sets and campaign still paused, which spends nothing and leaves one switch per ad set and the campaign's ("Order and activation").
 
 ## Campaign
 
@@ -81,6 +81,7 @@ A made creative takes only `name`, `status` and `adlabels` (ad creative referenc
 2. Upload the videos, wait for `ready`; upload the thumbnails.
 3. Campaign, then one ad set per creative, then one creative and one ad per ad set, all paused; `execution_options=["validate_only"]` on a first try validates a body without creating it. Each creative is read back against the spec (its features and `contextual_multi_ads`); one that differs is replaced by a new creative while the ad is still paused, and an `OPT_IN` Meta dropped as ineligible is recorded, not replaced.
 4. Show the plan with the daily total (`ad sets × daily budget`), the first week's spend, the spend cap and the exact objects created; on the word, set `status=ACTIVE` on the ads, then the ad sets, then the campaign. Delivery starts within hours; the first day spends a fraction of the budget.
+5. Where the person turns it on by hand instead: set `status=ACTIVE` on the ads alone and tell them which switches are left (each ad set, and the campaign when it is new). Once they say it is done, read each ad's `effective_status`: `ACTIVE` is on; `PAUSED`, `ADSET_PAUSED` or `CAMPAIGN_PAUSED` names the switch still off; a review status is read as "Ad" says.
 
 ## What resets learning
 
