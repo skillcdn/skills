@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Higgsfield MCP server with video generation, image generation, video analysis, media upload and the cloud sandbox (ffmpeg and Whisper). Works in any agent that can call MCP tools.
 metadata:
   author: skillcdn
-  version: "1.13"
+  version: "1.14"
   tools: higgsfield
 skillcdn:
   include:
@@ -84,7 +84,7 @@ Before the story, the directions: by the pack's rule on starting from a referenc
 
 1. **Story.** By story.md "Writing the new story", in its order: the rule of the world, taken from what the product itself claims to know or do; a device from the product's world; the figure (the site's own persona when it has one); five hooks scored against the table and one kept, with the runner-up; the signature line; the reveal; the lines in order, each adding one fact, at the reference's measured density. This is the concept: a different situation, setting, cast and lines that deliver the same mechanism in the reference's medium and look. A story that would work for any product in the category is rewritten. Write one alternative (another rule or device) in one line for the checkpoint. Only when the user asks for a close remake is the reference followed scene by scene, and the plan says so.
 2. **Style line.** One sentence from the brief's medium and look that fixes the style for every image and take prompt: the medium, line, color and shading, backgrounds, light, camera. Repeated verbatim in every portrait, frame and take prompt, so they match; a portrait prompt may leave out its scene clauses (background, camera).
-3. **Cast.** One description per character: age range, build, hair, skin tone, clothing, baseline expression, role. The product site's own people may be cast (cast.md).
+3. **Cast.** One description per character: age range, build, hair, skin tone, clothing, baseline expression, role. The product site's own people may be cast, and a generated person who recommends is cast as the market's rules allow (cast.md).
 4. **Lines.** Every spoken line is an **intended line**, written as story.md "Lines a model can say": short and speakable, with a prompt spelling for every word that is not said the way it is written and its key words kept clear of the sounds the model slurs. Every statement about the product comes from the product page or the user (story lines are fiction and free). The video model speaks the line in the take. A line spoken off screen (a voice-over, a speaker outside the frame) is marked so, and the character on screen does not mouth it. The script's unit count and line count are checked against the density target (story.md "Density") and both numbers go to the checkpoint.
 5. **Shots.** One shot is one generation, merged only for continuity. Each records duration, cast, the first-frame description, the **performance** (emotion at the start, the turn, emotion at the end, delivery, eye line, the action), the intended line, the product image if any, audio on for a line. The form decides the shape: on-camera dialogue is one speaking take per shot; a narrator over pictures is one voice take for every line, sized to the speaking time plus a second, under silent takes or stills cut to its words (editing-decisions.md). Total length matches the reference within the model's durations; an end card the reference lacks adds its own seconds.
 6. **Edit plan and design.** Cut order, inserts, on-screen text, effects, music, captions and the end card, in the brand's type and colors by design.md.
@@ -104,7 +104,7 @@ Produces the **approved portraits**. Read first: the shared [cast.md](/docs/higg
 
 ### Phase 6: First frames
 
-Produces one **approved first frame** per generated shot, by the same two pages. A still in the take's aspect, 9:16 unless the edit plan composes the take into the 9:16 canvas (a split layout, an inset), from the portrait as reference, the style line and the shot's first-frame description, carrying the shot's starting emotion; one call each, quoted first, sent together and collected with one `jobs_wait`, looked at as a set (right person, clothing, setting, framing, expression, the style held; no legible text, no artifacts), one failed frame regenerated from the reserve. Checkpoint: all frames in order with one line each on what the shot does from there.
+Produces one **approved first frame** per generated shot, by the same two pages. A still in the take's aspect, 9:16 unless the edit plan composes the take into the 9:16 canvas (a split layout, an inset), from the portrait as reference, the style line and the shot's first-frame description, carrying the shot's starting emotion; one call each, quoted first, sent together and collected with one `jobs_wait`, looked at as a set (right person, clothing, setting, framing, expression, the style held, room for a required label; no legible text, no artifacts), one failed frame regenerated from the reserve. Checkpoint: all frames in order with one line each on what the shot does from there.
 
 ### Phase 7: Takes, one at a time
 
@@ -116,7 +116,7 @@ Produces one **take** per shot and the **budget ledger**. Read first: [regenerat
 
 ### Phase 8: Assemble and edit in code
 
-Produces the **clean master**. One self-contained script in the background, as [sandbox.md](/docs/higgsfield/sandbox.md) says: takes, cuts, inserts, on-screen text, effects, music with ducking, the end card and the logo by design.md "Building it in the sandbox", verified by editing-decisions.md "Sandbox conventions"; output reserved with `media_upload`, a new reservation per revision, and PUT at the end; a take made without audio gets an audio track first. Checkpoint: the master's link, the take reports, what was added and dropped; "OK" continues, or any shot may be retried here.
+Produces the **clean master**. One self-contained script in the background, as [sandbox.md](/docs/higgsfield/sandbox.md) says: takes, cuts, inserts, on-screen text with a required label, effects, music with ducking, the end card and the logo by design.md "Building it in the sandbox", verified by editing-decisions.md "Sandbox conventions"; output reserved with `media_upload`, a new reservation per revision, and PUT at the end; a take made without audio gets an audio track first. Checkpoint: the master's link, the take reports, what was added and dropped; "OK" continues, or any shot may be retried here.
 
 ### Phase 9: Captions
 
@@ -134,7 +134,7 @@ One message in plain words:
 - The lines as captioned, and the words accepted as close enough or left unsettled, each with what was heard.
 - The ledger: estimated against spent, per item, retries called out.
 - What was generated, what was made in code, and what of the reference was left out and why.
-- What is the user's from here: the imported reference stays in their Higgsfield library, where they may remove it; when the cast is generated people in live action, they are not real people, and the platform's label for AI-made content is the user's to set when the ad is published.
+- What is the user's from here: the imported reference stays in their Higgsfield library, where they may remove it; when the cast is generated people in live action, they are not real people, and the platform's label for AI-made content is the user's to set when the ad is published; a label laid in the picture is named with the rule it was read from.
 - A higher resolution, as a separate step that is not started: the finalize of the accepted takes at its quoted price where the model's draft tier offers one, and an upscale of the master, a spend the tool will not price first (models.md "A higher resolution").
 
 What a tool did differently from a page of this skill or of `docs/higgsfield/`, and a word that came out in a way the pronunciation page does not list, are written in the run's folder under the ledger and stay out of the message: whoever maintains the pack folds them into the pages.
