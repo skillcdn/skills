@@ -15,14 +15,15 @@ How the events Workers Logs keeps are read with the token when a question needs 
 ## One call returns a part
 
 - An `events` call returns at most `limit` events, 2,000 at most and 50 unless asked (API reference, checked 2026-12), and the list itself does not say that more matched.
-- The response does: `events.count` is the number that matched, which may pass the number returned, and a `statistics.abr_level` above 1, or a `sampleInterval` above 1 on a calculation, says the figures come from a sample (API reference, checked 2026-12).
+- Nor does `events.count`, though the reference calls it the number that matched, which may pass the number returned (checked 2026-12): on two Workers it equalled the number returned at every `limit` asked (5, 200, 2,000), and read 2,000 over a window that held more (a fork's report, 2026-12). A list as long as its `limit` was cut.
+- A `statistics.abr_level` above 1, or a `sampleInterval` above 1 on a calculation, says the figures come from a sample (API reference, checked 2026-12); a list cut at its `limit` still read `abr_level` 1 (a fork's report, 2026-12).
 - Over a long timeframe what came back was a sample spread across it, so paging back from the oldest event returned skipped everything between the samples. Counts given from single calls were several times too low (seen 2026-12).
 
 ## Counting
 
-1. Walk the period in short windows. 20 minutes held on a small app's traffic; a window is short enough when its `events.count` is no more than the pages return and nothing in the response says sampled.
-2. Inside each window, page (by `offset`, or by moving `to` back to the oldest timestamp returned) until a page comes back short.
-3. Deduplicate by the event's id.
+1. Walk the period in short windows, short enough that nothing in the response says sampled; 20 minutes held on a small app's traffic. Ask each window first for an ungrouped `calculations` count of the same filter, the number its events are compared with: the reference calls it an estimate, the sum of the stored events' sample intervals, which equals the number of stored events when its `sampleInterval` is 1, as in a window short enough (checked 2026-12), and it gave the whole number (a fork's report, 2026-12).
+2. Inside each window, page (by `offset`, or by moving `to` back to the oldest timestamp returned) until a page comes back shorter than its `limit`.
+3. Deduplicate by the event's `$metadata.id` together with its `$metadata.requestId` and its message: requests logged in the same millisecond shared one id, which the reference calls unique, and by the id alone became one (a fork's report, 2026-12). Fewer events than the window's count, once deduplicated, means some were missed: read the window again in halves, or page on, until they meet, or a window of a minute or less still falls short, whose gap is then said with the total. Whether paging by `offset` skips an event that shares the last one's id is untested; that comparison is where it would show.
 4. Check one slice against a count known another way (the dashboard's figure, or the app's own table for that hour, read as [d1.md](d1.md) "Reads on a live database" says) before a total is given.
 
 ## What the events carry
