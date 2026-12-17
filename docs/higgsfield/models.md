@@ -69,7 +69,7 @@ One generation per call, `count` 1, never the batch tools: the review of one tak
 
 `jobs_wait` takes the job ids of `generate_image` or `generate_video`, one or several (the tool text's mention of batch ids is not a restriction), and is capped at about 15 seconds per wait. It may report a take as in progress for minutes after its file and its charge exist, and list video jobs with type `image`; prepare the next step during the wait rather than polling faster. A take is charged at submission; every charge has equalled its `get_cost` preflight (2026-10), and a charge against an estimate tool's quote is not yet seen (2026-12).
 
-Write dialogue in the language's own script, directly: a line typed as Unicode escapes (`\u` in a job's params) lost a final consonant, and arrived as other syllables in several paid takes (a fork's report, 2026-12).
+Write dialogue in the language's own script, directly: a line typed as Unicode escapes (`\u` in a job's params) lost a final consonant, and arrived as other syllables in several paid takes (a fork's report, 2026-12). Where a tool takes its prompt by reference, write the prompt to a file in the sandbox, check it there, and pass `prompt: {"ref": "sandbox:<absolute path>"}` in place of the string, which kept every character; the job's quote carries the same form. `generate_video` took it (Seedance 2.5 in its `omni_reference` mode), `estimate_video_cost` too (Seedance 2.5, Magi 2), and `estimate_image_cost` with a key into a JSON file, `sandbox:<path>.json#/<key>` (GPT Image 2.6); `generate_image` with it, and every other tool, is untried (a fork's report, 2026-12).
 
 ## Refused and failed jobs
 

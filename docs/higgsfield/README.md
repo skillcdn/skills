@@ -4,8 +4,8 @@ The skills that drive Higgsfield (`higgsfield-…`, in any area) share how the t
 
 | Document | Holds | Read |
 |---|---|---|
-| [`models.md`](models.md) | Finding the latest models in the catalog and the roles seen so far, the lowest tier, the credit preflight, presets, free-trial unlimited generations, one job per call, refused and failed jobs, a higher resolution later, the prices and times seen. | Before the cost checkpoint, and when a job is refused. |
-| [`cast.md`](cast.md) | The image models for portraits and first frames and how they behave, the style line, the portrait prompt, the approval loop, frame to take and a take that continues another, reuse by id. | Before portraits and first frames. |
+| [`models.md`](models.md) | Finding the latest models in the catalog and the roles seen so far, the lowest tier, the credit preflight, presets, free-trial unlimited generations, one job per call, a prompt passed by reference, refused and failed jobs, a higher resolution later, the prices and times seen. | Before the cost checkpoint, and when a job is refused. |
+| [`cast.md`](cast.md) | The image models for portraits and first frames and how they behave, the style line, the portrait prompt, the approval loop, frame to take, a take that continues another and one closed by an extension, reuse by id. | Before portraits and first frames. |
 | [`sandbox.md`](sandbox.md) | The sandbox's lease and polls, commands and scripts, uploads, files in, looking at images, fonts, ffmpeg and audio, verification. | Before the first sandbox call. |
 | [`decodes.md`](decodes.md) | The review pass that settles what a take says: two plain speech-to-text decodes, the tiebreak, what supports a reading and never decides, what the decodes cannot settle. | Before the first take. |
 | [`pronunciation.md`](pronunciation.md) | What the video models do with the sounds of each language run so far, by kind of sound, with what fixed each. | When names and lines are written, and before a retry: "In any language" and the section of the dialogue language. |
