@@ -10,6 +10,7 @@ One JSON file holds a quotation. The helper `scripts/render.py` reads exactly th
 | `date` | The quote date, `YYYY-MM-DD`; printed as `2026년 1월 5일`. |
 | `validDays` or `validUntil` | The validity, as a number of days from `date` or as a date. Printed as a date with 까지, never as a span ("30 days from the quote"), which leaves the receiver to count. With neither, the row is left out. |
 | `layout` | `single`, one page (the default), or `split`, a cover sheet (갑지) and a detail sheet (을지). |
+| `detailSheet` | With `split` only: `lines` (the default), a 견적내역서 of the lines and their subtotals, or `effort`, an effort sheet (산출내역서) that gives every line its role and M/M ([effort-sheet.md](effort-sheet.md)). |
 | `vat` | `separate` (the default), `included`, or `both`, which writes two sets of files whose names end in ` (부가세 별도)` and ` (부가세 포함)`. |
 | `supplier` | The supplier record: a path to its JSON file, relative to the quote file, or the object itself (below). |
 | `buyer` | `{"name": "<the recipient company's official name>"}`; printed with 귀하 after it. No registration number and no address: the receiver does not read their own. |
@@ -19,6 +20,7 @@ One JSON file holds a quotation. The helper `scripts/render.py` reads exactly th
 | `terms` | The terms (견적 조건), a list of `{"label", "text"}` printed as `1. 납기 : …`: what the person decided, and what the request or the earlier quote states, in its own words, which the preview lists until the person confirms it. With none, the box is left out. |
 | `seal` | Optional, `false`: the seal image is left out and 인 stands alone, for a copy that is sealed on paper. The flag `--no-seal` does the same for one render. |
 | `total` | Optional: a total the person or an earlier quote stated, before tax or with it. The helper stops when the lines come to neither. |
+| `totalMm` | Optional, on an effort sheet: a total M/M the person stated, or worked out from a price per M/M they stated. The helper stops when the lines come to another. |
 | `formalNumerals` | Optional, `true`: the amount in words writes 일 before 천, 백, 십 and 만 (`일천이백만`), as the organization's earlier quotes do where they do. The default reads as spoken (`천이백만`). |
 | `style` | The house style, with the keys the minutes and the deck files of this pack use (`usual`, `forbidden`, `no_bracket_heads`); left out when it is the usual set. The check reads `buyer`, `attn`, `title`, `items` and `terms`. |
 | `theme` | `font`, a family name, and `font_css`, a stylesheet URL for it: an organization's own typeface. Without it the system's Korean sans is used (tool-notes.md "The type"). |
@@ -40,11 +42,12 @@ An item is one line of the quotation's table: a thing the customer asked to have
 | `unitPrice` | Whole won, before tax. A discount the person decided is a line of its own with a negative price. |
 | `note` | 비고, a few words. The 비고 column is drawn only when a line of the table has one. |
 | `amount` | Optional: the line's amount as someone stated it. The helper stops when quantity times price differs. |
+| `role`, `mm` | On an effort sheet, for every line with a price of its own (a detail, or an item with no details) but a discount, which has neither: the role that does the work, in the person's word for it (직무), and its M/M for the line's whole quantity, above zero, with two decimals at most. Four of a thing at 0.2 M/M each is `0.8`. Not drawn on any other sheet. |
 | `details` | For an item priced from parts: the lines that make it up, each with the keys above. The item then needs no `unitPrice`: its amount is the sum of its details, and its own `qty` and `unit` (1 and 식 when left out) must divide that sum into a whole unit price, which the cover sheet prints. |
 
 On one page, an item with details is drawn as a bold head, its lines indented under it, and a subtotal (소 계). On a cover sheet it is one line with its quantity, unit price and amount, and the detail sheet carries the head, the lines and the subtotal.
 
-Example: [quote.example.json](../assets/quote.example.json), an invented supplier, customer and job.
+Examples, of an invented supplier, customer and job: [quote.example.json](../assets/quote.example.json), and the same quote a week later with an effort sheet, [quote-effort.example.json](../assets/quote-effort.example.json).
 
 ## Amounts
 
@@ -71,3 +74,4 @@ What the helper renders, for a reviewer and for writing the HTML by hand where t
 - **Terms.** A table with 견적 조건 in its header cell and the numbered terms beside it.
 - **Foot.** The supplier's name in 7.8 pt gray over a hairline, 10 mm from the bottom; a page number `1 / 2` at the right on a split quote only.
 - **Detail sheet.** The head; a table of 수 신, 건 명 and 견적일자; the caption 세부 내역; the full table with heads, lines, subtotals and the same closing rows as the cover. No supplier block and no terms.
+- **Effort sheet.** The detail sheet, with the differences [effort-sheet.md](effort-sheet.md) "The quote file and the page" lists.

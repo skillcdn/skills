@@ -1,0 +1,49 @@
+{
+  "file": "260112 예시고객 사내 안내 책자 제작 견적서",
+  "date": "2026-01-12",
+  "validDays": 30,
+  "layout": "split",
+  "detailSheet": "effort",
+  "vat": "separate",
+  "supplier": "supplier.example.json",
+  "buyer": {"name": "주식회사 예시고객"},
+  "attn": "김예시 과장",
+  "title": "사내 안내 책자 제작",
+  "items": [
+    {
+      "name": "원고 교정과 교열",
+      "desc": "초교와 재교",
+      "qty": 24,
+      "unit": "쪽",
+      "unitPrice": 15000,
+      "role": "교정자",
+      "mm": 0.08
+    },
+    {
+      "name": "안내 책자 디자인",
+      "desc": "국문 24쪽, A4",
+      "qty": 1,
+      "unit": "식",
+      "amount": 1920000,
+      "details": [
+        {"name": "표지와 내지 디자인", "qty": 24, "unit": "쪽", "unitPrice": 60000, "role": "디자이너", "mm": 0.3},
+        {"name": "삽화 제작", "desc": "내지 삽입용", "qty": 6, "unit": "점", "unitPrice": 80000, "role": "삽화가", "mm": 0.12}
+      ]
+    },
+    {
+      "name": "인쇄 감리",
+      "desc": "인쇄소 방문",
+      "qty": 2,
+      "unit": "회",
+      "unitPrice": 90000,
+      "role": "디자이너",
+      "mm": 0.04
+    }
+  ],
+  "terms": [
+    {"label": "납기", "text": "<as on the quote that was sent>"},
+    {"label": "결제 조건", "text": "<as on the quote that was sent>"}
+  ],
+  "total": 2460000,
+  "totalMm": 0.54
+}

@@ -16,7 +16,7 @@ How `scripts/render.py` and the browser behaved in this skill's own phases, by t
 
 ## The files
 
-- Through SkillCDN the helper comes in more than one page, some 32,000 characters in all, each page under a header that is no part of the file: save the text alone, the pages joined in order with nothing added between them (the reading command's JSON output gives a page's text by itself, and takes a limit that holds the whole file). The copy is whole when it has as many characters as the read says the file has; run with no argument, it prints its usage and exits 2.
+- Through SkillCDN the helper comes in more than one page, some 39,000 characters in all, each page under a header that is no part of the file: save the text alone, the pages joined in order with nothing added between them (the reading command's JSON output gives a page's text by itself, and takes a limit that holds the whole file). The copy is whole when it has as many characters as the read says the file has; run with no argument, it prints its usage and exits 2.
 - A file name with spaces, Hangul and parentheses, which the output-name pattern and `vat: both` produce, loads and prints: the helper passes the browser a percent-encoded file URL.
 - Paths in the supplier record (`logo`, `seal`) are relative to the record, and a path in a supplier object written into the quote file is relative to the quote file. A file that is not there is reported and left out, and the render goes on: read the helper's output for the line.
 - The pictures are taken of each page box at twice the page's pixel size, 1588 pixels wide, so that small type can be read; they show exactly what the PDF's pages show, the foot included.
@@ -29,11 +29,18 @@ How `scripts/render.py` and the browser behaved in this skill's own phases, by t
 - A detail sheet that does not fit is continued: the rows that are over move to a further page with the title, the caption and the table's header row again, and without the table of 수 신, 건 명 and 견적일자. A group's head is never the last row of a page, and a subtotal and the closing rows never open one alone. The HTML is then written again from the pages as printed. A detail sheet of 54 lines in six groups came out as three pages (checked 2026-12).
 - Without Playwright, or with no browser that starts, the helper writes the HTML, measures nothing and exits 4: a long detail sheet then prints cut. It says so in its output.
 
+## The effort sheet
+
+- Its eight columns are 9 mm, the rest, 10, 11, 19, 22, 20 and 12 mm wide, and the browser lays the table out by its content: a figure, a counter or a one-word role longer than its column widens that column and takes the width from the names. The helper then fixes the widths, so that a sheet continued on further pages keeps them.
+- At those widths (Chrome 159 on a Mac, checked 2026-12): a counter of two Hangul letters stays on one line; a unit price of seven digits in an item's bold row fills 단 가, and 금 액 holds eight digits, so a larger figure widens its column by about 2 mm a digit; a role of six Hangul letters stays on one line in 직 무, a longer one of two words wraps at its space, and a longer single word widens the column. An item's name runs to a second line past 72 mm, about 23 Hangul letters with their spaces, and a line's past 68 mm, about 21.
+- One page held an item's row and 23 lines of one row with the note on VAT under the table, 24 without it (Chrome 159 on a Mac, checked 2026-12). A longer sheet is continued as a detail sheet is: the note goes with the closing row, which never opens a page alone.
+- The helper prints the M/M in all and by role, in a line that begins `effort:`, which the preview reads.
+
 ## The type
 
 - The stack is the system's Korean sans: Malgun Gothic on Windows, Apple SD Gothic Neo on a Mac, Noto Sans KR or Noto Sans CJK KR on Linux. The form's widths hold in each; the weight and the width of the letters differ a little from one system to the next, so a quote and its later revision are printed on the same machine where they will be compared. An organization's own typeface goes in `theme`.
 - A machine with no Korean font prints boxes in place of the letters. The page pictures show it; install a Noto CJK font on the user's word and render again.
-- The title's letter-spacing is per title: 9 mm for 견적서, 4 mm for 견적내역서, with the same indent before the first letter so that the title stays centered over its rule.
+- The title's letter-spacing is per title: 9 mm for 견적서, 4 mm for 견적내역서 and 산출내역서, with the same indent before the first letter so that the title stays centered over its rule.
 - A group in parentheses in a name, as in 설치 (현장 조립 포함), is kept on one line: where a name wraps, it wraps before the parenthesis, never inside it. A group longer than 30 characters is left to wrap.
 - A 규격 longer than its 28 mm column (about thirteen characters of digits and letters) wraps wherever it must. Keep in it what the request identifies the thing by (the model, where the customer named models) and move the rest to the gray line under the name.
 

@@ -17,6 +17,11 @@ Usage:  python render.py <quote.json> [--out <folder>] [--png] [--no-seal] [--ch
   Playwright from Python and the Chrome or Edge already installed (the channel "chrome", then
   "msedge", then Playwright's own Chromium). `vat: both` writes two sets, their names ending in
   " (부가세 별도)" and " (부가세 포함)". --out defaults to the folder of the quote file.
+- `detailSheet: effort` on a split quote makes the detail sheet an effort sheet (산출내역서): each item
+  as on the cover, its lines under it, and beside every amount the role and the M/M of the line's whole
+  quantity. A line with no `role` or no `mm` stops the render (a discount line, priced below zero, has
+  neither and is left out of the M/M), and so does a stated M/M (`mm` on an
+  item with details, `totalMm`) that the lines do not come to.
 - Measures every page before printing. A detail sheet (을지) longer than a page is continued on
   further pages; a one-page quote or a cover sheet (갑지) that does not fit is reported with how many
   millimetres it is over, and the helper exits 3 with the files written, for a look.
@@ -117,6 +122,16 @@ th { background: #f3f3f3; font-weight: 600; text-align: center; white-space: now
 .items tr.grand td { font-weight: 700; background: #f3f3f3; height: 9mm; }
 .items tr.grand td.r { font-size: 10.5pt; }
 .items tr.first td { border-top: 0.5mm solid #111; }
+.effort { table-layout: auto; }
+.effort th { height: 5.6mm; }
+.effort td { font-size: 9.3pt; }
+.effort td.c, .effort td.r { padding: 0 1.5mm; }
+.effort tr.it td { font-weight: 700; }
+.effort tr.it td.item .desc { font-weight: 400; }
+.effort tr td.role { font-size: 8.6pt; padding: 1mm 1.2mm; line-height: 1.3; }
+.effort tr.grand td.r { font-size: 9.8pt; }
+.sum td.date { width: 42mm; }
+.fn { margin-top: 2mm; padding-left: 0.6mm; font-size: 8.5pt; color: #333; }
 .terms { margin-top: 5mm; }
 .terms th { width: 27mm; vertical-align: top; padding-top: 2.6mm; letter-spacing: 1px; }
 .terms td { padding: 2.4mm 3.5mm 2.6mm; line-height: 1.8; word-break: keep-all; }
@@ -134,16 +149,25 @@ MEASURE_JS = """() => {
   const bottom = (p) => Math.max(...[...p.children].filter((e) => !e.classList.contains('foot'))
     .map((e) => e.getBoundingClientRect().bottom));
   const has = (row, name) => row.classList.contains(name);
+  const lines = (root) => [...root.querySelectorAll('table.items > tbody > tr')].filter((r) => !r.querySelector('th'));
   let sheet = document.querySelector('.page.detail');
+  const effort = sheet && sheet.querySelector('table.effort');
+  if (effort) {  // its columns stay as wide as the browser laid them out, on every page the sheet is continued on
+    const widths = [...effort.querySelector('tr.it').children].map((c) => c.getBoundingClientRect().width);
+    [...effort.querySelectorAll('col')].forEach((c, n) => { c.style.width = `${widths[n]}px`; });
+    effort.style.tableLayout = 'fixed';
+  }
   while (sheet && bottom(sheet) > limit(sheet)) {
-    const rows = [...sheet.querySelectorAll('table.items > tbody > tr')].slice(1);
+    const rows = lines(sheet);
     let i = rows.findIndex((r) => r.getBoundingClientRect().bottom > limit(sheet));
+    if (i < 0) i = rows.length - 1;  // the rows fit and the note under them does not: it goes on with the closing row
     while (i > 0 && (has(rows[i - 1], 'group') || has(rows[i], 'subtotal') || has(rows[i], 'tot'))) i--;
     if (i < 1) break;
     const next = sheet.cloneNode(true);
     next.querySelector('.sum')?.remove();
+    sheet.querySelector('.fn')?.remove();
+    lines(next).forEach((r) => r.remove());
     const body = next.querySelector('table.items > tbody');
-    [...body.children].slice(1).forEach((r) => r.remove());
     rows.slice(i).forEach((r) => body.appendChild(r));
     sheet.after(next);
     sheet = next;
@@ -237,6 +261,38 @@ def line_amount(line, path, problems):
     return int(amount)
 
 
+def as_fraction(value):
+    """A number of the quote file as an exact fraction; None for what is no number."""
+    try:
+        return None if isinstance(value, bool) else Fraction(str(value))
+    except (ValueError, ZeroDivisionError):
+        return None
+
+
+def line_effort(line, path, problems):
+    """The M/M of one line of an effort sheet, for the line's whole quantity; None when its role or its M/M is not usable."""
+    if isinstance(line.get("unitPrice"), (int, float)) and line["unitPrice"] < 0 and line.get("role") is line.get("mm") is None:
+        return Fraction(0)  # a discount line: no role and no M/M, outside the M/M sums
+    role = line.get("role")
+    named = isinstance(role, str) and bool(role.strip())
+    if not named:
+        problems.append(f"{path}.role: missing; every line of an effort sheet names the role that does the work")
+    mm = line.get("mm")
+    if mm in (None, ""):
+        problems.append(f"{path}.mm: missing; the M/M is asked for, never estimated")
+        return None
+    value = as_fraction(mm)
+    if value is None or value <= 0 or (value * 100).denominator != 1:
+        problems.append(f"{path}.mm: the M/M of the line's whole quantity, above zero and with two decimals at most, not {mm!r}")
+        return None
+    return value if named else None
+
+
+def mm_text(value):
+    hundredths = int(value * 100)
+    return f"{hundredths // 100:,}.{hundredths % 100:02d}"
+
+
 def compute(spec):
     """Checks the quote file and works its amounts out. Returns (the computed quote, the problems)."""
     problems, q = [], {"items": []}
@@ -250,6 +306,12 @@ def compute(spec):
     q["layout"] = spec.get("layout", "single")
     if q["layout"] not in ("single", "split"):
         problems.append("$.layout: single or split")
+    q["sheet"] = spec.get("detailSheet", "lines")
+    if q["sheet"] not in ("lines", "effort"):
+        problems.append("$.detailSheet: lines or effort")
+    effort = q["sheet"] == "effort"
+    if effort and q["layout"] != "split":
+        problems.append("$.detailSheet: an effort sheet is a detail sheet, so layout is split")
     q["vat"] = spec.get("vat", "separate")
     if q["vat"] not in ("separate", "included", "both"):
         problems.append("$.vat: separate, included or both")
@@ -270,6 +332,19 @@ def compute(spec):
         at = f"$.items[{i}]"
         details = item.get("details") or []
         row = {"src": item, "details": []}
+        if effort:  # every priced line carries its role and its M/M; an item with details is their sum
+            priced = [(d, f"{at}.details[{j}]") for j, d in enumerate(details)] or [(item, at)]
+            mms = [line_effort(d, path, problems) for d, path in priced]
+            for d, path in priced if details else []:
+                for key, column in (("spec", "규격"), ("note", "비고")):
+                    if d.get(key):
+                        problems.append(f"{path}.{key}: an effort sheet draws no {column} column; say it in desc")
+            if details and item.get("role"):
+                problems.append(f"{at}.role: an item with details has no role of its own; its lines name theirs")
+            if None not in mms:
+                row["mms"], row["mm"] = mms, sum(mms)
+                if details and item.get("mm") is not None and as_fraction(item["mm"]) != row["mm"]:
+                    problems.append(f"{at}.mm: the file says {item['mm']}, the details come to {mm_text(row['mm'])} M/M")
         if details:
             if not item.get("name"):
                 problems.append(f"{at}.name: missing")
@@ -304,6 +379,14 @@ def compute(spec):
     if spec.get("total") is not None and spec["total"] not in (q["supply"], q["total"]):
         problems.append(f"$.total: the file says {spec['total']}; the lines come to {q['supply']} before tax "
                         f"and {q['total']} with it")
+    if effort:
+        q["mm"], q["roles"] = sum(r["mm"] for r in q["items"]), {}
+        for r in q["items"]:
+            for line, mm in zip([d for d, _ in r["details"]] or [r["src"]], r["mms"]):
+                if mm:
+                    q["roles"][line["role"].strip()] = q["roles"].get(line["role"].strip(), 0) + mm
+        if spec.get("totalMm") is not None and as_fraction(spec["totalMm"]) != q["mm"]:
+            problems.append(f"$.totalMm: the file says {spec['totalMm']}; the lines come to {mm_text(q['mm'])} M/M")
     lines = [r["src"] for r in q["items"]] + [d for r in q["items"] for d, _ in r["details"]]
     q["spec"] = any(x.get("spec") for x in lines)
     q["note"] = any(x.get("note") for x in lines)
@@ -403,6 +486,31 @@ def items_table(q, vat, summary):
     return "".join(out) + "</table>"
 
 
+def effort_table(q):
+    """The table of an effort sheet (산출내역서): each item as on the cover, its lines under it, and beside
+    every amount the role and the M/M of the line's whole quantity. No subtotal: the item's own row is the sum."""
+    widths = ("9mm", "", "10mm", "11mm", "19mm", "22mm", "20mm", "12mm")
+    out = ["<table class='items effort frame'><colgroup>" + "".join(f"<col style='width:{w}'>" if w else "<col>" for w in widths)
+           + "</colgroup><tr>" + "".join(f"<th rowspan='2'>{h}</th>" for h in ("NO", "품명 / 세부 작업", "수 량", "단 위", "단 가", "금 액"))
+           + "<th colspan='2'>총 투입 공수</th></tr><tr><th>직 무</th><th>M/M</th></tr>"]
+
+    def row(cls, no, src, qty, unit, price, amount, role, mm):
+        name = _e(src["name"]) + (f"<div class='desc'>{_e(src['desc'])}</div>" if src.get("desc") else "")
+        return (f"<tr class='{cls}'><td class='c'>{no}</td><td class='item'>{name}</td><td class='c'>{qty_text(qty)}</td>"
+                f"<td class='c'>{_e(unit)}</td><td class='r'>{won(price)}</td><td class='r'>{won(amount)}</td>"
+                f"<td class='c role'>{_e(role)}</td><td class='r'>{mm_text(mm) if mm else ''}</td></tr>")
+
+    for n, r in enumerate(q["items"], 1):
+        src = r["src"]
+        out.append(row("group it" if r["details"] else "it", n, src, r["qty"], r["unit"], r["price"], r["amount"],
+                       "" if r["details"] else src.get("role", ""), r["mm"]))
+        for (d, amount), mm in zip(r["details"], r["mms"]):
+            out.append(row("sub", "", d, d["qty"], d["unit"], d["unitPrice"], amount, d.get("role", ""), mm))
+    out.append(f"<tr class='tot grand first'><td class='lbl' colspan='5'>합 계</td><td class='r'>{won(q['supply'])}</td>"
+               f"<td></td><td class='r'>{mm_text(q['mm'])}</td></tr>")
+    return "".join(out) + "</table>"
+
+
 def render_html(spec, q, vat, base_dir, seal=True):
     theme = spec.get("theme") or {}
     stack = (f"'{theme['font']}', " if theme.get("font") else "") + FONT_FALLBACK
@@ -412,6 +520,7 @@ def render_html(spec, q, vat, base_dir, seal=True):
     logo = _img(sup.get("logo"), sup_dir, "logo")
     seal_url = _img(sup.get("seal"), sup_dir, "seal") if seal else ""
     split = q["layout"] == "split"
+    effort = split and q["sheet"] == "effort"
     buyer, title = _e(spec["buyer"]["name"]), _e(spec["title"])
     amount = q["total"] if vat == "included" else q["supply"]
 
@@ -451,10 +560,17 @@ def render_html(spec, q, vat, base_dir, seal=True):
         f"<table class='sum frame'><tr><th>건 명</th><td class='b' colspan='2'>{title}</td></tr><tr><th>견적금액</th>"
         f"<td class='b won'>일금 {words} 원정<span>(부가세 {VAT_NAMES[vat]})</span></td>"
         f"<td class='num'>&#8361; {won(amount)}</td></tr></table>",
-        f"<div class='cap'>견적 내역<span>{'세부 내역은 을지 참조, ' if split else ''}단위 : 원</span></div>",
+        f"<div class='cap'>견적 내역<span>{('산출 내역은 을지 참조, ' if effort else '세부 내역은 을지 참조, ') if split else ''}단위 : 원</span></div>",
         items_table(q, vat, summary=split), terms, foot("1 / 2"), "</div>"])
     detail = ""
-    if split:
+    if effort:  # the amounts of this sheet are before tax, which is said under the table only where the cover's are not
+        note = "<div class='fn'>※ 금액은 공급가액(부가가치세 별도).</div>" if vat == "included" else ""
+        detail = "".join([
+            "<div class='page detail'>", head("산출내역서", 4, "(을 지)"),
+            f"<table class='sum frame'><tr><th>수 신</th><td class='b'>{buyer} 귀하</td><th>견적일자</th>"
+            f"<td class='date'>{kdate(q['date'])}</td></tr><tr><th>건 명</th><td class='b' colspan='3'>{title}</td></tr></table>",
+            "<div class='cap'>세부 내역과 투입 공수<span>단위 : 원, M/M</span></div>", effort_table(q), note, foot("2 / 2"), "</div>"])
+    elif split:
         detail = "".join([
             "<div class='page detail'>", head("견적내역서", 4, "(을 지)"),
             f"<table class='sum frame'><tr><th>수 신</th><td class='b'>{buyer} 귀하</td></tr><tr><th>건 명</th>"
@@ -594,6 +710,8 @@ def main(argv):
         print(f"house-style check passed ({resolve_style(spec)[2]})")
     print(f"amounts: supply {won(q['supply'])}, tax {won(q['tax'])}, total {won(q['total'])} won; "
           f"{len(q['items'])} items, layout {q['layout']}, columns" + (" + 규격" if q["spec"] else "") + (" + 비고" if q["note"] else ""))
+    if q["sheet"] == "effort":
+        print(f"effort: {mm_text(q['mm'])} M/M in all; by role: " + ", ".join(f"{role} {mm_text(mm)}" for role, mm in q["roles"].items()))
     if "--check-only" in flags:
         return 0
     out_dir = os.path.normpath(out_dir or base_dir)

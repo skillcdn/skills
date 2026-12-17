@@ -303,10 +303,10 @@ What you can ask for, in your own words, and which skill does it. One section pe
 
 ### "Make the quote for this request."
 
-- You get: a Korean quotation as an A4 PDF and one HTML file from the customer's request: one line for each thing they asked to have priced, your supplier block, the quote amount in figures and in Korean words with its VAT basis, and the terms you decided, on one page or as a cover sheet with a detail sheet; every amount worked out again and every page looked at before you see it, with what to decide before you send it. A price or a term nobody stated is asked for, never invented. Sending is your own step.
+- You get: a Korean quotation as an A4 PDF and one HTML file from the customer's request: one line for each thing they asked to have priced, your supplier block, the quote amount in figures and in Korean words with its VAT basis, and the terms you decided, on one page or as a cover sheet with a detail sheet; every amount worked out again and every page looked at before you see it, with what to decide before you send it. Where the customer asks for the effort behind a quote you sent, the detail sheet gives each line's role and M/M beside its amount. A price, a term or an M/M nobody stated is asked for, never invented. Sending is your own step.
 - Skill: [`operations/skills/html-korean-quotation-from-request/`](/operations/skills/html-korean-quotation-from-request/SKILL.md)
-- Also asked as: "write a quotation from this customer's mail", "an estimate for this job as a PDF", "a quote with a cover sheet and a detail sheet", "the same quote with VAT included", "move our spreadsheet quote to a PDF form".
-- Not this one when: you want a tax invoice or a transaction statement issued (no skill does), a deck that argues for the work (the decks under Design), or the minutes of the meeting where the price was discussed (the minutes above).
+- Also asked as: "write a quotation from this customer's mail", "an estimate for this job as a PDF", "a quote with a cover sheet and a detail sheet", "the same quote with VAT included", "move our spreadsheet quote to a PDF form", "the customer wants the M/M behind the quote we sent, for their outsourcing review", "add a detail sheet with person-months to the quote".
+- Not this one when: you want a tax invoice or a transaction statement issued, or a cost statement worked out for a public tender (no skill does), a deck that argues for the work (the decks under Design), or the minutes of the meeting where the price was discussed (the minutes above).
 
 ### "Set up these agent accounts."
 

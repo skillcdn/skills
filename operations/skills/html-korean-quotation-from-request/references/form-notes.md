@@ -26,6 +26,18 @@ A cover sheet (갑지) is the quotation itself: the parties, the job, the amount
 
 One page is the default because a receiver who can see everything on one sheet has nothing to turn to. The details go to a detail sheet when one page cannot hold them, or when the person asks for the pair.
 
+A detail sheet that also gives the effort behind each amount, titled 산출내역서, is made when the customer asks for it; [effort-sheet.md](effort-sheet.md) has its rules and their reasons.
+
+## 하자보증, not 유지보수
+
+A promise to fix defects after delivery at no charge is written as the term 하자보증, with its period, the day it counts from and its scope: `하자보증 : <the starting day>부터 <the period>, <the scope as the person worded it>`. 유지보수 names a service that is paid for: the SW사업 대가산정 가이드 sets the fixing of defects at no charge (하자보수, 하자담보책임) apart from 유지관리, its word for 유지보수, which it counts as all work other than defects and prices as a job of its own (section 4.5 on page 49 and 표 1-4 on page 16 of the 2024-05 edition, read 2026-12). A free promise under that name reads as a service thrown in, or as one that is charged for later. On a new quotation, and in a term the person or the customer asks to revise (a customer's request reaches the run through the person, so the two are one case), a free promise the person or an earlier quote calls 무상 유지보수 is still labelled 하자보증, and the preview says that the label was changed.
+
+A quote that was sent and is made again ([sources.md](sources.md) "The same quote again", an effort sheet behind it included) keeps its terms word for word, since the customer holds the sheet as sent and sets the two side by side. Where a sent term that nobody asked to revise calls a free response to defects 유지보수, the cover is not relabelled silently: the plan or the preview says that it would read 하자보증 and asks whether to change it, and it changes on the person's word alone.
+
+A customer's contract may have a 하자보증 clause of its own, and whoever checks the quote on their side sets the term against it. Where the person brings such a clause, the request quotes it, or the records hold the contract, the term takes the clause's name, its period and its starting day. Where the person's own word gives another name, period or starting day (a 무상 유지보수 of one year against a clause of two), neither is picked: the plan sets the two side by side and asks which goes on the quote, in the one question message, since the term binds the organization. A term of a quote that was sent is the person's word: on a quote made again it gives way to the clause only where a revision of it was asked, and otherwise, where it differs from the clause, it is asked so.
+
+The scope is the person's, since it is the organization's offer and the clause's may be wider: the wording of the quote that was sent, or of an earlier quote for the same work, stays, also where the name, the period or the starting day become the clause's. Where neither a quote nor the person worded one, it is asked in the one question message, with the clause's wording offered where it has one: "What does the 하자보증 cover? The contract words it as <the clause's wording>." A period or a starting day nobody stated is never supplied: the term is listed to decide, as any term is.
+
 ## What the form leaves out
 
 Each of these is carried forward on old forms by habit and tells the receiver nothing:

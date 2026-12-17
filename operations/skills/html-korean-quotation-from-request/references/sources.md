@@ -32,10 +32,10 @@ What an organization already holds that a quote is built from, and how each is r
 
 ## The same quote again
 
-A quote that was sent is asked for again, with the other VAT basis or with a correction.
+A quote that was sent is asked for again: with the other VAT basis, with a correction, or with an effort sheet behind it ([effort-sheet.md](effort-sheet.md)).
 
 - The recipient, the attention line, the job's name, the lines, the prices and the terms are the earlier quote's, on the user's word that it is the same quote; they are not listed again for confirmation, except a figure read from a picture.
 - Where the VAT basis changes, the preview names both quote amounts, the earlier one and the new one: a user who meant the earlier figure to become the amount with tax says so there, and the prices are then asked for.
 - The new sheet is dated today, and its validity is the earlier quote's period counted from today. The preview names both and the earlier quote's last day, since the customer will hold two sheets, and keeping the earlier date and last day is the user's to choose.
-- The earlier file stays as it was sent. The new one carries its own date in its name, and nothing else is added to it. Only where that name is already taken, the earlier quote being of the same day, the preview asks whether the new file replaces it; where both are kept, what differs is typed at the end of `file`: ` (부가세 포함)` or ` (부가세 별도)` for the basis, ` (수정)` for a correction.
-- The delivery says what differs from the earlier quote: the basis and the quote amount, the date and the last day of validity, and anything corrected.
+- The earlier file stays as it was sent. The new one carries its own date in its name, and nothing else is added to it. Only where that name is already taken, the earlier quote being of the same day, the preview asks whether the new file replaces it; where both are kept, what differs is typed at the end of `file`: ` (부가세 포함)` or ` (부가세 별도)` for the basis, ` (수정)` for a correction, ` (산출내역서)` for an effort sheet.
+- The delivery says what differs from the earlier quote: the basis and the quote amount, the date and the last day of validity, anything corrected, and the sheet that was added.
