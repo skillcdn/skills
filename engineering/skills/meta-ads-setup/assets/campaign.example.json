@@ -1,5 +1,5 @@
 {
-  "_comment": "A campaign spec as scripts/meta/campaign.mjs reads it. Values are placeholders. Amounts are in the ad account's currency, minor units as the API takes them (cents for USD). The script fills `created` when it runs with --apply.",
+  "_comment": "A campaign spec as scripts/meta/campaign.mjs reads it. Values are placeholders. Amounts are in the ad account's currency, minor units as the API takes them (cents for USD). The script fills `created` when it runs with --apply. `enhancements` names every feature key the Advantage+ Creative reference lists for the creative's format, each OPT_IN or OPT_OUT; the three here are a part of them.",
   "market": "us",
   "account_id": "act_<id>",
   "dataset_id": "<dataset id>",
@@ -14,7 +14,8 @@
   "placements": "automatic",
   "daily_budget_per_adset": 1500,
   "spend_cap": 21000,
-  "enhancements": { "standard_enhancements": "OPT_IN", "ig_video_native_subtitle": "OPT_IN" },
+  "enhancements": { "text_optimizations": "OPT_OUT", "video_auto_crop": "OPT_OUT", "ig_video_native_subtitle": "OPT_OUT" },
+  "multi_advertiser_ads": "OPT_OUT",
   "url_tags": "utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&campaign_id={{campaign.id}}&adset_id={{adset.id}}&ad_id={{ad.id}}",
   "creatives": [
     {
