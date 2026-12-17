@@ -85,6 +85,7 @@ The sheet's picture is composed by script: swatches of the ramps, the references
 - **The camera and the closeness** come from a guide and from the description, not from words for the angle (prompts-and-guides.md "Camera angle", "Closeness and framing").
 - **The cast stays itself**: a face or a character the person settled is the reference for every picture of it, and only the details asked for change (settled-pictures.md); a pass over many pictures is shown on one or two first.
 - **Look at 4× for misreadings**: a small round thing that reads as a skull, a mark that reads as a letter, an object from the wrong period, a style image's own objects leaking in. In a picture not yet settled the picture is generated again; in a settled one the spot is mended by a masked inpaint. A new shape is not painted over it by script. A picture carries no readable text.
+- **A part that moves in a settled scene** (a hand that opens, an object it lets fall) goes by [moving-part.md](moving-part.md): only that part is drawn, every other pixel held.
 - **A scene larger than a call** is generated at the cap and doubled by whole pixels, called "2×" when shown, or made as a painted backdrop is ("Ground and maps"); a version of a scene for another level is the same picture regraded by colour tables, not a new generation.
 
 ## Screen mock-ups

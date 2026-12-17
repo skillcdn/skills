@@ -31,7 +31,7 @@ Look at it, in this order; a piece that fails any line goes back to its step. A 
 - Hands: how many, which is left and which right, the thumb on its side, five digits. Twist: the palm turns the way the forearm points (a forearm pointing outward with its palm to the viewer passed a review).
 - Each limb traced from its joint at 2×: head to neck to shoulders, an upper and a lower arm from the shoulder and not from the chest's middle, bending the right way, what is in front of what.
 - A part that was moved, flipped or rescaled: every line of it traced at 4× for breaks and an even width (the middle of a railing gone, an outline turned thick and thin).
-- A part drawn anew inside a picture (an inpaint, an edit put back, a band): its pixel size measured against the kept area's, and every seam and tile boundary traced ([prompts-and-guides.md](prompts-and-guides.md) "Masked inpaint").
+- A part drawn anew inside a picture (an inpaint, an edit put back, a band): its pixel size measured against the kept area's, and every seam and tile boundary traced ([pixel-size-and-detail.md](pixel-size-and-detail.md) "A part drawn anew at the kept pixel size").
 - Proportions and size: head to body, the main figure as large on the screen as the scene needs, nothing cut at a joint or the head by the frame.
 - Nothing from the wrong world or period, nothing a small shape turns into (a skull, a letter, a face), no readable text.
 - Every frame of every animation, in every direction, including the states only reached late (a full gauge, the last frame of a collapse).

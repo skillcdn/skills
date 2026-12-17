@@ -1,6 +1,6 @@
 # A settled picture: the standard, and how a word about a picture is taken
 
-Read before the first message where the game has art, before anything is made from, or changed in, a picture the person who decides the look called right (a character's look, a face, a unit, an emblem, a scene), and whenever that person says something about a picture. The tools named here behave as [tool-notes.md](tool-notes.md) and [prompts-and-guides.md](prompts-and-guides.md) say.
+Read before the first message where the game has art, before anything is made from, or changed in, a picture the person who decides the look called right (a character's look, a face, a unit, an emblem, a scene), and whenever that person says something about a picture. The tools named here behave as [tool-notes.md](tool-notes.md) and [prompts-and-guides.md](prompts-and-guides.md) say. One part of a settled picture set moving (a hand that opens, an object it lets fall) goes by [moving-part.md](moving-part.md), every other pixel held.
 
 ## What is settled, and where it is kept
 
@@ -40,19 +40,20 @@ Before a picture is settled, a word about it sends it back to be generated again
 
 ## A part changed, the rest kept
 
-Two routes held. In both the changed part is generated, and what the person settled outside it is kept or measured.
+Two routes held, and a third for a small correction. In each the changed part is generated, and what the person settled outside it is kept or measured.
 
 1. **Edit, then put the settled pixels back**, for a change that a drawn line bounds: another outfit under the same head, a new unit's body under a settled head. `edit_image_pro_flash` on the settled picture, padded to the room the change needs and cropped to the tool's size limit, with `use_color_palette_correction=true` so that only the source's colours come back; one call per variant, all on one seed. The edit keeps the pose and the background and still drifts every part a little, the face too (tool-notes.md "Edits"). So the settled pixels are put back outside the changed part by a mask: a polygon whose edge runs along a drawn line (the inner outline of the hair or the headwear, down to the chin or the collar), where a seam does not show. Look at the seam at 6×. Say in the prompt what leaves with the old part: the gloves and sleeves of an old outfit otherwise stay as their colour on bare skin ("the gloves are removed, the hands are bare skin"). Where the edit does not give a pose or a colour the change needs (it keeps the pose, and the correction brings back only the source's colours), the change is route 2's.
 2. **Change a guide, then generate the whole figure anew**, for a change no line bounds: which side a detail is on, a smaller head, a longer body, a face not yet settled that must be redrawn. Words lose to the reference (prompts-and-guides.md "The reference wins over the words"), so the change is made in a guide first: the part moved by a masked inpaint, the head shrunk or the body stretched by script, a face to be redrawn covered by a flat grey oval ("the grey oval is where the face goes"). The guide goes to `create_image_pro` as the reference and the style image and nothing else, and the whole figure is generated anew: a detail came out on the asked side in eight of eight, where words alone failed in eleven of eleven, and the untouched face came within 2 levels of 255 of the settled one (2026-12). The guide is never what is shown.
+3. **A general image model's edit, fitted back**, for a small correction (a highlight, a line, a speck) where route 1 drifts, or a part's new pose (moving-part.md), on an account of the person's that they let it use: the picture given at twice its size, one change asked per edit, the result fitted back to the art grid and the palette by script and the settled pixels kept outside the edit's box ([general-models.md](general-models.md)).
 
-After either: measure the changed part before and after, and show the two side by side at the same scale. A change of size once claimed because the prompt asked for it was not there when measured. A face that route 2 moved is rolled again. The line that says how the picture was made names the edit or the guide (finishing.md "Showing it").
+After any of them: measure the changed part before and after, and show the two side by side at the same scale. Every fix is laid on the settled picture itself, each kept as a layer of its own against it: an edit of an edit already fitted back drifts again, and after three such steps the person asked for the fixes to be made on the original. A change of size once claimed because the prompt asked for it was not there when measured. A face that route 2 moved is rolled again. The line that says how the picture was made names the edit or the guide (finishing.md "Showing it").
 
 ## Outlines on a soft part
 
 A part of a settled painting that reads soft gets its outlines from a generation; code draws only the guide for them, which is never shown.
 
-1. Reduce the picture to its pixel unit (to half, where its pixels are 2 px; prompts-and-guides.md "Masked inpaint" measures it) and crop the part with room round it, about 160 × 100, inside the edit's size limits.
-2. Draw thin dark lines on that crop by script, where the form's outlines run.
+1. Reduce the picture to its pixel unit (to half, where its pixels are 2 px; [pixel-size-and-detail.md](pixel-size-and-detail.md) "Measuring the grid") and crop the part with room round it, about 160 × 100, inside the edit's size limits.
+2. Draw thin lines on that crop by script, where the form's outlines run, in the darkest outline colour the picture already has: the same arcs in a light skin-shadow colour came back with no outline at all, only flatter shading, in two seeds of two. An outline lighter than that is a colour table on the result, not a lighter guide.
 3. `edit_image_pro_flash` with that crop as the source, `method` `text`, `use_color_palette_correction=true`, and a description that asks for crisp dark outlines that swell and taper with the line of the form, everything else kept.
 4. Scale the result back by nearest neighbour and paste it only inside the part's mask: every pixel outside it stays the settled one.
 

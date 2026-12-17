@@ -1,6 +1,6 @@
 # PixelLab: how it behaves in this skill's phases
 
-What PixelLab did when game art was made with it, by topic. How descriptions, reference images, guides and masks steer `create_image_pro`, image-to-image and a masked inpaint is [prompts-and-guides.md](prompts-and-guides.md). The tool names are its MCP server's; the REST API has the same operations under other names (its OpenAPI document at `https://api.pixellab.ai/v2/openapi.json` lists them). Prices, sizes and limits change: each is read again from the tool itself before it is relied on, and the numbers below only show the shape.
+What PixelLab did when game art was made with it, by topic. How descriptions, reference images, guides and masks steer `create_image_pro`, image-to-image and a masked inpaint is [prompts-and-guides.md](prompts-and-guides.md); an edit by a general image model outside PixelLab, fitted back to the art grid, is [general-models.md](general-models.md). The tool names are its MCP server's; the REST API has the same operations under other names (its OpenAPI document at `https://api.pixellab.ai/v2/openapi.json` lists them). Prices, sizes and limits change: each is read again from the tool itself before it is relied on, and the numbers below only show the shape.
 
 ## Connecting and what is free
 
@@ -75,5 +75,5 @@ What PixelLab did when game art was made with it, by topic. How descriptions, re
 - Each side of the picture is 32 to 256 px (tool description, checked 2026-12): a larger picture is cropped to the part that changes, and the rest is kept from the source. One call at 224 × 256 was 9 generations (illustrative, 2026-12).
 - An edit keeps the pose and the background, and what it was not asked to touch still drifts: in the box of a head that the prompt left alone, 800 to 1,150 of 11,000 pixels moved by more than 24 levels of 255 (2026-12). settled-pictures.md "A part changed, the rest kept" puts the source's pixels back.
 - What belongs to a part being replaced stays unless the prompt removes it: the gloves and sleeves of an old outfit came back as their colour on bare skin until the words said they were gone and the skin bare (2026-12).
-- A line drawn into the source steers an edit: thin lines drawn by script where outlines were wanted came back as crisp outlines that swell and taper, the shading kept, where the untouched source gave weaker ones and a stray seam line (2026-12; settled-pictures.md "Outlines on a soft part").
+- A line drawn into the source steers an edit: thin lines drawn by script in the outline's dark colour where outlines were wanted came back as crisp outlines that swell and taper, the shading kept, where the untouched source gave weaker ones and a stray seam line (2026-12; settled-pictures.md "Outlines on a soft part").
 - An edit drew at once what the words of a new generation did not: a shadow across a figure's eyes came in none of four `create_image_pro` tries and in the first edit of the picture with the same words (2026-12).

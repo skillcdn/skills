@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a PixelLab account with an API token, reached through PixelLab's MCP server (or its REST API from a shell); a shell with Python and Pillow, or another image library, for the finishing scripts; a way to look at an image; the game's repository or asset folder. Running the game for the in-game look needs its engine. Works in any agent that can call MCP tools or HTTP and run a shell.
 metadata:
   author: skillcdn
-  version: "1.4"
+  version: "1.5"
   tools: pixellab
 skillcdn:
   translations:
@@ -15,7 +15,7 @@ skillcdn:
 ---
 # A game's pixel art with PixelLab
 
-A game and the pieces it needs go in; finished sprite sheets come out, in the game's own format and folder, each looked at enlarged, moving and in the game before anyone judges it. The work starts from a style sheet (one view, one grid, one palette, one reference picture per kind of piece), because pieces generated from the same references keep one style, and a change of view or grid after the pieces exist redraws them all. Whatever a person judges as art is generated, and a picture the person settled is the standard for everything made of it.
+A game and the pieces it needs go in; finished sprite sheets come out, in the game's own format and folder, each looked at enlarged, moving and in the game before anyone judges it. The work starts from a style sheet (one view, one grid, one palette, one reference picture per kind of piece), because pieces generated from the same references keep one style. Whatever a person judges as art is generated, and a picture the person settled is the standard for everything made of it.
 
 ## How the user is involved
 
@@ -33,7 +33,7 @@ A game and the pieces it needs go in; finished sprite sheets come out, in the ga
 | A way to look at an image: the host's image reader or a browser pane | Every verdict is made by looking |
 | The game: its repository or asset folder, and its engine where the game runs | The format a sheet must take, the art there is to match, the in-game look |
 
-Before the first message: call `get_balance` (free) for the plan and the generations left. Without the MCP server or a token, say what to add (the token is made on PixelLab's account page and given to the agent as a secret, never in a file or a message) and stop. Without a way to look at an image, stop: nothing here is judged blind. Without the engine, or before the screen a piece is for exists, pieces are checked on a mock-up of that screen ([kinds.md](references/kinds.md) "Screen mock-ups"), and the delivery says the in-game look was not seen. Read settled-pictures.md before the first message where the game has art; [tool-notes.md](references/tool-notes.md) (how PixelLab behaved) and kinds.md (the style sheet, each kind's route) before phase 2 or, without it, 3; [prompts-and-guides.md](references/prompts-and-guides.md) (how words, references and guides steer a picture) before phase 4.
+Before the first message: call `get_balance` (free) for the plan and the generations left. Without the MCP server or a token, say what to add (the token is made on PixelLab's account page and given to the agent as a secret, never in a file or a message) and stop. Without a way to look at an image, stop: nothing here is judged blind. Without the engine, or before the screen a piece is for exists, pieces are checked on a mock-up of that screen ([kinds.md](references/kinds.md) "Screen mock-ups"), and the delivery says the in-game look was not seen. Read settled-pictures.md before the first message where the game has art; [tool-notes.md](references/tool-notes.md) and kinds.md (the style sheet, each kind's route) before phase 2 or, without it, 3; [prompts-and-guides.md](references/prompts-and-guides.md) (what steers a picture) before phase 4, and [pixel-size-and-detail.md](references/pixel-size-and-detail.md) before a part is drawn anew or a word compares parts' resolution.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -115,7 +115,7 @@ Produces the **delivery**: the sheets in the game's asset folder with their spec
 | A walk that marches in place, resets its legs or jerks at the loop | Made again as a full cycle of both legs; never passed from two stills |
 | Wrong anatomy on any figure in the frame, a line broken where a part was moved, a wrong composition, a focus that reads as something else at 1× | Redo before anything is shown; never shown with a note beside the flaw |
 | Off-palette or half-transparent pixels, a grey halo, a rim not in the outline colour, on a piece that is no settled picture | The finishing script, not a redo |
-| A new piece, or a part drawn anew in a picture, whose outline, detail or pixel size differs from the art beside it | Redo: a piece with the neighbouring art as the style image, or finished to the same rule; a part at the kept area's pixel size (prompts-and-guides.md "Masked inpaint") |
+| A new piece, or a part drawn anew in a picture, whose outline, detail or pixel size differs from the art beside it | Redo: a piece with the neighbouring art as the style image, or finished to the same rule; a part at the kept area's pixel size (pixel-size-and-detail.md) |
 | Close but not perfect in a way the person would not see at 1× in the game | Accept, listed as left for the hand |
 
 The reserve pays for the rerolls; a piece that needs more than its share stops for the person with what failed.
