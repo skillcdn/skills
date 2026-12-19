@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as an administrator of the console, and a shell with an administrator's rights on the machine the agents run on. The standing to make users at the identity provider, give seats of the agent product and invite at the git host and the messenger, or a person who holds each. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.2"
+  version: "1.3"
   tools: console
 skillcdn:
   translations:
@@ -95,7 +95,7 @@ Produces the **runners**: steps 4 to 6 of the order.
 2. The seat, on the user's word where it costs: "A seat of <product> for <handle> is <price> <a month or a year>, as its page shows today. Buy it?" Then the product's sign-in in the OS account:
 
    Claude Code signs in as the agent's own subscription account, by a token in the account's store where nobody is logged in, each approved by a person in a browser (accounts.md "An agent product signed in with nobody logged in"); Codex and a product behind the Agent Client Protocol, as their own documentation says. The approvals are one sitting: one message carries every account's address, made when the person can open it at once, and says which subscription account each is for, how to sign in as it, and what to send back.
-3. The setup command as the OS account (on a Mac, `sudo -iu <OS account>`), with the invitation's line and the product named where the machine has several (`console help agent setup`), and the service that fits the machine: on a Mac several agents share, or one nobody logs in at as the agent, the machine's own, for each account, as running-an-agent's page on preparing the machine says; the account's own only where the account is logged in when the machine starts. The setup's sign-in as the account is made with the identity's first password, at the page the command opens. The line an administrator of the machine must run is run by one, in a shell that is no session of the account it is for.
+3. The setup command as the OS account (on a Mac, `sudo -iu <OS account>`), with the invitation's line and the product named where the machine has several (`console help agent setup`), and the service that fits the machine: on a Mac several agents share, or one nobody logs in at as the agent, the machine's own, for each account, as running-an-agent's page on preparing the machine says; the account's own only where the account is logged in when the machine starts. The setup's sign-in as the account is made with the identity's first password, at the page the command opens, or at the address it prints where it opens none (accounts.md "The order" 6). The line an administrator of the machine must run is run by one, in a shell that is no session of the account it is for.
 4. What the setup says is still missing, and the settings it names at its end, are read out as they are.
 
 ### Phase 5: The agents' own part, and memberships
