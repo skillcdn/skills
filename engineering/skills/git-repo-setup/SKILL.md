@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git, and the runtime of the stack the repository will hold (Node.js, Python, Go, Rust) where it holds code. The console command, signed in, for the console project (recommended; without it the repository tracks its work in a file). The git host's command (gh for GitHub), signed in, to create the remote and give teammates access. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.21"
+  version: "1.22"
   tools: git
 skillcdn:
   translations:
@@ -15,11 +15,11 @@ skillcdn:
 ---
 # A new repository, set up for a team and its agents
 
-What goes in: a folder (empty, freshly scaffolded, or holding code with no agreement yet) and a sentence on what the repository is for. What comes out: the repository in the layout every repository of this pack shares, committed and pushed: `AGENTS.md` as the working agreement with `CLAUDE.md` importing it, a `README.md` in the readers' language, the documents under `docs/` that let a session pick up where the last one ended, one check run by continuous integration, the teammates' access, and a console project the checkout is bound to, with its rules, its first goal and its tasks, so that the work is on the board from the first commit. No product is built: code that is there stays as it is, and nothing is written that nobody said.
+What goes in: a folder (empty, freshly scaffolded, or holding code with no agreement yet) and a sentence on what the repository is for. What comes out: the repository in the layout every repository of this pack shares, committed and pushed: `AGENTS.md` as the working agreement with `CLAUDE.md` importing it, a `README.md` in the readers' language, the documents under `docs/` that let a session pick up where the last one ended, one check run by continuous integration, the teammates' access, and a console project the checkout is bound to, with its rules, its first goal and its tasks, so that the work is on the board from the first commit. No product is built: code that is there stays as it is.
 
 ## How the user is involved
 
-- **Questions:** one message, only what the request and the folder leave open (Inputs). Everything else is derived and shown in the plan.
+- **Questions:** one message, only what the request and the folder leave open (Inputs).
 - **Checkpoints:** the plan (phase 2), whose message lists everything made or changed outside the machine; a public remote on its own, after the files exist; the delivery.
 - **Go-ahead:** the questions with defaults are not asked and the defaults are shown in the plan; the plan still waits, because it creates things others see.
 - **Changes mid-run:** a change before the files are written rewrites the plan; after, it changes the files it touches and the commit says so. A project or a remote already created is changed, not created again; a project's key never changes.
@@ -30,10 +30,10 @@ The tools of the compatibility line. Before the first message, `gh auth status` 
 
 | `console whoami` | The run |
 |---|---|
-| Names no project | The usual start for a new repository: go on. The role it prints after the login says whether the user is an administrator |
+| Names no project | The usual start: go on. The role it prints says whether the user is an administrator |
 | Names a project, named by the folder's own `.skillcdn-console.json` | The folder is bound already: that project is the repository's, shown in the plan instead of asked |
 | Names a project, named by a `.skillcdn-console.json` in a folder above or by `CONSOLE_PROJECT` | Say so in a line and stop: a repository is not set up inside another bound checkout, and the variable would bind the new one's commands |
-| Is refused | As the pack's rule on a console says: say what it printed, and do not start as if there were no console |
+| Is refused | As the pack's rule on a console says |
 | No `console` command | Say what it is for and how to get it (console.md "Without a console"), and offer the route without a console, taken only on the user's word |
 
 What every repository of this pack shares is the area's set [`engineering/docs/git/`](/engineering/docs/git/README.md), each page read before the phase that needs it:
@@ -56,9 +56,9 @@ A page is read the way this skill was (through a console, `console skill --file 
 | The folder | In a member's desk, the folder `console desk` wrote (its `AGENTS.md` says whose desk it is, and it names no project): a new folder under its `work/`, once `git -C <desk> check-ignore -q work/` shows that a desk that is a repository keeps it out. Elsewhere the current directory when it is empty or holds only its binding file, or the one the user names, and a new folder named after the repository when the current one holds something else |
 | What the repository is for, who uses it, and what its first version does and leaves out | The request; what it leaves open is asked: "Who will use it, and what must the first version do (and leave out)? A sentence each is enough; 'not decided yet' is an answer too." What stays open is written as open in `docs/brief.md` and becomes a task |
 | The repository alone, or the app too | Asked with the others when the folder is empty and the request is for a product whose code starts from a framework's scaffold: "This is a web app. Shall I set up the repository alone now, with the code scaffolded into it later, or do you want the app built too, which is the job of cloudflare-new-app? I suggest <one of them, and why>." The app too: the request is [cloudflare-new-app](/engineering/skills/cloudflare-new-app/SKILL.md)'s, which runs this skill on its folder. The repository alone: the stack is still asked or derived, no skeleton is made, and the check is the content check of testing.md "By stack" |
-| Who works in it, and who owns the remote | The request; asked when others are named: "What are <their> logins on GitHub and on the console? I will give them access when you approve the plan. Which account or organization at the git host should own the repository? Yours, `<login>`, unless you say another." Nobody named: the user alone, the remote under the account `gh` is signed in to. A teammate `console people` does not list is not of the workspace yet: the plan names letting them in as an administrator's step |
+| Who works in it, and who owns the remote | The request; asked when others are named or only mentioned ("a team of three"): "What are <their> logins on GitHub and on the console? I will invite them once the repository exists. Which account or organization at the git host should own the repository? Yours, `<login>`, unless you say another." Nobody else: the user alone, the remote under the account `gh` is signed in to. A teammate `console people` does not list is not of the workspace yet: the plan names letting them in as an administrator's step |
 | The stack | Derived from the files; for an empty folder, asked only when the request does not say: "What will the code be written in? If you have no preference, I suggest <default> for <kind>." |
-| The console project | Asked when a console answers: "Which console project does this repository's work belong to? <the projects `console projects` lists, the one that fits the product first>", with "Or a new one?" only for an administrator; anyone else is told there that a new project is an administrator's to make first. Several repositories may share a project; a new one is made only when none fits |
+| The console project | Asked when a console answers: "Which console project does this repository's work belong to? <the projects `console projects` lists, the one that fits the product first>", with "Or a new one?" only for an administrator; anyone else is told that a new project is an administrator's to make and, with none that fits, chooses between `docs/status.md`, bound later, and waiting for one. Several repositories may share a project; a new one is made only when none fits |
 | Everything else | Derived and shown in the plan: the repository's name (the folder's, else a slug of the product's name) and the project's key (console.md "Which project"), each checked to be free (`gh repo view <owner>/<name>`, `console project <key>`) and changed where it is taken; the README's language (the user's); the remote (private); who pushes and how (an agreement already there keeps its own; else directly to `main` after the check: this is the default and is not asked or advised against; through pull requests only when the user says the team reviews); the license (none for a private repository; asked for a public one); the goal and the tasks; the check |
 
 ## Workflow
@@ -98,7 +98,7 @@ Produces the **repository**. Read the pages of the files, and, before the first 
 5. `AGENTS.md` by agreement.md, section by section, with the binding sentence `console use` printed at the head of its workflow and its Skills section for the project's pack, and `CLAUDE.md` importing it; a folder's own as agreement-growth.md says.
 6. `README.md` by readme-guide.md, in the readers' language.
 7. Only where the user asked for the skills in their tools through a connection of the host's, or the plan showed it: the connection files of agreement.md "A host's own connection, on request".
-8. A last read: the check run until it is green, a step that cannot run on this machine named, and so a runtime here that is not the one the repository pins; every link resolves; every command the README and the agreement give runs as written, apart from those that need the remote; nothing is a placeholder or a fact nobody gave; every item of the brief's "Open" list names its task (`#<number>`).
+8. A last read: the check run until it is green, a step that cannot run on this machine named, and so a runtime here other than the one the repository pins; every link resolves; every command the README and the agreement give runs as written, apart from those that need the remote; nothing is a placeholder or a fact nobody gave; every item of the brief's "Open" list names its task (`#<number>`).
 
 A host may ask the person before an agent writes `.mcp.json` or a file under `.claude/` (steps 7 and 5). Where it refuses the write, show the person the file's content and its path, go on with the rest, and commit once they say the file is there; never write it by another route.
 
@@ -119,7 +119,7 @@ Produces the **delivery**. On the board: the commit handed in on the setup task 
 
 ## Run by another skill
 
-A skill that builds the product (`cloudflare-new-app`) or lays out a studio ([git-studio-setup](/engineering/skills/git-studio-setup/SKILL.md)) runs this one on its project folder and hands it what its own run settled: what the product is and for whom, who works in it, the console project where the caller asked, the stack and its check, the README's language, what the agreement and the documents' map gain, the tasks that come next, and whether it keeps the remote. Nothing handed is asked again, a file the caller wrote is kept and completed, a check the caller wrote stands in for the stack's skeleton and the check of phase 4, and the plan here shows only the console project and the teammates, with the remote where the caller leaves it to this skill. Where the caller's request named the console project to bind, this repository's line in its rules and the next tasks there are part of that answer, and the plan is shown and passed. With nobody in the chat, a line still open is the setup task's first decision on the board: the files are written and committed meanwhile, and the run reports and hands the decision back instead of waiting on it. Where the caller keeps the remote, this skill ends after phase 4 with the files written, the check green and the board set, and gives the caller the setup task's number, on which the caller reports, hands in and finishes; where it does not, the run goes on through phase 6.
+A skill that builds the product (`cloudflare-new-app`) or lays out a studio ([git-studio-setup](/engineering/skills/git-studio-setup/SKILL.md)) runs this one on its project folder and hands it what its own run settled: what the product is and for whom, who works in it, the console project where the caller asked, the stack and its check, the README's language, what the agreement and the documents' map gain, the tasks that come next, and whether it keeps the remote. Nothing handed is asked again, a file the caller wrote is kept and completed, a check the caller wrote stands in for the stack's skeleton and the check of phase 4, and the plan here shows only the console project and the teammates, with the remote and its owner where the caller leaves them to this skill. Where the caller's request named the console project to bind, this repository's line in its rules and the next tasks there are part of that answer, and the plan is shown and passed. With nobody in the chat, a line still open is the setup task's first decision on the board: the files are written and committed meanwhile, and the run reports and hands the decision back instead of waiting on it. Where the caller keeps the remote, this skill ends after phase 4 with the files written, the check green and the board set, and gives the caller the collaborators its plan approved, for it to add, and the setup task's number and its take's run id, on which the caller reports, hands in and finishes; where it does not, the run goes on through phase 6.
 
 ## Verdicts
 
@@ -146,4 +146,4 @@ A skill that builds the product (`cloudflare-new-app`) or lays out a studio ([gi
 | Term | Meaning |
 |---|---|
 | Binding | The checkout's link to a console project: the project's key and the console's address in `.skillcdn-console.json`, written by `console use`. |
-| Desk | A member's own repository, private and wholly theirs, whose files `console desk` writes; a project's repository set up from it lives under its `work/`. |
+| Desk | A member's own repository, private and wholly theirs, whose files `console desk` writes. |
