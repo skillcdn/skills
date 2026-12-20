@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "skillcdn-pack": {
+      "type": "http",
+      "url": "https://skillcdn.ai/gh/skillcdn/skills"
+    }
+  }
+}
