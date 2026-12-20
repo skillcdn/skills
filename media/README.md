@@ -7,6 +7,8 @@
   <a href="../LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a6dd4"></a>
 </p>
 
+> **Ask your AI:** "Make episode one of a short drama from this premise."
+
 Skills for original video and audio content: scripted short dramas, series episodes and other story-driven shorts. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every media skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/media` and installs as the `media` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->

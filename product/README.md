@@ -7,6 +7,8 @@
   <a href="../LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a6dd4"></a>
 </p>
 
+> **Ask your AI:** "Find a market we could enter." · "Look into this idea properly before we build it." · "What is taking off in this market?" · "Come up with names for this product."
+
 Skills for product planning and research: discovery (which market to enter and how the watched ones moved, what is taking off in a market, one business idea reviewed in depth, a company's figures read in its filings), research synthesis, a sourced brief of a story, concept directions and alternatives, a name for a product screened on its store and on the web before it is made, a game's design on one page with what its prototype must show and, once it is being built, drawn as pictures from its data, requirements, specifications, roadmaps, prioritization. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every product skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/product` and installs as the `product` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->

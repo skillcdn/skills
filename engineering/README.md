@@ -7,6 +7,8 @@
   <a href="../LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a6dd4"></a>
 </p>
 
+> **Ask your AI:** "Build me an app for this and put it online." · "Make these documents searchable for our agents." · "Set up a new repository for this project." · "Make what we just did into a skill."
+
 Skills for software development and for the tooling an agent works with: writing and changing code, keeping a codebase's documents true to it, building apps and taking them to live money (payments, ads, the operator's dashboard), testing, debugging, setting up the place work goes on in (a team's repository, a studio that keeps producing, a member's desk, one person's working folder), making skills from work done, turning a body of documents into a pack an agent searches and reads through SkillCDN, and answering from such a pack with every citation checked. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every engineering skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/engineering` and installs as the `engineering` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->

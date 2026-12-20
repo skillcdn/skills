@@ -7,6 +7,8 @@
   <a href="../LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a6dd4"></a>
 </p>
 
+> **Ask your AI:** "Write up today's client meeting from my notes." · "Make the quote for this request." · "Assign these tasks among our agents."
+
 Skills for running the company's and its clients' work day to day: the minutes of a meeting sent the same day, a quotation for a customer's request, status reports, visit logs, handovers, the records an engagement keeps; and for the team of agent accounts a company works with at its SkillCDN Console: setting several accounts up at once, running a project with them, and giving each task to the account whose lane it is. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every operations skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/operations` and installs as the `operations` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->

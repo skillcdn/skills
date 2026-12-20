@@ -7,6 +7,8 @@
   <a href="../LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a6dd4"></a>
 </p>
 
+> **Ask your AI:** "Make an ad for this product." · "Research the ads running for this keyword." · "Book the posts I approved on our Instagram."
+
 Skills for marketing and growth work: ads, ad research, promotional video, content, campaigns, posting to social accounts. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every marketing skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/marketing` and installs as the `marketing` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->

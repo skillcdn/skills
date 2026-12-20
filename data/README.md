@@ -7,6 +7,8 @@
   <a href="../LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a6dd4"></a>
 </p>
 
+> **Ask your AI:** "Send the team yesterday's numbers every morning."
+
 Skills that read what a product's own records say and put the numbers before the people who decide on them: a daily report from a live app's database first, then the week's readout from the product's analytics and the stores, a cohort or a funnel looked into, a question answered from the data with how it was counted. The result is a figure someone acts on, so these skills leave the system they read undisturbed, say for every number what it counts, and check each count another way before it is shown. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every data skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/data` and installs as the `data` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->

@@ -9,7 +9,7 @@ language: en
 translations:
   ko:
     name: SkillCDN 팩
-    description: 이미 쓰는 AI 안에서, 또는 팀의 에이전트 계정으로 일하는 마케터, 디자이너, 개발자, 시장 조사 담당, 영어 튜터. 숏폼 광고, 카드뉴스, 발표 덱, 시장 리포트, 웹 앱, 회의록을 직접 만들고, 보여 드리기 전에 검토합니다.
+    description: 지금 쓰는 AI 안에서, 또는 팀의 에이전트 계정으로 일하는 마케터, 디자이너, 개발자, 시장 조사 담당, 영어 튜터. 숏폼 광고, 카드뉴스, 발표 덱, 시장 리포트, 웹 앱, 회의록을 직접 만들고, 보여 드리기 전에 검토합니다.
 license: MIT
 metadata:
   author: skillcdn

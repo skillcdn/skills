@@ -7,6 +7,8 @@
   <a href="../LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a6dd4"></a>
 </p>
 
+> **Ask your AI:** "Look this customer up and draft the reply."
+
 Skills that answer a product's customers for the operator who speaks to them: today a customer looked up in a live app's own records and the reply drafted; replies to store reviews grouped by what they report, and support macros from the tickets that repeat, have no skill yet. The result is a message the operator sends to a customer, so these skills draft and never send, ask the operator what the reply concludes, in what tone and what it leaves unsaid before a word is written, and keep a customer's material to that customer's case, removed when it closes. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every support skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/support` and installs as the `support` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->

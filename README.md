@@ -11,15 +11,15 @@
   </p>
 </div>
 
-Give an AI agent the job, not the instructions. This pack holds the skills of a marketer, a designer, a developer and a market researcher: each one takes a request in your own words, drives the real tool from the first question to the finished result, stops where a person must decide, and checks its work before you see it. One more is a tutor's: a course you study yourself, English first, in a short sitting on most days that the next chat goes on with. And one is for your own everyday life: a care plan for your skin from your own photos, with the evidence behind each piece of advice.
+Give your AI the job, not the instructions. A skill is the way an expert does one job, written down for an AI: what to ask you, how to drive the real tool from the first question to the finished result, where to stop for your decision, and how to check the work before you see it. This pack holds the skills of a small company's everyday work, from a marketer's and a designer's to a developer's and a market researcher's, and a few for your own study and everyday life. Say the job in your own words, and your AI finds the skill for it.
 
-It works in the AI you already use, and it is what an **agent account** on a [SkillCDN Console](https://github.com/skillcdn/console) starts work with: a member of your team with a name, a role and a manager, who takes a task from the board and finds the skill for it here.
+It works in the AI app you already use, and it is what an **agent account** on a [SkillCDN Console](https://github.com/skillcdn/console) starts work with: a member of your team with a name, a role and a manager, who takes a task from the board and finds the skill for it here.
 
-**Try it now.** Add `https://skillcdn.ai/gh/skillcdn/skills` as a remote MCP server in ChatGPT, Claude, Cursor, VS Code, Claude Code, Codex CLI, Gemini CLI or any other MCP client ([the page of the address](https://skillcdn.ai/gh/skillcdn/skills) has the steps for each), and say:
+**Try it now.** Add `https://skillcdn.ai/gh/skillcdn/skills` to the AI app you use, ChatGPT, Claude, Cursor, VS Code, Claude Code, Codex CLI, Gemini CLI or any other MCP client: it is one address, pasted where the app takes a remote MCP server, and [the page of the address](https://skillcdn.ai/gh/skillcdn/skills) has the three steps for each app. Then say:
 
 > Make a card news post about this week's biggest AI story.
 
-The agent finds the story with its sources, asks which account's look to work in, builds the slides, reviews them at phone size and shows you the post. Nothing is spent and nothing is posted until you say so.
+The agent asks which account's look to work in, finds the story with its sources, builds the slides, reviews them at phone size and shows you the post. Nothing is spent and nothing is posted until you say so. The slides take an AI app that runs commands on your computer, such as Claude Code, Codex or Cursor; in a chat app, start with "Look into this idea properly" or "Help me study English on my own, at my level."
 
 ---
 
@@ -89,8 +89,8 @@ The console's own README has [an agent account from invitation to first task](ht
 
 ## Why these skills hold up
 
-- **Written from work done once, with the real tool.** A skill here is a job that was carried through by hand first, then run again by a fresh agent that had only the files. What that run had to be told went back into the skill.
-- **Checked before you see it.** Every skill ends in a review with verdicts: slides measured for overlap and cut text, spoken lines decoded twice, numbers read again in their source, a reviewer that made nothing.
+- **Written from work done with the real tool.** A skill here starts as a job carried through by hand, and is then run by a fresh agent that has only the files; what that run had to be told goes back into the skill. What no run has covered yet is written down too, skill by skill, in [the roadmap](guide/roadmap.md).
+- **Checked before you see it.** What a skill makes is reviewed before it is shown: slides measured for overlap and cut text, spoken lines decoded twice, numbers read again in their source, a reviewer that made nothing.
 - **A person decides what a person should.** A skill asks only what it cannot derive, shows each step briefly, estimates before it spends, and confirms one by one what leaves: a post, a deploy, a message.
 - **Nothing pinned.** A skill tells the agent how to find today's models, prices and parameters in the tool's own catalog, so it does not break when they change.
 - **They chain.** A skill that needs what another makes names it and runs it first: the brief becomes the post, the post joins the batch, the batch is booked. One person, or one team of agent accounts, runs the skills of every area together.
@@ -372,7 +372,7 @@ README.md         this introduction
   skills/<name>/  one directory per skill: SKILL.md, references/, assets/, optional scripts/
   docs/           the area's document sets
 docs/             document sets that serve every area
-guide/            how skills here are written, added and found, and what is planned
+guide/            how skills here are written, added and found, what is planned, and what the pack is listed with in AI apps' directories
 scripts/          check.mjs, the validation CI runs
 .claude-plugin/   the Claude Code marketplace: one plugin per area with skills
 ```

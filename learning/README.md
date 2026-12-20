@@ -7,6 +7,8 @@
   <a href="../LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a6dd4"></a>
 </p>
 
+> **Ask your AI:** "Help me study English on my own, at my level."
+
 Skills with which a person learns something themselves over weeks and months, in the AI app they already use: a language, and later an exam or a subject. The result is not a file but what the learner can do, so these skills give the task before the answer, keep a sitting short, and keep what the learner knows and misses in a working folder that the next session opens again. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every learning skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/learning` and installs as the `learning` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->

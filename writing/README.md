@@ -7,6 +7,8 @@
   <a href="../LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a6dd4"></a>
 </p>
 
+> **Ask your AI:** "Write an anchor report on this."
+
 Skills whose result is the text itself, read or heard as it is: a news script, an article, a report, a self-introduction, a briefing. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every writing skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/writing`, and installs as the `writing` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->
