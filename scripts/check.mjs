@@ -550,7 +550,7 @@ function checkLinks(file, text) {
       fail(file, `link leaves the skill, the document directories (docs/ of the repository or of any area) and the pack's other skills: ${target}`);
     } else if (skillRoot && !inside(abs, skillRoot) && exists(abs) && !skillDirs.some((d) => inside(abs, d)) && !sharedDocumentDirs(skillRoot).some((d) => inside(abs, d))) {
       // A page of another area's documents: read through the repository connection only, never included.
-      crossAreaLinks.push(`${toPosix(file.slice(root.length + 1))} -> ${target}`);
+      crossAreaLinks.push(`${toPosix(file)} -> ${target}`);
     } else if (servedDocument && !isReachable(abs)) {
       fail(file, `link leaves what an agent can reach through the mount (skills, manifests, document directories, the README of a served folder): ${target}`);
     } else if (!exists(abs)) {
