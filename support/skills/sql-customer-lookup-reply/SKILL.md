@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs read access to the app's live database (for Cloudflare D1 an API token with D1 Read; for another database a read-only role) and a shell with its client. A checkout of the app's code helps to read what columns mean and to check plans locally; without one the schema is read from the database. Naming the ads needs the ad platform's read-only token; without it the report gives the ids. A deletion needs write access for that step, or the operator runs the statements.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: sql
 skillcdn:
   translations:
@@ -37,6 +37,8 @@ What goes in: a customer's message as the operator has it (a screenshot of their
 | Only for a change: write access for that step (for D1 a token with D1 Edit), or the operator running the statements | A deletion or a correction the customer asked for |
 
 Check these before the first message. Without read access, give the steps for it and wait; the report cannot be made from the message alone. Without the ad token, lookups.md says what the report gives instead.
+
+**Not yet run live.** Written from a member's account of three lookups on a live app, this skill has been tested only on a made-up SQLite schema and against local stand-ins for Wrangler, D1's query endpoint and curl. It has not yet read a live database, searched a payment provider for a guest's order, read an ad's copy from the Graph API or made a change. The first live run says in its report which of those held.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -116,7 +118,7 @@ After a second redo of one draft, ask the three answers again in one message rat
 5. A change to a customer's data is a step of its own, under a rule the operator set, counted before and checked statement by statement. It cannot be undone, and a statement that changes more rows than were counted has reached someone else.
 6. The customer's material stays in the private case folder, with every tool's log, and is removed at the close; the log says what was done, never who it was for. The customer gave it to have their case answered.
 7. No value the case read (the customer's words, a row's field, a stored key, an id in a service's answer) goes onto a shell line or into a URL: it goes into a file and from the file into a body or a parameter. The exceptions: an id of digits alone, the app's own configuration ids (account, database, bucket, namespace) and a key that passed its check (lookups.md). An address may hold `$(…)`; an ad column, whatever a landing URL carried.
-8. Every token and key lives in the one folder of lookups.md "The secrets", made before the first is asked for, but the app's ads token it names; each goes from its file into the request (a header or the command's environment), never printed, put in a URL or saved in the case folder.
+8. Every token and key lives in the one folder of lookups.md "The secrets", made before the first is asked for, but the app's ads token it names; each goes from its file into the request (a header on curl's standard input, never on its command line, or the command's environment), never printed, put in a URL or saved in the case folder.
 
 ## Terminology
 
