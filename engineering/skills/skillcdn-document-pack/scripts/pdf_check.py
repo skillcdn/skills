@@ -22,7 +22,8 @@ How it decides:
   without a space, is found joined or split. Lines are read per column, as pdf_convert reads
   them.
 - A scanned page stays a page with no text layer, its transcription written or not: accept_loss
-  it once its text is written. The line "*Transcribed from the image of page N ...*" (in Korean
+  it once its text is written, or, left untranscribed by pdf_convert.py --unseen, on the user's
+  word with the reason the report gives. The line "*Transcribed from the image of page N ...*" (in Korean
   "*\uc6d0\ubcf8 N\ucabd\uc758 \uc774\ubbf8\uc9c0\uc5d0\uc11c \uc62e\uaca8 \uc801\uc740 \uae00.*") is neither a word of the pack nor an
   image.
 - A page under the threshold gets the reasons the checker can see: no text layer (a scan), most
@@ -33,6 +34,11 @@ How it decides:
 - Tables: each caption Table N / 표 N is looked for within eight lines of a Markdown table, a
   code fence or an image link; one that stands alone is named (not a loss: a table without rules
   is written as paragraphs, its words kept and its columns gone).
+- What nobody has looked at yet is named, as pdf_convert.py --unseen writes it: a figure whose
+  alternative text names its page alone ("Figure on page N of the original"), which is no loss
+  the check counts, and a scanned page whose line says it is not transcribed, which stays a
+  page with no text layer until it is accepted as above. Both are for a run with a model that
+  sees, and for the delivery until then.
 - Rotated characters (a margin stamp) are left out on both sides, as pdf_convert leaves them out.
 - Bookmarks, and the entries of the contents pages (the profile's toc_pages; without a profile
   the pages that look like one; an entry is a line of such a page, read without its leaders and
@@ -152,7 +158,7 @@ def page_tokens(lines: list[dict], supply: Counter) -> tuple[list[str], list[boo
 
 def body_of(text: str) -> str:
     """A file's Markdown without its front-matter and the lines a scanned page's text stands under."""
-    return "\n".join(l for l in FRONT.sub("", text).splitlines() if not common.TRANSCRIBED.match(l.strip()))
+    return "\n".join(l for l in FRONT.sub("", text).splitlines() if not common.TRANSCRIBED.match(l.strip()) and not common.SCAN_LEFT.match(l.strip()))
 
 
 def check(pdf_path: Path, files: list[Path], prof: dict | None, threshold: float) -> dict:
@@ -277,6 +283,16 @@ def check(pdf_path: Path, files: list[Path], prof: dict | None, threshold: float
                 if not any(abs(i - j) <= 8 for i in hits for j in table_at + fence_at + image_at):
                     bare.append({"page": p["page"], "caption": f"{cap[2]} {cap[1]}"})
 
+    # what nobody has looked at yet: a figure under a placeholder, a scanned page left untranscribed
+    unseen_figures, unseen_scans = [], []
+    for f in files:
+        for l in texts[f].splitlines():
+            m = pdf_convert.IMAGE_LINK.match(l.strip())
+            if m and common.placeholder_page(m.group(1)):
+                unseen_figures.append({"file": str(f), "page": int(common.placeholder_page(m.group(1))), "image": m.group(2)})
+            elif common.scan_left_page(l):
+                unseen_scans.append({"file": str(f), "page": int(common.scan_left_page(l))})
+
     # bookmarks and contents entries against headings
     norm = lambda s: re.sub(r"[^\w]+", "", s.casefold())  # noqa: E731
     heads = [norm(l.lstrip("#")) for l in md_lines if re.match(r"^#{1,6}\s", l)]
@@ -321,12 +337,14 @@ def check(pdf_path: Path, files: list[Path], prof: dict | None, threshold: float
         "bookmarks": len(marks), "bookmarks_without_heading": unmatched,
         "contents_entries": len(entries), "contents_entries_without_heading": [paged.get(t, t) for t in entries if not headed(t) and not headed(paged.get(t, t))],
         "fixed_width": {"lines": fw_total, **fw_found, "first": {k: {"page": p, "line": t} for k, (p, t) in fw_first.items()}},
+        "figures_not_described": unseen_figures, "scans_not_transcribed": unseen_scans,
         "ok": not unexplained and not lonely_open and fw_found["kept"] == fw_total,
     }
 
 
 ADVICE = {
     "no text layer": "read its render (pdf_convert puts it in .convert/<stem>/pages/), write its text under its transcription line, then accept_loss it",
+    "left unseen": f"left untranscribed by --unseen: on the user's word, accept_loss it with the reason \"{common.UNSEEN_REASON}\"",
     "most words inside a figure": "check the figure's words were written, or accept_loss it",
     "looks like a contents page": "add it to toc_pages",
     "only running lines": "check drop_lines is not too wide",
@@ -344,9 +362,11 @@ def report(r: dict) -> str:
            f"bookmarks {r['bookmarks'] - len(r['bookmarks_without_heading'])}/{r['bookmarks']} and contents entries "
            f"{r['contents_entries'] - len(r['contents_entries_without_heading'])}/{r['contents_entries']} with a heading; "
            f"fixed-width lines kept {fw['kept']}/{fw['lines']}" + ("" if r["ok"] else " -> NOT OK")]
+    left_unseen = {c["page"] for c in r["scans_not_transcribed"]}
     for row in r["low_pages"][:20]:
         found = "-" if row["found"] is None else f"{row['found']:.0%}"
-        what = f"accepted: {row['accepted']}" if row["accepted"] else "; ".join(ADVICE[x] for x in row["reasons"] if x in ADVICE)
+        what = (f"accepted: {row['accepted']}" if row["accepted"] else ADVICE["left unseen"] if row["page"] in left_unseen
+                else "; ".join(ADVICE[x] for x in row["reasons"] if x in ADVICE))
         miss = f" (missing: {' '.join(row['missing'][:6])})" if row.get("missing") and not row["accepted"] else ""
         out.append(f"  p. {row['page']:>4} {found:>5} {', '.join(row['reasons'])}{miss}: {what}")
     if len(r["low_pages"]) > 20:
@@ -360,6 +380,13 @@ def report(r: dict) -> str:
     for what in ("bookmarks", "contents_entries"):
         if r[what + "_without_heading"]:
             out.append(f"  {what.replace('_', ' ')} without a heading: {len(r[what + '_without_heading'])} (first: {r[what + '_without_heading'][0]}); a heading rule may be missing")
+    if r["figures_not_described"]:
+        first = r["figures_not_described"][0]
+        out.append(f"  figures not described: {len(r['figures_not_described'])}, their alternative text names their page alone (first: {first['file']}, p. {first['page']}; --json lists them); "
+                   "no loss the check counts: someone who sees each picture writes what it shows, and until then the delivery says so")
+    if r["scans_not_transcribed"]:
+        out.append(f"  scanned pages not transcribed: p. {common.ranges(sorted(c['page'] for c in r['scans_not_transcribed']))}; their text is in the original alone: "
+                   "convert again without --unseen with a model that sees, and until then the delivery says so")
     for kind in ("indent", "unfenced", "collapsed", "missing"):
         if kind in fw["first"]:
             out.append(f"  fixed-width {kind}: {fw[kind]} lines, first on p. {fw['first'][kind]['page']}: {fw['first'][kind]['line'].strip()[:70]}")

@@ -3,6 +3,8 @@
 
     python pdf_convert.py <pdf> --init > <set dir>/.convert/<stem>.profile.json   a starter profile
     python pdf_convert.py <pdf> --profile <set dir>/.convert/<stem>.profile.json --out <set dir>
+    python pdf_convert.py <pdf> --profile <profile> --out <set dir> --unseen      for an agent whose
+                                                    model takes no pictures (see "How it decides")
     python pdf_convert.py <pdf> --out <set dir> --clean     remove the scratch .convert/<stem>/
     python pdf_convert.py <pdf> --profile <profile> --headings      the lines each heading rule
                                                     catches, the files the cut makes; writes nothing
@@ -113,6 +115,17 @@ How it decides:
   (its sha256 in the record); its render is then removed. A heading the page starts with (a
   chapter) goes in scan_headings, so that it stands above the line, in the file it starts; a
   first line under the line that repeats it is left out.
+- --unseen, for an agent whose model takes no pictures, so that it never has to open one. A
+  figure with no alternative text gets one that names its page alone ("Figure on page N of the
+  original", or its Korean form in a Korean document), which the next conversion carries as
+  any alternative text until someone who sees the picture writes over it. A scanned page with
+  no transcription gets the line "*Page N of the original is a scanned image, not transcribed
+  here.*" in place of the transcription line; the page is still rendered, for the sha256 a
+  later transcription is carried by, and the render removed. The summary and pdf_check.py
+  name both, so that a later run with a model that sees finds them: converted again without
+  --unseen, an untranscribed page is rendered and gets its transcription line (in a file
+  mended by hand, in its fresh conversion), and a placeholder stays until it is written over.
+  Every conversion of a set made so takes --unseen until that run.
 - --init proposes: running lines as margin-bound drop_lines; heading rules from the survey,
   numbered so that a file's title is its only level 1 (with split_level 0 the document's title,
   from the largest text of page 1, held to page 1, and the chapters at level 2); a title from the
@@ -509,9 +522,10 @@ def cut_files(blocks: list[dict], prof: dict, stem: str) -> list[dict]:
     return files
 
 
-def render_markdown(blocks: list[dict], prof: dict, stem: str, carry: dict, lang: str = "en") -> dict[str, str]:
+def render_markdown(blocks: list[dict], prof: dict, stem: str, carry: dict, lang: str = "en", unseen: bool = False) -> dict[str, str]:
     """Blocks to files: path in the set -> Markdown with front-matter. A file in a folder links its
-    source and images with ../ before them; the lines the converter writes are in lang."""
+    source and images with ../ before them; the lines the converter writes are in lang. unseen: a
+    figure without alternative text gets its placeholder, an untranscribed scan the line that says so."""
     out: dict[str, str] = {}
     for f in cut_files(blocks, prof, stem):
         up = "../" * (f["folder"].count("/") + 1 if f["folder"] else 0)
@@ -528,9 +542,14 @@ def render_markdown(blocks: list[dict], prof: dict, stem: str, carry: dict, lang
                 parts.append(md_table(b["rows"]))
             elif k == "figure":
                 alt, para = carry.get(b["fig"].sha, ("", None)) if getattr(b["fig"], "sha", None) else ("", None)
+                if unseen and not alt.strip():
+                    alt = common.placeholder_alt(b["fig"].page, lang)
                 parts.append(pdf_figures.snippet(b["fig"], up + "images", alt, para, lang))
             elif k == "scan":
                 n = b["page"]
+                if unseen and not b.get("text"):
+                    parts.append(common.scan_left_line(n, lang))
+                    continue
                 parts.append(common.transcribed_line(n, lang) + "\n\n" + (b.get("text") or f"<!-- page {n} of the original has no text layer: read .convert/{stem}/pages/"
                              f"{stem}-page{n:03d}.png, write its text here in place of this comment, and add {{\"pages\": \"{n}\", \"reason\": \"...\"}} to accept_loss -->"))
         front = f"---\ntitle: {json.dumps(f['title'], ensure_ascii=False)}\ndescription: \"\"\nsource: {json.dumps(up + (prof['source'] or stem + '.pdf'), ensure_ascii=False)}\n---\n\n"
@@ -563,7 +582,7 @@ def hand_written(set_dir: Path) -> dict[str, tuple[str, str | None]]:
                 if FIGURE_END.match(s):
                     closed = True
                     break
-                if line.startswith("#") or IMAGE_LINK.match(s) or common.TRANSCRIBED.match(s):
+                if line.startswith("#") or IMAGE_LINK.match(s) or common.TRANSCRIBED.match(s) or common.SCAN_LEFT.match(s):
                     break
                 own.append(line)
             if not closed:  # the closing line is gone: the first paragraph only
@@ -595,7 +614,7 @@ def transcriptions(set_dir: Path, scans: dict[str, str], headings: set[str], sca
                 s = l.strip()
                 if s.startswith("#") and s.lstrip("#").strip() in own and not any(x.strip() for x in body):
                     continue
-                if (l.startswith("#") and l.lstrip("#").strip() in headings) or IMAGE_LINK.match(s) or common.TRANSCRIBED.match(s):
+                if (l.startswith("#") and l.lstrip("#").strip() in headings) or IMAGE_LINK.match(s) or common.TRANSCRIBED.match(s) or common.SCAN_LEFT.match(s):
                     break
                 body.append(l)
             text = "\n".join(body).strip()
@@ -713,7 +732,21 @@ def write_set(set_dir: Path, stem: str, outputs: dict[str, bytes], scans: dict[s
     return {"written": written, "unchanged": same, "touched": touched, "removed": removed, "left_out": left_out}
 
 
-def convert(pdf_path: Path, prof: dict, set_dir: Path) -> dict:
+def placeholders(set_dir: Path, names) -> list[int]:
+    """The pages of the figures whose alternative text, in the set's files as they now stand, names
+    their page alone: what a file kept as touched holds counts, not what the conversion would write."""
+    found = []
+    for name in names:
+        f = set_dir / name
+        if name.endswith(".md") and f.is_file():
+            for line in f.read_text(encoding="utf-8").splitlines():
+                m = IMAGE_LINK.match(line.strip())
+                if m and common.placeholder_page(m.group(1)):
+                    found.append(int(common.placeholder_page(m.group(1))))
+    return sorted(found)
+
+
+def convert(pdf_path: Path, prof: dict, set_dir: Path, unseen: bool = False) -> dict:
     import pdfplumber
 
     with pdfplumber.open(str(pdf_path)) as pdf:
@@ -739,7 +772,7 @@ def convert(pdf_path: Path, prof: dict, set_dir: Path) -> dict:
         for f in figures:
             f.sha = hashlib.sha256(outputs[f"images/{f.file}"]).hexdigest()
     scan_sha: dict[int, str] = {}
-    if any(p["scan"] for p in pages):  # rendered for reading by vision, never into the pack
+    if any(p["scan"] for p in pages):  # rendered for reading by vision, never into the pack; with --unseen for its sha256 alone, and removed again
         import pypdfium2 as pdfium
 
         doc = pdfium.PdfDocument(str(pdf_path))
@@ -765,18 +798,20 @@ def convert(pdf_path: Path, prof: dict, set_dir: Path) -> dict:
             if start and start in text:  # the converter's next block, taken in with it
                 text = text[:text.index(start)].rstrip()
             b["text"] = text
-    for name, text in render_markdown(blocks, prof, stem, carry, lang).items():
+    for name, text in render_markdown(blocks, prof, stem, carry, lang, unseen).items():
         outputs[name] = text.encode("utf-8")
     result = write_set(set_dir, stem, outputs, {str(k): v for k, v in sorted(scan_sha.items())})
     shutil.rmtree(stage, ignore_errors=True)
-    for b in blocks:  # a page whose transcription is written needs its render no more
-        if b["kind"] == "scan" and b.get("text"):
+    for b in blocks:  # a page whose transcription is written needs its render no more, nor one nobody is to open
+        if b["kind"] == "scan" and (b.get("text") or unseen):
             (page_dir / f"{stem}-page{b['page']:03d}.png").unlink(missing_ok=True)
     for d in (page_dir, work / "fresh", work):  # scratch left empty
         if d.is_dir() and not any(d.iterdir()):
             d.rmdir()
     result.update(made, language=lang, dropped_lines=counts["dropped_lines"], pages=total, skipped_pages=len(skip), rotated_chars=counts["rotated"],
-                  carried=sum(1 for f in figures if f.sha in carry and (carry[f.sha][0] or (carry[f.sha][1] or f.caption) != f.caption)),
+                  carried=sum(1 for f in figures if f.sha in carry and ((carry[f.sha][0] and not common.placeholder_page(carry[f.sha][0]))
+                                                                        or (carry[f.sha][1] or f.caption) != f.caption)),
+                  placeholders=placeholders(set_dir, outputs), unseen=unseen,
                   transcribed=sum(1 for b in blocks if b["kind"] == "scan" and b.get("text")),
                   to_transcribe=[b["page"] for b in blocks if b["kind"] == "scan" and not b.get("text")])
     return result
@@ -894,6 +929,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", action="store_true", help="print the summary as JSON")
     ap.add_argument("--clean", action="store_true", help="remove the scratch .convert/<stem>/ of --out, keep the record and the profile")
     ap.add_argument("--headings", action="store_true", help="with --profile: print the lines each heading rule catches and the files the cut makes; write nothing")
+    ap.add_argument("--unseen", action="store_true", help="for an agent whose model takes no pictures: a figure without alternative text gets one that names its page, "
+                    "a scanned page without a transcription the line that says so, and no page is left rendered")
     args = ap.parse_args(argv)
     if not args.pdf.is_file():
         ap.error(f"no such file: {args.pdf}")
@@ -927,7 +964,7 @@ def main(argv: list[str] | None = None) -> int:
         prof = load_profile(args.profile)
     except UsageError as e:
         ap.error(str(e))
-    r = convert(args.pdf, prof, args.out)
+    r = convert(args.pdf, prof, args.out, args.unseen)
     if args.json:
         print(json.dumps(r, ensure_ascii=False, indent=1))
         return 0
@@ -940,7 +977,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"touched, kept: {t.removesuffix(gone)}; " + ("the conversion no longer produces it" if t.endswith(gone) else f"fresh conversion in {args.out / '.convert' / args.pdf.stem / 'fresh'}"))
     for name in r["left_out"]:
         print(f"left out: {name}, dropped by hand with its lines")
-    if r["to_transcribe"]:
+    if r["placeholders"]:
+        print(f"p. {common.ranges(r['placeholders'])}: {len(r['placeholders'])} figures whose alternative text names their page alone; someone who sees each picture writes what it shows, "
+              "and until then the delivery says they are not described")
+    if r["to_transcribe"] and r["unseen"]:
+        print(f"p. {common.ranges(r['to_transcribe'])}: scanned and left untranscribed (--unseen): each is marked in its file; on the user's word add it to accept_loss "
+              f"with the reason \"{common.UNSEEN_REASON}\", and say in the delivery that its text is in the original alone")
+    elif r["to_transcribe"]:
         print(f"p. {common.ranges(r['to_transcribe'])}: scanned, rendered for reading in {args.out / '.convert' / args.pdf.stem / 'pages'}; write each page's text under its transcription line")
     return 0
 

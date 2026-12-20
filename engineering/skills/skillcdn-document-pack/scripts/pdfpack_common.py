@@ -281,14 +281,48 @@ def slug(text: str, fallback: str = "section") -> str:
 # The lines the converter writes, in the document's language; both forms are read in either.
 MARKS = {
     "en": {"transcribed": "*Transcribed from the image of page {n} of the original.*",
-           "figure_words": "*Figure words, page {n} of the original:* {words}", "figure": "*Figure, page {n} of the original.*"},
+           "figure_words": "*Figure words, page {n} of the original:* {words}", "figure": "*Figure, page {n} of the original.*",
+           "figure_alt": "Figure on page {n} of the original", "scan_left": "*Page {n} of the original is a scanned image, not transcribed here.*"},
     "ko": {"transcribed": "*\uc6d0\ubcf8 {n}\ucabd\uc758 \uc774\ubbf8\uc9c0\uc5d0\uc11c \uc62e\uaca8 \uc801\uc740 \uae00.*",
-           "figure_words": "*\uadf8\ub9bc \uc18d \uae00\uc790, \uc6d0\ubcf8 {n}\ucabd:* {words}", "figure": "*\uadf8\ub9bc, \uc6d0\ubcf8 {n}\ucabd.*"},
+           "figure_words": "*\uadf8\ub9bc \uc18d \uae00\uc790, \uc6d0\ubcf8 {n}\ucabd:* {words}", "figure": "*\uadf8\ub9bc, \uc6d0\ubcf8 {n}\ucabd.*",
+           "figure_alt": "\uc6d0\ubcf8 {n}\ucabd\uc758 \uadf8\ub9bc", "scan_left": "*\uc6d0\ubcf8 {n}\ucabd\uc740 \uc2a4\uce94\ud55c \uc774\ubbf8\uc9c0\uc774\uba70, \uc5ec\uae30\uc5d0 \uc62e\uaca8 \uc801\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4.*"},
 }
 LANGUAGES = tuple(MARKS)
 TRANSCRIBED = re.compile(r"^\*(?:Transcribed from the image of page (\d+) of the original|\uc6d0\ubcf8 (\d+)\ucabd\uc758 \uc774\ubbf8\uc9c0\uc5d0\uc11c \uc62e\uaca8 \uc801\uc740 \uae00)\.\*\s*$")
 FIGURE_END = re.compile(r"^\*(?:Figure words, page \d+ of the original:\*.*|Figure, page \d+ of the original\.\*|"
                         r"\uadf8\ub9bc \uc18d \uae00\uc790, \uc6d0\ubcf8 \d+\ucabd:\*.*|\uadf8\ub9bc, \uc6d0\ubcf8 \d+\ucabd\.\*)$")
+
+# What stands in for words nobody could write: a figure's alternative text that only names its page, and
+# the line of a scanned page left untranscribed (pdf_convert.py --unseen). Both forms are read in either.
+FIGURE_ALT = re.compile(r"^(?:Figure on page (\d+) of the original|\uc6d0\ubcf8 (\d+)\ucabd\uc758 \uadf8\ub9bc)$")
+SCAN_LEFT = re.compile(r"^\*(?:Page (\d+) of the original is a scanned image, not transcribed here|\uc6d0\ubcf8 (\d+)\ucabd\uc740 \uc2a4\uce94\ud55c \uc774\ubbf8\uc9c0\uc774\uba70, \uc5ec\uae30\uc5d0 \uc62e\uaca8 \uc801\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4)\.\*\s*$")
+
+
+# The reason a scanned page left untranscribed goes into the profile's accept_loss with, on the user's
+# word; a later run with a model that sees finds the page by its line and rewrites the reason.
+UNSEEN_REASON = "scanned, not transcribed: no model that takes pictures"
+
+
+def placeholder_alt(page: int, lang: str = "en") -> str:
+    """The alternative text of a figure nobody has looked at: its page, and nothing of what it shows."""
+    return MARKS.get(lang, MARKS["en"])["figure_alt"].format(n=page)
+
+
+def placeholder_page(alt: str) -> str | None:
+    """The page a placeholder alternative text names, in either language; None for any other text."""
+    m = FIGURE_ALT.match(alt.strip())
+    return (m.group(1) or m.group(2)) if m else None
+
+
+def scan_left_line(page: int, lang: str = "en") -> str:
+    """The line that stands where a scanned page's text would, while nobody has read the page."""
+    return MARKS.get(lang, MARKS["en"])["scan_left"].format(n=page)
+
+
+def scan_left_page(line: str) -> str | None:
+    """The page such a line names, in either language; None for another line."""
+    m = SCAN_LEFT.match(line.strip())
+    return (m.group(1) or m.group(2)) if m else None
 
 
 def transcribed_line(page: int, lang: str = "en") -> str:

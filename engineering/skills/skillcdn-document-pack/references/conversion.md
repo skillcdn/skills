@@ -8,7 +8,7 @@ Look before converting, in this order, and tell the user what was found:
 
 1. A converter already installed: a document converter that reads many formats and writes Markdown (`pandoc --version`; it does not read PDF), a PDF text extractor with its companions (`pdftotext -v`; `pdftoppm` renders a page to an image and `pdfimages` pulls the pictures out, in the same poppler tools), the office suite's own command line (`soffice --version`), or a Python with the libraries that read PDF with the sizes of its text (PyMuPDF, `python3 -c "import fitz"`), Word and spreadsheets (`python3 -c "import ..."`). The host's own file reading often reads PDF, Word and spreadsheets too; when it does, it is the simplest path for a few documents. For a PDF, this skill's scripts are the first path where Python is at hand ([pdf.md](pdf.md)); their libraries are permissive, where PyMuPDF is AGPL and the poppler tools GPL, which matters where tools are handed on with a setup.
 2. Something installable without administrator rights, with the user's agreement: a package of the language runtime at hand (`pipx`, `npx`), named as the user's platform installs it that day.
-3. For images and scans, the agent's own vision model: look at the image, write what it shows.
+3. For images and scans, the agent's own vision model: look at the image, write what it shows. A model that takes no pictures opens neither, nor a PDF: [no-vision.md](no-vision.md).
 
 A format nothing converts is reported with the files that have it, and what would convert them, and left out of this run.
 
@@ -49,7 +49,7 @@ An image an agent cannot see is a hole in the document, and a picture is part of
 - A decorative image (a logo, a divider, a stock photograph) is dropped with no note.
 - A scanned page or a photograph of text is transcribed in full, as text, with a line that says it was transcribed from an image, so a reader knows to check the original for a doubtful character; the page image itself is not kept, since the original in `sources/` is the image, and a figure on the page is kept as any figure is.
 
-The server embeds no image and runs no vision model: what the agent writes at conversion is all a search will ever know of a picture; the picture itself reaches a person through the link the outline gives.
+The server runs no vision model: what the agent writes at conversion is all a search will ever know of a picture.
 
 ## Checking a conversion
 
