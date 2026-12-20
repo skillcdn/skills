@@ -44,7 +44,7 @@ Keeping a codebase one that an agent can keep working in: its documents true to 
 
 ## M7: Operations, support and data
 
-The `operations`, `data` and `support` areas were each created with their first skill. After the minutes and the quotation, `operations` is to take status reports, visit logs and handovers, as its README names them; each enters the table as a row when its job is known as a user would say it. It also holds the skills for the team of agent accounts an organization runs at a console. [The stage's rows](roadmap/m7-operations-support-and-data.md): 6 done, 2 next, 6 candidate.
+The `operations`, `data` and `support` areas were each created with their first skill. After the minutes and the quotation, `operations` is to take status reports, visit logs and handovers, as its README names them; each enters the table as a row when its job is known as a user would say it. It also holds the skills for the team of agent accounts an organization runs at a console. [The stage's rows](roadmap/m7-operations-support-and-data.md): 5 done, 3 next, 6 candidate.
 
 ## M8: Content
 
@@ -64,4 +64,4 @@ A person's own everyday matters, in the AI app they already use: beauty and skin
 
 ## M12: Games
 
-A small team's game, from its design on a page to its demo video and the words for its store page, the jobs in the order a team first meets them. A job that is a game's own has its row here; one that any product shares keeps its row in its stage and is named here in its place. The stage ends before the store page. [The stage's rows](roadmap/m12-games.md): 5 done, 1 next, 6 candidate, two of the done being skills whose own rows are in M2 and M7.
+A small team's game, from its design on a page to its demo video and the words for its store page, the jobs in the order a team first meets them. A job that is a game's own has its row here; one that any product shares keeps its row in its stage and is named here in its place. The stage ends before the store page. [The stage's rows](roadmap/m12-games.md): 4 done, 2 next, 6 candidate, one of the done a skill whose own row is in M2 and one of the next a skill whose own row is in M7.
