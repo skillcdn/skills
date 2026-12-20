@@ -1,8 +1,10 @@
 // Holds guide/listing/plugin, what the pack is listed with in the directories of AI apps, to what
 // those directories take: the two manifests say the same, the words are within the directories'
 // limits and name no price, the review cases are as many as a review asks for and name tools the
-// pack's address has and skills the pack holds. A directory's own validation, at its portal, is the
-// last word; this keeps an edit from breaking what is known of it.
+// pack's address has and skills the pack holds, the pictures the manifests name are square PNGs,
+// the icon of a size a directory takes, and the repository's marketplace lists the plugin under
+// its own name. A directory's own validation, at its portal, is the last word; this keeps an edit
+// from breaking what is known of it.
 //
 //     node --test guide/listing/listing.test.mjs        (from the repository's root; Node.js 24)
 import assert from "node:assert/strict";
@@ -13,7 +15,7 @@ import { test } from "node:test";
 const ROOT = "guide/listing/plugin";
 const ADDRESS = "https://skillcdn.ai/gh/skillcdn/skills";
 const TOOLS = ["browse_repo", "search_repo", "load_skill", "read_repo_file"];
-// The pictures the packaging copies in from @skillcdn/brand; the repository keeps none (AGENTS.md, rule 3).
+// The pictures of the listing, SkillCDN's symbol as @skillcdn/brand gives it: the three the check allows here (AGENTS.md, rule 3).
 const PICTURES = ["./assets/icon.png", "./assets/logo.png", "./assets/logo-dark.png"];
 
 const read = (file) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
@@ -125,12 +127,29 @@ test("both connections name the pack's address alone, each in its format's words
   assert.deepEqual(json(".mcp.json").mcpServers, { [portable.name]: { type: "http", url: ADDRESS } });
 });
 
-test("the pictures the manifest names are the three the packaging copies in, and no other file is named", () => {
+test("the pictures the manifests name are the three in the plugin's folder, each a square PNG, and no skill is named", () => {
   assert.deepEqual([face.composerIcon, face.logo, face.logoDark].sort(), [...PICTURES].sort());
-  assert.equal(claude.icon, undefined);
+  assert.equal(claude.icon, face.logo);
   assert.equal(openai.onboardingSkill, undefined);
   const page = read("guide/listing/README.md");
-  for (const picture of PICTURES) assert.ok(page.includes(picture.slice(2)), `the listing's page says where ${picture} comes from`);
+  for (const picture of PICTURES) {
+    assert.ok(page.includes(picture.slice(2)), `the listing's page says where ${picture} comes from`);
+    const bytes = readFileSync(join(ROOT, picture));
+    assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `${picture} is a PNG`);
+    assert.equal(bytes.subarray(12, 16).toString("latin1"), "IHDR", picture);
+    const [width, height] = [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
+    assert.equal(width, height, `${picture} is square`);
+    // What Claude's directory takes as a plugin's icon.
+    if (picture === claude.icon) assert.ok(width >= 512 && width <= 2048, `${picture}: ${width} pixels a side`);
+  }
+});
+
+test("the repository's marketplace lists the plugin under its own name, and its page has the line that installs it", () => {
+  const market = JSON.parse(read(".claude-plugin/marketplace.json"));
+  const entries = market.plugins.filter((plugin) => plugin.source === `./${ROOT}`);
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].name, claude.name);
+  assert.ok(read(join(ROOT, "README.md")).includes(`/plugin install ${claude.name} --marketplace skillcdn/skills`));
 });
 
 test("the plugin's own page has the words a directory asks of it", () => {

@@ -4,7 +4,7 @@
     "name": "SkillCDN"
   },
   "metadata": {
-    "description": "The SkillCDN pack as plugins: skills for an AI agent to do real company work, one plugin per area of work. The same folders are served live through SkillCDN at skillcdn.ai/gh/skillcdn/skills."
+    "description": "The SkillCDN pack as plugins: skills for an AI agent to do real company work, one plugin per area of work, and the whole pack as one connection (skillcdn-pack). The same folders are served live through SkillCDN at skillcdn.ai/gh/skillcdn/skills."
   },
   "plugins": [
     {
@@ -71,6 +71,12 @@
       "name": "support",
       "source": "./support",
       "description": "A product's customers answered for the operator who speaks to them. A customer looked up from their email in a live web app's own database (what they bought, entered and got, and which ad brought them, its copy read from the ad platform), a short report to the operator, the conclusion, the tone and what not to say asked before a word is drafted, a reply ready to send in the customer's language, a deletion they asked for made as its own step under the operator's rule, and the customer's material removed when the case closes.",
+      "license": "MIT"
+    },
+    {
+      "name": "skillcdn-pack",
+      "source": "./guide/listing/plugin",
+      "description": "The whole pack as one connection: say the job in your own words, and your AI finds the skill for it and reads it as it stands today, with nothing copied to your computer. Read-only, with no sign-in.",
       "license": "MIT"
     }
   ]

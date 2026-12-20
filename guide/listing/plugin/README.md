@@ -39,13 +39,13 @@ The connection only reads. Your AI does the work.
 
 In ChatGPT, Claude or another AI app, paste the address above where the app takes a connection of your own. [The page of the address](https://skillcdn.ai/gh/skillcdn/skills) has the steps for each app, and [skillcdn.ai/start](https://skillcdn.ai/start) what to say first.
 
-In Claude Code:
+In Claude Code, install it from the pack's own marketplace:
 
 ```
-claude mcp add --transport http skillcdn-pack https://skillcdn.ai/gh/skillcdn/skills
+/plugin install skillcdn-pack --marketplace skillcdn/skills
 ```
 
-Each area of the pack also installs there as a plugin of its own, with its skills copied to your computer: `claude plugin marketplace add skillcdn/skills`, then `claude plugin install marketing@skillcdn`.
+or add the address alone: `claude mcp add --transport http skillcdn-pack https://skillcdn.ai/gh/skillcdn/skills`. Each area of the pack also installs there as a plugin of its own, with its skills copied to your computer: `claude plugin marketplace add skillcdn/skills`, then `claude plugin install marketing@skillcdn`.
 
 ## More
 

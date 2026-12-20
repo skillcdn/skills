@@ -10,7 +10,7 @@ SkillCDN's own pack, served at `skillcdn.ai/gh/skillcdn/skills`: skills for an A
 
 1. **Everything committed is in English** (content, commit messages, pull request text), whatever language the conversation is in. Other languages appear only in `translations` fields.
 2. **What goes in is weighed by who reads it.** Nowhere: secrets, tokens, account identifiers, private hostnames, a customer's or partner's material, a real person's likeness or identity, what a contract binds, others' material without leave. A private repository (as its git host shows; unknown is public) keeps the rest of its know-how; a public one what serves anyone, measured numbers and failures too, and only on an administrator's word its owner's edge or what shows a company or product.
-3. **Content only.** No rendered media, screenshots, binaries or generated output; data files are small JSON or YAML an agent reads. The one rendered file, which the check allows alone, is the pack's picture, `assets/banner.webp`, under 200 KiB.
+3. **Content only.** No rendered media, screenshots, binaries or generated output; data files are small JSON or YAML an agent reads. The check allows the pack's picture and the listing's three, each under 200 KiB.
 4. **Skills declare; they never require executing repository code.** A skill's `scripts/` is optional help for agents that run locally, served as text; the skill works from `SKILL.md` and `references/` alone.
 5. **Skills spend only with consent.** Any step that costs the user money or credits is estimated first and gated on their approval. This and the other rules for every skill are the body of `SKILLCDN.md`.
 6. **No pinned versions of models, products or APIs.** A skill tells the agent how to discover the latest through the tool's own catalog and how to choose among candidates. A dated snapshot may illustrate a number, marked as illustrative.
@@ -24,13 +24,13 @@ SkillCDN's own pack, served at `skillcdn.ai/gh/skillcdn/skills`: skills for an A
 
 ```
 SKILLCDN.md  <area>/ (SKILLCDN.md, README.md, skills/<name>/, docs/)  docs/ (pack/, <family>/)  served
-guide/ (authoring, adding, finding, keeping, roadmap/, tools/, agreement/)  scripts/check.mjs  git host
-README.md  assets/banner.webp  .claude-plugin/ (a plugin per area)  .github/ (CI)
+guide/ (authoring, adding, finding, keeping, roadmap/, tools/, agreement/, listing/)  scripts/check.mjs  git host
+README.md  assets/banner.webp  .claude-plugin/  .github/ (CI)
 ```
 
 ## Commands
 
-- **Verify, before every commit:** `node scripts/check.mjs` (Node.js 24, no install).
+- **Verify, before every commit:** `node scripts/check.mjs`, `node --test guide/listing/listing.test.mjs` (Node.js 24, no install).
 - What an agent is told, what each skill weighs: `npx @skillcdn/cli@latest check`.
 - The READMEs' skill tables, after a skill is added or its description's first sentence changes: `npx @skillcdn/cli@latest catalog --write README.md --write <area>/README.md`.
 

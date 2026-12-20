@@ -24,6 +24,7 @@
     "documents",
     "skillcdn"
   ],
+  "icon": "./assets/logo.png",
   "documentationUrl": "https://skillcdn.ai/gh/skillcdn/skills",
   "supportUrl": "https://github.com/skillcdn/skills/issues",
   "privacyPolicyUrl": "https://skillcdn.ai/privacy",

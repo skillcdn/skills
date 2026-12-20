@@ -308,7 +308,7 @@ skillcdn.ai/gh/skillcdn/skills@<commit>                               pinned to 
 2. **Ask.** In your own words. The agent is told on connect to read [docs/pack/finding-a-skill.md](docs/pack/finding-a-skill.md) first, and finds the skill from there.
 3. **Connect what the skill names.** Each skill lists the tools it drives under "Requirements", checks for them before its first message, and says exactly what to add when one is missing.
 
-The same folders work without SkillCDN. Copy `<area>/skills/<name>/` into any agent that reads `SKILL.md`, or install an area as a [Claude Code](https://code.claude.com/docs/en/plugins) plugin: `claude plugin marketplace add skillcdn/skills`, then `claude plugin install marketing@skillcdn`. Through SkillCDN the rules in [SKILLCDN.md](SKILLCDN.md), the area's rules and the shared pages a skill includes arrive with every skill; a copy relies on the skill's own hard rules and reads the pages it links from this repository.
+The same folders work without SkillCDN. Copy `<area>/skills/<name>/` into any agent that reads `SKILL.md`, or install an area as a [Claude Code](https://code.claude.com/docs/en/plugins) plugin: `claude plugin marketplace add skillcdn/skills`, then `claude plugin install marketing@skillcdn`; `skillcdn-pack@skillcdn` is the whole pack as one connection, with nothing copied. Through SkillCDN the rules in [SKILLCDN.md](SKILLCDN.md), the area's rules and the shared pages a skill includes arrive with every skill; a copy relies on the skill's own hard rules and reads the pages it links from this repository.
 
 ## Tool families
 
@@ -356,7 +356,7 @@ This repository takes no pull requests from outside. It is the reference pack fo
 4. Keep a license SkillCDN can pass on. It serves a skill in full only under a license it recognizes as permissive; under another, in a public repository, the skill is only described, with a link to its source.
 5. Keep the areas you need and delete the others. A new area is a folder with a `SKILLCDN.md` and a `README.md`; the steps are in [guide/adding.md](guide/adding.md).
 6. Write your skills at `<area>/skills/<name>/`, following [guide/skill-authoring.md](guide/skill-authoring.md), or have an agent write them from work already done with the authoring skill in [`engineering/`](engineering/). Put what the skills of one tool share in `docs/<tool>/`. Run `node scripts/check.mjs`, and `npx @skillcdn/cli@latest catalog --write README.md` to fill the tables above; CI runs both. Replace [guide/roadmap.md](guide/roadmap.md) and its pages under `guide/roadmap/` with your own plan, or delete them.
-7. Rewrite this README and each area's README for your repository, their tops first. The lockup and the symbol are SkillCDN's marks, so put your own there or none ([trademark policy](https://github.com/skillcdn/skillcdn/blob/main/TRADEMARKS.md)); keep the badge and give it your address, in its link and in its picture's URL (`https://skillcdn.ai/badge/gh/<you>/<repo>`). The `image` of `SKILLCDN.md` is the picture the explorer shows: put your own at `assets/banner.webp` (under 200 KiB) or an `https` URL in the field, or leave the field out. In `.claude-plugin/marketplace.json`, set `name` and `owner` to yours and list the areas that have skills. Where a skill's Requirements name this repository as the place a copy reads its pages, put yours.
+7. Rewrite this README and each area's README for your repository, their tops first. The lockup and the symbol are SkillCDN's marks, so put your own there or none ([trademark policy](https://github.com/skillcdn/skillcdn/blob/main/TRADEMARKS.md)); keep the badge and give it your address, in its link and in its picture's URL (`https://skillcdn.ai/badge/gh/<you>/<repo>`). The `image` of `SKILLCDN.md` is the picture the explorer shows: put your own at `assets/banner.webp` (under 200 KiB) or an `https` URL in the field, or leave the field out. In `.claude-plugin/marketplace.json`, set `name` and `owner` to yours and list the areas that have skills. `guide/listing/` is this pack's own listing in the directories of AI apps, under SkillCDN's name and marks: delete it with its entry in the marketplace and its step in `.github/workflows/ci.yml` (the check then names the pages that still link it), or list your pack there under your own. Where a skill's Requirements name this repository as the place a copy reads its pages, put yours.
 8. Connect it at `skillcdn.ai/gh/<you>/<repo>`. A public repository needs no setup. On a console, name it as your project's pack.
 
 The rules for changing anything, for people and agents alike, are in [AGENTS.md](AGENTS.md); a fork keeps them or changes them. A skill here that no longer works, or a fault your fork found in a skill or page it took from here, can be reported in an issue: the fault and where it is, without your own know-how. Your agents send such an issue once you say so or leave it to them, as [AGENTS.md](AGENTS.md) has it.
@@ -374,12 +374,13 @@ README.md         this introduction
 docs/             document sets that serve every area
 guide/            how skills here are written, added and found, what is planned, and what the pack is listed with in AI apps' directories
 scripts/          check.mjs, the validation CI runs
-.claude-plugin/   the Claude Code marketplace: one plugin per area with skills
+.claude-plugin/   the Claude Code marketplace: one plugin per area with skills, and the pack's own connection
 ```
 
 ```sh
 node scripts/check.mjs                 # manifests, front-matter, catalogs, links and text; Node.js 24, no install
 npx @skillcdn/cli@latest check         # the indexer's own reading: what an agent is told, what each skill weighs
+node --test guide/listing/listing.test.mjs   # the listing's words, pictures and marketplace entry
 ```
 
 Name `@latest`: without it `npx` runs whichever copy its cache holds, and an older indexer reads the pack by older rules. CI runs both on every push and the indexer's once a week, so that a release of SkillCDN that reads the pack differently shows before an agent meets it.

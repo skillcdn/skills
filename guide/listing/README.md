@@ -2,7 +2,7 @@
 
 What the pack is listed with in the directories of AI apps: one plugin, [`plugin/`](plugin/), in the two formats those directories take, and the words it is listed under. It follows the listing of [SkillCDN Console](https://github.com/skillcdn/console/tree/main/listing), which was made first. Nothing here is part of the pack: `guide/` stays on the git host and is served to no agent.
 
-The plugin is a connection and nothing else: the pack's public address, `https://skillcdn.ai/gh/skillcdn/skills`. It reads, asks for no sign-in, and does no work itself; the AI that connects reads the first page the address names, finds the skill for the job and does the work with its own tools. The pack's skills are not copied into the plugin: they are read through the connection as they stand.
+The plugin is a connection and nothing else: the pack's public address, `https://skillcdn.ai/gh/skillcdn/skills`. It reads, asks for no sign-in, and does no work itself; the AI that connects reads the first page the address names, finds the skill for the job and does the work with its own tools. The pack's skills are not copied into the plugin: they are read through the connection as they stand. It carries no skill of its own either, since the address tells every client on connect which page to read first.
 
 ## The plugin's files
 
@@ -10,11 +10,12 @@ The plugin is a connection and nothing else: the pack's public address, `https:/
 |---|---|
 | `plugin.json` | The portable manifest (Agent Plugins): the plugin's name and version, and under `extensions.com.openai` the listing's words, its starter prompts, the cases a review runs and the words in Korean. What ChatGPT and Codex read. |
 | `mcp.json` | The connection, in that format's words (`streamable-http`), with what ChatGPT's directory asks of a package: that the address asks for no sign-in (`extensions.com.openai.auth.type`: `none`). |
-| `.claude-plugin/plugin.json` | Claude's manifest: the same name, version and words, with the links its directory shows. |
+| `.claude-plugin/plugin.json` | Claude's manifest: the same name, version and words, with the links and the icon (`assets/logo.png`) its directory shows. |
 | `.mcp.json` | The same connection, in Claude's words (`http`). |
-| `README.md` | The plugin's own page, which a directory shows: what to ask, what comes of it, what the connection does and does not do, what it sends, and the line that connects it in Claude Code. |
+| `README.md` | The plugin's own page, which a directory shows: what to ask, what comes of it, what the connection does and does not do, what it sends, and the line that installs it in Claude Code. |
+| `assets/` | The SkillCDN symbol from the package `@skillcdn/brand`, as that package gives it: `assets/logo.png` (`avatar.png`), `assets/logo-dark.png` (`icon-512.png`), `assets/icon.png` (`symbol.png`). Copied again when the brand changes, never redrawn. |
 
-Three pictures the portable manifest names are not kept here, since the repository holds no rendered file but its banner (`AGENTS.md`, rule 3): `assets/logo.png`, `assets/logo-dark.png` and `assets/icon.png` are the SkillCDN symbol as the package `@skillcdn/brand` gives it (`avatar.png`, `icon-512.png`, `symbol.png`), copied in when the package for a directory is made, never redrawn.
+The three pictures are the only rendered files in the repository beside its banner (`AGENTS.md`, rule 3), and the check allows these three by name: a directory reads a plugin's folder by its path, and Claude's takes a plugin's icon from a square PNG in it, 512 to 2,048 pixels a side, at the first submission alone (`claude plugin validate`, Claude Code 2.1, checked 2026-12). They are SkillCDN's marks, which the repository's license does not give away ([trademark policy](https://github.com/skillcdn/skillcdn/blob/main/TRADEMARKS.md)): a fork deletes this folder with its entry in `.claude-plugin/marketplace.json`, or lists its own pack under its own name and pictures.
 
 ## The words
 
@@ -42,38 +43,25 @@ The words are written the way [skillcdn.ai](https://skillcdn.ai) and [skillcdn.a
 ## Where it goes
 
 - **Claude.** Two submissions at its directory's portal: the connection, by its address, with the words above typed into the form; then the plugin, by this repository and the path `guide/listing/plugin`. The directory reads the plugin's listing from `.claude-plugin/plugin.json` and its `README.md`. An approved connection is listed once someone publishes it at the portal; a plugin's later versions go live by themselves unless that is turned off there, and this repository is pushed to often (the console's listing, read 2026-12).
-- **Claude Code, with no directory.** The line of the plugin's page connects the address. An area of the pack also installs as a plugin of its own, with its skills copied (`.claude-plugin/marketplace.json` at the root).
-- **ChatGPT and Codex.** One ZIP of the portable files with the three pictures, uploaded at the portal, which reads everything from `plugin.json`:
+- **Claude Code, with no directory.** The plugin is an entry of the repository's marketplace (`.claude-plugin/marketplace.json`), the one entry there that is no area, under the name its own manifest gives it: `/plugin install skillcdn-pack --marketplace skillcdn/skills`. An area of the pack installs beside it as a plugin of its own, with its skills copied. The console's plugin is no entry here: it installs from its own repository.
+- **ChatGPT and Codex.** One ZIP of the portable files with the pictures, made from what is committed (`HEAD`, after a pull) into the folder the command is run in, and uploaded at the portal, which reads everything from `plugin.json`:
 
   ```sh
-  mkdir skillcdn-pack-plugin && cd skillcdn-pack-plugin
-  git -C <checkout> archive HEAD:guide/listing/plugin plugin.json mcp.json | tar -x
-  npm pack @skillcdn/brand --silent | xargs tar -xzf
-  mkdir assets
-  cp package/avatar.png assets/logo.png && cp package/icon-512.png assets/logo-dark.png && cp package/symbol.png assets/icon.png
-  zip -r ../skillcdn-pack-plugin.zip plugin.json mcp.json assets
+  git -C <checkout> archive --format=zip -o "$PWD/skillcdn-pack-plugin.zip" HEAD:guide/listing/plugin plugin.json mcp.json assets
   ```
 
 ## Checks
 
-- `node --test guide/listing/listing.test.mjs`: the two manifests say the same, the words are within the limits above and name no price, a review has its five cases and its three, each naming tools the address has and a skill that is in the pack, and the jobs index still holds the skills the cases name.
-- `claude plugin validate guide/listing/plugin`, where Claude Code is installed: its own reading of the manifest and the files, and a part of what its directory checks.
+- `node --test guide/listing/listing.test.mjs`, which CI runs on every push: the two manifests say the same, the words are within the limits above and name no price, a review has its five cases and its three, each naming tools the address has and a skill that is in the pack, the jobs index still holds the skills the cases name, the pictures are square PNGs, the icon of a size Claude's directory takes, and the marketplace lists the plugin under its own name.
+- `node scripts/check.mjs` holds the rest: no picture but these three and the banner, no marketplace entry but an area's and this plugin's, and this plugin's entry for as long as its folder is here.
+- `claude plugin validate guide/listing/plugin` and `claude plugin validate .` (the marketplace, with this plugin's entry), where Claude Code is installed: its own reading of the manifest and the files, and a part of what its directory checks.
 - A directory's portal validates what it is given, and has the last word. What it refuses that this page does not know is added here and to the test.
 
 ## When it changes
 
-- **The words:** in both manifests, with a version raised in both. ChatGPT takes a new ZIP and reviews it; Claude's plugin follows the repository, and the words of its connection are typed into the form again.
+- **The words:** in both manifests and the marketplace's entry, with a version raised in both manifests. ChatGPT takes a new ZIP and reviews it; Claude's plugin follows the repository, and the words of its connection are typed into the form again.
 - **The pack's address, a tool's name, the first page's path, a skill a review case names:** both connections and the review's cases name them; the test fails where a named skill is gone.
 - **What the pack's skills say** changes nothing here: they are read through the connection as they stand.
-
-## What waits for a decision
-
-Each is the owner's to answer with a yes or a no, since it changes a rule of `AGENTS.md`, what the check holds, or CI:
-
-- **The pictures in the plugin's folder.** Keep the brand package's three PNGs under `guide/listing/plugin/assets/`, as an exception to rule 3 that the check allows, and name the square one as `icon` in Claude's manifest? Claude's directory takes a plugin's icon from a square PNG in its folder, 512 to 2,048 pixels a side, and only at the first submission; `claude plugin validate` warns that this plugin has none (Claude Code 2.1, checked 2026-12). Without them the pictures are copied in for ChatGPT's package alone, and a submission by path has no icon.
-- **Entries in the repository's marketplace that are no area.** List `skillcdn-pack` in `.claude-plugin/marketplace.json` beside the areas' plugins, and the console's plugin with it (`skillcdn-console`, from its own repository), with the check allowing both? The check holds every entry to an area's folder and its name. A directory also holds back a name that is a generic word, so an area submitted there by itself would need a name the check refuses today (`skillcdn-marketing` for `marketing`).
-- **A skill of the plugin's own.** Where a review or an app shows that the way in is not found, may the plugin carry one skill outside an area, as the console's does, an exception to rule 7? Today it has none: the address tells every client on connect which page to read first.
-- **The listing's test in CI.** Run `node --test guide/listing/listing.test.mjs` in CI and name it under Commands in `AGENTS.md`, with `listing/` in its repository map? Today the test runs by hand, before a change to the words.
 
 ## What is not here
 

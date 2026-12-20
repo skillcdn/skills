@@ -16,11 +16,13 @@
 //      its workflow and rules stay inside. A served document links only to what an agent can reach through the mount:
 //      skills, manifests, document directories, and the README of a served folder. A link or an include that
 //      starts with `/` is resolved from the repository root, as the indexer resolves it.
-//   5. No rendered media or binaries; JSON parses; text carries no control or invisible characters, and a
-//      character that NFKC normalization turns into another names its code point (Markdown) or is an escape.
+//   5. No rendered media or binaries but the pack's picture and the three pictures of its listing; JSON
+//      parses; text carries no control or invisible characters, and a character that NFKC normalization
+//      turns into another names its code point (Markdown) or is an escape.
 //   6. Every area, skill and document set is listed in its catalog README and in the root README, every
-//      area with skills is one plugin in .claude-plugin/marketplace.json, and, where docs/pack/jobs.md
-//      exists, every skill has a section in it (the jobs index an agent searches first).
+//      area with skills is one plugin in .claude-plugin/marketplace.json, which lists beside the areas only
+//      the pack's own plugin (guide/listing/plugin), and, where docs/pack/jobs.md exists, every skill has a
+//      section in it (the jobs index an agent searches first).
 //   7. An area with skills says what they do in the first sentence of its description, and a skill what comes
 //      out from what in its own, each within the length of one row of a listing. That an area's sentence names
 //      only jobs a skill of the area does today is read in review (guide/agreement/gotchas.md): no script can tell a
@@ -99,10 +101,15 @@ const TEXT_RE = /\.(md|markdown|mdx|json|ya?ml|mjs|js|py|html|css|txt)$/i;
 const MARKDOWN_RE = /\.(md|markdown|mdx)$/i;
 const INCLUDABLE_RE = /\.(md|markdown|mdx|json)$/i;
 const MEDIA_RE = /\.(mp4|mov|mkv|webm|wav|mp3|m4a|aac|flac|png|jpe?g|gif|webp)$/i;
-// The one rendered file: the pack's own picture, named by the root manifest's `image` and shown by the explorer and
+// The pack's own picture, named by the root manifest's `image` and shown by the explorer and
 // the page of the address (AGENTS.md, rule 3). Kept small, since every clone and every page load carries it.
 const PACK_PICTURE = "assets/banner.webp";
 const PACK_PICTURE_MAX_BYTES = 200 * 1024;
+// And the three pictures the pack is listed with in the directories of AI apps (guide/listing/README.md): SkillCDN's
+// symbol as the package @skillcdn/brand gives it, kept in the plugin's folder because a directory reads that folder
+// by its path. The same bound holds each.
+const LISTING_PLUGIN = "guide/listing/plugin";
+const LISTING_PICTURES = new Set(["icon.png", "logo.png", "logo-dark.png"].map((name) => `${LISTING_PLUGIN}/assets/${name}`));
 const SECRET_RE = /(^|\/)(\.env(\..*)?|.*\.(pem|key|p12|pfx))$/;
 
 function walk(dir, out = []) {
@@ -555,10 +562,10 @@ function checkLinks(file, text) {
 for (const file of files) {
   const rel = toPosix(file);
   if (MEDIA_RE.test(rel)) {
-    if (toPosix(file.slice(root.length + 1)) !== PACK_PICTURE) {
-      fail(file, `rendered media and images must not be committed (the pack's own picture is ${PACK_PICTURE} alone)`);
+    if (rel !== PACK_PICTURE && !LISTING_PICTURES.has(rel)) {
+      fail(file, `rendered media and images must not be committed (but the pack's own picture, ${PACK_PICTURE}, and the listing's three under ${LISTING_PLUGIN}/assets)`);
     } else if (statSync(file).size > PACK_PICTURE_MAX_BYTES) {
-      fail(file, `the pack's picture must be at most ${PACK_PICTURE_MAX_BYTES / 1024} KiB`);
+      fail(file, `${rel === PACK_PICTURE ? "the pack's picture" : "a picture of the listing"} must be at most ${PACK_PICTURE_MAX_BYTES / 1024} KiB`);
     }
   }
   if (SECRET_RE.test(rel)) fail(file, "looks like a secret or environment file");
@@ -624,7 +631,8 @@ for (const dir of documentDirs) {
   }
 }
 
-// The Claude Code marketplace: one plugin per area with skills, named after the area, sourcing its folder.
+// The Claude Code marketplace: one plugin per area with skills, named after the area, sourcing its folder; and the
+// pack's own plugin, its connection, under the name its own manifest gives it.
 function checkMarketplace() {
   const file = join(root, ".claude-plugin", "marketplace.json");
   if (!exists(file)) {
@@ -651,6 +659,8 @@ function checkMarketplace() {
     return;
   }
   const listed = new Set();
+  const listing = resolve(root, LISTING_PLUGIN);
+  let listingListed = false;
   for (const plugin of data.plugins) {
     if (!isMapping(plugin)) {
       fail(file, "each plugin is an object with name and source");
@@ -663,8 +673,21 @@ function checkMarketplace() {
       continue;
     }
     const abs = resolve(root, plugin.source);
+    if (abs === listing) {
+      let own;
+      try {
+        own = JSON.parse(readFileSync(join(listing, ".claude-plugin", "plugin.json"), "utf8")).name;
+      } catch {
+        fail(file, `plugin "${label}": ${LISTING_PLUGIN}/.claude-plugin/plugin.json is missing or is not JSON; without the listing, take the entry out`);
+        continue;
+      }
+      if (plugin.name !== own) fail(file, `plugin "${label}": name differs from the one its own manifest gives it, ${own}`);
+      if (listingListed) fail(file, `plugin "${label}": the pack's own plugin listed twice`);
+      listingListed = true;
+      continue;
+    }
     if (!areaDirs.includes(abs)) {
-      fail(file, `plugin "${label}": source is not an area (a root directory with a SKILLCDN.md): ${plugin.source}`);
+      fail(file, `plugin "${label}": source is neither an area (a root directory with a SKILLCDN.md) nor the pack's own plugin (./${LISTING_PLUGIN}): ${plugin.source}`);
       continue;
     }
     if (plugin.name !== basename(abs)) fail(file, `plugin "${label}": name differs from its area directory ${basename(abs)}`);
@@ -675,6 +698,7 @@ function checkMarketplace() {
   for (const area of areaDirs) {
     if (areaSkillCount(area) > 0 && !listed.has(area)) fail(file, `area with skills is not a plugin: ${toPosix(area)}`);
   }
+  if (exists(listing) && !listingListed) fail(file, `the pack's own plugin is not listed: ./${LISTING_PLUGIN}`);
 }
 checkMarketplace();
 
