@@ -107,7 +107,7 @@ Giving a kind of task to the same account again makes the account better at it o
 | What whoever does this job next should be told, on any team: the skill wrong or lacking, a result a person corrected, a way that did better than the skill's | A note on the skill for the pack's keeper, as behavior, without the run's own material (`console skill note <path> "<what the run showed>"`) | Every team that works with the skill, once the keeper folded it in |
 | A job that will come again and has no skill | A note as well (`console skill note --none "<the job, and the words searched>"`): a new skill is the keeper's to add, never written into the pack in passing | The same |
 
-A lesson whoever does the job next needs, kept in memory alone, is learned again by every other account. A person's rejection goes into the guide the same day, and into a note too where it would hold on another team: memory does not cross a handover. A rule every skill of the pack should share is a note too, on the skill whose run showed it, which the keeper reports to a person: such a rule is never written into the pack in passing.
+A lesson whoever does the job next needs, kept in memory alone, is learned again by every other account. A person's rejection goes into the guide the same day, and into a note too where it would hold on another team: memory does not cross a handover. A rule every skill of the pack should share is a note too, on the skill whose run showed it. The keeper weighs it with the other notes and, where it holds, changes the root manifest where its pack's agreement leaves manifests to it, and reports it to a person where the agreement does not: such a rule is never written into the pack in passing.
 
 What the assigner does for it:
 

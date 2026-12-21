@@ -1,6 +1,6 @@
 # AGENTS.md
 
-The working agreement for this repository, for AI agents and humans alike: what every session needs; its last section says what else to read, and when. Fix a rule that turns out wrong or stale in the same change.
+The working agreement for this repository, for AI agents and humans alike: what every session needs; its last section says what else to read, and when. Fix a rule that turns out wrong or stale when you find it.
 
 ## Project
 
@@ -46,7 +46,7 @@ CI runs the first two and `catalog --check`.
 
 **Commits.** Conventional Commits, `type(scope): summary`, imperative, 72 characters or fewer; types `feat fix docs chore ci`; scopes `repo docs guide`, an area or a skill; the body says why. After the check passes and `git pull --rebase`, push straight to `main`: no branches or pull requests unless asked, never a force-push or a rewrite. Keep the `Co-Authored-By` trailer your agent's product adds, and write none it does not.
 
-**Kept by a keeper.** The keeper keeps the skills as a memory is kept, a skill as well as a line: fixes what changed, drops what is stale, merges what overlaps, adds what was learned; a fresh agent dry-reads each change before the push. A person's each time: this file, a manifest's rules (so a new area), the check, the license, any spend. A fork's keeper reports what a merge from its parent brings and, once the owner says so or leaves it to the keeper, files there as an issue a fault anyone would meet ([guide/keeping.md](guide/keeping.md)).
+**Kept by a keeper.** The keeper keeps the skills as a memory is kept, a skill as well as a line: fixes what changed, drops what is stale, merges what overlaps, adds what was learned. This file, a manifest's rules (so a new area) and the checks are the keeper's to change, or a person's. A person's each time: the license, any spend. A fresh agent dry-reads each change before the push. A fork's keeper reports what a merge from its parent brings and, once its owner allows it, files there as an issue a fault anyone would meet.
 
 ## Read when the work calls for it
 
@@ -55,7 +55,7 @@ CI runs the first two and `catalog --check`.
 | change anything, for what changes with it | [guide/agreement/docs.md](guide/agreement/docs.md) |
 | write, change or test a skill or a page it reads | [guide/skill-authoring.md](guide/skill-authoring.md), [guide/adding.md](guide/adding.md), `guide/tools/<family>.md` |
 | change how the pack is served, or meet a failure you did not expect | [guide/agreement/gotchas.md](guide/agreement/gotchas.md); add what you learn |
-| fold in what a skill's user or a run reported | [guide/keeping.md](guide/keeping.md) |
+| keep the pack, or fold in what a skill's user or a run reported | [guide/keeping.md](guide/keeping.md) |
 | change a description or the finding page | [guide/finding.md](guide/finding.md) |
 | land a pull request, or push beside another agent | [guide/agreement/sharing-main.md](guide/agreement/sharing-main.md) |
 | record a skill's status or what is next | its milestone's page, [guide/roadmap.md](guide/roadmap.md) |

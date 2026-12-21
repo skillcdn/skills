@@ -1,6 +1,6 @@
 # What changes with what
 
-Read before you change a skill, a manifest, a document set, the check or the repository itself: the documents that change with it in the same change. Moved word for word from the root `AGENTS.md`, which names this page.
+Read before you change a skill, a manifest, a document set, the check or the repository itself: the documents that change with it in the same change. A change to the root `AGENTS.md`, a manifest's rule or the check is committed and dry-read as [`guide/keeping.md`](../keeping.md) says. Moved word for word from the root `AGENTS.md`, which names this page.
 
 | When you change... | Update in the same change |
 |---|---|
