@@ -59,15 +59,15 @@ To see the current groups with their ids: `GET https://api.cloudflare.com/client
 
 ```sh
 export CLOUDFLARE_API_TOKEN=$(tr -d '\r\n ' < .cf-token)
-curl -s https://api.cloudflare.com/client/v4/user/tokens/verify -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
-curl -s https://api.cloudflare.com/client/v4/accounts -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+printf 'Authorization: Bearer %s\n' "$CLOUDFLARE_API_TOKEN" | curl -s https://api.cloudflare.com/client/v4/user/tokens/verify -H @-
+printf 'Authorization: Bearer %s\n' "$CLOUDFLARE_API_TOKEN" | curl -s https://api.cloudflare.com/client/v4/accounts -H @-
 npx wrangler whoami      # a project with a Wrangler configuration file
 npx cf auth whoami       # a project with cloudflare.config.ts, where cf is a dev dependency
 ```
 
 The verify call answers `"status": "active"`; the accounts call lists the account ids and names the token can see; the project's own CLI prints the same ([platform.md](platform.md) "The configuration file" says which CLI a project has): `wrangler whoami`, or `cf auth whoami`, whose JSON says `authenticated`, `tokenValid` and the accounts. Both read `CLOUDFLARE_API_TOKEN` from the environment, `cf` before any login it saved (checked 2026-11). When the token sees several accounts, both ask which one: set `CLOUDFLARE_ACCOUNT_ID` in the environment, or `account_id` in the Wrangler configuration, or `accountId` in `cloudflare.config.ts`. An account token is verified at `/accounts/<account id>/tokens/verify` instead: the user-level verify call answers `Invalid API Token` for it, while `cf auth whoami` accepts it (checked 2026-11). The file carries a carriage return on Windows; the `tr` strips it.
 
-The token lives in `.cf-token` in the project root, listed in `.gitignore`, and reaches commands as an environment variable: exported once in a shell that keeps exports, or read inline on each command (`CLOUDFLARE_API_TOKEN=$(tr -d '\r\n ' < .cf-token) npx wrangler ...`) in a shell that does not. Never as a literal on a command line, never in the configuration file (Wrangler's or `cloudflare.config.ts`), never in `.dev.vars` (that file holds the app's own secrets), never in a commit, a log or a message the agent writes.
+The token lives in `.cf-token` in the project root, listed in `.gitignore`, and reaches the CLIs as an environment variable: exported once in a shell that keeps exports, or read inline on each command (`CLOUDFLARE_API_TOKEN=$(tr -d '\r\n ' < .cf-token) npx wrangler ...`) in a shell that does not. It reaches curl, for every REST call, as a header on curl's standard input, as above: `-H @-` reads the line that `printf` writes, and `printf` is the shell's own (bash and zsh, checked 2026-12) and starts no program, so no process's arguments hold the token. `-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"` would put it on curl's command line, which any account of the machine lists with its processes (`ps`) while the call runs. In a shell that keeps no exports the `printf` reads the file itself, `"$(tr -d '\r\n ' < .cf-token)"` in place of the variable; a call's body goes as `-d '<json>'` or `--data-binary @<file>`, standard input being the header's. Never on a command line, as a literal or expanded into one, never in the configuration file (Wrangler's or `cloudflare.config.ts`), never in `.dev.vars` (that file holds the app's own secrets), never in a commit, a log or a message the agent writes.
 
 ## When there is no token yet
 
