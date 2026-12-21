@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a checkout of the repository the skill lives in, with git and Node.js, the SkillCDN connection to that repository, and a way to start a fresh agent (a subagent tool, or a second session the user starts). The run of the skill under test needs that skill's own tools. Works in any agent that can read files, run a shell and call MCP tools.
 metadata:
   author: skillcdn
-  version: "1.12"
+  version: "1.13"
   tools: skillcdn
 skillcdn:
   include:
@@ -107,9 +107,9 @@ Deliver in one message: the skill's address and the served commit; what the dry 
 | The files answer it on this agent's second read, and one reader alone missed it | No change | Listed as resolved |
 | The run improvised a step, or asked what the skill derives | Fix | The phase, or the derivation rule |
 | The tool or the service behaved differently from a sentence | Fix | The skill's `tool-notes.md`, or the family's page, with the source and the month |
-| A release changed what a sentence states of the service, or made a rule of the format the skill restates in its own form stale | Fix | The sentence, with the version and the month; a rule of the format changed in the skill's own form, and the manifests reported to the user where the release moves a rule of theirs |
+| A release changed what a sentence states of the service, or made a rule of the format the skill restates in its own form stale | Fix | The sentence, with the version and the month; a rule of the format changed in the skill's own form; a manifest's rule by its row below |
 | A one-time slip of the run, or an answer in another language | No change | The maintainer list |
-| A rule of the format or of a manifest | No change | Reported to the user |
+| A rule of the format or of a manifest | No change to the skill | Reported to the user, or a manifest's rule changed by the keeper where the checkout's agreement leaves manifests to it, as notes-round.md says |
 | A fix that fits only the run's subject, or tightens a near miss no user would notice | Not made (hard rule 6 has the one exception) | Generalized, or dropped |
 | The agent did not pick the skill, or strayed from it | Fix | The description, or the phase it left |
 
@@ -118,7 +118,7 @@ Deliver in one message: the skill's address and the served commit; what the dry 
 1. The fresh agent is given only its brief, the request and the facts of its environment; nothing of this session, not a finding, not an expected answer, not a hint. What its host hands every agent (a memory index, a working agreement) is named in the brief as not to be used. This session's context hides exactly the gaps a user's agent meets.
 2. The fresh run loads the skill through the SkillCDN connection at the served commit, never from the checkout: what is served, with its rules and its included pages, is what users get.
 3. Each stop of the run is answered in one line with the answer the user approved. A stop nobody foresaw, and an estimate above the approved one, go to the user: the approval covered only what the plan showed.
-4. The fresh run is a spend of its own, a model's time and the skill's own costs: it is estimated and confirmed at the plan in every mode, a rerun with it, and every push is confirmed, one at a time. A round that only confirms starts with three runs at most; more are said as such at the plan, with what they could find that the first three could not. In a round of notes a keeper's standing word confirms what notes-round.md says it may, a run that costs a model's time alone and a push of a change that was dry-read, and nothing else.
+4. The fresh run is a spend of its own, a model's time and the skill's own costs: it is estimated and confirmed at the plan in every mode, a rerun with it, and every push is confirmed, one at a time. A round that only confirms starts with three runs at most; more are said as such at the plan, with what they could find that the first three could not. In a round of notes a keeper's standing word confirms only what notes-round.md says it may.
 5. A finding changes the sentence it bears on. A one-time slip goes to the maintainer list; no rule is made from one slip, and nothing is fitted to the run's subject, because every later run of the skill would carry it.
 6. Nothing of a run enters the repository but its behavior: its subject, its people, its lines, the references and the sites it used, local paths and its outputs stay out, and the diff is read for it before every commit, because a push is served to every reader of the pack. The one exception, to this rule, the one before it and the verdict on a fix that fits only the run's subject: an example the checkout's agreement keeps beside the behavior it shows, a private pack's own figures and cases among them, never a secret, a customer's material or a real person.
 7. At most one rerun, and only as the plan approved it; then say what the last change was not exercised on, and offer another round without starting it. Each run costs the user time and money, and the user decides on the next.

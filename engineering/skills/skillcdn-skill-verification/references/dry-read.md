@@ -18,11 +18,13 @@ For a change to the skill or to a page it reads, the brief also gives the old te
 
 For a release review, the brief gives the release's changelog entries and the spec diff as text, beside the files, and asks one more heading first: stale statements, every sentence of the files that states how the service behaves and that the release contradicts, dates or extends, quoting the sentence and the changelog entry it bears on; a fresh reader finds these better than the author, who remembers the service as it was. After the fold-in, the reader of [release-review.md](release-review.md) step 7 gets the same texts beside the change, the headings for a change, and one more: sentences that say more than their source, every sentence of the change that states what the release's text does not (a behavior the entry does not name, a "never" where the entry says "by default", a number the entry does not give), quoted with the entry it rests on.
 
+For a change to a manifest's rule, to the checkout's agreement or to one of its checks ([notes-round.md](notes-round.md) "A manifest's rule" says whose it is to make), the reader is given the changed file and the pages that repeat the rule, each with its old text, and reads as the session the change governs. For a manifest's rule the reader walks the skill the rule bears on most, by this page's brief, with that skill's files beside the changed ones and a request that meets the rule. For the agreement it is an agent about to work in the checkout: the brief opens "You are about to work in the repository at `<path>` under its working agreement", gives a request that meets the changed rule, has the reader walk that work in place of a skill's phases, and names the agreement's file as it stands in the checkout among the files to read, while a copy its host handed over is still set aside. For a check the reader is given the script, old and new, and what the change is said to pass or fail, and says whether the script does that. The headings are those of a change, as far as they fit.
+
 ## Checking the report
 
 - Look up every quoted sentence in its file before using it, and record its line. A quote that does not match word for word is set aside: a fix aimed at a misquote changes the wrong sentence.
 - A finding the files answer on a second read is marked resolved, not fixed, unless the run stumbles on it too.
-- A finding about the format or a manifest's rule is for the user, not for the skill.
+- A finding about the format or a manifest's rule is for the user, not for the skill, or, for a manifest's rule, this session's to change where it is the keeper and the checkout's agreement leaves manifests to it ([notes-round.md](notes-round.md) "A manifest's rule").
 
 ## The findings
 

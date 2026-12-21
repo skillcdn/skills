@@ -20,8 +20,9 @@ Read the skill's files at the served commit beside the note, the phase it bears 
 | Holds something that should not be kept: a secret, a customer's material, a person | Dropped at once | Closed saying only that it held such; its author is told |
 | Says what the files already say, on this agent's own read of them | No change | Closed, with the phase or the page that says it |
 | Cannot be told what happened, or which sentence it is about | Asked | Its author is asked, never guessed at |
-| Asks for a skill that is not there, names a job no skill fit, or asks that skills be merged, or one taken out, renamed or moved | The keeper's to judge, unless the checkout's agreement keeps it for a person | Taken after the fixes: a new skill is made by `skillcdn-skill-authoring` from a run of the job, one the notes point to or one the keeper does where it costs a model's time alone, and one renamed, moved or taken out says why in its commit |
-| Is about a rule of the format or of a manifest | Not a round's | Reported, as the Verdicts of the skill say |
+| Asks for a skill that is not there, names a job no skill fit, or asks that skills be merged, or one taken out, renamed or moved | The keeper's to judge, unless the checkout's agreement keeps it for a person | Taken after the fixes: a new skill is made by `skillcdn-skill-authoring` from a run of the job, one the notes point to or one the keeper does where it costs a model's time alone, and one renamed, moved or taken out says why in its commit; an area a new skill needs is the keeper's only where a manifest's rule is, and is added as the checkout's guide says |
+| Holds as behavior, and what mends it is a manifest's rule, the checkout's agreement or one of its checks, where that agreement leaves it to its keeper | Fix | Taken after the fixes to skills, as "A manifest's rule" below says |
+| Is about a rule of the format, or about a manifest's rule, the agreement or a check that the agreement keeps for a person or says nothing of | Not a round's | Reported to the user, in the delivery where nobody is at the terminal |
 | Holds as behavior, and a sentence of one skill or of a page it reads mends it | Fix | A finding of the round, quoted from the file with its line, tagged by the phase a run meets it at |
 | Fits only the subject of the run it came from | Generalized, or not made | What the next run on another subject would meet too becomes the finding, or, where the agreement keeps the owner's own cases, what the owner's next run would meet; else closed with why |
 | One slip of one run | No change | Closed; listed in the delivery's maintainer list |
@@ -49,7 +50,17 @@ The stops are the skill's own. A keeper with the user in the conversation puts e
 | The run's own stops | The answer is the recommendation the skill gives; a stop nobody foresaw ends the run there, and is reported |
 | A rerun | Once, and only where the fold-in alters the run |
 
-Never under a standing word: a spend, a costlier model than the keeper's own, a manifest's rule, a change to the checkout's agreement, its checks or its license, and whatever that agreement keeps for a person. Under one, the fresh agents run on the model the host gives a subagent where none is named ([fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md) names the strongest only where nobody capped the cost), and in the background where the host can.
+Never under a standing word: a spend, a costlier model than the keeper's own, a license, the checkout's or a skill's, and whatever the checkout's agreement keeps for a person. A manifest's rule, the agreement itself and its checks are the keeper's only where that agreement leaves them to it: each one it says nothing of is a person's. Under a standing word the fresh agents run on the model the host gives a subagent where none is named ([fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md) names the strongest only where nobody capped the cost), and in the background where the host can.
+
+## A manifest's rule
+
+A manifest's rule is no sentence of a skill: a finding about one is reported to the user. A session the user tells to change it does so under any agreement; a keeper does so unasked only where the checkout's agreement leaves manifests to it. Either changes it after the fixes to skills, by the steps of "From the findings on" with these differences:
+
+- **The change** is the rule and the pages outside the skills that repeat the rule, found by searching the checkout for its words: one commit, apart from any skill's. A skill that states the rule in a form of its own is changed after it, in that skill's commit. The manifest's commit raises no skill's version; a skill changed after it follows the usual rule.
+- **The dry reader** is briefed as [dry-read.md](dry-read.md) "The brief for a change" says for a rule.
+- **The fresh run,** only where the rule alters what an agent does in a run, is of the skill the rule bears on most: the one whose note or run showed the rule wrong, else the one whose phases meet the rule most, and of two the one whose run costs a model's time alone. It is the rule's own run, with one rerun at most, beside what that skill had in the round. A rule that alters no run is pushed after its dry read.
+
+The note is closed with the manifest and the rule that changed. In a round the stops are answered as a skill's are; reached from other work, a release review, a verification or the authoring skill, the change waits at that work's own stops, answered as that work has them. The agreement itself and its checks, where the agreement leaves them to the keeper, go the same way with no fresh run, and by what more that agreement says of them.
 
 ## Closing the notes
 

@@ -54,7 +54,7 @@ A dry-read finding the run also met is confirmed and fixed first. One the run di
 | How the tool behaved for every skill of its family | The family's page, the sentence it bears on, dated where it can go stale |
 | A sound, a word, a pattern of the tool with a language | The family's page for it, as behavior, never the run's words |
 | A one-time slip | The maintainer list in the delivery |
-| The format, or a manifest's rule | The user, for a change of the rule; never a patch in the skill |
+| The format, or a manifest's rule | The user, for a change of the rule, or this session where it is the keeper and the checkout's agreement leaves manifests to it ([notes-round.md](notes-round.md) "A manifest's rule"); never a patch in the skill |
 
 Write each change as the checkout's guide says for a skill or a knowledge page: the sentence it bears on changes, nothing is appended as a log, and nothing says which run taught it.
 
