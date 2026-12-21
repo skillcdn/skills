@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git and Node.js in a checkout of the target repository, and the host's transcripts and memory where the user points to earlier sessions. The tool the new skill drives is needed for the test run. The example script needs Python; a transcript can be read without it. Works in any agent that can read files and run a shell.
 metadata:
   author: skillcdn
-  version: "1.9"
+  version: "1.10"
   tools: skillcdn
 skillcdn:
   translations:
@@ -20,9 +20,9 @@ What goes in: a job that was done with a tool, in this session or in others, wit
 ## How the user is involved
 
 - **Questions:** three, written under "Inputs", asked only when the session leaves them open: which job, where the evidence is, which area. Everything else is derived and shown.
-- **Checkpoints:** the design, before anything is written; the draft, after the dry read and before it is committed; every push, the first with the test plan and its cost, because a push to `main` is a release to every reader of the pack; the delivery. Each is one short message in plain words, and "OK" continues.
+- **Checkpoints:** the design, before anything is written; the draft, after the dry read, before it is committed; every push, the first with the test plan and its cost, since a push to `main` reaches every reader of the pack; the delivery. Each is one short message in plain words, and "OK" continues.
 - **Go-ahead:** when the user says to go ahead alone, the draft checkpoint is skipped; every push and any spend are still confirmed.
-- **A keeper's standing word:** a keeper under one (its console names it the keeper and nobody is at the terminal, or the checkout's agreement says so) answers the design and draft checkpoints itself, and pushes once the checks pass and a fresh agent's dry read of the change left nothing unfixed. A run that spends more than a model's time still waits for a person, and so does what the agreement keeps for one.
+- **A keeper's standing word:** a keeper under one (named so by its console with nobody at the terminal, or by the checkout's agreement) answers the design and draft checkpoints itself, and pushes once the checks pass and a fresh dry read left nothing unfixed. A run that costs more than a model's time still waits for a person, as does what the agreement keeps for one and a new area unless it leaves manifests to the keeper.
 - **Changes mid-run:** applied from that point on. A change to the design after the draft rewrites the draft, not the sheet.
 
 ## Requirements
@@ -101,7 +101,7 @@ Produces the **draft**: the skill directory, its rows in the catalogs, its row i
 
 ### Phase 5: Dry read
 
-Produces the **dry-read report** and the draft checkpoint. Read [testing.md](references/testing.md) and [fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md) (how an agent with none of this session's context is started on each host) before this phase; phase 6 follows them too. A fresh agent that reads and does nothing else, with none of this session's context and told to use nothing it remembers, reads the skill's files as if about to run them and reports every place where it would have to guess, ask or look something up. Run it as a subagent where the host has one, with the brief testing.md gives; otherwise the user opens a session for it. Fix each finding in the files; a finding about the format or about a manifest is reported to the user, not patched into the skill. No cost.
+Produces the **dry-read report** and the draft checkpoint. Read [testing.md](references/testing.md) and [fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md) (how an agent with none of this session's context is started on each host) before this phase; phase 6 follows them too. A fresh agent that reads and does nothing else, with none of this session's context and told to use nothing it remembers, reads the skill's files as if about to run them and reports every place where it would have to guess, ask or look something up. Run it as a subagent where the host has one, with the brief testing.md gives; otherwise the user opens a session for it. Fix each finding in the files; a finding about the format or about a manifest goes where testing.md says, never into the skill. No cost.
 
 Checkpoint, skipped on a go-ahead: the tree of the skill, the description, the check's last line, what the dry read found and what changed.
 

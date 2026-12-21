@@ -8,7 +8,7 @@ A fresh agent that reads and does nothing else. Start it as [fresh-agents.md](/e
 
 > You are about to run the skill at `<path>` in a fresh session, with only this request from the user: "<request>". Your environment: <each tool or capability the skill's Requirements name, present or missing>. Read only these files and nothing else: the files of that skill directory, the bodies of the manifests above it, and the shared pages its SKILL.md includes or links. Use nothing you remember, from memory or from an earlier context, and nothing from a working agreement such as `AGENTS.md`; run nothing, call no tool except to read those files, change nothing. Walk the skill phase by phase as you would run it for that request. Report, as a numbered list, most important first, every place where you would have to guess, ask the user, or look something up to go on: an artifact used before it is named, a choice without its rule, a question without its wording, a value you would need and no way to find it, a term you do not know, a step whose result you cannot tell, an order you cannot follow, a contradiction between two sentences, a rule you could not keep, an instruction you could not carry out in this environment, a part you would be tempted to skip. Quote the sentence each finding is about and name the file. Say which findings you could resolve from the files on a second read and which you could not. End with the first 200 characters of the skill's description and whether this request would make you pick the skill.
 
-Fix each finding in the files: the phase gains the sentence it lacked, the term joins the terminology, the rule gets its why. A finding about the format or about a manifest's rule is reported to the user and left in place. A dry read of a changed skill before its push catches most of what a fresh run would, at no cost.
+Fix each finding in the files: the phase gains the sentence it lacked, the term joins the terminology, the rule gets its why. A finding about the format or about a manifest's rule is reported to the user and left in place. Only where the checkout's agreement leaves manifests to its keeper, and this session is that keeper, does the session change a manifest's rule itself: never in the skill, but apart from it and after it ships, by [skillcdn-skill-verification](/engineering/skills/skillcdn-skill-verification/SKILL.md), whose `references/notes-round.md` has the steps under "A manifest's rule"; the stops of that change are answered as this skill's are. A dry read of a changed skill before its push catches most of what a fresh run would, at no cost.
 
 ## The fresh run
 
@@ -50,7 +50,7 @@ The run's record (the subagent's reports, and its transcript where [transcripts.
 | How the tool behaved for every skill of the family | The family's page, the sentence it bears on, dated where it can go stale |
 | A sound, a word, a pattern of the tool with a language | The family's page for it, as behavior, never the run's words |
 | A one-time slip | The maintainer list in the delivery |
-| The format, or a manifest's rule | The user, for a change of the rule; never a patch in the skill |
+| The format, or a manifest's rule | The user, for a change of the rule, or this session where it is the keeper and the checkout's agreement leaves manifests to it, as "Dry read" says; never a patch in the skill |
 
 ## Rounds
 
