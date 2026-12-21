@@ -32,7 +32,7 @@ In phase 4, beside its kind's route below:
 4. Look at each result before the next call, and roll again only what a look says is wrong, by itself.
 5. Record each call with its inputs (words, guide, references, seed), its generations and its result id in the run's notes (`notes.md`), so that a candidate is generated again from its own call; the ids open downloads without a sign-in, so the notes stay private.
 
-A brief that hands a piece to another agent says in its own words what is generated and what code may do, names the folder of settled pictures and lists the piece's open fixes: an agent briefed without the split drew a hand in code.
+A brief that hands a piece to another agent says in its own words what is generated and what code may do, names the folder of settled pictures and which of them each element must match, and lists the piece's open fixes: an agent briefed without the split drew a hand in code.
 
 ## Characters and units
 
@@ -97,7 +97,7 @@ A brief that hands a piece to another agent says in its own words what is genera
 - **Small first**: the composition at half size without colour, approved, before the full picture; a picture whose composition is wrong is drawn again from a new composition, not patched. The full picture follows the composition almost exactly, flaws included, so a flaw is corrected in the composition before the render (prompts-and-guides.md "The reference wins over the words"); the small composition does not show scale (prompts-and-guides.md "Sizes, and how tall a figure comes").
 - **A picture that is also cropped** to narrower windows (smaller banners cut from a wide one) has its figures inside the narrowest window already in the small composition: their spread is set there, and words asking them closer at the render were ignored.
 - **The camera and the closeness** come from a guide and from the description, not from words for the angle (prompts-and-guides.md "Camera angle", "Closeness and framing").
-- **The cast stays itself**: a face or a character the person settled is the reference for every picture of it, and only the details asked for change (settled-pictures.md).
+- **The cast and the places stay themselves**: a face, a character, a place or a landmark the person settled is a reference for every picture that shows it, and only the details asked for change (settled-pictures.md "What is settled, and where it is kept").
 - **A misreading found at 4×** (finishing.md "Before it is shown"): in a picture not yet settled the picture is generated again; in a settled one the spot is mended by a masked inpaint. A new shape is not painted over it by script.
 - **A part that moves in a settled scene** (a hand that opens, an object it lets fall) goes by [moving-part.md](moving-part.md).
 - **A scene larger than a call** is generated at the cap and doubled by whole pixels, called "2×" when shown, or made as a painted backdrop is ("Ground and maps"); a version of a scene for another level is the same picture regraded by colour tables, not a new generation.

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a PixelLab account with an API token, reached through PixelLab's MCP server (or its REST API from a shell); a shell with Python and Pillow, or another image library, for the finishing scripts; a way to look at an image; the game's repository or asset folder. Running the game for the in-game look needs its engine. Works in any agent that can call MCP tools or HTTP and run a shell.
 metadata:
   author: skillcdn
-  version: "1.7"
+  version: "1.8"
   tools: pixellab
 skillcdn:
   translations:
@@ -46,7 +46,7 @@ The area's rule on matching what exists takes this form here: the game's style s
 | The game | Its repository or folder, from the request or the working directory. Read: the style rules (a style page, a palette file, reference pictures), the asset format (how a sheet, a cell, an anchor and a picture's id are laid out, and the check that reads them), the art already in the game, and the screen size. A game with no asset format yet takes the default in [finishing.md](references/finishing.md) "The sheet", proposed at the style-sheet checkpoint. |
 | The pieces | From the request, as a list: each piece's kind (character, building or prop, emblem or icon, ground and map, effect, UI piece, scene, screen mock-up), its name in the game, its size or cell, its directions, its animations and states. A kind with no number ("the buildings") is counted from the game's data or asked. |
 | Who decides the look | The request or the game's documents; else asked (above). An agent may give the verdict on a piece of a kind whose reference is fixed; a new reference, a new kind, the style and a change to a settled picture are the person's. |
-| The settled pictures | Each picture that person already called right (a character's look, a face, an emblem): from the game's documents or asked (settled-pictures.md has the question), never from the game's sheets, which may have drifted. |
+| The settled pictures | Each picture that person called right (a character's look, a face, an emblem, a place): from the game's documents or asked (settled-pictures.md has the question), never from the game's sheets, which drift. |
 | The reference | The game's own reference pictures and art first; else what the user gives; else candidates the run finds and the user picks (kinds.md "The style sheet"). |
 | Everything else | Derived and shown with the plan (phase 3), with the finishing steps and where the files go. |
 
