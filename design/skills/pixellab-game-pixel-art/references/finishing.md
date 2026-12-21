@@ -23,7 +23,7 @@ Approved with fixes is not approved. What the person asks for at or after an app
 
 ## Before it is shown
 
-Look at it, in this order; a piece that fails any line goes back to its step. A flaw already seen is never shown with a note beside it: the picture is drawn again first.
+Look at it, in this order; a piece that fails any line goes back to its step.
 
 **Enlarged** (2× for a sheet, 4× to 6× for a face or a scene, on the ground colour it stands on):
 
@@ -33,16 +33,16 @@ Look at it, in this order; a piece that fails any line goes back to its step. A 
 - A part that was moved, flipped or rescaled: every line of it traced at 4× for breaks and an even width (the middle of a railing gone, an outline turned thick and thin).
 - A part drawn anew inside a picture (an inpaint, an edit put back, a band): its pixel size measured against the kept area's, and every seam and tile boundary traced ([pixel-size-and-detail.md](pixel-size-and-detail.md) "A part drawn anew at the kept pixel size").
 - Proportions and size: head to body, the main figure as large on the screen as the scene needs, nothing cut at a joint or the head by the frame.
-- Nothing from the wrong world or period, nothing a small shape turns into (a skull, a letter, a face), no readable text.
+- Nothing from the wrong world or period, nothing a small shape turns into (a skull, a letter, a face), none of a style image's own objects leaked in, no readable text.
 - Every frame of every animation, in every direction, including the states only reached late (a full gauge, the last frame of a collapse).
 - What was asked, word by word, over every message about the piece, and what was asked to be left out.
 
-**At 1×**: the focus object read as what it is at the size the game shows it.
+**At 1×**: the focus object, an emblem or an icon read as what it is at the size the game shows it: a small medal read as a ball of fire.
 
 **Moving**: motion is judged over its whole cycle in play order, never passed from two stills.
 
 - The clip at game speed where the host plays one; else, or as well, a strip of 8 to 12 consecutive frames of one unit and the sheet's rows in play order, to see the cycle close, with the measure below. A verdict given without a clip played says so.
-- A walk holds both legs' steps: four frames of one leg's step, looped, march in place and reset the legs every quarter. Its stride matches the ground the game moves the figure over.
+- A walk holds both legs' steps, and its stride matches the ground the game moves the figure over ([tool-notes.md](tool-notes.md) "Animations": four frames marched in place).
 - A script that measures the body's shift between neighbouring frames finds a shuffle: a joint of the loop up to 0.3 px read smooth, over 1 px read as a jerk (2026-12).
 - Frames taken from an encoded clip by a fast seek snap to keyframes, so "consecutive" frames jump: take them by exact frame number, or from the engine's PNG sequence.
 - A recording runs at its own rate, not the game's: at 60 fps, a game that changes its picture 20 times a second shows each picture on three recorded frames. Timing is read in picture changes.
@@ -50,7 +50,7 @@ Look at it, in this order; a piece that fails any line goes back to its step. A 
 
 **Beside the settled picture**, where the piece comes from one: at the same scale, at 4×, the settled picture next to every idle and one row of each animation, for hands, face and colours; a changed part measured before and after.
 
-**By the numbers**: the game's own art check (format, palette, alpha, rim, cell edges), and a script for what no check holds yet (pixels off the palette in a screenshot of the running game, the brightest pixel where the focus should be, a diff that only the part asked for changed).
+**By the numbers**: the game's own art check (format, palette, alpha, rim, cell edges) or, where it has none, a script that checks the same, said so; and a script for what no check holds yet (pixels off the palette in a screenshot of the running game, the brightest pixel where the focus should be, a diff that only the part asked for changed).
 
 **In the game, at 1×**: a screenshot or a short clip of the screen the piece is for, from the game's own run (a seed and a time that show it) with the sheet in a scratch copy of the game or in its working tree, not yet committed, next to the art it stands beside; where that screen does not exist yet, the mock-up at its size ([kinds.md](kinds.md) "Screen mock-ups"), said so. Compare its outline, its pixel size and its detail with its neighbours: a new piece that is finer, rougher or outlined differently stands out more than one that is plain. A mock-up that looked right is looked at again once it is in.
 
@@ -58,7 +58,7 @@ Look at it, in this order; a piece that fails any line goes back to its step. A 
 
 ## Showing it
 
-- **One clean picture**: the piece in the game and the enlarged sheet. A request to see several new pieces is answered with one picture that holds each piece asked for once, with no old pieces, no duplicate candidates and no two versions of one. A comparison is a separate picture, made only where the person must choose.
+- **One clean picture**: the piece in the game and the enlarged sheet. A request to see several new pieces is answered with one picture that holds each piece asked for once, with no old pieces, no duplicate candidates and no two versions of one.
 - **A line of how it was made**, so the person knows what they are judging: the tool, the size, whether it is a new generation or an edit, what served as reference or guide, and "2×" where it was doubled.
 - **Then** what it is, what was left for the hand (what a person with a pixel editor would still mend, listed), and the question, in the place the team shares pictures, else the chat: a new message for a new subject, not a reply deep in an old thread. Where someone else is already showing the same thing, the picture goes under theirs.
 - A decision the person made is recorded where the team keeps decisions, else in the run's notes, as who decided what (of a motion, which version and what the yes covered) and when, with a link, never their words copied. A picture they called right goes into the folder of settled pictures the same day.

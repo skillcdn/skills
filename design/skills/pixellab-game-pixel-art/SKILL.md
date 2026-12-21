@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a PixelLab account with an API token, reached through PixelLab's MCP server (or its REST API from a shell); a shell with Python and Pillow, or another image library, for the finishing scripts; a way to look at an image; the game's repository or asset folder. Running the game for the in-game look needs its engine. Works in any agent that can call MCP tools or HTTP and run a shell.
 metadata:
   author: skillcdn
-  version: "1.6"
+  version: "1.7"
   tools: pixellab
 skillcdn:
   translations:
@@ -15,14 +15,14 @@ skillcdn:
 ---
 # A game's pixel art with PixelLab
 
-A game and the pieces it needs go in; finished sprite sheets come out, in the game's own format and folder, each looked at enlarged, moving and in the game before anyone judges it. The work starts from a style sheet (one view, one grid, one palette, one reference picture per kind of piece), because pieces generated from the same references keep one style. Whatever a person judges as art is generated, and a picture the person settled is the standard for everything made of it.
+A game and the pieces it needs go in; finished sprite sheets come out, in the game's own format and folder, each looked at enlarged, moving and in the game before anyone judges it. The work starts from a style sheet (one view, one grid, one palette, one reference picture per kind of piece), because pieces generated from the same references keep one style.
 
 ## How the user is involved
 
-- **Questions:** in one message, only what the game and the request leave open: who decides the look ("Who picks among candidates and says a picture is right: you, or someone I should show it to?"), what to make where the request names only a kind ("Which pieces, and for which screen: a list like 'four units, their walk and attack; two buildings' is enough"), a reference where the game has no art yet ("Is there a game or a picture whose look you want, a screenshot or a link?"), and, once, how that person judges: "For a new design, shall I show a numbered sheet of options, or draw one, put it in the game and change only what you name? And may a picture hold parts drawn by code (a frame, a panel, a plain shape), or is everything you see generated?" Where a route takes a general image model or a settled figure is to act, the questions of [general-models.md](references/general-models.md) and [acting.md](references/acting.md) go with them (the tick and playback through the user to the game's builder).
+- **Questions:** in one message, only what the game and the request leave open: who decides the look ("Who picks among candidates and says a picture is right: you, or someone I should show it to?"), what to make where the request names only a kind ("Which pieces, and for which screen: a list like 'four units, their walk and attack; two buildings' is enough"), a reference where the game has no art yet ("Is there a game or a picture whose look you want, a screenshot or a link?"), and, once, how that person judges: "For a new design, shall I show a numbered sheet of options, or draw one, put it in the game and change only what you name? And may a picture hold parts drawn by code (a frame, a panel, a plain shape), or is everything you see generated?" Where a route takes a general image model or a settled figure is to act, the questions of [general-models.md](references/general-models.md) and [acting.md](references/acting.md) go with them.
 - **Checkpoints:** the style sheet, where the game has none, after the price of its options sheets; the plan with its generations, before the first paid call; each gesture's key poses at 4× and its first run; each finished piece or set, shown once, enlarged and in the game; the delivery.
 - **Go-ahead:** "go ahead alone" ends the stops of taste for pieces of a kind whose reference picture is fixed, and the recommended pick is taken where the person is away, said so. It never skips the spend approval, the first reference picture of a kind, each gesture's key poses, or a change of the view, the grid, the palette or a settled picture.
-- **Changes mid-run:** a word about a picture is taken by what it names ([settled-pictures.md](references/settled-pictures.md)): before the picture is settled it is generated again, never edited twice; once settled, the smallest change that leaves its other pixels alone, "redraw" a new generation, an unclear word asked in one line before anything is spent. A word about a key pose or a motion goes by acting.md. A word about the style (lighter, another outline, another view) re-enters at the style sheet, and the plan is priced again for what it redraws.
+- **Changes mid-run:** a word about a picture is taken by what it names ([settled-pictures.md](references/settled-pictures.md) "A word about a picture"): before the picture is settled it is generated again, never edited twice; once settled, the smallest change that leaves its other pixels alone. A word about a key pose or a motion goes by acting.md. A word about the style (lighter, another outline, another view) re-enters at the style sheet, and the plan is priced again for what it redraws.
 
 ## Requirements
 
@@ -37,18 +37,18 @@ Before the first message: call `get_balance` (free) for the plan and the generat
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
-The area's rule on matching what exists takes this form here: the game's style sheet, asset format, art and settled pictures are read first and win; a style sheet is written only where the game has none, and a reference picture only for a kind that lacks one. The pack's rule on starting from a reference takes this form: the options sheet drawn with the reference as its style image is the variation, and a picture from nothing is made only where no reference can be had, said so.
+The area's rule on matching what exists takes this form here: the game's style sheet, asset format, art and settled pictures are read first and win, and phase 2 writes only what the game lacks. The pack's rule on starting from a reference takes this form: the options sheet drawn with the reference as its style image is the variation.
 
 ## Inputs
 
 | Input | Source |
 |---|---|
-| The game | Its repository or folder, from the request or the working directory. Read: the style rules (a style page, a palette file, reference pictures), the asset format (how a sheet, a cell, an anchor and a picture's id are laid out, and the check that reads them), the art already in the game, and the screen size. A game with no asset format yet takes the default in [finishing.md](references/finishing.md) "The sheet", proposed at the style-sheet checkpoint; with no art check, the checks by the numbers stand in, said so. |
+| The game | Its repository or folder, from the request or the working directory. Read: the style rules (a style page, a palette file, reference pictures), the asset format (how a sheet, a cell, an anchor and a picture's id are laid out, and the check that reads them), the art already in the game, and the screen size. A game with no asset format yet takes the default in [finishing.md](references/finishing.md) "The sheet", proposed at the style-sheet checkpoint. |
 | The pieces | From the request, as a list: each piece's kind (character, building or prop, emblem or icon, ground and map, effect, UI piece, scene, screen mock-up), its name in the game, its size or cell, its directions, its animations and states. A kind with no number ("the buildings") is counted from the game's data or asked. |
 | Who decides the look | The request or the game's documents; else asked (above). An agent may give the verdict on a piece of a kind whose reference is fixed; a new reference, a new kind, the style and a change to a settled picture are the person's. |
 | The settled pictures | Each picture that person already called right (a character's look, a face, an emblem): from the game's documents or asked (settled-pictures.md has the question), never from the game's sheets, which may have drifted. |
 | The reference | The game's own reference pictures and art first; else what the user gives; else candidates the run finds and the user picks (kinds.md "The style sheet"). |
-| Everything else | Derived and shown with the plan: each piece's route, tool, calls and generations, the finishing steps, where the files go. |
+| Everything else | Derived and shown with the plan (phase 3), with the finishing steps and where the files go. |
 
 ## Workflow
 
@@ -67,29 +67,21 @@ Produces the **frame**: the balance, the game's style rules and format as read, 
 | A piece, a variant or a change that starts from a settled picture | From that picture, by settled-pictures.md | A later candidate or the game's sheet has drifted from what the person accepted |
 | The settled pixels set moving: parts moved by whole pixels, a face's lids, pupils and mouth redrawn in its colours | By script, pixel by pixel, listed in the plan, so outside the question on code-drawn parts; a gesture's new parts go by the row above | A generated face frame made the brows jump (acting.md) |
 
-Code also measures, places generated pieces at whole pixels, crops, scales by whole numbers, cuts sheets and draws the flat guides a call takes as its init or reference.
+Code also measures, places generated pieces at whole pixels, crops, scales by whole numbers, cuts sheets and draws the flat guides a call takes.
 
 ### Phase 2: Style sheet
 
-Only where the game has no style sheet, or a kind has no reference picture; not for a settled figure's acting. Before the first options sheet, price the sheets as phase 3 prices calls and ask: "The style needs <k> options sheets (<kinds>), about <n> generations of <balance> left. OK?" Nothing is generated before the yes. Produces the **style sheet** (`style-sheet.json`, in the shape of [style-sheet.example.json](assets/style-sheet.example.json)), each line decided as kinds.md "The style sheet" says, and its picture, composed by script, and stops at the checkpoint written there.
+Only where the game has no style sheet, or a kind has no reference picture; not for a settled figure's acting. Produces the **style sheet** (`style-sheet.json`, in the shape of [style-sheet.example.json](assets/style-sheet.example.json)) and its picture, composed by script, as kinds.md "The style sheet" says: its options sheets priced and approved before the first is generated, each line decided, the stop at the checkpoint written there.
 
 ### Phase 3: Plan and estimate
 
 Produces the **plan** (`plan.md`): each piece with its route, its tool and calls, the generations of each call priced today by the free calls (tool-notes.md "Connecting and what is free") and a general image model's paid calls beside them, a probe first for a new kind (one direction, one frame, one candidate sheet, one gesture's first run) before the whole, a reserve of about a quarter for rolls thrown away, and the total against the balance.
 
-Checkpoint: "To make <pieces>: about <n> generations, <reserve> of them for rerolls, of <balance> left this cycle<; <k> paid edits on <service>>; the first <probe> show the route before the rest. Drawn by code: <the regular parts, or nothing>.< Acting: <each gesture's parts; the idle's breath, blink and loop>.> OK?" Nothing is generated before the yes; a total that would pass the approved one stops the run for a new estimate.
+Checkpoint: "To make <pieces>: about <n> generations, <reserve> of them for rerolls, of <balance> left this cycle<; <k> paid edits on <service>>; the first <probe> show the route before the rest. Drawn by code: <the regular parts, or nothing>.< Acting: <each gesture's parts; the idle's breath, blink and loop>.> OK?" Nothing is generated before the yes.
 
 ### Phase 4: Make
 
-Produces the **raw pieces**, each by its kind's route in kinds.md. For every generated piece:
-
-1. Read the request again, word by word, with every earlier word about the same piece: each message adds to the list and rarely replaces it, and each shape, size, place and thing to leave out is in the picture.
-2. Start small: a scene as a composition at half size, without colour, before the full picture; a new design at the size it will be drawn; a whole set with one piece end to end.
-3. Every call carries the kind's reference picture as its style image and the palette where the tool takes them (tool-notes.md says which do not), so that every result is already in the style; a call from a settled picture or a guide goes by settled-pictures.md.
-4. Look at each result before the next call, and roll again only what a look says is wrong, by itself.
-5. Record each call with its inputs (words, guide, references, seed), its generations and its result id in the run's notes (`notes.md`), so that a candidate is generated again from its own call; the ids open downloads without a sign-in, so the notes stay private.
-
-A brief that hands a piece to another agent says in its own words what is generated and what code may do, names the folder of settled pictures and lists the piece's open fixes: an agent briefed without the split drew a hand in code.
+Produces the **raw pieces**, each by its kind's route in kinds.md, and every generated piece by that page's "Every generated piece": the request read again whole, a small start, the reference and the palette on every call, a look after each result, each call recorded in the run's notes (`notes.md`), and what a brief that hands a piece to another agent says.
 
 ### Phase 5: Finish
 
@@ -99,7 +91,7 @@ Read finishing.md before this phase. Produces the **sheets**, in the game's form
 
 Produces the **verdict** of each piece, by finishing.md "Before it is shown", every look in its order, the last in the game at 1×. A piece that fails goes back to its step under the verdicts below.
 
-Checkpoint, each finished piece or set once: the picture in the game and the enlarged sheet, a line of what it is and how it was made, and what was left for the hand, where the team shares pictures, else the chat. "Good" settles it; a word about it re-enters at its step.
+Checkpoint, each finished piece or set once, shown as finishing.md "Showing it" says: the picture in the game and the enlarged sheet, how it was made, what was left for the hand. "Good" settles it; a word about it re-enters at its step.
 
 ### Phase 7: Deliver
 
@@ -132,7 +124,7 @@ The reserve pays for the rerolls; a piece that needs more than its share stops f
 6. Nothing finished is put to the person before it was looked at enlarged, moving and in the game, nor with a flaw a verdict sends back: their time is the dearest part of the loop.
 7. Approved with fixes is not approved: the fixes stay listed in the piece's spec until each is in its pixels, and the list is read before anything is shown or filed as final.
 8. A pass over many pictures (a filter, a new outline, a colour change) is shown on one or two first; a picture that is shown is never smoothed, filtered or scaled by a fraction.
-9. Spend follows the plan: priced by the free calls before, counted after each call, stopped before the approved total is passed.
+9. Spend follows the plan: priced by the free calls before, counted after each call, stopped for a new estimate before the approved total is passed.
 
 ## Terminology
 
