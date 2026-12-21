@@ -1,6 +1,6 @@
 # Search and AI readiness, share images, favicon, analytics
 
-What every public page carries so that search engines index it per language and AI engines (answer engines, assistants with web search) read and cite it, how the share image and the favicon set are made from the brand without committing anything by hand, and how analytics is wired without cookies.
+What every public page carries so that search engines index it per language and AI engines (answer engines, assistants with web search) read and cite it, how the share image and the favicon set are made from the brand without committing anything by hand, and how analytics is wired without cookies. A team tool is not made to be found: [team-tool.md](team-tool.md) "Pages: none made to be found" says what it serves in place of the sitemap, the crawler policy, the structured data and `llms.txt` below, and its own checks stand in for this page's; the site URL, the brand files (the share image without its tagline) and analytics hold for it as written.
 
 ## The site URL
 

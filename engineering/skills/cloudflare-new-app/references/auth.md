@@ -1,6 +1,6 @@
 # Sign-in
 
-The default sign-in, how it is built so that it stays off until its keys exist, the session, the guest path that keeps the core action usable before sign-in, and when to reach for more.
+The default sign-in, how it is built so that it stays off until its keys exist, the session, the guest path that keeps the core action usable before sign-in, and when to reach for more. A team tool, which only the people the user names may open, has no guest path and admits by a list of addresses: [team-tool.md](team-tool.md) stands in for the first section here and adds to the second.
 
 ## The guest path comes first
 

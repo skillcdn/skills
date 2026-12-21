@@ -254,7 +254,7 @@ What you can ask for, in your own words, and which skill does it. One section pe
 
 - You get: a TypeScript web app in a repository set up for a team, with its console project: mobile-first, every language in from the first commit, ready for search and AI engines, with a share image and favicon set, sign-in, a database, analytics, tests and one check; then live on Cloudflare.
 - Skill: [`engineering/skills/cloudflare-new-app/`](/engineering/skills/cloudflare-new-app/SKILL.md)
-- Also asked as: "make a website for this idea", "a new web app with sign-in and a database", "build and launch this service".
+- Also asked as: "make a website for this idea", "a new web app with sign-in and a database", "build and launch this service", "a rota only our team can open".
 - Not this one when: the project exists and only needs to go live (the deploy below).
 
 ### "Put this project live on Cloudflare."
