@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs read access to the app's live database (for Cloudflare D1 an API token with D1 Read; for another database a read-only role) and a shell with its client. A checkout of the app's code helps to read what columns mean and to check plans locally; without one the schema is read from the database. Naming the ads needs the ad platform's read-only token; without it the report gives the ids. A deletion needs write access for that step, or the operator runs the statements.
 metadata:
   author: skillcdn
-  version: "1.1"
+  version: "1.2"
   tools: sql
 skillcdn:
   translations:
@@ -30,7 +30,7 @@ What goes in: a customer's message as the operator has it (a screenshot of their
 |---|---|
 | The customer's message, as the operator has it | The address, what they ask, their language |
 | Read access to the live database by a route of [lookups.md](references/lookups.md) "The read route": for D1 a token that reads alone, never the deploy token | Every read of the customer's records |
-| A shell with the database's client (`npx wrangler` for D1) and `sqlite3` | The reads, and each statement's plan on a local copy |
+| A shell with the database's client (for D1 `curl` and `jq`) and `sqlite3` | The reads, and each statement's plan on a local copy |
 | Optional: a checkout of the app's code with its migrations | What a column means, the indexes, the local copy; without it the schema is read from the database |
 | Optional: a search of the payment provider by address, at its dashboard or through its API (lookups.md) | A guest's order, where no index serves the orders' address |
 | Optional: the ad platform's read-only token (for Meta `ads_read`), one per business whose ads may have brought the customer, as lookups.md "The secrets" says | The names and the copy of the ad that brought them |
@@ -117,7 +117,7 @@ After a second redo of one draft, ask the three answers again in one message rat
 4. Read only, by a key, one statement at a time with a pause, and stop at a slow one. A wide read once failed customers' pages while it ran.
 5. A change to a customer's data is a step of its own, under a rule the operator set, counted before and checked statement by statement. It cannot be undone, and a statement that changes more rows than were counted has reached someone else.
 6. The customer's material stays in the private case folder, with every tool's log, and is removed at the close; the log says what was done, never who it was for. The customer gave it to have their case answered.
-7. No value the case read (the customer's words, a row's field, a stored key, an id in a service's answer) goes onto a shell line or into a URL: it goes into a file and from the file into a body or a parameter. The exceptions: an id of digits alone, the app's own configuration ids (account, database, bucket, namespace) and a key that passed its check (lookups.md). An address may hold `$(…)`; an ad column, whatever a landing URL carried.
+7. No value the case read (the customer's words, a row's field, a stored key, an id in a service's answer) goes onto a shell line or into a program's arguments, which any account of the machine lists: a program reads it from a file, into a body, a parameter or, once checked, a URL (lookups.md). Only the app's ids (account, database, bucket, namespace) are typed. An address may hold `$(…)`; an ad column, whatever a landing URL carried.
 8. Every token and key lives in the one folder of lookups.md "The secrets", made before the first is asked for, but the app's ads token it names; each goes from its file into the request (a header on curl's standard input, never on its command line, or the command's environment), never printed, put in a URL or saved in the case folder.
 
 ## Terminology
