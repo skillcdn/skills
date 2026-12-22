@@ -4,8 +4,8 @@ Two pages for the agent that has just connected to this pack and must decide whe
 
 | Document | Holds | Read |
 |---|---|---|
-| [`finding-a-skill.md`](finding-a-skill.md) | How the pack is laid out (areas, the name of a skill, the document sets), the three ways to find a skill (the jobs index, browsing an area, searching the whole pack, in English words or the user's own), which command each read is through a console, how a result is read, and what to do when no skill fits: the method only, since every session reads it whole. | On connecting, before choosing a skill; whenever a request does not name a skill. |
-| [`jobs.md`](jobs.md) | One section per job: the sentence a user says, what comes back, the skill's path, other ways the job is asked for, and the skill that looks alike but does something else. | First, with `search_repo` scoped to `docs/pack`, or whole. |
+| [`finding-a-skill.md`](finding-a-skill.md) | When to look for a skill and when not, the search that finds it, how a result is read, what to do when none fits, and which command each read is through a console: the method only, kept under 3,000 bytes. | When a search leaves a choice or finds nothing; on reading the pack through a console. |
+| [`jobs.md`](jobs.md) | One section per job: the sentence a user says, what comes back, the skill's path, other ways the job is asked for, and the skill that looks alike but does something else. | Where two skills look alike, with `search_repo` scoped to `docs/pack`, one section at a time; whole, to see everything the pack does. |
 
 ## How these pages are kept
 
