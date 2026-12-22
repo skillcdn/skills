@@ -1,6 +1,6 @@
 ---
 name: html-card-news-batch
-description: "Makes several card news posts at once from picked topics and one format. A worker agent per post runs the research and the build in the post's own folder, a reviewer that made none of them reads each against its brief, and the posts come back together at review with a contact sheet each. Use when a user says \"make ten posts from these topics\", \"make this week's batch\", \"do all of these at once\" or \"remake every booked post with this change\". Each post is made by web-card-news-topic-brief and html-card-news-from-brief, where a request for one post starts; approved posts are booked by instagram-post-scheduling. Needs a host that starts agents side by side, and without one makes the posts one after another. Costs the tokens of its workers, estimated before any starts; nothing is posted."
+description: "Makes several card news posts at once from picked topics and one format. Use when a user says \"make ten posts from these topics\", \"make this week's batch\", \"do all of these at once\" or \"remake every booked post with this change\". Each post is made by web-card-news-topic-brief and html-card-news-from-brief, where a request for one post starts; approved posts are booked by instagram-post-scheduling. A worker agent per post runs the research and the build in the post's own folder, a reviewer that made none of them reads each against its brief, and the posts come back together at review with a contact sheet each. Needs a host that starts agents side by side, and without one makes the posts one after another. Costs the tokens of its workers, estimated before any starts; nothing is posted."
 license: MIT
 compatibility: Needs a host tool that starts agents side by side and resumes one with a message, the pack in each of them, and what the research and the build need (a web search tool, a page reader, a shell with Node.js, a Chromium-family browser). Without such a tool the posts are made one after another.
 metadata:
@@ -13,7 +13,7 @@ skillcdn:
   translations:
     ko:
       title: 카드뉴스 여러 건 한 번에 만들기 (게시물마다 워커, 만들지 않은 리뷰어)
-      description: 고른 소재 여러 건과 포맷 하나로 카드뉴스 게시물을 한 번에 만듭니다. 게시물마다 워커 에이전트 하나가 자기 폴더에서 조사와 제작을 끝까지 하고, 그 게시물을 만들지 않은 새 리뷰어가 브리프와 대조해 읽으며, 통과한 게시물을 컨택트 시트와 함께 한 메시지로 모아 승인을 받습니다. "이 소재들로 10건 만들어", "이번 주 배치 만들어", "이거 한꺼번에 다 만들어", "예약된 게시물 전부 이렇게 바꿔서 다시 만들어"라고 할 때 쓰세요. 게시물 하나는 web-card-news-topic-brief와 html-card-news-from-brief가 만들고, 한 건만 만들 때는 그 스킬에서 시작합니다. 승인된 게시물의 예약은 instagram-post-scheduling이 합니다. 에이전트를 나란히 띄울 수 있는 호스트가 필요하고, 없으면 한 건씩 차례로 만듭니다. 워커가 쓰는 토큰은 시작 전에 추정해 보여 드리고, 게시는 하지 않습니다.
+      description: 고른 소재 여러 건과 포맷 하나로 카드뉴스 게시물을 한 번에 만듭니다. "이 소재들로 10건 만들어", "이번 주 배치 만들어", "이거 한꺼번에 다 만들어", "예약된 게시물 전부 이렇게 바꿔서 다시 만들어"라고 할 때 쓰세요. 게시물 하나는 web-card-news-topic-brief와 html-card-news-from-brief가 만들고, 한 건만 만들 때는 그 스킬에서 시작합니다. 승인된 게시물의 예약은 instagram-post-scheduling이 합니다. 게시물마다 워커 에이전트 하나가 자기 폴더에서 조사와 제작을 끝까지 하고, 그 게시물을 만들지 않은 새 리뷰어가 브리프와 대조해 읽으며, 통과한 게시물을 컨택트 시트와 함께 한 메시지로 모아 승인을 받습니다. 에이전트를 나란히 띄울 수 있는 호스트가 필요하고, 없으면 한 건씩 차례로 만듭니다. 워커가 쓰는 토큰은 시작 전에 추정해 보여 드리고, 게시는 하지 않습니다.
 ---
 # Card news in a batch: a worker per post, a reviewer that made none
 
