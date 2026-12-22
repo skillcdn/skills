@@ -40,4 +40,4 @@ Before any part of a picture is generated again (an inpaint, an edit of a crop, 
 
 - A guide or a style image that holds an area doubled by whole pixels makes the result draw that area at 2 px while the rest stays at 1 px. Test every guide and style image as "Measuring the grid" says before it is sent.
 - Scale2x on the coarse area mends only its edges: its flat textures stay 2 px.
-- What held: the style image of prompts-and-guides.md "The reference wins over the words" (the clean source's full frame, the objects that must change erased from it), at its own pixel size, and its detail copied (`style_copy` in the MCP tool, `style_options.detail` in the REST API); the guide carries the composition.
+- What held: the style image of prompts-and-guides.md "The reference wins over the words" (the clean source's full frame, erased as that section says), at its own pixel size, and its detail copied (`style_copy` in the MCP tool, `style_options.detail` in the REST API); the guide carries the composition.

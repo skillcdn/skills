@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a PixelLab account with an API token, reached through PixelLab's MCP server (or its REST API from a shell); a shell with Python and Pillow, or another image library, for the finishing scripts; a way to look at an image; the game's repository or asset folder. Running the game for the in-game look needs its engine. Works in any agent that can call MCP tools or HTTP and run a shell.
 metadata:
   author: skillcdn
-  version: "1.9"
+  version: "1.10"
   tools: pixellab
 skillcdn:
   translations:
@@ -22,7 +22,7 @@ A game and the pieces it needs go in; finished sprite sheets come out, in the ga
 - **Questions:** in one message, only what the game and the request leave open: who decides the look ("Who picks among candidates and says a picture is right: you, or someone I should show it to?"), what to make where the request names only a kind ("Which pieces, and for which screen: a list like 'four units, their walk and attack; two buildings' is enough"), a reference where the game has no art yet ("Is there a game or a picture whose look you want, a screenshot or a link?"), and, once, how that person judges: "For a new design, shall I show a numbered sheet of options, or draw one, put it in the game and change only what you name? And may a picture hold parts drawn by code (a frame, a panel, a plain shape), or is everything you see generated?" Where a route takes a general image model or a settled figure is to act, the questions of [general-models.md](references/general-models.md) and [acting.md](references/acting.md) go with them.
 - **Checkpoints:** the style sheet, where the game has none, after the price of its options sheets; the plan with its generations, before the first paid call; each gesture's key poses at 4× and its first run; each finished piece or set, shown once, enlarged and in the game; the delivery.
 - **Go-ahead:** "go ahead alone" ends the stops of taste for pieces of a kind whose reference picture is fixed, and the recommended pick is taken where the person is away, said so. It never skips the spend approval, the first reference picture of a kind, each gesture's key poses, or a change of the view, the grid, the palette or a settled picture.
-- **Changes mid-run:** a word about a picture is taken by what it names ([settled-pictures.md](references/settled-pictures.md) "A word about a picture"): before the picture is settled it is generated again, never edited twice; once settled, the smallest change that leaves its other pixels alone. A word about a key pose or a motion goes by acting.md. A word about the style (lighter, another outline, another view) re-enters at the style sheet, and the plan is priced again for what it redraws.
+- **Changes mid-run:** a word about a picture is taken by what it names ([settled-pictures.md](references/settled-pictures.md) "A word about a picture"): before the picture is settled it is generated again, not edited; once settled, the smallest change that leaves its other pixels alone. A word about a key pose or a motion goes by acting.md. A word about the style (lighter, another outline, another view) re-enters at the style sheet, and the plan is priced again for what it redraws.
 
 ## Requirements
 
@@ -91,7 +91,7 @@ Read finishing.md before this phase. Produces the **sheets**, in the game's form
 
 Produces the **verdict** of each piece, by finishing.md "Before it is shown", every look in its order, the last in the game at 1×. A piece that fails goes back to its step under the verdicts below.
 
-Checkpoint, each finished piece or set once, shown as finishing.md "Showing it" says: the picture in the game and the enlarged sheet, how it was made, what was left for the hand. "Good" settles it; a word about it re-enters at its step.
+Checkpoint, each finished piece or set once, shown as finishing.md "Showing it" says: in the game and enlarged, how it was made, what was left for the hand. "Good" settles it; a word about it re-enters at its step.
 
 ### Phase 7: Deliver
 
@@ -109,7 +109,7 @@ Produces the **delivery**: the sheets in the game's asset folder with their spec
 | A gesture whose face, cloth or hair breaks from the settled picture, rushed, overdone or wrong in anatomy | Back to acting.md for the part that broke; only it changes |
 | Wrong anatomy on any figure in the frame, a line broken where a part was moved, a wrong composition, a focus that reads as something else at 1× | Redo before anything is shown; never shown with a note beside the flaw |
 | Off-palette or half-transparent pixels, a grey halo, a rim not in the outline colour, on a piece that is no settled picture | The finishing script, not a redo |
-| A new piece, or a part drawn anew in a picture, whose outline, detail or pixel size differs from the art beside it | Redo: a piece with the neighbouring art as the style image, or finished to the same rule; a part at the kept area's pixel size (pixel-size-and-detail.md) |
+| A new piece, or a part drawn anew in a picture, whose light, outline, detail or pixel size differs from its reference or the art beside it | Redo: a piece with that art as the style image, or finished to the same rule; a part at the kept area's pixel size (pixel-size-and-detail.md) |
 | Close but not perfect in a way the person would not see at 1× in the game | Accept, listed as left for the hand |
 
 The reserve pays for the rerolls; a piece that needs more than its share stops for the person with what failed.
@@ -118,7 +118,7 @@ The reserve pays for the rerolls; a piece that needs more than its share stops f
 
 1. What the person judges as art is generated; code draws a piece only where phase 1's table sends it: code-drawn art shown beside generated art was turned down.
 2. A settled picture is the standard: its sheet's idle frame the way it faces, pixel for pixel, the start of every variant and change, laid beside each result before it is shown. No palette, snap, filter or new generation moves it without the person's word, and a settled face comes through every change unchanged, measured, but for what the figure's acting moves (acting.md).
-3. Before a picture is settled, generate, do not edit again: an edit redraws every pixel, and edits on edits smear the picture; two edits that fail are followed by a new generation.
+3. Before a picture is settled, a change is a new generation, not an edit: an edit redraws every pixel, and edits on edits smear the picture.
 4. The view, the grid, the palette and the reference pictures are fixed before more than one piece of a kind is made: every piece made before a change is redrawn after it.
 5. One decided picture is shown, not a menu, each piece asked for in it once. Candidates go only where the look is truly open and the person wants a sheet; a comparison is a picture of its own, only where they must choose.
 6. Nothing finished is put to the person before it was looked at enlarged, moving and in the game, nor with a flaw a verdict sends back: their time is the dearest part of the loop.
