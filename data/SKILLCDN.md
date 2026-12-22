@@ -1,6 +1,6 @@
 ---
 name: Data
-description: "Yesterday's numbers every morning from a live app's database, by ad. Use when the task is to read what a product's own records say and put the numbers before the people who decide on them, not to build the screens that show them (engineering) and not to research a market (product)."
+description: "Daily numbers from a live app's database. Use when the task is to read what a product's own records say and put the numbers before the people who decide on them, not to build the screens that show them (engineering) and not to research a market (product)."
 license: MIT
 translations:
   ko:

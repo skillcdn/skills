@@ -1,6 +1,6 @@
 ---
 name: Support
-description: "A customer looked up in a live app's records and a reply drafted. Use when the task is to answer a customer of the product from what they wrote and what the product holds of them, for the operator who speaks to them, not to promote the product (marketing) and not to read the numbers of many customers (data)."
+description: "A customer's records looked up, a reply drafted. Use when the task is to answer a customer of the product from what they wrote and what the product holds of them, for the operator who speaks to them, not to promote the product (marketing) and not to read the numbers of many customers (data)."
 license: MIT
 translations:
   ko:

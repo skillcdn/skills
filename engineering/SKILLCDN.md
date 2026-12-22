@@ -1,6 +1,6 @@
 ---
 name: Engineering
-description: Web apps live with payments, ads and an admin; repositories, studios and working folders set up; a game's production planned; skills made from work done; documents searchable and answered from. Use when the task is to build or change software, to set up a repository, a studio a team keeps producing in or a folder one person's work goes on in, to turn a job into a skill, to make a pack of documents an agent searches through SkillCDN, or to answer a question from one.
+description: Web apps, payments, ads, admin; repositories, studios, folders; document search; skill making; game production. Use when the task is to build or change software, to set up a repository, a studio a team keeps producing in or a folder one person's work goes on in, to turn a job into a skill, to make a pack of documents an agent searches through SkillCDN, or to answer a question from one.
 image: https://skillcdn.ai/media/16bfa5222b73f1ba1ee66b59d5ae98f4635868514dc60c7384b39c5e4ebbfbbe
 license: MIT
 translations:

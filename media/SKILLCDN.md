@@ -1,6 +1,6 @@
 ---
 name: Media
-description: An episode of an original vertical short drama from a premise or a series bible. Use when the task is to write and produce a story as video, not to promote a product.
+description: Vertical short drama episodes. Use when the task is to write and produce an original story as video, from a premise or a series bible, not to promote a product.
 license: MIT
 translations:
   ko:

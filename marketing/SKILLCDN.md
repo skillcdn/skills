@@ -1,6 +1,6 @@
 ---
 name: Marketing
-description: Short video ads from a reference, approved posts scheduled on Instagram, competitors' running ads researched. Use when the task is to make, improve, research or publish something that promotes a product, brand or service.
+description: Short video ads, competitor ad research, Instagram scheduling. Use when the task is to make, improve, research or publish something that promotes a product, brand or service.
 image: https://skillcdn.ai/media/fc8b97efc2bed1eceb04b2ff434894e430802e273f143921611a0d73e17ef764
 license: MIT
 translations:

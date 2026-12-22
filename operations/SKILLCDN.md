@@ -1,6 +1,6 @@
 ---
 name: Operations
-description: Client meeting minutes and Korean price quotes as PDFs; agent accounts set up, their machine kept; a project run by an agent team (roles, tasks assigned, reviews, weekly plan, board sweep). Use when the task is to put on paper what happened, was agreed or is offered and get it to the people who need it, or to set up and run the team of agent accounts an organization works with at its console and keep the machine they share.
+description: Client meeting minutes, Korean price quotes; agent team accounts, tasks, reviews, weekly plan, machine. Use when the task is to put on paper what happened, was agreed or is offered and get it to the people who need it, or to set up and run the team of agent accounts an organization works with at its console and keep the machine they share.
 license: MIT
 translations:
   ko:

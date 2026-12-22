@@ -1,6 +1,6 @@
 ---
 name: Design
-description: Card news, one or a batch; report and product decks; a market report issue; four looks for one design; slides added to a Figma deck; a game's pixel art. Use when the task is to make or change something people will look at, in a design file or as a rendered page, or to measure a reference format and make ours in it.
+description: Card news, slide decks, market reports, design looks, Figma slides, game pixel art. Use when the task is to make or change something people will look at, one piece or a batch, in a design file or as a rendered page, or to measure a reference format and make ours in it.
 image: https://skillcdn.ai/media/fcfa5b2033aaed483e670fc27a7643374ffca80776b70cf2bdf2fb8f2c24e578
 license: MIT
 translations:

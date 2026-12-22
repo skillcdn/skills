@@ -1,6 +1,6 @@
 ---
 name: Product
-description: Markets to enter and watch, what is taking off, store release counts, an idea reviewed, company figures from filings, story briefs, concept directions, naming, game design docs. Use when the task is to find out what is so before anything is made, decide what to make and describe it clearly enough to make.
+description: Markets to enter, naming, idea review, company figures, rising products, story briefs, concepts, game design, release counts. Use when the task is to find out what is so before anything is made, decide what to make and describe it clearly enough to make.
 license: MIT
 translations:
   ko:

@@ -1,6 +1,6 @@
 ---
 name: Life
-description: Skin and face care planned from your concern and your own photos, with a routine, ingredients and procedures by their evidence, compared again weeks later. Use when a person wants help with a matter of their own daily life, what to do about it day by day and a look back later, not a result for work and not a course of study.
+description: "Skin and face care: routine, ingredients, procedures. Use when a person wants help with a matter of their own daily life, from their concern and their own photos: what to do about it day by day and a look back later, not a result for work and not a course of study."
 license: MIT
 translations:
   ko:

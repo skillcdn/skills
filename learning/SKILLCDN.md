@@ -1,6 +1,6 @@
 ---
 name: Learning
-description: English studied a little every day at your level, reading, writing and vocabulary. Use when a person wants to learn something themselves over weeks or months, with a level check, a plan and daily practice, not to have a text written or a question answered once.
+description: "Daily English study: reading, writing, vocabulary. Use when a person wants to learn something themselves over weeks or months, with a level check, a plan and daily practice, not to have a text written or a question answered once."
 license: MIT
 translations:
   ko:

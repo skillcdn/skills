@@ -1,6 +1,6 @@
 ---
 name: Writing
-description: A news anchor report script from a sourced story, heard once by a listener who has only the script before you see it. Use when the task is the text itself, read or heard as it is, not a slide, a post or a page.
+description: News anchor report scripts. Use when the task is the text itself, written from a sourced story and read or heard as it is, not a slide, a post or a page.
 license: MIT
 translations:
   ko:
