@@ -22,7 +22,7 @@ Read the process table once, as a tree: every process with its owner, its parent
 1. Mark the runner and the session under it. They are the account at work, however long they have run. The script knows a runner by the words `console runner` in its command and a session by its program's name, `claude` or `codex`, as both stood on the machine it was written on (console 0.7.4, 2026-12): `--runner` and `--sessions` name others.
 2. Under and beside them, find each kind by its command: servers by the words their tools use (the script's list is a beginning: add the tools this team uses with `--servers`), a browser by its main process (its helpers are its tree; `--browsers` names the programs, and one a test tool brings under another name is added there), a session by the product's program name.
 3. For each, add up the memory of its whole tree, and say where it hangs: under the live session (it ends when the session does, and may be in use), under a session of a session (a sub-agent), or under nothing (its parent is the system's first process, or the account's own service manager: nobody will end it).
-4. Keep what has run for a day or more, to begin with (`--min-hours`). A thing that hangs under nothing is listed whatever its age, once its tree holds memory worth a line (64 MB, to begin with: `--min-mb`).
+4. Keep what has run for a day or more, to begin with (`--min-hours`), and what hangs under nothing from an hour on (`--orphan-min`, in minutes), once its tree holds memory worth a line (64 MB, to begin with: `--min-mb`). Younger, it is as likely work under way: an agent's product starts a long check detached, and that hangs under nothing from its first second (two such trees, seconds and minutes old, were test runs, 2026-12). One past the hour may be a long job still, which its owner knows.
 5. On a Mac, an account with a graphical login open is read differently: everything that login started has the system's first process as its parent, so nothing of it can be told from what was left behind. The script knows such a login by the account's `loginwindow` process, says so in the account's line and lists none of it as under nothing. On Linux a desktop's programs keep a parent that lives, and the step is not needed (by its manuals; not seen). What such a login holds is one line of the briefing ([reading.md](reading.md)).
 6. Read the script's rows by their last words:
 
@@ -32,7 +32,7 @@ Read the process table once, as a tree: every process with its owner, its parent
 | `under a session` | A browser or a server in a live session's tree | Judged by its age and whether that account is at work |
 | `a session under a session` | A sub-agent, or a product started from a session's shell | A row of the list once it is a day old |
 | `outside a session`, `outside a runner` | A browser, a server or a session that something else started: a job, a shell from another machine, a person | A row of the list; a person's own session at a terminal reads so too, and is theirs |
-| `no parent left` | Its parent ended and it ran on | A row of the list, whatever its age |
+| `no parent left` | Its parent ended and it ran on, or it was started detached | A row of the list from its first hour on |
 
 7. Ports say what a name does not: which process listens where. Other accounts' listeners show only to an administrator; a keeper without those rights lists what it sees and says what it could not read.
 
@@ -63,7 +63,7 @@ Nothing more: not how to end it, which the owner knows, and no deadline the mach
 
 ## Ending one, on a word
 
-The keeper ends its own leftovers without asking anyone. Another account's it ends only on that account's word or its manager's, as an administrator, and then:
+The keeper ends its own leftovers without asking anyone, once it has seen that none is a job it still waits for, a sub-agent's among them. Another account's it ends only on that account's word or its manager's, as an administrator, and then:
 
 - By the process id at the top of the tree, read again just before: a name (`pkill`, `killall`, the task manager's "end all") matches every account's processes of that name when an administrator runs it, and a browser or a server of that name is running for someone else.
 - The top first, asked to end (the system's ordinary end signal), then the tree read again after a few seconds: children that are still there are ended by their own ids. The signal that cannot be refused is for what ignored the ordinary one, since it leaves no chance to write a file out or free a lock.

@@ -8,7 +8,7 @@ A runner that lives in a login of its OS account ends when that login does. On a
 
 So on a shared machine every runner is started by the machine itself, as the agent's OS account, with nobody logged in, wherever the system has such a service; the page for Windows says what stands in for it there. Once they are, no account needs a login at the screen, and whatever logs one in by itself is turned off: the machine then waits at its login window after a restart, which also saves what a graphical login costs ([reading.md](reading.md)).
 
-How to tell what keeps one: `console agent <handle>` says `kept by:` in a line where a login keeps the runner, and nothing where it outlives one (console 0.7.4, checked 2026-12); the system's page says how the service manager shows it.
+What keeps one is read at the console, as phase 1 says (the line `kept by:`; console 0.7.4, checked 2026-12), and at the service manager, as the system's page says.
 
 ## What a service lacks
 

@@ -13,9 +13,10 @@ One sample a minute. Heavy jobs last minutes, and a line that asks for five samp
 | For | What | Why it is the number to keep |
 |---|---|---|
 | Each account | Processor share summed over its processes, with one core as 1.0 | Who was busy. Rough, and measured differently by each system: its page says how, and on Linux the process table's own figure is not the one to keep |
-| Each account | Resident memory summed over its processes | Who holds the memory; pages two processes share are counted in each, so the sums add up to more than the machine uses |
+| Each account | Resident memory summed over its processes | Who holds the memory. Good for comparing accounts, and no measure of the machine ([reading.md](reading.md), the first table) |
 | Each account | How many processes it has | A count that climbs day over day is something left running |
-| The rest (the system, other users) | The same three, as one row (`other` in the example script) | What the machine costs before any agent works |
+| Each account | The program that holds most of its memory, by name alone | A past peak cannot be asked what it was: the name says a browser, a build, a game engine |
+| The rest (the system, other users) | The same, as one row (`other` in the example script) | What the machine costs before any agent works |
 | The machine | The load over the last minute | Against the number of cores: above it, work waits for a processor |
 | The machine | The share of memory the system can still hand out without compressing or swapping | The real room. "Free" alone is near zero on a healthy machine, since idle memory is used as file cache |
 | The machine | Swap in use | Memory that no longer fits: the first sign that one more job will be slow for everyone |
@@ -23,7 +24,7 @@ One sample a minute. Heavy jobs last minutes, and a line that asks for five samp
 
 The accounts are read anew at each sample, as every ordinary user that owns a process, and not from a list written once: with such a list an account that comes later is counted in the rest row, and the alarm does not watch its servers (seen on one machine, 2026-12).
 
-Not sampled each minute: the disk (the alarm reads it when it runs), process names (the leftover list reads them when someone looks), anything inside an account's files. The sampler reads as the keeper's account; where a system hides other accounts' processes from it, the system's page says what then.
+Not sampled each minute: the disk (the alarm reads it when it runs), command lines (the leftover list reads them when someone looks), anything inside an account's files. The sampler reads as the keeper's account; where a system hides other accounts' processes from it, the system's page says what then.
 
 ## The machine folder
 
@@ -40,7 +41,7 @@ Where the keeper is an agent account, the first three are files of its desk, com
 
 ## Keeping the record small
 
-A line an account and one for the machine, as text with a header (CSV), one file a day, named by the day. The day before is packed when the next begins, and a day is dropped after thirty. As an illustration: eight rows a minute wrote about 0.6 MB a day and 70 to 100 KB packed, so a month stayed under 3 MB (2026-12). Text by day is read with any tool, packed without a database, and a day that went wrong is opened at its minute.
+A line an account and one for the machine, as text with a header (CSV), one file a day, named by the day. The day before is packed when the next begins, and a day is dropped after thirty. As an illustration: eight rows a minute wrote about 0.7 MB a day and 70 to 100 KB packed, so a month stayed near 3 MB (2026-12). Text by day is read with any tool, packed without a database, and a day that went wrong is opened at its minute.
 
 ## Where it runs
 
@@ -59,7 +60,15 @@ As two jobs of the keeper's own runner: `jobs` in the `runner.json` of the keepe
 - The runner takes a changed file between two turns: the jobs begin after the turn that wrote them has ended, and a file it cannot read it refuses whole, in words that name the entry.
 - The sampler writes nothing to its output, so it wakes only when it fails. The alarm writes a line a problem and wakes for output or failure (`"wake": "either"`).
 - The jobs live as long as the runner does. Where a login still keeps the keeper's runner, the watch is installed all the same and ends with that login until the runner is moved ([runners.md](runners.md)); the plan says so.
-- The script is a copy of [machine_watch.example.py](../scripts/machine_watch.example.py). A watch written anew does as well, as long as it keeps the two properties named under "One problem, one wake".
+- The script is a copy of [machine_watch.example.py](../scripts/machine_watch.example.py), written by a command and never by hand from a page that was read: a page carries lines of its own at its head, and may end before the file does. From a checkout, `cp`. Through the console:
+
+  ```
+  console skill --file operations/skills/console-agent-shared-machine-keeping/scripts/machine_watch.example.py --json |
+    python3 -c 'import json, sys; print(json.load(sys.stdin)["read"]["content"], end="")' > <folder>/record/machine_watch.py
+  ```
+
+  Where the console reads another pack, or there is none, `npx @skillcdn/cli@latest file gh/skillcdn/skills <the same path> --json` answers the same with `["content"]` alone. To read the script first, `--limit 28000` in place of `--json` gives it in one page.
+- A watch written anew does as well, as long as it keeps the two properties named under "One problem, one wake".
 
 A keeper with no runner, a person signed in at a terminal or a machine with no console, has two ways, and the plan says which. The person names an agent account of the machine as its keeper: that account writes the two jobs into its own `runner.json` and is the one the alarm wakes. Or the same two commands run as the person's own account under the system's own scheduler, in the form that needs no login (the system's page names it), with the alarm's output sent to whatever reaches them: a mail, a message, a file they read.
 
@@ -93,7 +102,7 @@ The two properties any watch keeps, the example script or one written for the ma
 
 The proof takes two turns, since the runner takes the jobs between them. Steps 1 to 3 change nothing on the machine and may come before the plan's yes.
 
-1. Make a scratch folder with the system's own command for one (`mktemp -d`), never a fixed name in the shared temporary folder, which another account may hold. Run the sampler once into it and read the file: a row for each account, one for the rest, one for the machine, and numbers that agree with the console's lines for the same minute.
+1. Make a scratch folder with the system's own command for one (`mktemp -d`), never a fixed name in the shared temporary folder, which another account may hold. Write the script there as "Where it runs" says, run the sampler once into the folder and read the file: a row for each account, one for the rest, one for the machine, and numbers that agree with the console's lines for the same minute.
 2. Run the alarm on that folder with the disk line crossed on purpose (`--disk-free-pct 99`): it prints the disk's line. Whatever else it prints is a line really crossed now (swap over its line, a server three days old), and a finding of the frame. Run it again: nothing, and again: nothing. Run it with the line as planned: nothing, and its file marks the problem as over since that moment.
 3. Run it once more with `--silent-min 0`: it says once that the sampler stopped, since the folder's last sample is minutes old. The memory, pressure and load lines need five samples that cross them, which cannot be made on purpose without slowing every agent: the delivery names them as not proven.
 4. After the yes: copy the script, add the two entries to `jobs`, write `notes.md` and `runs.json`, set a wake (`console agent wake me "read the watch's two jobs" --in 15 --key machine-watch`), and end the turn. A wake kept for later has a name, `--key`, and a second one under the same name takes the first one's place: each wake of this skill carries its own.

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell on the machine the agents share; an administrator's rights there for the services, the update and other accounts' ports and schedules, and none for the other readings. The console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as the account that keeps the machine; with no console, the system's own scheduler. Python 3 for the example script, which is optional. Written from a Mac; its Linux and Windows pages were not run.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: console
 skillcdn:
   translations:
@@ -62,14 +62,14 @@ Each phase produces a named artifact and ends with one line to the user. The wat
 
 ### Phase 1: Frame
 
-Every entry begins here. Produces the **frame**, by reading alone:
+Produces the **frame**, by reading alone:
 
-1. The notes of the machine folder, where there is one: the machine's person, the hours, what the last look asked of whom, what stays until when.
+1. The notes of the machine folder, where there is one ([watch.md](references/watch.md) "The machine folder"): its person, the hours, what the last look asked of whom, what stays until when.
 2. The machine: its system and version, processors, memory, free disk, when it last restarted, whether it sleeps, whether its disk is locked at a restart, whether something outside it can force an update, and who is logged in at its screen.
-3. Each account's runner: that it runs, as which OS account, that the console has heard from it, and what keeps it: a service that needs no login, or a login that can end.
-4. What runs on its own beside the runners: the record of what runs ([watch.md](references/watch.md)) against the machine's own units and schedules and each account's runner jobs. A mismatch is a finding.
-5. The watch: whether a record is being written, when its last sample was, and whether an alarm runs.
-6. Whether an update of the system waits, and whether it restarts the machine.
+3. Each account's runner: when it was last heard from, and what keeps it: a login, which can end, where `console agent <handle>` says `kept by:`, else a service that needs none.
+4. What runs on its own beside the runners: the record of it (watch.md "The record of what runs") against the machine's units and schedules and each account's runner jobs. A mismatch is a finding.
+5. The watch: when a sample was last written, if ever, and whether an alarm runs.
+6. Whether a system update waits, and whether it restarts the machine.
 
 ### Phase 2: The watch's plan
 
@@ -87,7 +87,7 @@ Read [reading.md](references/reading.md) before this phase. Produces the **readi
 
 ### Phase 5: Leftovers
 
-Read [leftovers.md](references/leftovers.md) before this phase. Produces the **leftover list**: a row for each thing that has run for long, with its account, what it is, since when, how much memory its whole tree holds and where it hangs. The keeper's own rows it ends at once, and says so. The others wait:
+Read [leftovers.md](references/leftovers.md) before this phase. Produces the **leftover list**, a row for each thing that has run for long: its account, what it is, since when, its tree's memory, where it hangs. The keeper ends its own, but for work under way, and says so. With no other row there is no checkpoint.
 
 Checkpoint: "These have run for long on <machine>: <a row each>. I will ask <each owner> to end theirs or say why it stays. Nothing of another account is ended by me. OK?" The asking is one message an owner, as leftovers.md words it, noted with its day. A standing word that named the asking answers the stop.
 

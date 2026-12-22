@@ -19,10 +19,10 @@ The readings of the skill on a Windows machine that several agent accounts share
 | Processors | `Get-Counter '\Processor(_Total)\% Processor Time'`; `Get-Counter '\System\Processor Queue Length'` | Windows keeps no load average: the queue length, against the cores, is the nearest thing |
 | Processes with their owners | `Get-Process -IncludeUserName`, from an elevated shell | `WorkingSet64` for memory, `StartTime` for age. Without the elevated shell an account reads its own alone |
 | Parents and command lines | `Get-CimInstance Win32_Process` | `ProcessId`, `ParentProcessId`, `CreationDate`, `CommandLine` |
-| Who is logged on | `quser` | Each session with its state: active, or disconnected and still running |
+| Who is logged on | `quser` | Each session with its state: active, or disconnected and still running. Those that are over: the log `Microsoft-Windows-TerminalServices-LocalSessionManager/Operational`, event 21 a logon, 23 a logoff, 24 a session left disconnected |
 | Disk, and its lock | `Get-Volume`; `manage-bde -status`, elevated | A volume BitLocker protects with the machine's own chip unlocks by itself at a start; one that asks for a PIN needs a person |
 | Sleep | `powercfg /a`; `powercfg /requests` | The sleep states the machine has, and what holds it awake now |
-| Management | `dsregcmd /status` | Whether the machine is joined to an organization's directory, which can then set when updates install |
+| Management | `dsregcmd /status` | Whether the machine is joined to an organization's directory, which can then set when updates install: Settings, Windows Update, Advanced options, Configured update policies lists what is set, and by whom |
 | What runs on its own | `Get-ScheduledTask`, `Get-ScheduledTaskInfo <name>`; `Get-Service` | A runner's task is named for its account by the console's setup; the info says its last run and result |
 | A scratch folder | `New-Item -ItemType Directory (Join-Path $env:TEMP (New-Guid))` | |
 
