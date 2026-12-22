@@ -22,7 +22,7 @@ The sync is a scheduled job (a cron trigger of the dashboard's Worker, hourly) a
 ## What the figures mean
 
 - Net profit for a day is the ledger's `net` minus ad spend minus other costs the operator records; ROAS is gross divided by ad spend. The ledger's net already excludes Stripe's fees and refunds, so it matches the dashboard's "net volume" in Stripe.
-- The orders table's revenue (paid orders at their currency, converted at the day's exchange rate) differs from the ledger by fees, by refund timing, by the exchange rate Stripe used and by orders paid outside Stripe; the panels show one as money and the other as the funnel's outcome, never as the same number.
+- The orders table's revenue (paid orders at their currency, net of refunds, converted at the day's exchange rate) counts a payment as refunded while a dispute that took the money stands, a chargeback open or lost, and not for an inquiry (`warning_*`), a request for information before any chargeback: Stripe takes the disputed amount and any dispute fee when a dispute opens and returns the amount only on a win, and a dispute's `balance_transactions` list what it withdrew and reinstated (disputes page and dispute object, checked 2026-12). It differs from the ledger by fees, by refund timing, by the exchange rate Stripe used and by orders paid outside Stripe; the panels show one as money and the other as the funnel's outcome, never as the same number.
 - Zero-amount orders (a 100 percent promotion code) appear in neither: they are excluded from revenue, conversion and funnel statistics, and kept in the orders list with a mark.
 - In a sandbox the ledger holds test movements with the same shape, which is how the fold is verified before live mode.
 

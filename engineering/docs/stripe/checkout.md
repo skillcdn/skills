@@ -23,7 +23,7 @@ A Checkout Session is created server-side with `POST /v1/checkout/sessions` and 
 | `managed_payments[enabled]` | `false` unless the user chose Stripe as the merchant of record | Some accounts created from late July 2026 have Managed Payments on by default for every session, and the dashboard offers no account toggle, so the integration states its choice on every session (third-party report and a run, checked 2026-10) |
 | `automatic_tax[enabled]` | `true` only when Stripe Tax is active on the account | Needs the head office and registrations set in the dashboard |
 
-The metadata carries ids and nothing personal: what the site knew about the buyer's visit (an IP address, a user agent, a click id) stays in the order row of the site's own database, where the webhook reads it, because metadata lives on Stripe's objects for as long as they do. Amounts are in the currency's smallest unit: whole units for zero-decimal currencies (the list is in `stripe docs currencies`), hundredths otherwise. One function converts, and the same function converts back when an event is read. A session expires after 24 hours by default (`expires_at` sets 30 minutes to 24 hours).
+The metadata carries ids and nothing personal: what the site knew about the buyer's visit (an IP address, a user agent, a click id) stays in the order row of the site's own database, where the webhook reads it, because metadata lives on Stripe's objects for as long as they do. Amounts are in the currency's smallest unit: whole units for zero-decimal currencies (the list is in `stripe docs currencies`), hundredths otherwise, converted both ways by one function. A session expires after 24 hours by default (`expires_at` sets 30 minutes to 24 hours).
 
 ### Managed Payments
 
@@ -35,13 +35,16 @@ On return, the success page sends only `session_id` to the server; the server re
 
 ## The webhook endpoint
 
-`POST /v1/webhook_endpoints` with `url` and `enabled_events[]` creates the endpoint and returns `secret` once (checked 2026-10); the agent writes it into the Worker's secrets (and the local file, for a local endpoint created with the CLI) and never prints it. An account holds at most 16 event destinations per mode; the dashboard's Workbench also shows them, and the newer "event destinations" API (`/v2/core/event_destinations`, thin or snapshot events) coexists with the v1 endpoints, which keep working and are what the skills register (events page, checked 2026-10). The endpoint is registered per mode: the sandbox one with the CLI's `listen` for local work and a sandbox endpoint on the deployed address while it runs on the sandbox key, the live one at the live phase.
+`POST /v1/webhook_endpoints` with `url` and `enabled_events[]` creates the endpoint and returns `secret` once (checked 2026-10); the agent writes it into the Worker's secrets (and the local file, for a local endpoint created with the CLI) and never prints it. An account holds at most 16 event destinations per mode, shown in the dashboard's Workbench; the v1 endpoints the skills register keep working beside the newer event destinations API (`/v2/core/event_destinations`) (events page, checked 2026-10). The endpoint is registered per mode: the sandbox one with the CLI's `listen` for local work and a sandbox endpoint on the deployed address while it runs on the sandbox key, the live one at the live phase.
 
 The events the handler subscribes to and what each does:
 
 | Event | Does |
 |---|---|
 | `checkout.session.completed` | Settles the order when the return never happened (the buyer closed the tab); the same checks as the return path, including `livemode` |
+| `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed` | A delayed method (a bank debit or transfer) completes the session `unpaid`, the order still `pending`; the first settles it by the same checks, the second records the failure and marks the order `failed` |
+| `checkout.session.expired` | The buyer left (`expires_at` passed): records it and marks a `pending` order `expired` |
+| `payment_intent.payment_failed` | An attempt on the page failed (a declined card, a failed authentication): records `last_payment_error`'s `code`, `decline_code` and `payment_method_type` against the order its metadata names, which stays `pending` for the buyer's next try; a subscription's PaymentIntent carries no tag and is ignored |
 | `charge.refunded` | Records `amount_refunded`, which is cumulative, when it is above the payment's recorded total, then sets the payment's status and grant from its facts (below the table); an order still `pending` is settled from its session first, as for a dispute |
 | `charge.dispute.created`, `charge.dispute.updated`, `charge.dispute.closed` | Each records its dispute's status, then sets the payment's status and grant from its facts (below the table); an order still `pending`, because the session's event has not arrived yet (seen 2026-10 in a test), is settled first: find the session by `payment_intent` (`GET /v1/checkout/sessions?payment_intent=<id>`) and apply the confirmation's rule |
 | `invoice.paid` | Subscription mode: `billing_reason` `subscription_cycle` is a renewal (grant the period's allowance); `subscription_create` is the first payment, already handled by the session |
@@ -66,7 +69,3 @@ Products and prices are created per mode with `POST /v1/products` and `POST /v1/
 ## Refunds from the operator's side
 
 `POST /v1/refunds` with `payment_intent` and an optional `amount` in minor units and `reason`, with an `Idempotency-Key` header so that a repeated submission refunds once; the `charge.refunded` event then does the bookkeeping in the app, so a refund issued in the dashboard and one issued by an operator screen end in the same state. A refund is money leaving the account: an operator screen confirms the amount and the order before calling it and writes who did it.
-
-## Local development
-
-The dev server reads the sandbox key, `STRIPE_MODE=sandbox` and the CLI's signing secret from the local secrets file; `stripe listen --forward-to` delivers the sandbox's events; `stripe trigger checkout.session.completed` proves the handler's wiring, and a test payment with card `4242 4242 4242 4242`, any future expiry and any CVC proves the whole path from the site's own button through the hosted page and back (testing page, checked 2026-10). The trigger's event carries Stripe's fixture, not the app's order: it exercises the handler's "unknown order" branch, and the real order path needs a session the app created.
