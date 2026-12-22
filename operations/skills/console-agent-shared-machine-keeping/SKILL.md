@@ -50,7 +50,7 @@ The area's rule on records, here: what runs on the machine, and for whom, is rea
 | The accounts | `console agents`, and for each `console agent <handle>`, which names its runner's machine and OS account. An OS account with a runner that no agent account names is listed as unknown |
 | The keeper | The account whose runner has the watch's jobs (`console agent <handle>` lists them), else this session's account. A session that is not the keeper reads everything, changes nothing of the watch, and gives its briefing to the keeper as well |
 | The machine's person | The request, then the notes. Asked: "Who answers for this machine: who is told of a restart, and who can come to its screen when it asks for a person?" |
-| The machine folder | Named in the line the keeper's every conversation begins with. Where there is none, proposed in the plan and that line written with it: in an agent account's desk a folder among its records, with the samples in one its repository ignores; else a folder the user names |
+| The machine folder | Named in the line the keeper's every conversation begins with, written as the folder is begun: by the plan, or by the keeper's look where a record has no notes, whose briefing says where. In an agent account's desk a folder among its records, else one the user names |
 | When it may restart | For an update alone: derived from the record's quietest hours and each account's day, shown in the plan, and asked only where there is no record: "When may this machine restart? I propose <hours>, before the agents' day begins." |
 | Everything else | Derived and shown in the plan: the lines of the alarm, how long a day is kept, what counts as long |
 

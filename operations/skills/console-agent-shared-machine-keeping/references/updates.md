@@ -25,7 +25,7 @@ Three things can restart a machine without the keeper, and the plan says which a
 Each is a line of the plan, with its result:
 
 1. What waits, by its own name and version, how large, and that it restarts the machine.
-2. Who installs. The keeper administers the machine and has what the installer asks for, each read as the system's page says: on a Mac, an administrator who owns the volume, and that password in the keeper's store under the name the notes say. Where one is missing, the install is the machine's person's at that hour, the keeper makes the checks before and after, and the plan says so.
+2. Who installs. The keeper administers the machine and has what the installer asks for, each read as the system's page says: on a Mac, an administrator who owns the volume, and that password in the keeper's store under the name the notes say. `console secrets` lists the names kept there, each with the day it was set, and no value. Where one is missing, the install is the machine's person's at that hour, the keeper makes the checks before and after, and the plan says so.
 3. Every runner is kept by the machine's own service. One that a login keeps does not come back; it is moved first, or named in the plan as not coming back until someone logs in.
 4. The disk's lock. Where a person must unlock the disk after a restart, that person is there at that hour, or the system's page has a way to restart once without them.
 5. Who is logged in at the screen. A graphical login ends with the restart, and on some systems it holds the install back: the system's page says. Whoever is logged in is told beforehand: "<machine> restarts for a system update on <day> at <hour>. Your login at its screen ends then, with what is open in it; log out before that if you can."
@@ -40,7 +40,7 @@ On the yes the plan goes into `notes.md` as it was agreed, with its day and hour
 
 ## Installing
 
-As the system's page says. Two things hold everywhere:
+As the system's page says. Three things hold everywhere:
 
 - The administrator's password is read from the keeper's store at that moment, by the helper the command itself asks (an askpass program, or standard input), so that it stands in no command's text, no file that is kept and no transcript.
 - The wake for after the restart is set before the command (`console agent wake me "<machine> is back: the checks of <folder>/notes.md" --in <twice the minutes away> --key machine-back`), since the restart cuts the keeper's turn like any other; and the command that restarts is the turn's last, with nothing after it that matters.

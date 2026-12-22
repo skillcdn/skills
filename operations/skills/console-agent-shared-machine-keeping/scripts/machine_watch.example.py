@@ -9,24 +9,24 @@ made-up files alone; Windows is not covered.
              <dir>/YYYY-MM-DD.csv; earlier days are packed, and dropped after --keep-days
   alarm      a line for each problem that is new or due again, and nothing otherwise; keeps what it said
              in <dir>/alarm-state.json, and leaves out what <dir>/stays.txt names
-  report     means and peaks, the machine's worst minutes, whether a line was near, the minutes with no
-             sample, the quiet hours: for the days named, else the last seven whole days and today
+  report     each account's sizes, what all may hold, the machine's worst minutes, the lines it came near, the
+             minutes with no sample, the quiet hours; for the last seven whole days and today, or what is named
   leftovers  what each account has had running for long: servers, browsers, sessions, orphans
 
 Every number is the system's own rough measure. Memory is resident size summed over processes. The
-processor share has one core as 1.0: on macOS ps's recent average; on Linux, where ps has none, what the
-account's control group used between two samples, and empty where there is none.
+processor share has one core as 1.0: on macOS ps's recent average; on Linux what the account's control group
+used between two samples, and empty where there is none.
 """
 import argparse, collections, csv, datetime, glob, gzip, json, os, pwd, re, shutil, subprocess, sys, time
 
 DARWIN = sys.platform == "darwin"
 PROC, CGROUP = "/proc", "/sys/fs/cgroup"
 FIELDS = ["time", "who", "cpu_cores", "rss_mb", "procs", "load1", "mem_avail_pct", "swap_used_mb", "pressure", "top"]
-DAY = re.compile(r"\d{4}-\d{2}-\d{2}\.csv$")
+DAY = "????-??-??"
 SERVERS = "vite,next-server,next dev,webpack,wrangler,workerd,esbuild,http.server,nodemon,runserver,rails server,uvicorn,gunicorn"
 BROWSERS = "Google Chrome,Google Chrome for Testing,chrome-headless-shell,Chromium,chrome,chromium,msedge,firefox"
 SESSIONS = "claude,codex"
-# Where the system's own helpers live. Not /usr/bin: ssh, tail and git are there, and on Linux node and browsers.
+# Where the system's own helpers live. Not /usr/bin, which holds ssh and git, and on Linux node and browsers.
 HELPERS = (("/System/", "/usr/libexec/", "/usr/sbin/", "/sbin/", "/Library/Apple/") if DARWIN
            else ("/lib/systemd/", "/usr/lib/systemd/"))
 
@@ -136,13 +136,10 @@ def linux_cpu(folder, uids):
     return {who: max(0.0, used - before["used"][who]) / took for who, used in now.items() if who in before.get("used", {})}
 
 
-def read_day(folder, day):
-    path = os.path.join(folder, f"{day}.csv")
-    for name, opener in ((path, open), (path + ".gz", gzip.open)):
-        if os.path.exists(name):
-            with opener(name, "rt", newline="") as f:
-                return list(csv.DictReader(f))
-    return []
+def read(folder, day=DAY):
+    for path in sorted(glob.glob(os.path.join(folder, f"{day}.csv*"))):
+        with (gzip.open if path.endswith(".gz") else open)(path, "rt", newline="") as f:
+            yield from csv.DictReader(f)
 
 
 def number(row, key):
@@ -187,18 +184,18 @@ def sample(args):
             top = sums[who][3].most_common(1)
             out.writerow([now.strftime("%Y-%m-%dT%H:%M:%S%z"), who, cpu[who], f"{sums[who][1] / 1024:.0f}", sums[who][2]]
                          + (whole if who == "MACHINE" else [""] * 4) + [top[0][0] if top else ""])
-    for old in glob.glob(os.path.join(args.dir, "*.csv")):  # a packed day is a fraction of its size
-        if old != path and DAY.search(old):
+    for old in glob.glob(os.path.join(args.dir, DAY + ".csv")):  # a packed day is a fraction of its size
+        if old != path:
             with open(old, "rb") as src, gzip.open(old + ".gz", "wb", 9) as dst:
                 shutil.copyfileobj(src, dst)
             os.remove(old)
-    for packed in glob.glob(os.path.join(args.dir, "*.csv.gz")):
+    for packed in glob.glob(os.path.join(args.dir, DAY + ".csv.gz")):
         if time.time() - os.path.getmtime(packed) > args.keep_days * 86400:
             os.remove(packed)
 
 
 def known(cmd, words):
-    """The first of the words that stands in a command line by itself ("vite", not "invite"), or nothing."""
+    """The first of the words a command line holds by itself ("vite", not "invite"), or nothing."""
     for word in words:
         if word and re.search(r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", cmd):
             return word
@@ -238,8 +235,8 @@ def staying(folder, procs, seen):
         elif words[0].isdigit():
             one = procs.get(int(words[0]))
             started = time.time() - one["age"] if one else 0
-            # A line counts for the process that had its id when it was first read, and for no later one; an id
-            # with no process then, or in a file older than this start, for none.
+            # A line counts for the process that had its id when first read, and for no later one; an id with no
+            # process then, or in a file older than this start, for none.
             born[words[0]] = (seen or {}).get(words[0], started if fresh else 0)
             if one and abs(born[words[0]] - started) < 60:
                 ids.add(int(words[0]))
@@ -255,8 +252,8 @@ def chain(p, procs):
     return out
 
 
-def stale_servers(procs, names, patterns, days, ids=(), marks=()):
-    """How many server trees each account has had for the days named: a tree once, by its topmost server."""
+def stale_servers(procs, names, patterns, days, ids, marks):
+    """How many server trees each account has had for so long: a tree once, by its topmost server."""
     found = collections.Counter()
     for p in procs.values():
         if p["user"] in names and p["age"] >= days * 86400 and known(p["cmd"], patterns):
@@ -283,7 +280,7 @@ def alarm(args):
     now = datetime.datetime.now().astimezone()
     for back in (0, 1):
         day = (now.date() - datetime.timedelta(days=back)).isoformat()
-        rows = [r for r in read_day(args.dir, day) if r.get("who") == "MACHINE"]
+        rows = [r for r in read(args.dir, day) if r.get("who") == "MACHINE"]
         if rows:
             break
     last = rows[-args.sustain:]
@@ -331,8 +328,7 @@ def alarm(args):
         if key not in said or (time.time() - at > args.again_hours * 3600
                                and (now_is is None or was is None or now_is > was + slack)):
             due.append(key)
-    # A scheduler that wakes when output begins does not wake for a second run that prints: after a run that
-    # printed, one run stays silent, and the next says what is new.
+    # A scheduler that wakes when output begins would miss a second run that prints: the run after one is silent.
     printed = bool(due) and not state.get("printed")
     if printed:
         for key in due:
@@ -343,59 +339,81 @@ def alarm(args):
 
 
 def report(args):
-    today = datetime.date.today()
-    rows = [r for day in args.days or [(today - datetime.timedelta(days=n)).isoformat() for n in range(7, -1, -1)]
-            for r in read_day(args.dir, day)]
-    whole = [r for r in rows if r.get("who") == "MACHINE" and r.get("time")]
+    spans = [span.partition("/") for span in args.spans or [f"{datetime.date.today() - datetime.timedelta(days=7)}/"]]
+    parts = [[] for _ in spans]
+    for r in read(args.dir):
+        at = r.get("time") or ""
+        for part, (start, cut, end) in zip(parts, spans):
+            end = end if cut else start
+            if r.get("who") and at[:len(start)] >= start and (not end or at[:len(end)] <= end):
+                part.append(r)
+                break
+    rows = sum(parts, [])
+    parts = [part for part in ([r for r in part if r["who"] == "MACHINE"] for part in parts) if part]
+    whole = sum(parts, [])
     if not whole:
-        sys.exit(f"no samples for those days in {args.dir}, as <YYYY-MM-DD>.csv with a row MACHINE and the columns {','.join(FIELDS)}")
+        sys.exit(f"no samples for then in {args.dir}, as <YYYY-MM-DD>.csv with a row MACHINE and the columns {','.join(FIELDS)}")
     m = machine(args.disk)
-    print(f"{m['cores']} cores, {m['mem_gb']:.0f} GB. Days: {' '.join(sorted({r['time'][:10] for r in whole}))}")
+    print(f"{m['cores']} cores, {m['mem_gb']:.0f} GB; " + ", ".join(f"{p[0]['time'][:16]} to {p[-1]['time'][:16]}" for p in parts))
     per = collections.defaultdict(list)
     for r in rows:
         per[r["who"]].append(r)
 
+    def values(rows, key):
+        return sorted(v for v in (number(r, key) for r in rows) if v == v) or [float("nan")]
+
     def mean(rows, key):
-        values = [v for v in (number(r, key) for r in rows) if v == v]  # an empty cell is not a number
-        return sum(values) / len(values) if values else float("nan")
+        return sum(values(rows, key)) / len(values(rows, key))
 
     def peak(rows, key, best=max):
         return best((r for r in rows if number(r, key) == number(r, key)), key=lambda r: number(r, key), default=rows[0])
 
-    print(f"{'who':<12}{'cpu mean':>9}{'peak':>7}{'mem mean':>10}{'peak':>8}{'procs mean':>12}{'peak':>6}{'samples':>9}"
+    print(f"{'who':<12}{'cpu mean':>9}{'peak':>7}{'mem mean':>10}{'at work':>9}{'peak':>8}{'procs mean':>12}{'peak':>6}{'samples':>9}"
           "  at the memory's peak")
+    work = {}
     for who, mine in sorted(per.items(), key=lambda kv: -mean(kv[1], "rss_mb")):
-        most = peak(mine, "rss_mb")
-        print(f"{who:<12}{mean(mine, 'cpu_cores'):>9.2f}{number(peak(mine, 'cpu_cores'), 'cpu_cores'):>7.2f}"
-              f"{mean(mine, 'rss_mb'):>9.0f}M{number(most, 'rss_mb'):>7.0f}M{mean(mine, 'procs'):>12.0f}"
-              f"{number(peak(mine, 'procs'), 'procs'):>6.0f}{len(mine):>9}  {most['time'][5:16]} {most.get('top') or ''}")
+        sizes, top = values(mine, "rss_mb"), peak(mine, "rss_mb")
+        work[who] = sizes[int(len(sizes) * 0.95)]  # at work: what it stayed under in 95 of 100 samples
+        print(f"{who:<12}{mean(mine, 'cpu_cores'):>9.2f}{values(mine, 'cpu_cores')[-1]:>7.2f}{mean(mine, 'rss_mb'):>9.0f}M"
+              f"{work[who]:>8.0f}M{sizes[-1]:>7.0f}M{mean(mine, 'procs'):>12.0f}{values(mine, 'procs')[-1]:>6.0f}{len(mine):>9}"
+              f"  {top['time'][5:16]} {top.get('top') or ''}")
     load, low, swap = peak(whole, "load1"), peak(whole, "mem_avail_pct", min), peak(whole, "swap_used_mb")
-    tight = sum(number(r, "mem_avail_pct") < args.mem_avail_pct for r in whole)
+    names = args.accounts.split(",") if args.accounts else [who for who in work if who not in ("other", "MACHINE")]
+    held = collections.Counter()
+    for r in rows:
+        if r["who"] in names:
+            held[r["time"]] += number(r, "rss_mb") / 1024
+    most, least = max(held.values(), default=0), (number(low, "mem_avail_pct") - args.mem_avail_pct) / 100 * m["mem_gb"]
+    print(f"{', '.join(names)}: held {most:.1f} GB together at the most, with {least:.1f} left above the memory line at the least, "
+          f"so all may hold {most + least:.1f}; at work they add up to {sum(work.get(who, 0) for who in names) / 1024:.1f}")
     busy = sum(number(r, "load1") > m["cores"] for r in whole)
     print(f"load: mean {mean(whole, 'load1'):.2f}, peak {load['load1']} at {load['time']}; "
           f"{busy} of {len(whole)} samples over {m['cores']}, one a core")
+    tight = sum(number(r, "mem_avail_pct") < args.mem_avail_pct for r in whole)
     print(f"memory: lowest available {low['mem_avail_pct']}% at {low['time']}; "
           f"{tight} samples under {args.mem_avail_pct:g}%; swap peak {swap['swap_used_mb']} MB at {swap['time']}")
 
-    def held(over):
-        """When --sustain samples in a row were first over, or nothing."""
-        for i in range(len(whole) - args.sustain + 1):
-            if all(over(r) for r in whole[i:i + args.sustain]):
-                return whole[i]["time"]
+    def lasted(over):
+        for part in parts:
+            for i in range(len(part) - args.sustain + 1):
+                if all(over(r) for r in part[i:i + args.sustain]):
+                    return part[i]["time"]
 
     swap_line, load_line = lines_of(args, m)
-    load_at, pressed_at = held(lambda r: number(r, "load1") > load_line * 2 / 3), held(pressed)
+    load_at, pressed_at = lasted(lambda r: number(r, "load1") > load_line * 2 / 3), lasted(pressed)
     near = [words for words, yes in (
         (f"memory (line {args.mem_avail_pct:g}%)", number(low, "mem_avail_pct") < args.mem_avail_pct * 1.5),
         (f"swap (line {swap_line:.0f} MB)", number(swap, "swap_used_mb") > swap_line * 2 / 3),
         (f"load (line {load_line:g}), from {load_at}", load_at), (f"pressure, from {pressed_at}", pressed_at)) if yes]
     print("near a line of the alarm: " + ("; ".join(near) or "none"))
-    gaps = [(a, b) for a, b in zip(whole, whole[1:]) if (stamp(b) - stamp(a)).total_seconds() > 150]
+    absent = [key for key in FIELDS if not any(r.get(key) for r in rows)]
+    if absent:
+        print("not in the record, so not read: " + ", ".join(absent))
+    gaps = [(a, b) for part in parts for a, b in zip(part, part[1:]) if (stamp(b) - stamp(a)).total_seconds() > 150]
     print(f"minutes with no sample: {sum(int((stamp(b) - stamp(a)).total_seconds() // 60) - 1 for a, b in gaps)}"
           + "".join(f"; none from {a['time']} to {b['time']}" for a, b in gaps[:5]))
     by_hour = {h: mean([r for r in whole if r["time"][11:13] == h], "load1") for h in {r["time"][11:13] for r in whole}}
-    print("load by hour of the day: " + " ".join(f"{h}h {by_hour[h]:.2f}" for h in sorted(by_hour)))
-    print("quietest hours: " + ", ".join(f"{h}h" for h in sorted(by_hour, key=by_hour.get)[:3]))
+    print("load by hour of the day, the quietest first: " + " ".join(f"{h}h {by_hour[h]:.2f}" for h in sorted(by_hour, key=by_hour.get)))
 
 
 def unit_of(pid):
@@ -494,35 +512,24 @@ def leftovers(args):
 def main():
     top = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = top.add_subparsers(dest="what", required=True)
-    for name, does in (("sample", sample), ("alarm", alarm), ("report", report), ("leftovers", leftovers)):
-        p = sub.add_parser(name)
+    lines = dict(disk="/", mem_avail_pct=10.0, load_per_core=3.0, sustain=5)  # the alarm's, which the report reads too
+    for does, options in (
+            (sample, dict(disk="/", keep_days=30)),
+            (alarm, dict(lines, disk_free_pct=15.0, servers=SERVERS, stale_days=3.0, silent_min=15.0, again_hours=6.0, clear_min=60.0)),
+            (report, lines),
+            (leftovers, dict(servers=SERVERS, browsers=BROWSERS, sessions=SESSIONS, runner="console runner",
+                             min_hours=24.0, orphan_min=60.0, min_mb=64.0))):
+        p = sub.add_parser(does.__name__)
         p.set_defaults(does=does)
-        p.add_argument("--accounts", default="", help="OS accounts, comma-separated as every list here; else every ordinary user")
-        if name != "leftovers":
+        for name, default in dict(options, accounts="").items():  # a list is comma-separated
+            p.add_argument("--" + name.replace("_", "-"), type=type(default), default=default, help=f"{default or 'all'} where left out")
+        if does is not leftovers:
             p.add_argument("--dir", required=True, help="the folder the record is kept in")
-            p.add_argument("--disk", default="/", help="the volumes whose free space is read")
-        if name in ("alarm", "leftovers"):
-            p.add_argument("--servers", default=SERVERS, help="words that mark a development server")
-        if name in ("alarm", "report"):  # the lines, which both read
-            p.add_argument("--mem-avail-pct", type=float, default=10)
-            p.add_argument("--swap-mb", type=float, default=None, help="a twelfth of the machine's memory where left out")
-            p.add_argument("--load-per-core", type=float, default=3)
-            p.add_argument("--sustain", type=int, default=5, help="samples in a row a line must be crossed for")
-    sub.choices["sample"].add_argument("--keep-days", type=int, default=30)
-    a = sub.choices["alarm"]
-    a.add_argument("--disk-free-pct", type=float, default=15)
-    a.add_argument("--stale-days", type=float, default=3)
-    a.add_argument("--silent-min", type=float, default=15)
-    a.add_argument("--again-hours", type=float, default=6)
-    a.add_argument("--clear-min", type=float, default=60, help="minutes a problem must stay away to count as over")
-    sub.choices["report"].add_argument("days", nargs="*", help="YYYY-MM-DD each")
-    l = sub.choices["leftovers"]
-    l.add_argument("--runner", default="console runner", help="words that mark an account's runner")
-    l.add_argument("--sessions", default=SESSIONS, help="program names of the agent products")
-    l.add_argument("--browsers", default=BROWSERS, help="program names of the browsers")
-    l.add_argument("--min-hours", type=float, default=24)
-    l.add_argument("--orphan-min", type=float, default=60, help="minutes, for what has no parent left; --min-hours where less")
-    l.add_argument("--min-mb", type=float, default=64)
+        if "sustain" in options:
+            p.add_argument("--swap-mb", type=float, help="a twelfth of the memory where left out")
+        if does is report:
+            p.add_argument("spans", nargs="*", metavar="day or from/to",
+                           help="YYYY-MM-DD; from and to may be YYYY-MM-DDTHH:MM too, and no to is until now")
     args = top.parse_args()
     args.does(args)
 

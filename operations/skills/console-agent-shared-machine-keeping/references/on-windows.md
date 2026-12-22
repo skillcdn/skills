@@ -35,6 +35,7 @@ A scheduled task of the keeper's account, repeated each minute. Like the runner'
 ## Updates
 
 - **Windows restarts by itself** for an update, outside the hours set as active (Settings, Windows Update, Advanced options, Active hours). Active hours cover part of a day, not all of it, so the setting alone does not keep the restart for the keeper's hour: a policy does (Group Policy, Windows Update: when updates are installed, and no automatic restart while users are logged on), set by whoever administers the machine or the organization's management service.
+- **Who can install:** an administrator: `Get-LocalGroupMember Administrators` lists them.
 - **Whether a restart waits:** the registry key `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired` is there when one does.
 - **Why it restarted:** the System event log. Event 1074 names who or what asked for a restart and why; event 41 is a restart nobody asked for.
 - **Before and after:** the skill's checks, with one more after: each account is logged on again and its runner's task ran. `console agent <handle>` says when each was last heard from.
