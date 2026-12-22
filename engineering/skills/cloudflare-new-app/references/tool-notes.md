@@ -27,6 +27,10 @@ By topic, in the order a run meets them. A fact that can go stale names where it
 - OpenNext path only: the adapter's dev initializer must run only in development, not during the build, or the local runtime's lock collides with the build (seen 2026-09).
 - A Windows checkout saves new files with CRLF unless `.gitattributes` says `eol=lf`; the formatter then flags every line of a new file (seen 2026-09).
 
+## Static files
+
+- Files in `public/` keep their names in the build and were served with `cache-control: public, max-age=0, must-revalidate` and an ETag, as were the hashed files under `/_next/static/`, on the built Worker's local preview; a `_headers` file in `public/` with `/art/*` and `Cache-Control: public, max-age=31536000, immutable` was applied there, though the Worker runs first for those paths (vinext 1.4, seen 2026-12). Cloudflare's page on static assets' headers says a `_headers` rule is not applied to a response the Worker's code makes (checked 2026-12), so the live headers are read with `curl -I` after the deploy.
+
 ## Rendering the brand files
 
 - An SVG renderer needs the font files for every script embedded at render time; system fonts on the rendering machine are not enough for CJK on another machine. Keep the fonts out of the commit and pass their folder to the script (seen 2026-09).
