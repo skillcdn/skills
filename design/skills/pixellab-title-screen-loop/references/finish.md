@@ -21,7 +21,7 @@ Draw random things (sparks, flicker) from the frame number modulo N, so that eve
 |---|---|
 | Frames | `f00.png` on, working size, lossless. Every other file is made from these |
 | Sheet | Row by row, no margins, the columns and the reading order written beside it; no side longer than the engine's largest texture |
-| WebP or GIF, to look at | Lossless WebP, endless, each frame's length given in whole milliseconds: where the rate does not divide 1000, frame k lasts round(1000 · (k + 1) / fps) − round(1000 · k / fps), or the preview runs off its time. A GIF counts in hundredths of a second and holds 256 colours |
+| WebP or GIF, to look at | Lossless WebP, endless, each frame's length given in whole milliseconds: where the rate does not divide 1000, frame k lasts round(1000 · (k + 1) / fps) − round(1000 · k / fps), or the preview runs off its time. A GIF counts in hundredths of a second: at 8 a second give its frames 120 and 130 ms in turn; 120 for all played at 8.3. One palette for the whole loop, where it has 255 colours or fewer, keeps every colour exact |
 | Video, where the game plays one | Enlarged by 2 or more, nearest neighbour, the table's own rate. The usual `yuv420p` keeps one colour for 2 × 2 pixels: at 1×, 4 % of one frame's pixels came back off by more than 16 levels of 255, at 2× none. Look at eyes, nails and thin outlines in it |
 
 ```sh

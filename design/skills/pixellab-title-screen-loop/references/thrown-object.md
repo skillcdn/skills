@@ -1,6 +1,6 @@
-# The thrown object: held, free, landing, rolling, out of the picture
+# The thrown object: held, free, landing, rolling, out of the picture, or caught again
 
-Read before phase 3: the path is part of the block-out. "Drawing it" is for phase 6, "Checks" for both. An object that rolls is computed as a solid in space and drawn in few flat tones: moved by hand on the screen, it slides, grows by jumps, or falls off an edge that is not there. Numbers marked "approved loop" show the order of size only.
+Read before phase 3: the path is part of the block-out. "Drawing it" is for phase 6, "Checks" for both. An object that rolls is computed as a solid in space and drawn in few flat tones: moved by hand on the screen, it slides, grows by jumps, or falls off an edge that is not there. Numbers marked "approved loop" show the order of size only. An object that comes back into the hand: read "Caught again" first; it says which of the rest holds.
 
 ## Axes and camera
 
@@ -16,7 +16,7 @@ With F the focal length in pixels and d the depth, measured along the camera's a
 
 ## Fix five moments first
 
-Place these, then compute what lies between: the last frame in the hand; the release; the first contact; the frame in which the object reads best near the camera (its place, size and the side that shows, from the painting where it shows the object); the last frame any of it is seen. With two objects, give the second its own values and let it follow by about a frame. They must never merge into one shape. Where the painting shows the object already in the air, that is its place shortly after the release: the hand and the path are led to it.
+For an object that leaves. Place these, then compute what lies between: the last frame in the hand; the release; the first contact; the frame in which the object reads best near the camera (its place, size and the side that shows, from the painting where it shows the object); the last frame any of it is seen. With two objects, give the second its own values and let it follow by about a frame. They must never merge into one shape. Where the painting shows the object already in the air, that is its place shortly after the release: the hand and the path are led to it.
 
 **Count time in frames, and take gravity from the arc.** Under real gravity a small thing thrown over a table lands within two frames at 8 a second; the approved loop kept it in the air for five. Choose T, the frames in the air, and the rise above the release; with the drop from the top to the contact height, all in the object's sides, g = ((√(2·rise) + √(2·drop)) / T) squared. The first contact then falls exactly on a frame. A bounce of height b takes √(8·b / g) frames: choose b so that a frame shows its top. A contact or a bounce between two frames is one nobody sees.
 
@@ -32,6 +32,8 @@ An object rolling along v on a floor whose normal is n turns about n × v. Strai
 
 Choose the turn in the air so that it runs the same way and arrives in the contact pose at about the speed of the roll. Go backwards: the contact pose from the roll, the release pose from the hand. The two fix the axis of the turn between them; take the sense that runs with the roll, and add whole turns if it is too slow. Where that axis lies far from the roll's, change how the object lies in the hand.
 
+**Where an axis is left free, search it.** A coin with no floor to land on, or an object that is caught again, has no roll to meet. Try axes and rates by script and score each by its worst frame in the air, seen from the camera; keep the best. For a thin thing the score is how open its face is; for a cube, how much of a second side shows, since a single flat side reads as a square. See too that a lit side shows near the top, where the object hangs longest: one with every visible side in the shade was dull there (one run).
+
 ## Contact, bounce, roll
 
 - **Lowest point on the floor.** For a cube with axes R (columns), the centre's height is half the sum of the absolute values of R's Y row; for a ball it is the radius; for anything else, turn its outline's points and take the lowest. A fixed height sinks the corners or floats the faces.
@@ -46,11 +48,22 @@ Aim the straight floor path to miss the camera at its side by a few sides (3 in 
 
 Near the camera, blur the object alone: nothing up to a size, then growing with the size to a limit (approved loop: from 55 pixels a side, to about 6 pixels). Blur it on its own layer, with colour multiplied by alpha, at the working size, before it is laid in the picture. It is the only soft thing in the picture, so ask whether the person wants it.
 
+## Caught again
+
+Not part of the approved loop; one run tossed a die straight up and caught it. The path, the camera and the drawing are those of this page. Floor, bounce, roll, shadow and the way out fall away.
+
+- **Five moments of its own**: the last frame in the hand; the release; the top; the landing in the hand; home, the painted pose again. The loop opens and closes with the object in the hand, at the same place and turn, as painted.
+- **Both ends are the hand's.** Place and turn at the release are those of the object's seat in the release pose, place and turn at the landing those of its seat in the catch pose (p0 and p1 of "Held, then free"; the drop is measured to p1). Start the flight a part of a frame before the release frame, so that the object is clear of the palm in it, and let it land exactly on a frame: 8.4 frames in the air for a rise of ten sides in that run.
+- **The turn** is what the two ends leave between them plus whole turns about a free axis: search it ("Which way it turns") among the axes near the one the fingers flick about. One whole turn was 43° a frame.
+- **Meet it high, give after the contact.** The open hand waits, rises a few pixels two frames before the landing, and is still up in the contact frame, the object in the palm and the fingers open. Only then it sinks with the weight, for two frames, while the fingers close, and comes home by shrinking steps. In a first version it sank before the object landed and seemed to miss it.
+- **The object's layer changes twice**: in front of everything at the release, back between the palm and the front fingers at the contact ([hand.md](hand.md) "Glove, cuff, sleeve").
+- **Checks.** Those of the floor, of the way out and "the size only grows" fall away. In their place: in the contact frame the flight's place, size and turn are the seat's, to the pixel; in every free frame the rig finds no part of the hand nearer to the viewer than the object, which is drawn over it; at the top it keeps its gap to lamps and the like.
+
 ## A coin, a card, a ring: thin things, and no floor in sight
 
-Not part of the approved loop; one run threw a coin with no floor in sight.
+Not part of the approved loop; one run threw a coin at the viewer with no floor in sight.
 
-- A thin round thing that rolls toward the camera does so on its rim, and shows its edge, a sliver, nearly all the way. Let it tumble instead, about an axis across its path that may be tipped toward the path. Do not take the rate from here: start from the pose the hand lets go in, try rates and tips by script, and keep the pair whose narrowest view of the face, from the camera and over all frames in the air, is the widest. 60° a frame kept the face at least 0.4 open in one test and fell to 0.06, a plank, from another hand; there 95° a frame with the axis tipped 40° kept it between 0.54 and 0.85.
+- A thin round thing that rolls toward the camera does so on its rim, and shows its edge, a sliver, nearly all the way. Let it tumble instead, about an axis across its path that may be tipped toward the path, rate and tip searched from the pose the hand lets go in ("Which way it turns"). Do not take the rate from here: 60° a frame kept the face at least 0.4 open in one test and fell to 0.06, a plank, from another hand; there 95° a frame with the axis tipped 40° kept it between 0.54 and 0.85.
 - Its lowest point, for a radius r, a thickness t and a as the Y part of the axis through its faces, lies r · √(1 − a·a) + t·|a| / 2 under the centre.
 - Where the painting shows no floor in front of the figure, there is no contact and no shadow. The arc runs from the release to a point beside and a little under the camera: T counts the frames to there, the drop is measured to there, and five moments become four. It rises, grows, and is out at the side in one or two large steps.
 - With the depth falling evenly to the camera, the size t frames after the release is s0 · T / (T − t), whatever the lens: T alone sets the growth. With no contact to meet, T need not be whole. With a whole one the last size seen is up to twice the one before; at T = 9.3 it was 1.8 times (one run). One frame more in the air near the viewer read better than a faster exit (one run).
@@ -58,6 +71,7 @@ Not part of the approved loop; one run threw a coin with no floor in sight.
 
 ## Drawing it
 
+- **While held, as painted.** Where the painting shows the object in the hand, find the place, size and turn of the computed solid that cover it. Then each pixel of a held side takes the painted pixel of the same spot of the solid, the nearest one, once, in the other held poses too. In flight the sides are clean, in the painted ramp, without the shade the hand laid on them; a mottle, where the painting has one, is fixed to the side. So nothing jumps where the painted pose begins and ends (one run).
 - One flat tone for each side, taken from the painting's object, by how the side faces the light; one lighter edge where the light falls; an outline as wide as the painting's, thinner while the object is small; marks as small closed groups of pixels. Leave a mark out below the size at which each of its parts has pixels of its own: a coin's emblem was a muddle under about 23 pixels, and a plain spot stood in for it (one run). On a die, opposite sides add to seven.
 - Compute each frame on the working grid: one ray per pixel, from the scene's one camera, to the solid in its place. A solid drawn as if the camera faced it, then pasted at its spot, leans wrongly away from the middle and misses the floor by several pixels as it nears. No smoothing between tones.
 - Beside a painted object, lay a frame at the same size and turn next to it: tones, outline and marks must match. If the person finds the computed one flat, that object is drawn over like the hand ([drawing-over.md](drawing-over.md)).
@@ -68,7 +82,7 @@ By script, for each object and frame: centre, size, the lowest corner's height a
 
 - In every frame on the floor, the lowest corner's height is 0, and the lowest row drawn is within a pixel or two of that corner's row, H + E · F / d with d the corner's own distance. The centre's distance gives a wrong row once the object is large.
 - While the object tips over one corner, that corner keeps its place on the screen for some frames, then hands over to the next. A corner that creeps is a slide.
-- The size only grows after the release, and the centre's steps change without a jump.
+- After the release the size only grows, for an object that comes toward the viewer, and the centre's steps change without a jump.
 - On the way out some part is seen in each frame until none is.
 - After the last of it no shadow and no blur is left.
 - Slowed: no frame where the object cuts the thumb, none where a side turns back.

@@ -1,13 +1,20 @@
 # The frame table: timing decided before anything is drawn
 
-Read before phase 2. Every number marked "approved loop" comes from one loop a person approved (48 frames at 8 a second on a 640 × 360 grid, a closed hand that opens and throws). Take from it the order and the proportions, not the values. "One run", here and on the other pages, is a second loop of the same length and rate, made on another painting by an agent that had only this skill and what it links, from the brief to the exports. It was judged on still frames, then watched in play by a person once, who found two faults: the wrist in front of the hand, and a picture too narrow for the action. Neither loop has been tried in a game's engine.
+Read before phase 2. Every number marked "approved loop" comes from one loop a person approved (48 frames at 8 a second on a 640 × 360 grid, a closed hand that opens and throws). Take from it the order and the proportions, not the values. "One run", here and on the other pages, is one of two more loops of the same length and rate, each made on another painting by a fresh agent that had only this skill and what it links, from the brief to the exports:
+
+| Painting | Action | Paid calls | Judged by |
+|---|---|---|---|
+| Narrow | A hand cut by the picture's edge throws a coin at the viewer | Four: one for the plate, three for sixteen hands | An agent on still frames; then a person watched it play once and found two faults: the wrist in front of the hand, and a picture too narrow for the action |
+| Wide | A hand tosses a die up and catches it | Three: one for a plate that was not used, two for six hands; two more hands were turned from finished ones | An agent on the frames in order, enlarged; nobody has watched it play yet |
+
+None of the three loops has been tried in a game's engine.
 
 ## Length, rate and where the loop opens
 
 - **A low rate is part of the look.** At 30 frames a second the same acting read as smooth 3D and was sent back; at 8, with every part on whole pixels, it read as pixel animation. Take the game's own rate where it has one, else propose 8 to 12.
-- **Open and close the loop on the pose that hides the object**: a closed hand. The object is then never seen to appear or to fly back. The loop is: rest, wind up, release, open hold, return, rest.
-- **The painting's own pose is one of the keys.** Where it shows the action's peak (an open hand), the loop runs from a new rest pose into the painted pose and holds there. The body needs no new pose; the hand's are drawn to match the painted one.
-- **The object is gone before the loop ends**, with its shadow and its blur, and at least a few frames of pure rest stand between the end of the return and the last frame.
+- **Open and close the loop on the pose that hides the object**: a closed hand. The object is then never seen to appear or to fly back. The loop is: rest, wind up, release, open hold, return, rest. An object that comes back is the exception: it opens and closes the loop in the hand, in plain view, at the same place and turn ([thrown-object.md](thrown-object.md) "Caught again").
+- **The painting's own pose is one of the keys.** Where it shows the action's peak (an open hand), the loop runs from a new rest pose into the painted pose and holds there. The body needs no new pose; the hand's are drawn to match the painted one. Where it shows the hand closed round the object, it is the rest: the loop starts and ends in it.
+- **An object that leaves is gone before the loop ends**, with its shadow and its blur, and at least a few frames of pure rest stand between the end of the return and the last frame.
 - **The return is its own motion**, never the opening played backwards: the little finger's side folds first, the index finger and the thumb last. The fingertips never cross in it.
 
 ## A hand cut by the picture's edge
@@ -20,7 +27,7 @@ Phase 1 proposes a wider picture first. Where the person keeps this one, the fin
 
 ## The table
 
-One row per frame or per run of frames, one column per moving part, frames counted from 0. Write it as data the renderer reads (`frames.json`) and show it as a table. The approved loop, shortened (outward: on the screen, the fingertips lean away from the body; inward: toward it):
+One row per frame or per run of frames, one column per moving part, frames counted from 0. Order, frames and holds are settled here. The angles come with the rig, in phase 3, once it fits the painted hand: write them in then. Write it as data the renderer reads (`frames.json`) and show it as a table. The approved loop, shortened (outward: on the screen, the fingertips lean away from the body; inward: toward it):
 
 | Frames | Hand | Wrist turn on the screen, added to the pose | Object | Body, whole pixels | Face |
 |---|---|---|---|---|---|
@@ -35,9 +42,9 @@ One row per frame or per run of frames, one column per moving part, frames count
 | 32–38 | return, its own poses | 0 | gone after 33 | rest | |
 | 39–47 | closed, held | 0 | none | rest | as at first again by 41 |
 
-Two columns more, where the picture has them: whether the hand's heel lies over or under the cuff ([hand.md](hand.md) "The heel and the cuff"), and fire and sparks ([scene.md](scene.md)).
+More columns, where the picture has them: whether the hand's heel lies over or under the cuff, and by how many pixels the arm dips ([hand.md](hand.md)); fire, lamps, sparks and smoke ([scene.md](scene.md)).
 
-The hold on the open pose is the longest part, about a third of the loop: it is what a person sees of the picture they know. Some fifteen different hand pictures carried all 48 frames; the rest were holds.
+The hold on the painted pose is the longest part: it is what a person sees of the picture they know. It took about a third of the loop where the painting showed the open hand (approved loop), and 30 of 48 frames, at both ends of the loop, where it showed the object in the hand (one run). Some fifteen different hand pictures carried all 48 frames there, eleven here; the rest were holds.
 
 ## What makes a throw read as a throw
 
@@ -62,5 +69,5 @@ The request comes first: where it says that everything else stays, there is no b
 Before any drawing, render the table at the real rate and on the real grid: the painting, the hand as the rig's flat guide, over or under the cuff by the pose, the object as a flat solid, body and background parts as cut-outs. It costs nothing, and all of the timing, the release, the contact, the way out of the picture and the loop's join can be judged on it. Look at it at the game's size first, then at quarter speed, then frame by frame round the release, the first contact and the join.
 
 - **The painted hand takes part in it.** Where a pose is the painting's own, the block-out shows the painted pixels, not the rig: only so does a jump between the two show while it is free ([hand.md](hand.md) "What stays painted").
-- **A stand-in for the plate.** What the painted hand covers is restored in phase 4. Until then, lay flat areas in the colours beside it there, and say so with the clip.
-- **As a file**: a lossless animated WebP or PNG with each frame's length in milliseconds. A GIF counts in hundredths of a second and cannot hold 8 a second: one came out at 8.3.
+- **A stand-in for the plate.** What the painted hand covers is restored in phase 4. What can be copied from beside it can be laid now, free (scene.md "Plates"). Else as few flat areas as possible, in the colours beside them, and nothing that ends in mid-air: a patch catches the eye before the motion does. Say so with the clip.
+- **As a file**: a lossless animated WebP or PNG with each frame's length in milliseconds. A GIF's clock is coarser ([finish.md](finish.md) "Exports").

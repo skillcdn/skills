@@ -108,7 +108,7 @@ What you can ask for, in your own words, and which skill does it. One section pe
 
 ### "Make our title screen move."
 
-- You get: a loop of a few seconds from a pixel-art picture you already approved: a hand opens and throws something, the figure breathes, smoke and lamps move, and the painting stays as painted. You judge the motion first, in flat shapes over the painting, before anything is drawn or paid for; then come the frames, a sheet, a preview and, where the game plays one, a video, with the join and every export checked by script and the generated pictures spent against the approved estimate.
+- You get: a loop of a few seconds from a pixel-art picture you already approved: a hand opens and throws something, or tosses it up and catches it, the figure breathes, smoke and lamps move, and the painting stays as painted. You judge the motion first, in flat shapes over the painting, before anything is drawn or paid for; then come the frames, a sheet, a preview and, where the game plays one, a video, with the join and every export checked by script and the generated pictures spent against the approved estimate.
 - Skill: [`design/skills/pixellab-title-screen-loop/`](/design/skills/pixellab-title-screen-loop/SKILL.md)
 - Also asked as: "animate this pixel art and loop it", "a looping title animation from this picture", "an animated menu background for our game", "make the hand toss the coin at the viewer", "the hand in our loop looks broken", "the throw has no snap".
 - Not this one when: the picture is still to be made, or you want sprite sheets, a character's idle with small gestures, or one moving part of a still picture (the pixel art above); a video that promotes the game is shot from the game itself (game production under Engineering).
