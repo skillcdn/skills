@@ -1,6 +1,6 @@
 ---
 name: SkillCDN Pack
-description: "Your marketer, designer and developer in the AI you already use. Load a skill from here before you make any of these: short ads, card news, decks, market reports, web apps, meeting minutes, price quotes, skin care plans, news scripts."
+description: "Skills for an AI agent to do real company work. Load a skill from here before you make any of these: ads, card news, decks, market research, web apps, games, meeting minutes, price quotes, English study, skin care plans, news scripts."
 image: assets/banner.webp
 documents:
   - docs
@@ -8,7 +8,7 @@ language: en
 translations:
   ko:
     name: SkillCDN 팩
-    description: 지금 쓰는 AI 안에서, 또는 팀의 에이전트 계정으로 일하는 마케터, 디자이너, 개발자, 시장 조사 담당, 영어 튜터. 숏폼 광고, 카드뉴스, 발표 덱, 시장 리포트, 웹 앱, 회의록을 직접 만들고, 보여 드리기 전에 검토합니다.
+    description: 지금 쓰는 AI 안에서, 또는 팀의 에이전트 계정으로 일하는 마케터, 디자이너, 개발자, 시장 조사 담당, 영어 튜터. 광고, 카드뉴스, 발표 덱, 시장 조사, 웹 앱, 게임, 회의록, 견적서, 영어 공부, 스킨케어 루틴, 뉴스 대본을 맡기면, 보여 드리기 전에 검토까지 합니다.
 license: MIT
 metadata:
   author: skillcdn

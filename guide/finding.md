@@ -10,14 +10,20 @@ A request whose material sits in another connection is where a session passed th
 
 **No page to read first.** The sentence of the round above ("Before a job, find its skill") stood at the end of the root description, then as the manifest's `start` from SkillCDN 0.6.0 until 2026-12, and the connection told every session to read the finding page before a task. It was read, 8,888 bytes in nearly every session, and stayed in the conversation with every later request paying for it. Measured beside a page cut to 2,467 bytes and beside no `start` at all, the three found the same skills, and no `start` was the cheapest of the three on both servers tried ([the round of 2026-12-22](#the-round-without-a-first-page)). What the line did for the earlier rounds stands as they were run: under `start` eight fresh sessions all read the page first and all found their skill, with three to five reads of the pack before `load_skill` (commit 8925ee8, SkillCDN 0.6.1, Opus 5.5 at high effort, 2026-11). Where it is missed first is a session that has other tools or another connection at hand, the case above: a session that passes the pack by there is the reason to put a `start` back, to a page of this size.
 
-**The root description names jobs, and says to load a skill before making them.** One host, Codex 0.179, shows its model the first 250 characters of the connection's first line and nothing more until the model looks for the tools; from SkillCDN 0.8.0 that line begins with the pack's name and its description. The model took the pack's skills for the jobs named there and passed the pack by for every other: a price quote, a skin care plan and a news script, each with a skill here, were made from the request alone or from the web in 8 runs of 8 while the description named six other jobs. With one sentence for people, then "Load a skill from here before you make any of these" and nine jobs, 8 runs of 8 loaded the skill, and a question no skill does left the pack alone in 3 of 3. A wider sentence costs those questions: told to load a skill before anything a person will send or keep, or before any job of the areas, the model called the pack for a question on code in 8 runs of 8, at about twice the input tokens ([what was run](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md#what-one-host-does-with-it), 2026-12-22, on this pack with 49 skills and its `start`). Claude Code gives its model the whole instructions and found the skills under either description ([the round](#the-round-of-the-root-description)). So the description:
+**The root description names jobs, and says to load a skill before making them.** One host, Codex 0.179, shows its model the first 250 characters of the connection's first line and nothing more until the model looks for the tools; from SkillCDN 0.8.0 that line begins with the pack's name and its description. The model took the pack's skills for the jobs named there and passed the pack by for every other: a price quote, a skin care plan and a news script, each with a skill here, were made from the request alone or from the web in 8 runs of 8 while the description named six other jobs. Named after "Load a skill from here before you make any of these", those jobs and the minutes loaded their skill in 27 runs of 27, and a question no skill does left the pack alone in 8 of 8. A wider sentence costs those questions: told to load a skill before anything a person will send or keep, or before any job of the areas, the model called the pack for a question on code in 8 runs of 8, at about twice the input tokens ([what was run](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md#what-one-host-does-with-it), 2026-12-22). Claude Code gives its model the whole instructions and finds the skills under any of these descriptions ([the round](#the-round-of-the-root-description)).
 
-- holds within 250 characters together with the pack's name and `: `, since a job past the cut is a job not named;
-- names jobs in the words a user asks with ("price quotes", not "operations");
-- names first the jobs a model would finish from the request alone, since those are the ones it does not look for a skill for;
-- names no job so wide that every request is one of it.
+The pack has more jobs than the description has room for, so the words are chosen:
 
-The Korean of it is read by people alone, on the pack's page, and says there what the pack is to them.
+- One short sentence says to people what the pack is; the sentence above and the jobs take the rest. All of it holds within 250 characters together with the pack's name and `: `, which leaves the description 235, since a job past the cut is a job not named.
+- A job is named in the words a user asks with ("price quotes", not "operations").
+- Where one word of a user's covers several skills, that word is named: "games" for the pixel art, the title loop, the design documents and the production, "market research" for the survey of markets, the idea review, the rising products and the report, "ads" for the ad, the ad research and the ad account. Such a word draws a little more than its skills, a small game to code or a line of ad copy, and is taken where the family is large.
+- A word for one skill is no wider than the skill: "skin care plans", not "skin care".
+- The words with the most skills behind them come first. After them come single jobs that a model finishes from the request alone: minutes, a quote, English study, a skin care plan, a news script. Nothing else names those, and nothing in the result shows that a skill was passed by.
+- What is found another way is left unnamed: a skill that a named skill runs or hands over to, a job in a repository or a desk whose agreement says to begin with the skill, and an agent account's jobs, which its console's read of the kinds names.
+
+What is unnamed and has no other way (an app's names, a count of releases, a company's figures) such a host passes by, until a person names the pack or a line of the workspace's `AGENTS.md` sends the model there, which Codex followed in 7 runs of 7. A new skill whose job earns a word by these lines takes the place of the word with the fewest skills behind it.
+
+The Korean of it is read by people alone, on the pack's page: it keeps the roles, names the same jobs and says nothing to a model.
 
 ## Through a console
 
@@ -150,18 +156,30 @@ Not seen: a host with a shell or skills of its own; the hosted service, which ra
 
 ### The round of the root description
 
-Run 2026-12-22, when the root description became a sentence for people and "Load a skill from here before you make any of these" with nine jobs. The runs were made as in the round above, on this pack with 50 skills and no `start`, once a request.
+Run 2026-12-22, when the root description became one sentence for people, "Load a skill from here before you make any of these" and eleven jobs. The runs were made as in the round above, on this pack with 50 skills and no `start`, once a request.
 
 | | Right skill | Tokens read before the load, on average |
 |---|---|---|
-| The six requests, a build of the release after 0.7.1 | 6 of 6, all in the second request | 1,168 |
-| The same on 0.7.1 | 6 of 6, all in the second request | 1,355 |
-| The same with a session's ordinary tools beside, the build | 6 of 6, in the second or third request | 2,355 |
-| Sixteen more, one for each area that holds a single skill and those a neighbouring skill could take, the build | 16 of 16, all in the second request | 948 |
+| The six requests, a build of the release after 0.7.1 | 6 of 6, all in the second request | 979 |
+| The same on 0.7.1 | 6 of 6, all in the second request | 1,314 |
+| Sixteen more, one for each area that holds a single skill and those a neighbouring skill could take, the build | 16 of 16, all in the second request | 945 |
+| Seven for the words of the description (a game design document, a title loop, pixel art, an idea review, a quote, a skin care plan, a news script), the build | 7 of 7, all in the second request | 647 |
 
-Of the sixteen and the six, fourteen ask for a job the description does not name (an app's names, card payments, a week's plan for a team, a count of releases), and they were found as the named ones were. A function to write, a database question, a sentence to translate and a press release called no tool of the pack; replies to App Store reviews took one search and ended in saying that no skill does them. The handbook's question ended as above. So on this host the new description costs nothing and changes nothing; what it is for was measured on Codex.
+A function to write, a database question, a sentence to translate, a mail to a manager and a press release called no tool of the pack; replies to App Store reviews took a search and a look at a folder and ended in saying that no skill does them. The handbook's question ended as above. Two requests that sit near a word and that no skill does were run twice each. Headlines for search ads took one search (785 characters), and none in one run of the wording before, which said "short ads". A snake game in Python took one or two searches under either wording (2,418 to 3,015 characters): the areas' lines draw it. The wording before, a sentence of three roles and nine jobs, found the same 22 skills, for 1,168 tokens on the six and 948 on the sixteen. So on this host the description decides that one search and nothing else.
 
-Not seen: Codex on the pack without a `start`, since those runs were made on a copy that still had one.
+**Codex.** The wording before this one was run on Codex 0.179 on this pack: the right skill in 8 runs of 8 (minutes, a quote, a skin care plan and a news script, twice each), each by one search kept to the kind's folder and then the load, 506 to 3,067 characters read before it, and no tool called for two questions on code. The eleven words have not been run there.
+
+**A stand-in for a host that shows 250 characters.** To choose the words, Claude (Opus 5.6 through Claude Code 2.1.354, with no tools and no pack) was given those 250 characters and one request, and said which it would do first: look up the connection's tools, or go on without them. It is not Codex. For the descriptions Codex had been run on, it answered as Codex did where a description names its jobs or does not (28 cells of 29, five descriptions), and it was less ready than Codex to follow a sentence as wide as "anything a person will send or keep" (2 cells of 5). So it says more about what a named word finds than about what a wide word costs.
+
+| 51 requests, once each | Nine jobs, the wording before | Eleven jobs, as it stands (run twice, the same) |
+|---|---|---|
+| 37 with a skill: looked the pack up | 23 | 26 |
+| 9 that no skill does | 1, a press release | 1, the same |
+| 5 near a word, that no skill does | 1, the ad headlines | 2, the headlines and the snake game |
+
+The eleven brought the title loop, the game design document, the game's production and the English study, and lost an app's names, which the sentence of roles had drawn. Without "news scripts" the news script went on without the pack. "Game art" in place of "games" kept the pixel art and the title loop, lost the design document and the production, and did not draw the snake game. "Skin care" drew a question on a sunscreen, and "skin care plans" did not. Under the eleven it went on without the pack for an app's names, posts to book, a count of releases, a company's figures, the handbook, a repository and a folder to set up, a skill to write, a team's week, the daily numbers and a customer's reply. Of five more requests of the families, the ad account, a game's design in pictures and a market scan run again were taken to the pack, and a game's names and a project to put live were not. Told that the line was cut at 250 characters, it looked the pack up for more of the 37 (27 and 31), on the thought that the list might go on.
+
+Not seen: Codex on the eleven words; a host that shows fewer than 250 characters; the hosted service.
 
 ## Search examples
 
