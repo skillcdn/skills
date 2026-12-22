@@ -27,6 +27,7 @@ The repository's framework decides first: when a scaffold or the framework's own
 | Stack | Unit and integration | Lint and format | Types | End-to-end |
 |---|---|---|---|---|
 | TypeScript on Node.js | Vitest | Biome, or ESLint and Prettier where the framework scaffolds them; Biome formats Markdown and JSON too, so the documents the setup writes are formatted with it once before the check is first run, the agent files left out (below) | `tsc --noEmit` | Playwright |
+| JavaScript on Node.js with no dependency | `node --test` | None, so that the check needs no install | None | `node --test "e2e/*.mjs"` against the running program |
 | Python | pytest | Ruff (`ruff check`, `ruff format --check`) | Pyright or mypy | Playwright for Python |
 | Go | `go test ./...` | `gofmt -l` (empty output), `go vet ./...` | The compiler | A test binary against the running service |
 | Rust | `cargo test` | `cargo fmt --check`, `cargo clippy -- -D warnings` | The compiler | A test binary against the running service |
@@ -40,13 +41,13 @@ A formatter that rewrites Markdown leaves out the files an agent is handed witho
 
 Every version the setup writes is found on the day, never remembered:
 
-- **The runtime.** Node.js: the newest release whose `lts` is not `false` in `https://nodejs.org/dist/index.json`, its major in `.node-version` and `engines`, unless a tool the repository uses needs a later minor (`npm view <package> engines`). Python: the newest stable minor its tools support, from `https://www.python.org/downloads/` or `uv python list`, in `.python-version`. Go: the newest stable from `https://go.dev/dl/?mode=json`, in `go.mod`. Rust: `stable` in `rust-toolchain.toml`.
+- **The runtime.** Node.js: the newest release whose `lts` is not `false` in `https://nodejs.org/dist/index.json`, its major in `.node-version` and `engines`, unless a tool the repository uses needs a later minor (`npm view <package> engines`). Python: the newest stable minor its tools support, from `https://www.python.org/downloads/` or `uv python list`, in `.python-version`. Go: the newest stable from `https://go.dev/dl/?mode=json`, in `go.mod`. Rust: `stable` in `rust-toolchain.toml`. A range the repository already gives (`engines`, `requires-python`) stays as it is: the version file takes the newest release within it by the same rule, and continuous integration runs that one.
 - **Packages.** The registry's current version (`npm view <package> version`, `pip index versions <package>`, `go list -m -versions <module>`), written as the package manager writes it and locked by its lockfile.
 - **Continuous integration's actions.** Each action's newest release, `gh api repos/<owner>/<action>/releases/latest --jq .tag_name`, referenced by its major tag (`actions/checkout@v<major>`), as the action's own README shows.
 
 ## Continuous integration
 
-- `.github/workflows/check.yml` (or the git host's equivalent) runs the check on every push and every pull request, on the runtime version the repository pins, with the package manager's frozen install.
+- `.github/workflows/check.yml` (or the git host's equivalent) runs the check on every push and every pull request, on the runtime version the repository pins, with the package manager's frozen install where there is something to install.
 - A layer outside the check is a job of its own in the same workflow, so that a red end-to-end run is seen without blocking the unit tests' signal.
 - A red run on the main branch is the first thing to fix, before new work.
 - Continuous integration holds no secret the check needs; a job that deploys is the deploy skill's, and is added by it.

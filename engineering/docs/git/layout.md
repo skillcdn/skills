@@ -34,12 +34,12 @@ Everything in `docs/` is in English. `docs/assets/`, `e2e/` and `docs/guides/` a
 | `README.md` | People on the git host | First visit, setting up a machine | What it is, the quick start, how the team works, the license (readme-guide.md) | Rules, architecture, history |
 | `AGENTS.md` | Every agent, every person who changes the code | Before the first change of a session | How the work is done here, within 8 KiB and 200 lines, and what to read when (agreement.md) | Product description beyond a paragraph, how-tos longer than a line, what one part of the work needs once it no longer fits |
 | `CLAUDE.md` | Claude Code, which reads this name | Every session | The import of `AGENTS.md`, as agreement.md gives it | Rules of its own, another import |
-| `docs/brief.md` | Everyone, planners first | When the scope is in question | The purpose, the users, what is in and out of the first version, the domain's words and what each means | Tasks, dates (the board's) |
+| `docs/brief.md` | Everyone, planners first | When the scope is in question | The purpose, the users, what is in and out of the first version, the domain's words and what each means | An open question, tasks, dates (below) |
 | `docs/architecture.md` | Whoever changes how parts fit | Before a change across parts | The parts and their boundaries, the data and where it lives, outside services and why, the main flows; current design only. Past 8 KiB an index: the overview, then a few lines per area and its page under `docs/architecture/`, the section as it was, the headings kept so that a link to one still arrives | History, plans |
 | `docs/decisions.md` | Whoever changes how something works | Before the change, by its headings | What holds today, an entry per decision: what was decided, why, what was turned down (below, "The map and the decisions") | What a decision was before (git's), debate |
 | `docs/guides/<topic>.md` | Whoever does that thing | When doing it | Steps that worked, in the imperative | Facts about the code that belong next to it |
 
-Work in progress, what is next and what is open live on the console project the repository is bound to (console.md): its tasks, goals, decisions and run reports. A repository with no console keeps them in `docs/status.md` (done, next, open), rewritten at the end of every session; it is the only file whose presence depends on the console.
+Work in progress, what is next and what is open, a question of scope too, live on the console project the repository is bound to (console.md): its tasks, goals, decisions and run reports. A repository with no console keeps them in `docs/status.md`, rewritten at the end of every session: a list each under Done (what the last session finished), Next (the first task first) and Open (a question and who decides it); it is the only file whose presence depends on the console.
 
 ## The map and the decisions
 
