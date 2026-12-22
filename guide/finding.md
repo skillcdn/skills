@@ -135,7 +135,9 @@ Run 2026-12-22 to settle whether the connection should send every session to the
 
 The six were minutes from notes, an investor deck, an English course, an app's names, card payments and competitors' ads; the nine are requests of the table above and two more of their kind (a week's batch of posts, a studio for ad creatives). One request for each of the other areas that hold a single skill, and two more, went the same way with the first page and without one, 7 of 7 and the sentence to translate with no search. The handbook's question found `skillcdn-document-answer` in one of ten runs over all variants, none of three with the page of before: with no handbook connected the sessions searched this pack for the rule and said that it is not there.
 
-Not seen: a host with its own tools beside the pack's, or with a second connection; the hosted service, which ranks by meaning as well; another model or product.
+The same day, the build again, with a session's ordinary tools beside the pack's (files, web search and fetch, no shell), once a request: with no `start` the six found their skill, 6 of 6 in the third request (the first finds the tools), 2,536 tokens read on average, and the two with no skill called nothing; with the short page and `start`, four of the six were run, 4 of 4, 3,750 tokens. With a small pack of a company's own documents connected as well, twice each with the page of before and with none: minutes asked from notes that lay in the other pack found the skill 4 of 4, for 6,600 tokens with the page and 3,600 without; a question the handbook answers was answered from the handbook 4 of 4, rightly, and never took `skillcdn-document-answer`, page or no page. So the first page did not bring that skill back for material in another connection, as the sentence above once did.
+
+Not seen: a host with a shell or skills of its own; the hosted service, which ranks by meaning as well; another model or product.
 
 ## Search examples
 
