@@ -261,7 +261,7 @@ What you can ask for, in your own words, and which skill does it. One section pe
 
 - You get: the project at its address on Workers with its database, storage, secrets and domain in place, deploying itself on every push, with a record in the project of what exists and how to run it.
 - Skill: [`engineering/skills/cloudflare-deploy/`](/engineering/skills/cloudflare-deploy/SKILL.md)
-- Also asked as: "deploy this to Cloudflare Workers", "attach the domain and make every push deploy", "set up the database and the secrets for production".
+- Also asked as: "deploy this to Cloudflare Workers", "attach the domain and make every push deploy", "set up the database and the secrets for production", "keep the site closed until launch day, then open it".
 - Not this one when: there is no project yet (the new app above).
 
 ### "Take payments on the site."
