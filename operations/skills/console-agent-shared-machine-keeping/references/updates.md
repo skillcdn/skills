@@ -32,7 +32,7 @@ Each is a line of the plan, with its result:
 6. Free disk: what the installer itself asks for where it says, else three times the update's size, as a first value.
 7. What each account has running that a restart ends: turns, servers, renders. Each account's processes are read as a tree, by the system's page; the example script's `leftovers --min-hours 0` lists the sessions, browsers and servers of any age, and what was started detached. An account with long work under way is told: "<machine> restarts on <day> at <hour> for a system update and is away about <minutes>. What you have running then ends; your conversation takes up again after it."
 8. The record of what runs, at hand: it is the list of what must be back.
-9. How long the agents are away: from the notes of the last restart, else a quarter to half an hour as a first value (sixteen minutes from the first shutdown to the machine up on the new version, with two restarts and a minor update between them, on one system, 2026-12).
+9. How long the agents are away: from the notes of the last restart, else a quarter to half an hour as a first value (on one system, 2026-12: sixteen minutes with two restarts and no download beforehand; four with the download made beforehand and one restart).
 
 ## The plan, kept until its hour
 

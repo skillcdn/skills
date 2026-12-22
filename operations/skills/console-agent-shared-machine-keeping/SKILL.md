@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell on the machine the agents share; an administrator's rights there for the services, the update and other accounts' ports and schedules, and none for the other readings. The console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as the account that keeps the machine; with no console, the system's own scheduler. Python 3 for the example script, which is optional. Written from a Mac; its Linux and Windows pages were not run.
 metadata:
   author: skillcdn
-  version: "1.1"
+  version: "1.2"
   tools: console
 skillcdn:
   translations:
