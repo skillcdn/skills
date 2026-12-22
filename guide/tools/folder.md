@@ -15,7 +15,7 @@ The layout is this pack's way of keeping a repository, made small for one person
 | `AGENTS.md` as the start page, `CLAUDE.md` as its import | The agreement of every repository of the pack (`engineering/docs/git/agreement.md`), and the start page of a studio, which only routes |
 | `profile.md`, edited in place, a standing answer in the person's words | A studio's `docs/policy.md` and a repository's `docs/brief.md` |
 | `plan.md`, rewritten every session: next, open, the review day | `docs/status.md` of a repository without a console (done, next, open), and this guide's roadmap |
-| `log.md` and `decisions.md`, one dated line each | `docs/decisions.md` of the repository layout |
+| `log.md` and `decisions.md`, one dated line each | `docs/decisions.md` of the repository layout, whose entries are edited in place since git keeps what they said; a folder may have no history, so a later line supersedes |
 | A record: one row a thing, a name that never changes, the day it is next due, read by a question | A studio's ledger and its `<state>_for` times, and the shape a console member's desk gives what it keeps |
 | `notes/<topic>.md`, what holds now | Knowledge pages ([skill-authoring.md](../skill-authoring.md)) |
 | What a session reads and within which bounds | A studio's reading budget (`studio-know-how.md` "What is read, and when") |

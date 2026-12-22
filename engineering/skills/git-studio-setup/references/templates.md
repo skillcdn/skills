@@ -107,7 +107,8 @@ The one page of the studio every session reads; it routes and says nothing else.
 ```markdown
 # Start here
 
-<What this studio makes or runs, and for whom, in one sentence.> Read this page, then the skill of your job, then only what that skill's phases link.
+<What this studio makes or runs, and for whom, in one sentence.>
+Read this page, then the skill of your job, then only what that skill's phases link.
 
 ## Jobs
 
@@ -185,7 +186,8 @@ Starts from `<state>`, written by `npm run new`. Sets `<state>` when <what is do
 ```markdown
 # The policy
 
-<The approver>'s standing answers. A word of theirs that changes a line changes the line.
+<The approver>'s standing answers.
+A word of theirs that changes a line changes the line.
 
 ## <A heading per question the studio's skills would otherwise ask each run, and per standing choice>
 
@@ -227,7 +229,8 @@ Written with the first trial:
 ```markdown
 # Techniques tried
 
-One row per technique, rewritten as it moves. A dropped one is tried again only when its reason changed.
+One row per technique, rewritten as it moves.
+A dropped one is tried again only when its reason changed.
 
 | Technique, and where it was found | Tried on | Compared against | What differed (result, time, cost) | State and why |
 |---|---|---|---|---|
@@ -300,7 +303,7 @@ Handed to `git-repo-setup`, which writes `AGENTS.md` by agreement.md; in a repos
 - **Map.** The lines of studio.md's tree that exist, and the single sources: the design in `formats/`, a unit's state in its record, what was made or tried in the ledger, the person's answers in `docs/policy.md`, what the studio knows in `docs/guides/`.
 - **Workflow.** The start and the end of a session as studio-operating.md "Which change goes where" gives them ("A session starts"), in the team's words, with a line that sends every session to the start page, its path written as a link: "Read docs/start.md before the task's first step."
 - **Rules**, within the eight, each with its reason: a person state is written only on that person's answer, with their words; the design changes only in `formats/` and a generated file is never edited by hand; one unit has one owner at a time; nothing leaves but through a job's skill, after the person's state.
-- **Documentation protocol.** A standing word of the person: the line of `docs/policy.md`. Something learned: the sentence of the guide page it bears on. What had to be said in chat: the job's skill. A rule a script can test: the kind's check. A technique tried: its row in `docs/trials.md`. A format changed so that finished work would render differently: a new folder and a line in `docs/decisions.md`. A state or a field: `studio.json`, the template and `docs/architecture.md`. A job or a guide page added: its row in `docs/start.md`.
+- **Documentation protocol.** A standing word of the person: the line of `docs/policy.md`. Something learned: the sentence of the guide page it bears on. What had to be said in chat: the job's skill. A rule a script can test: the kind's check. A technique tried: its row in `docs/trials.md`. A format changed so that finished work would render differently: a new folder and an entry in `docs/decisions.md`. A state or a field: `studio.json`, the template and `docs/architecture.md`. A job or a guide page added: its row in `docs/start.md`.
 - **Working alongside others.** The lines of studio-operating.md that hold for this team, in its own words: a clone each, which change goes where, the roles of a batch where one is run, what its sessions on a schedule do.
 - **Skills.** Under the shared paragraph, one line: "The jobs of this studio and their skills are in `docs/start.md`; each skill names the pack skill it extends, read through the console."
 - **`docs/README.md`.** Rows for `start.md`, `policy.md`, `guides/` and, once it exists, `trials.md`; the row of `architecture.md` says it holds the unit's states and who writes each.

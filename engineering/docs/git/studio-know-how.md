@@ -41,7 +41,7 @@ A job no pack skill covers gets a skill written whole, in the format's shape, an
 - **`docs/guides/<step>.md`** is one page per step of the work, named as the step is called (`sourcing`, `pictures`, `review`, `reading-results`). It says what holds now: a procedure in the imperative, a fact as a statement, with the evidence in the same sentence and one section per thing an agent would search for. A fact about an outside tool or site carries the month it was last seen true. There is no dated entry, no account of a run, and no list of lessons: a lesson replaces or sharpens the sentence it bears on, and where none bears on it, it becomes a sentence under the heading it belongs to. A page of lessons added to by date reached thirty kilobytes in three weeks, each of its entries a second home for a rule another page held.
 - **A fact lives in one page.** Every other page and skill links there. A rule that hardened moves to where rules live (the policy, the manifest, the format's README) and leaves the guide. A unit's state lives in its record and nowhere else: no page lists what is booked or what went out.
 - **An example beats a paragraph.** Where a job is easier shown than said, its skill names one or two filed units to open, by slug, and says what each shows; the page then does not describe what the example already is.
-- **`docs/decisions.md`** keeps the one dated line per decision that layout.md gives it: a format's new version, a technique adopted, a state added.
+- **`docs/decisions.md`** keeps the entry per decision that layout.md gives it: a format's new version, a technique adopted, a state added.
 
 ## What is read, and when
 
@@ -51,7 +51,7 @@ The bounds are bytes and the check keeps them ([studio.md](studio.md) "studio.js
 |---|---|---|---|
 | Every session | `AGENTS.md`, which the host hands it: the commands, the rules, how a change is committed. `docs/start.md`: which job is which skill. The check's last lines: where the studio stands | 12 KiB, 4 KiB, a screen | The guides, the policy, the ledger, a page of status |
 | One job | That job's studio skill, with the manifest's rules before it and the policy after it, the one page it includes. The pack skill it extends, or the parts it names. The unit's record. Then, phase by phase, the guide page the phase links, and the example it names | 3, 8 and 8 KiB; the pack skill's own size; 16 KiB a page | Another job's skill, a guide no phase of this job links, another kind's units beyond the slugs this unit names |
-| A question | Whether something was made or tried: the ledger, by a search for the name. Before reversing a choice: the line of `docs/decisions.md`, the row of `docs/trials.md` | A line | The filed folders, the whole ledger |
+| A question | Whether something was made or tried: the ledger, by a search for the name. Before reversing a choice: the entry of `docs/decisions.md`, the row of `docs/trials.md` | A line or an entry | The filed folders, the whole ledger |
 | Never | | | `gallery/`, rendered output, the history, a filed unit no skill names |
 
 In the checkout a studio skill is read as it would be served, from the files as they are: `npx @skillcdn/cli@latest skill . skills/<job>/SKILL.md` prints the manifest's rules, the skill and its included page, with no deployment involved (`skillcdn` command 0.6, checked 2026-11). Where the command cannot run, the three are read as files: `SKILLCDN.md`, the skill, the pages its `skillcdn.include` names. The pack skill is read at its pack, never from a copy in the studio.
@@ -78,7 +78,7 @@ Production moves with the newest technique the team finds: a tool, a model, a me
 1. **One unit, both ways.** The technique is used on one unit, beside the current way on the same input where that can be had, else against the last units made the current way. The unit's record says `trial` with the technique in a few words. What counts as better is written before the trial (no sentence without its fact, the check clean, how many units the person approves unchanged, the time and the cost of one).
 2. **The row.** `docs/trials.md` gains or updates one row per technique: what it is and where it was found, the unit it ran on, what it was compared against, what differed in the result, the time and the cost, and its state (`trying`, `adopted`, `dropped`) with the reason.
 3. **The decision** is asked of the person the policy names, with both results side by side on the review screen.
-4. **Adopted:** the studio skill and the guide page change in one commit with a line in `docs/decisions.md`, and the row names the section that now carries it. **Dropped:** the row keeps the reason, so the technique is tried again only when what made it fail has changed.
+4. **Adopted:** the studio skill and the guide page change in one commit with an entry in `docs/decisions.md`, and the row names the section that now carries it. **Dropped:** the row keeps the reason, so the technique is tried again only when what made it fail has changed.
 
 ## Serving the pack, and the checks
 

@@ -9,10 +9,10 @@ README.md              people: what it is, quick start, how we work           re
 AGENTS.md              the working agreement: what every session needs          English
 CLAUDE.md              one import of AGENTS.md, nothing else                   English
 docs/
-  README.md            the map of the documents: each file, its use, when it changes
+  README.md            the map of the documents (each file, its use, when it changes), and how one is written
   brief.md             what is built, for whom, scope and non-goals, the domain's words
   architecture.md      how it is built now: parts, data, boundaries, outside services, main flows
-  decisions.md         one dated line per decision, with its reason
+  decisions.md         what is decided and holds today, why, and what was turned down
   agreement/pushing.md the agreement's push steps, read before a push (agreement.md)
   guides/<topic>.md    how a thing is done here, added the first time it is needed
   assets/              the pictures the README and the documents show
@@ -36,10 +36,46 @@ Everything in `docs/` is in English. `docs/assets/`, `e2e/` and `docs/guides/` a
 | `CLAUDE.md` | Claude Code, which reads this name | Every session | The import of `AGENTS.md`, as agreement.md gives it | Rules of its own, another import |
 | `docs/brief.md` | Everyone, planners first | When the scope is in question | The purpose, the users, what is in and out of the first version, the domain's words and what each means | Tasks, dates (the board's) |
 | `docs/architecture.md` | Whoever changes how parts fit | Before a change across parts | The parts and their boundaries, the data and where it lives, outside services and why, the main flows; current design only. Past 8 KiB an index: the overview, then a few lines per area and its page under `docs/architecture/`, the section as it was, the headings kept so that a link to one still arrives | History, plans |
-| `docs/decisions.md` | Everyone, before undoing something | Before reversing a choice | `2026-11-15 · <decision> · <why>`, newest last; superseded by a later line, never deleted | Debate, options not taken at length |
+| `docs/decisions.md` | Everyone, before undoing something | Before reversing a choice | What holds today, an entry per decision: what was decided, why, what was turned down (below, "The map and the decisions") | What a decision was before (git's), debate |
 | `docs/guides/<topic>.md` | Whoever does that thing | When doing it | Steps that worked, in the imperative | Facts about the code that belong next to it |
 
 Work in progress, what is next and what is open live on the console project the repository is bound to (console.md): its tasks, goals, decisions and run reports. A repository with no console keeps them in `docs/status.md` (done, next, open), rewritten at the end of every session; it is the only file whose presence depends on the console.
+
+## The map and the decisions
+
+`docs/README.md` is a table, a row per document, and under it how one is written, read there by whoever edits a document, so that no other session pays for it:
+
+```markdown
+## Writing in this folder
+
+- A fact is written once, in the document it belongs to, and the others link to it.
+- Prose is one sentence per line.
+  The page renders the same, a search returns the sentence, and a diff shows the one that changed.
+- A table is only for what is looked up by a key and compared across rows.
+  A cell holds a phrase, and what needs more goes in a list under the table.
+```
+
+`docs/decisions.md` opens with its own rule:
+
+```markdown
+# Decisions
+
+What is decided and holds today.
+A decision that changes is edited where it stands, one that is gone is deleted, and the commit says what it was.
+
+A decision is expensive to undo, or something someone would reasonably propose to undo.
+Behavior (a limit, a default, a wording) is written once, in the document that states it, and its reason in the commit.
+A change of behavior gets an entry all the same when you turned down an alternative the next person would try.
+
+Past 16 KiB the entries move to a page per area, `docs/decisions/<area>.md`, and this file lists the pages.
+
+## <What was decided, as a statement>
+
+Why: <the reason that decided it.>
+Turned down: <what someone would propose again, and why not; no line where there is nothing.>
+```
+
+An entry has no date, which git keeps and an edit would make untrue, and no number until code must point at one. A repository set up earlier is not rewritten in bulk: when a decision in its file of dated lines is next touched, the file gains this opening, and that decision's lines, the superseded ones too, become one entry below the rest.
 
 ## The languages
 
@@ -62,7 +98,7 @@ A file is added when its first content exists, never as an empty placeholder:
 | `docs/specs/<name>.md` | A contract has a caller outside the repository (a public API, a file format, a protocol) | Whoever publishes the contract |
 | `docs/guides/<topic>.md` | A procedure was done once and will be done again | Whoever did it |
 | A folder's own `AGENTS.md`, and `.claude/rules/folders.md` naming it | A folder has rules or gotchas of its own (a package of a monorepo, a generated folder), as agreement-growth.md says | Whoever writes its first rule |
-| `docs/agreement/<topic>.md`, the root's or a folder's (`<folder>/docs/agreement/`); `docs/architecture/<area>.md` | The agreement, or the architecture, would pass 8 KiB (agreement-growth.md), or a skill writes a part there from the start (a web app's localization) | Whoever adds what would take it past |
+| `docs/agreement/<topic>.md`, the root's or a folder's (`<folder>/docs/agreement/`); `docs/architecture/<area>.md`; `docs/decisions/<area>.md` | The agreement, or the architecture, would pass 8 KiB (agreement-growth.md), the decisions 16 KiB, or a skill writes a part there from the start (a web app's localization) | Whoever adds what would take it past |
 | `SKILLCDN.md`, `studio.json`, `skills/<job>/`, `docs/start.md`, `docs/policy.md`, `docs/trials.md`, `formats/`, the unit's folder, the ledger, `scripts/` | The repository is a studio, one that keeps producing one kind of thing, running one kind of round, or both ([studio.md](studio.md)) | `git-studio-setup` |
 | `.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml` | The user asks for the skills in their tools through a connection of the host's own (agreement.md "The skills section") | `git-repo-setup`, on request |
 

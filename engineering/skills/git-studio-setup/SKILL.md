@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git and Node.js, git-lfs where a unit holds pictures or video, and what git-repo-setup needs (the console command and the git host's command, signed in). Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.4"
+  version: "1.5"
   tools: git
 skillcdn:
   translations:

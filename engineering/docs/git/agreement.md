@@ -27,7 +27,7 @@ The opening paragraph says what the file is: "The working agreement for this rep
 4. **Workflow.** The binding sentence first, then where the work is tracked and the loop, whose During line is the definition of done, and commits and pushes, whose steps are a page of their own (below).
 5. **Rules.** At most eight, numbered, each with its why in the same sentence. The setup writes the one that holds for every repository from its first commit (secrets never in the repository, logs or chat, a secret file never opened or printed, `.env.example` saying what one holds) and those the code's structure already implies, a boundary a scaffold drew or a single source it keeps; every later rule enters after a slip that repeated or a correction made with emphasis, never in advance. The check green before every commit is the workflow's During line, and no rule repeats it.
 6. **Testing.** Four to six lines, as testing.md "What the agreement says about tests".
-7. **Documentation protocol.** A table, "When you change ... / update in the same change": a command or a requirement: `README.md` and the command table; how parts fit: `docs/architecture.md`, or its area's page and the index's lines; a choice someone might undo: a line in `docs/decisions.md`; the scope: `docs/brief.md`; a procedure done for the first time: a page in `docs/guides/`; a document added (`DEPLOY.md`, a page of `docs/`): its row in `docs/README.md`; a folder: the map; a rule: this file where every session needs it, else the page or the folder's `AGENTS.md` it belongs to; a gotcha learned the hard way: the Gotchas, or `docs/agreement/gotchas.md` and its row in the last table where this file has no Gotchas section. Then: "One topic, one file. Link instead of restating. Current facts, not history: git is the changelog."
+7. **Documentation protocol.** A table, "When you change ... / update in the same change": a command or a requirement: `README.md` and the command table; how parts fit: `docs/architecture.md`, or its area's page and the index's lines; a choice someone might undo, or an alternative turned down that the next person would try: its entry in `docs/decisions.md`; the scope: `docs/brief.md`; a procedure done for the first time: a page in `docs/guides/`; a document added (`DEPLOY.md`, a page of `docs/`): its row in `docs/README.md`; a folder: the map; a rule: this file where every session needs it, else the page or the folder's `AGENTS.md` it belongs to; a gotcha learned the hard way: the Gotchas, or `docs/agreement/gotchas.md` and its row in the last table where this file has no Gotchas section. Then: "How a document is written: `docs/README.md`. Current facts, not history: git is the changelog."
 8. **Working alongside others.** Two lines and a third: concurrent work on one machine in separate worktrees, each on a short-lived branch rebased onto the main branch, one task to a checkout; hot files (the lockfile, this file, the migrations) edited small and rebased before a push, the second of two new migrations renumbered; another task's work never fixed in passing, written as a task instead.
 9. **Skills.** That a job here begins with its skill where the pack has skills for its kind, the command that loads one and the read that says the kinds, and the skills that are this repository's (below).
 10. **Gotchas.** "None yet." at first. One line each, what was learned the hard way and what to do; removed when the code makes it impossible. Left out, not moved, while it holds nothing and the file is past 8 KiB (agreement-growth.md).
@@ -40,7 +40,7 @@ The opening paragraph says what the file is: "The working agreement for this rep
 | change how parts fit, the data or an outside service | [docs/architecture.md](docs/architecture.md) |
 | undo or redo a past choice | [docs/decisions.md](docs/decisions.md) |
 | commit and push, or have a git command refused | [docs/agreement/pushing.md](docs/agreement/pushing.md) |
-| do what a guide may cover, or look for a document | [docs/README.md](docs/README.md), the map of the documents |
+| do what a guide may cover, or find or write a document | [docs/README.md](docs/README.md), the map of the documents |
 ```
 
 ## The size
@@ -62,16 +62,19 @@ It opens with the binding sentence: the one `console use` printed when the check
 ```markdown
 # Pushing
 
-Part of the working agreement, [AGENTS.md](../../AGENTS.md). Read before the first push of a session, and when the host refuses a git command.
+Part of the working agreement, [AGENTS.md](../../AGENTS.md).
+Read before the first push of a session, and when the host refuses a git command.
 
 <Directly to `main`, or: Through a branch and a pull request, whose pushes are judged the same way,> in this order:
 
 1. The commit, after a green check.
 2. `git pull --rebase`, run as a command of its own, and its answer read; the check again where it brought commits.
-3. The push, run as a command of its own with nothing piped after it, and judged by git's exit status, never by a search of its output: a refusal (`! [rejected] main -> main (fetch first)`) holds the words a success prints. A refusal goes back to step 2.
+3. The push, run as a command of its own with nothing piped after it, and judged by git's exit status, never by a search of its output: a refusal (`! [rejected] main -> main (fetch first)`) holds the words a success prints.
+   A refusal goes back to step 2.
 4. After a push that passed, `git fetch` and `git status -sb`, whose first line then names the upstream branch and no `ahead`.
 
-A host may keep an agent from writing under `.git`, so that a pull, a commit or a push is refused. The work and the check go on all the same: report what is changed and not committed, with the check's result, write out for the person, in the chat, the commands left to run, in order, and call nothing done that is not pushed.
+A host may keep an agent from writing under `.git`, so that a pull, a commit or a push is refused.
+The work and the check go on all the same: report what is changed and not committed, with the check's result, write out for the person, in the chat, the commands left to run, in order, and call nothing done that is not pushed.
 ```
 
 ## Code that arrives later

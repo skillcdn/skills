@@ -29,7 +29,7 @@ Where the setup skill cannot be loaded, the files below are written as [layout.m
 | `.dev.vars.example` | Whoever runs the app locally | The names of the local secrets, with a comment each on where the value comes from; never a value |
 | `DEPLOY.md` | Whoever deploys | Written by the deploy skill at the launch: what exists, how secrets are set, how deploys and rollbacks happen |
 
-`docs/brief.md` is the brief of phase 1; `docs/decisions.md` starts with the plan's technical choices (the adapter, the routing scheme, the crawler policy, the AI model and its price where the app writes text), one dated line each.
+`docs/brief.md` is the brief of phase 1; `docs/decisions.md` starts with the plan's technical choices (the adapter, the routing scheme, the crawler policy, the AI model and its price where the app writes text), an entry each.
 
 ## What `AGENTS.md` says for a web app
 
