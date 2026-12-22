@@ -15,7 +15,7 @@ skillcdn:
 ---
 # A looping title screen from a finished pixel-art picture
 
-A painted picture and one sentence about what happens in it go in. Out comes a loop of a few seconds for the game's title screen: numbered frames, a sheet, a preview and, where the game plays one, a video. The painting is approved, so its pixels stay: only what the motion uncovers is restored, only the hand's poses are drawn, and the rest is moved by code on whole pixels. The motion is settled first, as a free block-out, because a wrong motion found under finished drawing costs the most.
+A painted picture and one sentence about what happens in it go in. Out comes a loop of a few seconds for the game's title screen: numbered frames, a sheet, a preview and, where the game plays one, a video. The painting is approved, so its pixels stay: only what the motion uncovers is restored, only the hand's poses are drawn, and the rest is moved by code on whole pixels. The motion comes first, as a free block-out, because a wrong motion costs most once it is drawn.
 
 ## How the user is involved
 
@@ -78,7 +78,7 @@ Read [timing.md](references/timing.md). Produces the **frame table** (`frames.js
 
 Read [hand.md](references/hand.md), [thrown-object.md](references/thrown-object.md), timing.md "The block-out" and, for smoke, fire or lamps, their part of [scene.md](references/scene.md). Produces the **guides** (one flat picture for each hand pose, palm and fingers apart), the **object's path** as numbers, the **block-out** (a lossless animated WebP at the real rate, the painted hand itself in its own pose) and the **plan** (`plan.md`). `scripts/check_loop.example.py` checks the block-out already (finish.md "The check"): the join, and every frame against the painting.
 
-The plan lists each generated picture (each uncovered area, runs of in-betweens if wanted, the calls for drawing over) with its price and a reserve, and one sum in the unit the person will pay in: hand.md "The calls and their price".
+The plan lists each generated picture (each uncovered area, runs of in-betweens if wanted, the calls for the hands) with its price and a reserve, and one sum in the unit the person will pay in: hand.md "The calls and their price".
 
 Checkpoint, with the clip: "This is the motion in flat shapes, on the real rate: <the action in a sentence>, <length>, the object ends <where>. Stays as painted: <parts>. Drawn by code: <object, smoke, hair>. Generated: <n> pictures, about <price>, <reserve> of it for repeats, of <balance>. Is the motion right, may code draw those parts, and may I spend that?" Go round here until it is right.
 
@@ -88,13 +88,13 @@ Read scene.md "Plates". Produces the **plates and layers**: the background and t
 
 ### Phase 5: The hand
 
-Read [drawing-over.md](references/drawing-over.md). Produces the **hand pictures**, on the wrist's fixed point: turned, free, from a finished hand near by, else drawn over.
+Read [drawing-over.md](references/drawing-over.md). Produces the **hand pictures**, on the wrist's fixed point: turned from a finished hand, free up to about 7° at the wrist, tidied by a call up to about 17°, else drawn over.
 
 Checkpoint after the first call: its key poses (hand.md), at the game's size and four times as large, beside the painting: "These carry the hand. Right, or what changes?" The next call waits for the yes.
 
 ### Phase 6: Object, body, face, background
 
-Read thrown-object.md "Drawing it" again and the rest of scene.md. Produces the **moving layers**, each from the table's columns.
+Read thrown-object.md "Drawing it" and the rest of scene.md. Produces the **moving layers**, each from the table's columns.
 
 ### Phase 7: Put together and check
 
