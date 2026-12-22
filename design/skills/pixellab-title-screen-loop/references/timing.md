@@ -5,7 +5,7 @@ Read before phase 2. Every number marked "approved loop" comes from one loop a p
 | Painting | Action | Paid calls | Judged by |
 |---|---|---|---|
 | Narrow | A hand cut by the picture's edge throws a coin at the viewer | Four: one for the plate, three for sixteen hands | An agent on still frames; then a person watched it play once and found two faults: the wrist in front of the hand, and a picture too narrow for the action |
-| Wide | A hand tosses a die up and catches it | Three: one for a plate that was not used, two for six hands; two more hands were turned from finished ones | An agent on the frames in order, enlarged; nobody has watched it play yet |
+| Wide | A hand tosses a die up and catches it | Three: one for a plate that was not used, two for six hands; two more hands were turned from finished ones | An agent on the frames in order, enlarged; then a person who watched it play |
 
 None of the three loops has been tried in a game's engine.
 
