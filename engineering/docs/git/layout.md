@@ -61,7 +61,7 @@ Work in progress, what is next and what is open, a question of scope too, live o
 # Decisions
 
 What is decided and holds today.
-A decision that changes is edited where it stands, one that is gone is deleted, and the commit says what it was.
+A decision that changes is edited where it stands, its heading and the links to it included; one that is gone is deleted; the commit says what it was.
 
 A decision is expensive to undo, or something someone would reasonably propose to undo.
 Behavior (a limit, a default, a wording) is written once, in the document that states it or, where none does, in the code.
