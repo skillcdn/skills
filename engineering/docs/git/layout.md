@@ -36,17 +36,17 @@ Everything in `docs/` is in English. `docs/assets/`, `e2e/` and `docs/guides/` a
 | `CLAUDE.md` | Claude Code, which reads this name | Every session | The import of `AGENTS.md`, as agreement.md gives it | Rules of its own, another import |
 | `docs/brief.md` | Everyone, planners first | When the scope is in question | The purpose, the users, what is in and out of the first version, the domain's words and what each means | Tasks, dates (the board's) |
 | `docs/architecture.md` | Whoever changes how parts fit | Before a change across parts | The parts and their boundaries, the data and where it lives, outside services and why, the main flows; current design only. Past 8 KiB an index: the overview, then a few lines per area and its page under `docs/architecture/`, the section as it was, the headings kept so that a link to one still arrives | History, plans |
-| `docs/decisions.md` | Everyone, before undoing something | Before reversing a choice | What holds today, an entry per decision: what was decided, why, what was turned down (below, "The map and the decisions") | What a decision was before (git's), debate |
+| `docs/decisions.md` | Whoever changes how something works | Before the change, by its headings | What holds today, an entry per decision: what was decided, why, what was turned down (below, "The map and the decisions") | What a decision was before (git's), debate |
 | `docs/guides/<topic>.md` | Whoever does that thing | When doing it | Steps that worked, in the imperative | Facts about the code that belong next to it |
 
 Work in progress, what is next and what is open live on the console project the repository is bound to (console.md): its tasks, goals, decisions and run reports. A repository with no console keeps them in `docs/status.md` (done, next, open), rewritten at the end of every session; it is the only file whose presence depends on the console.
 
 ## The map and the decisions
 
-`docs/README.md` is a table, a row per document, and under it how one is written, read there by whoever edits a document, so that no other session pays for it:
+`docs/README.md` is a table, a row per document, and under it how one is written, `README.md` at the root included. Whoever edits a document reads it there, so that no other session pays for it:
 
 ```markdown
-## Writing in this folder
+## How a document is written
 
 - A fact is written once, in the document it belongs to, and the others link to it.
 - Prose is one sentence per line.
@@ -64,15 +64,18 @@ What is decided and holds today.
 A decision that changes is edited where it stands, one that is gone is deleted, and the commit says what it was.
 
 A decision is expensive to undo, or something someone would reasonably propose to undo.
-Behavior (a limit, a default, a wording) is written once, in the document that states it, and its reason in the commit.
+Behavior (a limit, a default, a wording) is written once, in the document that states it or, where none does, in the code.
+Its reason is in the commit, and in a comment beside it where the next editor would undo it.
 A change of behavior gets an entry all the same when you turned down an alternative the next person would try.
 
 Past 16 KiB the entries move to a page per area, `docs/decisions/<area>.md`, and this file lists the pages.
 
 ## <What was decided, as a statement>
 
-Why: <the reason that decided it.>
-Turned down: <what someone would propose again, and why not; no line where there is nothing.>
+<What follows from it, where the statement does not say it.>
+
+- Why: <the reason that decided it.>
+- Turned down: <what someone would propose again, and why not; no line where there is nothing.>
 ```
 
 An entry has no date, which git keeps and an edit would make untrue, and no number until code must point at one. A repository set up earlier is not rewritten in bulk: when a decision in its file of dated lines is next touched, the file gains this opening, and that decision's lines, the superseded ones too, become one entry below the rest.
