@@ -104,7 +104,14 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - You get: the style the game's art shares (one view, one grid, one palette, a reference picture per kind) and finished sprite sheets in the game's format: characters in eight directions with their walks and attacks, buildings and their states, emblems and icons, tiles and map backdrops, effects, UI pieces, scenes and mock-ups of a screen, the idle and small gestures of a figure you settled, each held to the picture you settled and looked at enlarged, moving and in the game before it is shown, with the PixelLab generations, and any paid edits on your own image-model account, spent against the approved estimate.
 - Skill: [`design/skills/pixellab-game-pixel-art/`](/design/skills/pixellab-game-pixel-art/SKILL.md)
 - Also asked as: "a pixel-art style sheet for our game", "draw this unit in eight directions with a walk and an attack", "a tileset and a map backdrop", "redraw the buildings in the new style", "a new unit from the one I approved", "an idle with small gestures for the character I approved", "mock up this screen with the new unit", "make our sprites with PixelLab".
-- Not this one when: you want how the whole game is made, who decides what and how the week is cut into tasks (game production under Engineering), or looks for a page, a deck or a post (four looks above).
+- Not this one when: you want a finished picture to become a looping title screen in which something happens (the title loop below), how the whole game is made, who decides what and how the week is cut into tasks (game production under Engineering), or looks for a page, a deck or a post (four looks above).
+
+### "Make our title screen move."
+
+- You get: a loop of a few seconds from a pixel-art picture you already approved: a hand opens and throws something, the figure breathes, smoke and lamps move, and the painting stays as painted. You judge the motion first, in flat shapes over the painting, before anything is drawn or paid for; then come the frames, a sheet, a preview and, where the game plays one, a video, with the join and every export checked by script and the generated pictures spent against the approved estimate.
+- Skill: [`design/skills/pixellab-title-screen-loop/`](/design/skills/pixellab-title-screen-loop/SKILL.md)
+- Also asked as: "animate this pixel art and loop it", "a looping title animation from this picture", "an animated menu background for our game", "make the hand toss the coin at the viewer", "the hand in our loop looks broken", "the throw has no snap".
+- Not this one when: the picture is still to be made, or you want sprite sheets, a character's idle with small gestures, or one moving part of a still picture (the pixel art above); a video that promotes the game is shot from the game itself (game production under Engineering).
 
 ## Product
 

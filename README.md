@@ -39,6 +39,7 @@ Say it in your own words. Each line is a job the pack does end to end.
 | "Show me four looks for this." | Four rendered directions on one contact sheet, each judged for the AI feel first, with a recommendation. |
 | "Put this PDF into this deck, as it is." | New slides inside your Figma deck, built in the deck's own type scale, colors and spacing. |
 | "Make the pixel art for our game." | A style the whole game shares, then sprites in eight directions with their animations, buildings, tiles and maps, effects and UI pieces, each finished by script and looked at in the game before you see it. |
+| "Make our title screen move." | A loop from the pixel-art picture you approved, its motion shown in flat shapes before anything is drawn or paid for, the painting kept as painted, and the join and the exports checked. |
 | **Product and market research** | |
 | "Find a market we could enter." | Every theme judged per country on four questions, with the sources behind each verdict and a watch list that is measured again by the same yardstick. |
 | "Look into this idea properly." | One review: the market and when it buys, who already sells it and what they earn, where the material can come from, the legal risks with a design around each, and a pilot plan. |
@@ -130,8 +131,9 @@ Slides and decks, card news posts and the formats they are built in, looks on a 
 | [html-product-deck](design/skills/html-product-deck/SKILL.md) | Makes a product deck that sells a product or one of its features to buyers, as one HTML file and a PDF, every slide one message under a title that hooks in the buyer's words. |
 | [instagram-card-news-format-study](design/skills/instagram-card-news-format-study/SKILL.md) | Studies the card news of a reference Instagram account, of one reference post, or of a few accounts of a genre, and writes the format as a spec a new post can be built in. |
 | [pixellab-game-pixel-art](design/skills/pixellab-game-pixel-art/SKILL.md) | Makes a game's pixel art with PixelLab: a style sheet first, then characters in eight directions with their animations, buildings, tiles and map backdrops, effects, UI pieces and scenes, in one style. |
+| [pixellab-title-screen-loop](design/skills/pixellab-title-screen-loop/SKILL.md) | Animates a finished pixel-art picture into a looping title or menu screen for a game: a hand opens and throws an object, the figure breathes, smoke and lamps move, and the painting stays as painted. |
 
-9 skills.
+10 skills.
 <!-- /skillcdn:catalog -->
 
 ### Product

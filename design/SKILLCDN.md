@@ -1,12 +1,12 @@
 ---
 name: Design
-description: Card news, slide decks, market reports, design looks, Figma slides, game pixel art. Use when the task is to make or change something people will look at, one piece or a batch, in a design file or as a rendered page, or to measure a reference format and make ours in it.
+description: Card news, slide decks, market reports, design looks, Figma slides, game pixel art, title screen loops. Use when the task is to make or change something people will look at, one piece or a batch, in a design file or as a rendered page, or to measure a reference format and make ours in it.
 image: https://skillcdn.ai/media/fcfa5b2033aaed483e670fc27a7643374ffca80776b70cf2bdf2fb8f2c24e578
 license: MIT
 translations:
   ko:
     name: 디자인
-    description: 카드뉴스 한 건 또는 여러 건, 보고용 덱과 제품을 파는 소개 덱, 시장 리포트 한 호, 한 디자인의 네 가지 룩, 기존 피그마 덱에 더하는 슬라이드, 게임의 픽셀 아트. 디자인 파일 안에서, 또는 렌더된 페이지로 사람이 보게 될 것을 만들거나 고칠 때, 레퍼런스의 포맷을 재서 우리 것을 그 포맷으로 만들 때 쓰세요.
+    description: 카드뉴스 한 건 또는 여러 건, 보고용 덱과 제품을 파는 소개 덱, 시장 리포트 한 호, 한 디자인의 네 가지 룩, 기존 피그마 덱에 더하는 슬라이드, 게임의 픽셀 아트와 움직이는 타이틀 화면. 디자인 파일 안에서, 또는 렌더된 페이지로 사람이 보게 될 것을 만들거나 고칠 때, 레퍼런스의 포맷을 재서 우리 것을 그 포맷으로 만들 때 쓰세요.
 metadata:
   author: skillcdn
 ---

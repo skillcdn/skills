@@ -64,4 +64,4 @@ A person's own everyday matters, in the AI app they already use: beauty and skin
 
 ## M12: Games
 
-A small team's game, from its design on a page to its demo video and the words for its store page, the jobs in the order a team first meets them. A job that is a game's own has its row here; one that any product shares keeps its row in its stage and is named here in its place. The stage ends before the store page. [The stage's rows](roadmap/m12-games.md): 4 done, 2 next, 6 candidate, one of the done a skill whose own row is in M2 and one of the next a skill whose own row is in M7.
+A small team's game, from its design on a page to its demo video and the words for its store page, the jobs in the order a team first meets them. A job that is a game's own has its row here; one that any product shares keeps its row in its stage and is named here in its place. The stage ends before the store page. [The stage's rows](roadmap/m12-games.md): 4 done, 3 next, 6 candidate, one of the done a skill whose own row is in M2 and one of the next a skill whose own row is in M7.

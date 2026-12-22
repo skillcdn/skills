@@ -23,8 +23,9 @@ Skills for design work: slides and decks, card news posts and the formats they a
 | [html-product-deck](skills/html-product-deck/SKILL.md) | Makes a product deck that sells a product or one of its features to buyers, as one HTML file and a PDF, every slide one message under a title that hooks in the buyer's words. |
 | [instagram-card-news-format-study](skills/instagram-card-news-format-study/SKILL.md) | Studies the card news of a reference Instagram account, of one reference post, or of a few accounts of a genre, and writes the format as a spec a new post can be built in. |
 | [pixellab-game-pixel-art](skills/pixellab-game-pixel-art/SKILL.md) | Makes a game's pixel art with PixelLab: a style sheet first, then characters in eight directions with their animations, buildings, tiles and map backdrops, effects, UI pieces and scenes, in one style. |
+| [pixellab-title-screen-loop](skills/pixellab-title-screen-loop/SKILL.md) | Animates a finished pixel-art picture into a looping title or menu screen for a game: a hand opens and throws an object, the figure breathes, smoke and lamps move, and the painting stays as painted. |
 
-9 skills.
+10 skills.
 <!-- /skillcdn:catalog -->
 
 The card news skills chain. `html-card-news-from-brief` takes its format from `instagram-card-news-format-study`, as measured or as `html-design-variations` varied it at the user's pick, and its facts and images from the product area's `web-card-news-topic-brief`; with no spec it asks for the reference and offers the routes to one in their order, the reference varied first, with no brief the research, and runs what the user chooses before its plan; the study, the variations and the research stay general. `html-card-news-batch` runs the research and the build for several posts at once through worker agents, and is the orchestration alone.
