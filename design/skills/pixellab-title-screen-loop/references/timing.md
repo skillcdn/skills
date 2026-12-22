@@ -24,16 +24,16 @@ One row per frame or per run of frames, one column per moving part, frames count
 
 | Frames | Hand | Wrist turn on the screen, added to the pose | Object | Body, whole pixels | Face |
 |---|---|---|---|---|---|
-| 0–6 | closed, held | 0 | hidden | rest | first smile |
+| 0–6 | closed, held | 0 | hidden | rest | as at first |
 | 7–8 | closed | 7° then 16° outward | hidden | leans with the wind-up | |
 | 9 | thumb lifts | 20° outward, the farthest | one edge shows between thumb and index finger | | |
 | 10 | thumb open, fingers half open | 14° outward | seen under the front fingers | farthest lean | eyes glance, 3 frames |
 | 11 | release | 5° inward | first free frame, in front of the hand | turns round | |
 | 12 | index finger straight, the rest follow | 6° inward, past the target | in the air | | |
-| 13–16 | the other fingers one after another, a little too wide at 16 | back to 0 by smaller and smaller steps | in the air, first contact at 16 | farthest the other way at 13–14 | smile grows once from 14 |
+| 13–16 | the other fingers one after another, a little too wide at 16 | back to 0 by smaller and smaller steps | in the air, first contact at 16 | farthest the other way at 13–14 | the mouth changes once from 14 |
 | 17–31 | open, held | 0 | rolls to the camera, the last of it leaves at 33 | home by about 20 | blink at 28–30 |
 | 32–38 | return, its own poses | 0 | gone after 33 | rest | |
-| 39–47 | closed, held | 0 | none | rest | first smile again by 41 |
+| 39–47 | closed, held | 0 | none | rest | as at first again by 41 |
 
 Two columns more, where the picture has them: whether the hand's heel lies over or under the cuff ([hand.md](hand.md) "The heel and the cuff"), and fire and sparks ([scene.md](scene.md)).
 
@@ -54,7 +54,7 @@ Check it by numbers before drawing: per frame, the place of the wrist or, where 
 The request comes first: where it says that everything else stays, there is no breath, no lean and no blink.
 
 - **Body**: it leans with the wind-up, turns round at the release, is farthest the other way two or three frames later and is home some ten frames after the release. The head follows the neck about half a frame late, hair ends and whatever hangs one to three frames late.
-- **Face**: count the changes of the eyes and of the mouth over the whole loop. The approved loop has one glance of three frames at the release, one blink far from it, and one smile that grows and goes back. Faces with more changes were sent back twice.
+- **Face**: count the changes of the eyes and of the mouth over the whole loop. The approved loop has one glance of three frames at the release, one blink far from it, and one change of the mouth that goes back. Faces with more changes were sent back twice.
 - **Background**: each thing repeats a whole number of times in the loop. Shift its start so that its farthest swing never meets the main action: a fingertip that touches a lamp's outline reads as contact. Keep a gap of at least 3 pixels.
 
 ## The block-out

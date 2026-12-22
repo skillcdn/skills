@@ -114,7 +114,7 @@ Checkpoint: the loop at the game's size and rate, the hand slowed and enlarged: 
 | Four fingers open as one | A generator's in-betweens taken whole | Pick frames, pose the rest on the rig |
 | The object appears from nothing or cuts the thumb | No edge shown before the release; layers changed late | Table; layer order in hand.md |
 | The object slides, sinks, turns back or drops off an edge | Moved on the screen, not on the floor | thrown-object.md, its checks |
-| The hand seems behind its own cuff, a frill lies on the palm, skin leaks from a sleeve, hems float like rings | Layer order, by the pose; cut lines | hand.md "Glove, cuff, sleeve" |
+| The hand seems behind its own cuff, a trim lies on the palm, skin leaks from a sleeve, hems float like rings | Layer order, by the pose; cut lines | hand.md "Glove, cuff, sleeve" |
 | The hand jumps into or out of the painted pose | The rig's fingertips miss the painted ones | hand.md "What stays painted" |
 | The hand looks 3D | Gradients, too many frames, movement between pixels | Two or three flat steps, holds, whole pixels |
 | Body in slices, flickering trim, a restless face, smoke like cloth | Parts moved apart; too many changes; an outline that sways | scene.md |

@@ -16,16 +16,16 @@ A plate is made once. A background generated for every frame shimmers.
 
 ## The body is one piece
 
-- **Skin, clothes, trim and seams move by the same whole pixels.** Moved apart, each piece slides on the next, and the person sees the cuts. This was sent back three times: the chest apart from the collar, the trim pulled along by the shoulder, a torso in slices that only bobbed up and down.
+- **Skin, clothes, trim and seams move by the same whole pixels.** Moved apart, each piece slides on the next, and the person sees the cuts. This was sent back three times: the trunk apart from the collar, the trim pulled along by the shoulder, a torso in slices that only bobbed up and down.
 - Mark first what does not move: a hand on an armrest, whatever the figure leans on, the cuff of the throwing arm. The movement fades to nothing toward them, over broad areas.
 - Seated, the body turns a little about the hips: a couple of pixels sideways and one up or down is enough (approved loop: 2 and 1). Sideways and down together read as weight; straight up and down reads as a pump.
-- Where two neighbouring areas differ by one pixel, let the step run through flat colour or along a fold, never across a bright line, lace or an outline: cut there, it flickers.
+- Where two neighbouring areas differ by one pixel, let the step run through flat colour or along a fold, never across a bright line, a trim or an outline: cut there, it flickers.
 - An arm that swings from the shoulder takes the sleeve and the shoulder's cloth with it, and not the neckline.
 - A shift is whole pixels of the original, one step from the original each time. No blending, no frame made from the frame before.
 
 ## What follows
 
-Hair ends, a scarf, an earring: pin the root, let each part chase the one above it. Per part and per small step: acceleration = stiffness × (target − place) − damping × speed; twelve steps a frame, rounded once a frame (approved loop: stiffness about 1.3–1.6, damping 1.1–1.5, in frames; the ends moved 2 pixels). See that it is back at rest before the loop ends. Keep the order of layers where it hangs over clothes or a hand.
+Hair ends, a scarf, whatever dangles: pin the root, let each part chase the one above it. Per part and per small step: acceleration = stiffness × (target − place) − damping × speed; twelve steps a frame, rounded once a frame (approved loop: stiffness about 1.3–1.6, damping 1.1–1.5, in frames; the ends moved 2 pixels). See that it is back at rest before the loop ends. Keep the order of layers where it hangs over clothes or a hand.
 
 ## The face
 

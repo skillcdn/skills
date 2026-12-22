@@ -78,12 +78,12 @@ From back to front while the object is held, and after the release:
 |---|---|---|
 | 1 | background, the object's shadow | the same |
 | 2 | body, sleeve, upper arm, forearm | the same |
-| 3 and 4 | palm with its glove, and the cuff or wrist frill with its outline and its shade: which of the two lies on top: "The heel and the cuff" | the same |
+| 3 and 4 | palm with its glove, and the cuff or the trim round the wrist with its outline and its shade: which of the two lies on top: "The heel and the cuff" | the same |
 | 5 | the held object | the fingers and the thumb |
 | 6 | the front fingers and the thumb | the object, in front of everything |
 
 - The object's order changes in the release frame, and only there. Flip between that frame and the one before it: the object must not pass through the thumb or change its size by a jump.
-- A frill that lies round the wrist is under an open palm. Pasted on last, it lay over the palm, unseen, for two versions.
+- A trim that lies round the wrist is under an open palm. Pasted on last, it lay over the palm, unseen, for two versions.
 - A glove without fingertips is one piece of cloth, cut straight where each finger begins. A band drawn round each finger turns into a ring when the hand moves.
 - The glove follows the thumb's root down into the wrist. Cut 5 to 9 pixels too far in, it left the thumb floating beside the hand.
 - Fix the glove's pattern to the hand: one axis from the wrist to the index finger's root, one across the palm. It must neither slide nor be drawn anew in each frame.
