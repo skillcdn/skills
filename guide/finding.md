@@ -8,7 +8,16 @@ A fresh agent with a request and the pack's connection goes by what the connecti
 
 A request whose material sits in another connection is where a session passed the pack by. Asked to find three answers "in the SkillCDN documents" with SkillCDN's documentation connected beside this pack, a fresh session searched that pack, answered without reading its quotes again, and took `skillcdn-document-answer` only on a line of direction; the root description then named the page without saying to read it first. Since it says "Before a job, find its skill", the same request read `finding-a-skill.md` and the jobs index and loaded the skill unprompted. The sentence costs a one-line request little: a sentence to translate was answered once after three reads of the pack and a remark that no skill fits, and once, after the page said such a request takes no search, with no read at all (5 fresh sessions, Opus 5.5 at high effort, SkillCDN 0.5.3, 2026-11).
 
-**No page to read first.** The sentence of the round above ("Before a job, find its skill") stood at the end of the root description, then as the manifest's `start` from SkillCDN 0.6.0 until 2026-12, and the connection told every session to read the finding page before a task. It was read, 8,888 bytes in nearly every session, and stayed in the conversation with every later request paying for it. Measured beside a page cut to 2,467 bytes and beside no `start` at all, the three found the same skills, and no `start` was the cheapest of the three on both servers tried ([the round of 2026-12-22](#the-round-without-a-first-page)). What the line did for the earlier rounds stands as they were run: under `start` eight fresh sessions all read the page first and all found their skill, with three to five reads of the pack before `load_skill` (commit 8925ee8, SkillCDN 0.6.1, Opus 5.5 at high effort, 2026-11). Where it is missed first is a session that has other tools or another connection at hand, the case above: a session that passes the pack by there is the reason to put one sentence back, in the root description or as `start` to a page of this size.
+**No page to read first.** The sentence of the round above ("Before a job, find its skill") stood at the end of the root description, then as the manifest's `start` from SkillCDN 0.6.0 until 2026-12, and the connection told every session to read the finding page before a task. It was read, 8,888 bytes in nearly every session, and stayed in the conversation with every later request paying for it. Measured beside a page cut to 2,467 bytes and beside no `start` at all, the three found the same skills, and no `start` was the cheapest of the three on both servers tried ([the round of 2026-12-22](#the-round-without-a-first-page)). What the line did for the earlier rounds stands as they were run: under `start` eight fresh sessions all read the page first and all found their skill, with three to five reads of the pack before `load_skill` (commit 8925ee8, SkillCDN 0.6.1, Opus 5.5 at high effort, 2026-11). Where it is missed first is a session that has other tools or another connection at hand, the case above: a session that passes the pack by there is the reason to put a `start` back, to a page of this size.
+
+**The root description names jobs, and says to load a skill before making them.** One host, Codex 0.179, shows its model the first 250 characters of the connection's first line and nothing more until the model looks for the tools; from SkillCDN 0.8.0 that line begins with the pack's name and its description. The model took the pack's skills for the jobs named there and passed the pack by for every other: a price quote, a skin care plan and a news script, each with a skill here, were made from the request alone or from the web in 8 runs of 8 while the description named six other jobs. With one sentence for people, then "Load a skill from here before you make any of these" and nine jobs, 8 runs of 8 loaded the skill, and a question no skill does left the pack alone in 3 of 3. A wider sentence costs those questions: told to load a skill before anything a person will send or keep, or before any job of the areas, the model called the pack for a question on code in 8 runs of 8, at about twice the input tokens ([what was run](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md#what-one-host-does-with-it), 2026-12-22, on this pack with 49 skills and its `start`). Claude Code gives its model the whole instructions and found the skills under either description ([the round](#the-round-of-the-root-description)). So the description:
+
+- holds within 250 characters together with the pack's name and `: `, since a job past the cut is a job not named;
+- names jobs in the words a user asks with ("price quotes", not "operations");
+- names first the jobs a model would finish from the request alone, since those are the ones it does not look for a skill for;
+- names no job so wide that every request is one of it.
+
+The Korean of it is read by people alone, on the pack's page, and says there what the pack is to them.
 
 ## Through a console
 
@@ -138,6 +147,21 @@ The six were minutes from notes, an investor deck, an English course, an app's n
 The same day, the build again, with a session's ordinary tools beside the pack's (files, web search and fetch, no shell), once a request: with no `start` the six found their skill, 6 of 6 in the third request (the first finds the tools), 2,536 tokens read on average, and the two with no skill called nothing; with the short page and `start`, four of the six were run, 4 of 4, 3,750 tokens. With a small pack of a company's own documents connected as well, twice each with the page of before and with none: minutes asked from notes that lay in the other pack found the skill 4 of 4, for 6,600 tokens with the page and 3,600 without; a question the handbook answers was answered from the handbook 4 of 4, rightly, and never took `skillcdn-document-answer`, page or no page. So the first page did not bring that skill back for material in another connection, as the sentence above once did.
 
 Not seen: a host with a shell or skills of its own; the hosted service, which ranks by meaning as well; another model or product.
+
+### The round of the root description
+
+Run 2026-12-22, when the root description became a sentence for people and "Load a skill from here before you make any of these" with nine jobs. The runs were made as in the round above, on this pack with 50 skills and no `start`, once a request.
+
+| | Right skill | Tokens read before the load, on average |
+|---|---|---|
+| The six requests, a build of the release after 0.7.1 | 6 of 6, all in the second request | 1,168 |
+| The same on 0.7.1 | 6 of 6, all in the second request | 1,355 |
+| The same with a session's ordinary tools beside, the build | 6 of 6, in the second or third request | 2,355 |
+| Sixteen more, one for each area that holds a single skill and those a neighbouring skill could take, the build | 16 of 16, all in the second request | 948 |
+
+Of the sixteen and the six, fourteen ask for a job the description does not name (an app's names, card payments, a week's plan for a team, a count of releases), and they were found as the named ones were. A function to write, a database question, a sentence to translate and a press release called no tool of the pack; replies to App Store reviews took one search and ended in saying that no skill does them. The handbook's question ended as above. So on this host the new description costs nothing and changes nothing; what it is for was measured on Codex.
+
+Not seen: Codex on the pack without a `start`, since those runs were made on a copy that still had one.
 
 ## Search examples
 

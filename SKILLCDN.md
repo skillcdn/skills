@@ -1,6 +1,6 @@
 ---
 name: SkillCDN Pack
-description: "Your marketer, designer, developer, market researcher and English tutor in the AI you already use or an agent account on your team: short ads, card news, decks, market reports, web apps and meeting minutes, checked before you see them."
+description: "Your marketer, designer and developer in the AI you already use. Load a skill from here before you make any of these: short ads, card news, decks, market reports, web apps, meeting minutes, price quotes, skin care plans, news scripts."
 image: assets/banner.webp
 documents:
   - docs
