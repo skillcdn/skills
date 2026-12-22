@@ -278,7 +278,7 @@ What the skills of one tool family share is written once, as documents an agent 
 
 | Set | What it holds |
 |---|---|
-| [`docs/pack/`](docs/pack/) | How an agent finds the skill for a job, and the jobs index. The page a client is told to read first. |
+| [`docs/pack/`](docs/pack/) | How an agent finds the skill for a job, and the jobs index. |
 | [`docs/browser/`](docs/browser/) | A browser the agent drives or runs headless: an agent account's own sign-in, reading a page in full, the ways around a wall, rendering HTML to PNG and PDF, clips. |
 | [`docs/writing/`](docs/writing/) | What every text shares: the reader, sentences, facts and figures, what stays inside, the house style. |
 | [`docs/variation/`](docs/variation/) | Making variations: the effect brief, the axes, the signals of the AI feel, the comparison sheet. |
@@ -306,7 +306,7 @@ skillcdn.ai/gh/skillcdn/skills@<commit>                               pinned to 
 ```
 
 1. **Connect it.** Add an address as a remote MCP server in your agent. An agent with only a shell reads the same pack with the `skillcdn` command, and an agent on a console with `console skills`.
-2. **Ask.** In your own words. The agent is told on connect to read [docs/pack/finding-a-skill.md](docs/pack/finding-a-skill.md) first, and finds the skill from there.
+2. **Ask.** In your own words. The agent is told on connect what kinds of work the pack does, searches for the skill and loads it; [docs/pack/finding-a-skill.md](docs/pack/finding-a-skill.md) says how it finds one, and what it does when none fits.
 3. **Connect what the skill names.** Each skill lists the tools it drives under "Requirements", checks for them before its first message, and says exactly what to add when one is missing.
 
 The same folders work without SkillCDN. Copy `<area>/skills/<name>/` into any agent that reads `SKILL.md`, or install an area as a [Claude Code](https://code.claude.com/docs/en/plugins) plugin: `claude plugin marketplace add skillcdn/skills`, then `claude plugin install marketing@skillcdn`; `skillcdn-pack@skillcdn` is the whole pack as one connection, with nothing copied. Through SkillCDN the rules in [SKILLCDN.md](SKILLCDN.md), the area's rules and the shared pages a skill includes arrive with every skill; a copy relies on the skill's own hard rules and reads the pages it links from this repository.
@@ -365,7 +365,7 @@ The rules for changing anything, for people and agents alike, are in [AGENTS.md]
 ## Repository layout
 
 ```
-SKILLCDN.md       the pack's manifest: its name, description, the page read first, the rules for every skill
+SKILLCDN.md       the pack's manifest: its name, description, the rules for every skill
 README.md         this introduction
 <area>/           one folder per area of work: marketing/, design/, product/, engineering/, ...
   SKILLCDN.md     the area manifest: who its skills are for, the rules its skills add

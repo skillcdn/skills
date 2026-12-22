@@ -6,7 +6,7 @@ How skills in this layout are written, for whoever maintains this repository or 
 |---|---|
 | [`skill-authoring.md`](skill-authoring.md) | What this layout asks on top of the SkillCDN Format, the body skeleton of a `SKILL.md`, and the style. |
 | [`adding.md`](adding.md) | Step by step: a new skill, a new area, a new tool family, a new document set, and changing an existing skill. |
-| [`finding.md`](finding.md) | How an agent that has just connected finds the skill for a request, what bounds that as the pack grows (the connection's 2,000 characters, the page every session reads whole), and how it is checked: the search examples and the fresh-agent round, with their latest results. |
+| [`finding.md`](finding.md) | How an agent that has just connected finds the skill for a request, what bounds that as the pack grows (the connection's 2,000 characters), and how it is checked: the search examples and the fresh-agent round, with their latest results. |
 | [`keeping.md`](keeping.md) | What the pack keeps, public and private; who keeps it, and what stays a person's; where a finding comes from; what a fork tells the pack it came from, and what a merge from it reports; what was weighed. |
 | [`roadmap.md`](roadmap.md) | What the repository plans to add, stage by stage of a product's life: the index of the stages, each with a page under `roadmap/` of one row per job, with its area, its likely tool family and its status. |
 | `agreement/` | The pages the root `AGENTS.md` moved out so that it stays short, each read when the work calls for it: [`docs.md`](agreement/docs.md) (what changes with what), [`gotchas.md`](agreement/gotchas.md), [`sharing-main.md`](agreement/sharing-main.md) (pull requests and pushing beside another agent). |

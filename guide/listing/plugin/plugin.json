@@ -62,13 +62,13 @@
               "description": "A job the pack has a skill for: a deck from an idea",
               "prompt": "Turn this idea into a business plan for investors: a bakery that opens on Thursdays only.",
               "tools_triggered": "read_repo_file, search_repo, load_skill",
-              "expected_behavior": "Reads the pack's first page (docs/pack/finding-a-skill.md), finds the skill for a deck from notes or an idea (design/skills/html-deck-from-outline) through the jobs index or a search, loads it until it is whole, and follows it: asks in one message only what the request leaves open, listing what a plan for investors needs that the idea does not say (the figures, the team, the amount asked), each of which may be answered \"to be confirmed\"; shows the plan of the slides before making them, and makes the deck as one HTML file, with a PDF where the app can render one. Invents no figure. Says what the app's tools could not do."
+              "expected_behavior": "Finds the skill for a deck from notes or an idea (design/skills/html-deck-from-outline) through a search or the jobs index, loads it until it is whole, and follows it: asks in one message only what the request leaves open, listing what a plan for investors needs that the idea does not say (the figures, the team, the amount asked), each of which may be answered \"to be confirmed\"; shows the plan of the slides before making them, and makes the deck as one HTML file, with a PDF where the app can render one. Invents no figure. Says what the app's tools could not do."
             },
             {
               "description": "What the pack has skills for",
               "prompt": "What can you make for me? Show me the jobs you have skills for.",
               "tools_triggered": "read_repo_file, browse_repo",
-              "expected_behavior": "Reads the first page and the jobs index or the areas' listings, and answers with the kinds of work by area (marketing, design, product, engineering, operations and the others), each with a request a person could say. Makes nothing and says of nothing that it was done."
+              "expected_behavior": "Reads the jobs index or the areas' listings, and answers with the kinds of work by area (marketing, design, product, engineering, operations and the others), each with a request a person could say. Makes nothing and says of nothing that it was done."
             },
             {
               "description": "A job that needs web search and nothing else: a business idea reviewed in depth",
