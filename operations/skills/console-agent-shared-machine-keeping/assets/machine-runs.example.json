@@ -1,0 +1,25 @@
+[
+  {
+    "id": "<account>-machine-sample",
+    "account": "<the OS account it runs as>",
+    "what": "one sample a minute of each account's use and the machine's, a file a day in <folder>/record",
+    "run": ["python3", "<folder>/record/machine_watch.py", "sample", "--dir", "<folder>/record"],
+    "every": 1,
+    "by": "job",
+    "since": "<YYYY-MM-DD>",
+    "state": "running",
+    "note": ""
+  },
+  {
+    "id": "<account>-<name>",
+    "account": "<the OS account it runs as>",
+    "what": "<what it does, in one line, and whom it wakes>",
+    "run": ["<program>", "<word>"],
+    "every": 5,
+    "by": "<job | machine-unit | schedule>",
+    "unit": "<the unit's or the task's name, where the machine starts it>",
+    "since": "<YYYY-MM-DD>",
+    "state": "<running | moving | gone>",
+    "note": "<what is left to do, or where the earlier way is kept>"
+  }
+]

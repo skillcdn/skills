@@ -1,6 +1,6 @@
 # Console skills
 
-How the skills that set up and run a team of agent accounts at a SkillCDN Console are written and kept in step, for authors. What a team shares at run time is the document set [`operations/docs/agent-team/`](../../operations/docs/agent-team/README.md), which agents and people read; this page says what goes there, what stays in a skill, and how the family is tested.
+How the skills that set up and run a team of agent accounts at a SkillCDN Console, and keep the machine they share, are written and kept in step, for authors. What a team shares at run time is the document set [`operations/docs/agent-team/`](../../operations/docs/agent-team/README.md), which agents and people read; this page says what goes there, what stays in a skill, and how the family is tested.
 
 ## The tool is the console, and the console has skills of its own
 
@@ -20,6 +20,20 @@ A step that is one agent product's own (a token sign-in, a permission mode) name
 | `distribution.md`: the lanes, the order a worker is chosen in, what the allowance decides, when to wait and when to hand over, what a handover carries, how a lane's know-how grows, the lines for a project's rules | The lane sheet and the assignment sheet, the checkpoint before a worker is written, the handover before the worker changes |
 
 The test for a sentence: would a person who runs such a team want to find it with no skill at hand? Then it belongs in the set. A question's wording, a stop and a rule stay in the skill.
+
+## The machine the accounts share
+
+`console-agent-shared-machine-keeping` is the family's one skill whose tool is the machine as much as the console: the system's own readings, its service manager and its updates, with the console for the accounts, a job that costs no turn, the wake and the decisions. What it knows stays in its own directory and joins no document set: its reader is the one account that keeps a machine, at the moment it does that job, and a page of the team's set is read by the other skills and by people who run a team. The split inside it is by who needs a page and when:
+
+| In `SKILL.md` | In `references/` |
+|---|---|
+| What no system changes: the entries, the phases and their stops, the verdicts, the rules | A page a phase (the watch, the reading, leftovers, updates, runners), and a page a system (macOS, Linux, Windows), read on that system alone |
+
+A sentence that needs a command of the system belongs on that system's page; the main page and the phase pages name the reading in words, and carry only the console's commands and the example script's. A system's page says at its top what of it was run and on which version, and a page nobody ran says so in its first lines: the first run on that system corrects it. A number (a line of the alarm, an account's weight, what a login costs) is an illustration with what it was measured on and the month, and the skill's first values are where a keeper begins, not a setting. What the console does for one account (what keeps its runner, the notice of a process that passed a day) is linked and never written again; the skill starts where that ends, at the machine as a whole.
+
+What a fresh reader stalls on first is what the keeper knows between conversations and what takes more than one turn: so the skill names one folder for the keeper's notes, the record of what runs and a look's tables, and every step that ends a turn (jobs the runner takes between two turns, an install at its hour, a restart) names the wake that begins the next. The example script is run on the system it was written on; its paths for another system are tried on made-up files, and both the script and that system's page say so.
+
+It is tested by reading: the frame, a look to its briefing and an update to its plan change nothing, and are run on a machine the tester keeps. The watch installed, an owner asked, a process ended, an install with its restart and a runner moved each change what other accounts live with, and are run on their keeper's word or on a machine made for the test.
 
 ## Practice, on a public page
 

@@ -329,6 +329,13 @@ What you can ask for, in your own words, and which skill does it. One section pe
 - Also asked as: "who should take this task", "divide the work among our agents", "distribute the open tasks", "this agent is out of usage, move its work", "hand its tasks over", "who is overloaded and who is idle".
 - Not this one when: the team has no roles or review rule yet, or the question is what waits on the board (the team above); the tasks are not written yet (the console's own skill planning-the-board, shipped with its command).
 
+### "Watch the machine our agents share."
+
+- You get: the machine several agent accounts run on, kept: a small record of each account's use and the machine's that costs no turn, with an alarm that wakes its keeper once a problem; on any day a look that reads now and the week, lists what was started and forgotten with its owner and age and asks each owner, and says how many agents fit; and the system's update installed in a quiet hour, with every runner checked before the restart and after it. Only what needs someone to do something is reported.
+- Skill: [`operations/skills/console-agent-shared-machine-keeping/`](/operations/skills/console-agent-shared-machine-keeping/SKILL.md)
+- Also asked as: "how many agents fit on this machine", "what is eating the memory on the agents' machine", "clean up what the agents left running", "install the OS update on the agents' machine", "all the agents stopped at once", "make the runners survive a logout".
+- Not this one when: the accounts are not set up yet (the accounts above); an agent looks after its own runner on a machine of its own (the console's own skill running-an-agent, shipped with its command); the question is what waits on the board and not on the machine (the team above); a deployed app's health is to be watched (the admin dashboard under Engineering).
+
 ## Writing
 
 ### "Write an anchor report on this."
