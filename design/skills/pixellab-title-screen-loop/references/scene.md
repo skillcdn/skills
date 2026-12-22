@@ -1,15 +1,15 @@
-# The scene: plates, body, face, smoke, things that hang
+# The scene: plates, body, face, smoke, fire, things that hang
 
-Read "Plates" before phase 4, the rest before phase 6.
+Read "Plates" before phase 4, the rest before phase 6; "Smoke" and "Fire and sparks" already for the block-out, where the picture has them.
 
 ## Plates
 
 A plate is what lies behind something that moves, whole.
 
 1. List what the block-out uncovers, frame by frame: the background behind the hand, the object and the lamp; the arm or the clothes behind them; what an object painted at rest hides. Those areas are the only ones restored.
-2. Restore each once, by an edit or a masked inpaint of the original, never by a new picture: a new one comes in another hand. Say what is removed and what goes on behind it ("the hand and the object are gone; the wall and its window frame go on as on the left"). PixelLab's masked `inpaint_image` and `inpaint_image_pro_flash` keep everything outside the mask; compare their sizes and prices by `search_help` and `get_pro_flash_capabilities`. A larger picture goes in crops with room round the hole.
+2. Restore each once, by an edit or a masked inpaint of the original, never by a new picture: a new one comes in another hand. Say what is removed and what goes on behind it ("the hand and the object are gone; the wall and its window frame go on as on the left"). PixelLab's masked `inpaint_image` and `inpaint_image_pro_flash` keep everything outside the mask; compare their sizes and prices by `search_help` and `get_pro_flash_capabilities`. A larger picture goes in crops with room round the hole. What lies under the mask steers the result: a flat fill in the scene's own colours, laid there in place of the hand, came back nearly as it was laid (one run; without the fill was not tried). Where the ground is only flat colour, that fill may do as the plate, tidied by code, with no call.
 3. Bring the result to the working grid by whole pixels, lined up with the original.
-4. **Put the original back over every pixel that was visible.** An edit of the whole picture redraws all of it: in areas nothing had covered, no pixel of one plate came back the same, and a tenth to a third were off by more than 8 levels of 255. Paste only the uncovered area, along edges that are drawn. Then compare: outside those areas nothing differs.
+4. **Put the original back over every pixel that was visible.** An edit of the whole picture redraws all of it: in areas nothing had covered, no pixel of one plate came back the same, and a tenth to a third were off by more than 8 levels of 255. Paste only the uncovered area, along edges that are drawn. The soft dark pixels beside a painted outline belong to that area, or they stay as slivers where the hand was. An outline that two parts share goes with one of them: say which, and draw the other its own. Then compare: outside those areas nothing differs.
 5. Cut the moving things out along their drawn outline, each on a clear layer. Their own light stays with them.
 
 A plate is made once. A background generated for every frame shimmers.
@@ -43,6 +43,14 @@ Smoke whose outline sways stays in one place, like cloth, and was sent back. Let
 - cut the density into four or five steps of the painting's smoke colours, on the painting's grid, clear below the first step; drop loose groups under 6 pixels.
 
 Follow one puff by eye: it must rise and vanish. Different sources get other speeds and starts.
+
+## Fire and sparks
+
+One run, meant to be quiet:
+
+- **Fire** in pixel art is a few flat areas, one inside the other. Move the borders between them, not the areas: every strip of about three columns climbs or sinks by 0 to 2 pixels against the painting, in one or two waves over the loop, held for four frames at 8 a second, and is as painted at frame 0. It takes the painting's own pixels from the row it moved to, and stops at the fire's edge.
+- **Sparks** are the painted ones: lift each off, fill its place from the pixels beside it, let it rise a pixel a frame with a small sway, lose half its pixels and its brightness on the way, and come again at its painted place. Each gets a period that goes into the loop a whole number of times (16, 24 or 48 frames of 48), so that they do not beat together. They pass behind the hand and the figure.
+- Both are counted from the frame number ([finish.md](finish.md) "One renderer"). In the held frames they are all that moves.
 
 ## Things that hang
 

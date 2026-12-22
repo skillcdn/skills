@@ -12,7 +12,7 @@ With F the focal length in pixels and d the depth, measured along the camera's a
 - column: x = Cx + X · s, with Cx the picture's middle column;
 - row of a point at height h above the floor: y = H + (E − h) · s, where H is the horizon's row and E the camera's height above that floor.
 
-**Read H and E from the painting.** Two things of the same real size that rest on the floor or the table give both: sizes s1, s2 and floor rows y1, y2 give E = (y1 − y2) / (s1 − s2) and H = y1 − E · s1. E comes out in that thing's sides: multiply it by that side over the object's. With one such thing, take H from where the table's receding edges meet, and E = (y1 − H) / s1. With neither, set H by eye, at the height where things are seen neither from above nor from below, and try it in the block-out. A low camera has a small E: the table is then nearly a line, the object hardly comes down the picture as it nears, and it grows instead. Choose F by eye: about 0.6 of the picture's width is a wide lens, and strong growth (approved loop).
+**Read H and E from the painting.** Two things of the same real size that rest on the floor or the table give both: sizes s1, s2 and floor rows y1, y2 give E = (y1 − y2) / (s1 − s2) and H = y1 − E · s1. E comes out in that thing's sides: multiply it by that side over the object's. With one such thing, take H from where the table's receding edges meet, and E = (y1 − H) / s1. With neither, set H by eye, at the height where things are seen neither from above nor from below, and try it in the block-out. A low camera has a small E: the table is then nearly a line, the object hardly comes down the picture as it nears, and it grows instead. Choose F by eye: about 0.6 of the picture's width is a wide lens, and strong growth (approved loop). What comes nearer also moves away from the middle column, the more so the wider the lens: the nearer the hand is to the picture's side, the longer the lens. For a hand at the very edge, F at 1.04 of the width put the object's centre outside the picture as soon as it was free; at 1.56 it flew inside (one run).
 
 ## Fix five moments first
 
@@ -48,18 +48,19 @@ Near the camera, blur the object alone: nothing up to a size, then growing with 
 
 ## A coin, a card, a ring: thin things, and no floor in sight
 
-Worked out and computed for this page, not part of the approved loop:
+Not part of the approved loop; one run threw a coin with no floor in sight.
 
-- A thin round thing that rolls toward the camera does so on its rim, and shows its edge, a sliver, nearly all the way. Let it tumble instead, about an axis across its path: at 60° a frame its face stayed at least 0.4 open in a test. Try the number in the block-out.
+- A thin round thing that rolls toward the camera does so on its rim, and shows its edge, a sliver, nearly all the way. Let it tumble instead, about an axis across its path that may be tipped toward the path. Do not take the rate from here: start from the pose the hand lets go in, try rates and tips by script, and keep the pair whose narrowest view of the face, from the camera and over all frames in the air, is the widest. 60° a frame kept the face at least 0.4 open in one test and fell to 0.06, a plank, from another hand; there 95° a frame with the axis tipped 40° kept it between 0.54 and 0.85.
 - Its lowest point, for a radius r, a thickness t and a as the Y part of the axis through its faces, lies r · √(1 − a·a) + t·|a| / 2 under the centre.
 - Where the painting shows no floor in front of the figure, there is no contact and no shadow. The arc runs from the release to a point beside and a little under the camera: T counts the frames to there, the drop is measured to there, and five moments become four. It rises, grows, and is out at the side in one or two large steps.
+- With the depth falling evenly to the camera, the size t frames after the release is s0 · T / (T − t), whatever the lens: T alone sets the growth. With no contact to meet, T need not be whole. With a whole one the last size seen is up to twice the one before; at T = 9.3 it was 1.8 times (one run). One frame more in the air near the viewer read better than a faster exit (one run).
 - Of the checks below, those of the floor then fall away; for a tumbling thing the one of the corner does too.
 
 ## Drawing it
 
-- One flat tone for each side, taken from the painting's object, by how the side faces the light; one lighter edge where the light falls; an outline one pixel wide; marks as small closed groups of pixels. On a die, opposite sides add to seven.
+- One flat tone for each side, taken from the painting's object, by how the side faces the light; one lighter edge where the light falls; an outline as wide as the painting's, thinner while the object is small; marks as small closed groups of pixels. Leave a mark out below the size at which each of its parts has pixels of its own: a coin's emblem was a muddle under about 23 pixels, and a plain spot stood in for it (one run). On a die, opposite sides add to seven.
 - Compute each frame on the working grid: one ray per pixel, from the scene's one camera, to the solid in its place. A solid drawn as if the camera faced it, then pasted at its spot, leans wrongly away from the middle and misses the floor by several pixels as it nears. No smoothing between tones.
-- Beside a painted object, lay a frame at the same size and turn next to it: tones, outline and marks must match. If the person finds the computed one flat, that object is drawn over like the hand ([hand.md](hand.md) "Drawing over the guide").
+- Beside a painted object, lay a frame at the same size and turn next to it: tones, outline and marks must match. If the person finds the computed one flat, that object is drawn over like the hand ([drawing-over.md](drawing-over.md)).
 
 ## Checks
 

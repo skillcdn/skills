@@ -1,14 +1,16 @@
 # The hand: a rig for the pose, the painting for everything else
 
-Read through "The guide", and the table of layers under "Glove, cuff, sleeve", before phase 3; from "Drawing over the guide" before phase 5. Hands and arms cost more versions than everything else together, mostly for one reason: the arm was modelled and shaded anew beside a painted one.
+Read before phase 3; the drawing itself is [drawing-over.md](drawing-over.md), for phase 5. "One run" and "approved loop" are what [timing.md](timing.md) says they are. Hands and arms cost more versions than everything else together, mostly for one reason: the arm was modelled and shaded anew beside a painted one.
 
 ## What stays painted
 
 - Keep the painted upper arm, sleeve, elbow, forearm and cuff, pixel for pixel. Set in motion only what the action needs: for a hand that opens, the palm, the fingers and a small turn at the wrist under the cuff. Where the elbow rests on something, it stays on that spot.
 - An arm drawn anew came out thinner than the other arm, notched under the sleeve, in other skin colours, and shaded like a render. Going back to the painted arm ended all four faults at once.
 - Restore a covered piece of the arm once, as part of the plate ([scene.md](scene.md)).
-- Where the painting shows the hand at the action's peak, that pose keeps its outline: which finger points where, how much the glove covers, how large the hand is on the screen. It is drawn over with the others all the same, so that the hand that holds and its neighbours are one drawing; keep the painted hand itself where the new ones, laid beside it, cannot be told from it.
-- With a bare forearm no cuff hides the cut (not tried in the approved loop, which had one): put it at the crease of the wrist, let the hand's picture reach a few pixels up the arm in the arm's own tones, and look at that seam in the first four poses.
+- Where the painting shows the hand at the action's peak, **the painted hand itself is that pose**, from the block-out on. Before any paid call, compare the tips of the fingers and the thumb on the picture: of the rig's own version of that pose laid over the painted hand, and of the poses on both sides of the hold. A tip that is off by more than a pixel or two, beyond what the pose's own turn moves it, jumps as the hold begins and ends. In one run the block-out held the rig's open hand instead, whose thumb ended 6 pixels under the painted one, and that showed only once the hands were drawn and paid for.
+- What closed that gap afterwards: the poses next to the hold are the painted hand itself, leaned by whole-pixel steps, over the generated one, which fills what the painting did not show; one step farther out, the generated fingers over the painted thumb; farther still, the generated thumb drawn out by the pixels it lacks. In the release the painted thumb did not fit the turn. Giving the rig's finger the painted length once, for every pose, before the guides are made, should save all of it (not tried).
+- Drawing the painted open hand over with the others makes them all one drawing, and gives up approved pixels: only where the painted one still reads as another hand beside its neighbours.
+- With a bare forearm no cuff hides the cut (not tried in the approved loop, which had one): put it at the crease of the wrist, let the hand's picture reach a few pixels up the arm in the arm's own tones, and look at that seam in the first four poses. In another picture a hand pinned at the wrist read as a cut while its pose changed much; there the arm turned from the elbow and took the hand along.
 - A film or a photograph given as a reference gives the order of the motion and its intent, nothing else: ask which it is for. Hands copied from one brought their own errors, and other proportions, into the picture.
 
 ## The rig
@@ -33,6 +35,8 @@ In these axes a positive turn about x curls a finger toward the palm. The thumb'
 | Spread, index to little finger, positive toward the little finger | 0 | −12°, 2°, 12°, 24° |
 | Thumb's bones in the hand's axes, left hand (right hand: x negated) | (−0.3, 0.5, 0.8), (0.5, 0.7, 0.5), (0.95, 0.3, −0.1) | (−0.9, 0.2, 0.35), (−0.75, 0.55, 0.35), (−0.7, 0.6, 0.35) |
 
+**Fitting it to a painted hand.** Lay the rig's outline over the painting and set, in this order, the wrist's place, the pixels a metre, the index finger, the thumb. The table is a start only: its open thumb lay too flat for the painted hand of one run. A full glove is thicker than the model: move the surface out along its normals until the fingers are as thick as the painted ones (about 5 mm in one run). Where the painted heel of the hand is fuller than the rig's, add a patch fixed to the hand's axes; filled in row by row on the picture, it grew spikes in the leaned poses.
+
 **Placing the arm.** Choose one perspective camera for the arm and the hand, the same that the object gets in [thrown-object.md](thrown-object.md): one focal length in pixels, one middle column and horizon, metres turned into the object's sides by its real size. Put the elbow at a depth on the ray through its painted spot. The wrist lies on the ray through its painted spot, one forearm's length from the elbow, on the near side; the shoulder one upper arm's length away, on the far side.
 
 ## Checking a pose before it is drawn
@@ -46,11 +50,12 @@ Render the arm from the painting's camera and from at least one other side. Then
 | Forearm turn | The hand's turn about the elbow–wrist line, measured from neutral: elbow bent, the thumb points to the shoulder | A palm that looks right on the screen and cannot be reached. One such pose, set by eye, measured 159° |
 | Wrist bend | What is left without that turn: bend toward the palm or the back, and to either side | A wrist broken to fit the picture |
 | Steps | The palm's direction from frame to frame | A hand that flips: 29° in one frame, outside the release, read as twisting |
-| Contact | The held object's corners against the palm's and the fingers' surface | An object inside the thumb's root |
+| Contact | The held object's corners against the palm's and the fingers' surface, the seat found by a search over place and tilt, not set by eye | An object inside the thumb's root: by 24 and 38 mm in two seats set by eye (one run) |
+| Heel and cuff | Asked of each key pose: "which is nearer to the viewer here, the heel or the cuff?" The block-out lays them so (below) | A hand that snaps forward from behind its own wrist |
 
 To split the two: with N the forearm's neutral axes and R the hand's, take Q = inverse(N) · R and S, the smallest turn that carries the forearm's axis onto the hand's. T = inverse(S) · Q is then the forearm's turn. Read the wrist's bend in the turned forearm's axes, from the second column of inverse(T) · Q: its x is the bend to the side, its z the bend toward the palm. Read in the axes of the unturned forearm, the two change places. Learn the signs from test poses (elbow at the side, palm up, then the wrist bent toward the palm), not by derivation. Near a straight elbow, neutral has no meaning.
 
-Ranges commonly given for one joint at a time are about 80° for the forearm each way, 70–80° for the wrist's bend, 20° to the thumb's side and 30° to the little finger's; sources differ by some 10°. A rig stops at none of them by itself, and a pose at two limits at once is wrong even where each is allowed. Stay well inside.
+Ranges commonly given for one joint at a time are about 80° for the forearm each way, 70–80° for the wrist's bend, 20° to the thumb's side and 30° to the little finger's; sources differ by some 10°. A rig stops at none of them by itself, and a pose at two limits at once is wrong even where each is allowed. Stay well inside. The painted pose itself can lie at a limit (76° of the forearm's 80° in one run): it stays, and the other poses turn away from that limit.
 
 **Make the hand large with the camera, never with the hand.** For the exaggerated hand of a painting, bring it nearer and use a shorter focal length, and spread the fingers more. Turning or stretching only the hand's own view to meet the painted outline moved the view 66° over the opening and made the knuckles seem to flip. Where the outline and the joints disagree, the joints win, and the pose is moved until it reads.
 
@@ -63,18 +68,7 @@ Ranges commonly given for one joint at a time are about 80° for the forearm eac
 
 ## The guide
 
-Render each different pose as a flat guide: skin, glove and outline in the painting's colours, no shading, on a clear canvas, with the wrist at the same pixel in every one and the object left out. An object drawn inside a hand's picture cannot move on its own. Draw a dark line wherever one finger's area meets another's, or a closed hand is one blob. Cut the glove by a plane across each finger's first bone, about a fifth along it: cut by joint weights, the hem comes ragged. Write palm and fingers as two pictures, since the held object goes between them. For the block-out these pictures are enough as they are.
-
-## Drawing over the guide
-
-This is the generated part, each step priced and approved first (SKILL.md, phase 3). The tools here are PixelLab's, checked 2026-12; read each again with the free `search_help(tool="<name>")` for its sizes, frames and price.
-
-1. **In-betweens, as a source of poses.** `animate_image` and `animate_image_pixminimax` take a first and a last frame. Give both the closed and the open guide, words for the order ("the thumb lifts first, then the index finger opens, the other fingers follow one after another, the open hand holds"), and compare one run of each. One opened four fingers as a block; the other led with the index finger. Take from them the order, the spacing and single frames. Neither was used whole: nails turned to the front, a finger shortened, objects appeared. Frame 0 of the result is the input: leave it out when joining runs.
-2. **Overdraw of chosen frames.** `edit_animation` makes one change on every frame and keeps each pose. Give it the guides or the picked frames in order, a palette sampled from the painting, and words for the drawing, not for the pose ("fleshy fingers with one-pixel outlines, flat skin in two steps with a thin light edge, soft creases; keep every pose, the wrist and the thumb's direction; add nothing"). How many frames one call takes depends on their size and a call's price may not depend on how many it holds: fill the calls. Run one call on the closed, the release, the open and the hardest return pose first, and show it.
-3. **Keep only the fingers.** The overdraw also changed the skin below the wrist and the glove. Take the finger area by a mask that follows the guide, and keep the arm, the cuff and the glove from the painting or from their own layers.
-4. **Match the colours.** Sample the ramp from the painting (skin: light edge, base, two shadows, outline; the other hand is the best source) and map every kept pixel to it by its brightness. Smooth gradients and gloss that are left are flattened to the ramp's steps.
-
-Without a generator, give the guides and the table to whoever draws, or choose an action that needs no new hand pose.
+Render each different pose as a flat guide: skin, glove and outline in the painting's colours, no shading, on a clear canvas, with the wrist at the same pixel in every one and the object left out. An object drawn inside a hand's picture cannot move on its own. Draw a dark line wherever one finger's area meets another's, or a closed hand is one blob. Cut a fingerless glove by a plane across each finger's first bone, about a fifth along it: cut by joint weights, the hem comes ragged. A full glove has no cut: fingers and palm are one leather. In every pose the heel reaches some pixels below the cuff's near rim and is closed by its own outline, so that it can lie over the rim. Write palm and fingers as two pictures, since the held object goes between them. For the block-out these pictures are enough as they are.
 
 ## Glove, cuff, sleeve: what lies over what
 
@@ -84,25 +78,37 @@ From back to front while the object is held, and after the release:
 |---|---|---|
 | 1 | background, the object's shadow | the same |
 | 2 | body, sleeve, upper arm, forearm | the same |
-| 3 | cuff or wrist frill, with its outline and its shade | the same |
-| 4 | palm and glove | the same |
+| 3 and 4 | palm with its glove, and the cuff or wrist frill with its outline and its shade: which of the two lies on top: "The heel and the cuff" | the same |
 | 5 | the held object | the fingers and the thumb |
 | 6 | the front fingers and the thumb | the object, in front of everything |
 
-- The order changes in the release frame, and only there. Flip between that frame and the one before it: the object must not pass through the thumb or change its size by a jump.
-- An open palm covers the wrist frill. A frill pasted on last lay over the palm, unseen, for two versions.
+- The object's order changes in the release frame, and only there. Flip between that frame and the one before it: the object must not pass through the thumb or change its size by a jump.
+- A frill that lies round the wrist is under an open palm. Pasted on last, it lay over the palm, unseen, for two versions.
 - A glove without fingertips is one piece of cloth, cut straight where each finger begins. A band drawn round each finger turns into a ring when the hand moves.
 - The glove follows the thumb's root down into the wrist. Cut 5 to 9 pixels too far in, it left the thumb floating beside the hand.
 - Fix the glove's pattern to the hand: one axis from the wrist to the index finger's root, one across the palm. It must neither slide nor be drawn anew in each frame.
 - Look once at every frame with the front arm switched off. What was hidden by it, an upper arm that sticks out of its sleeve or a gap at the armpit, shows as soon as the arm moves.
 
-## The pixels, last
+### The heel and the cuff
 
-Look on black and on a flat light colour, enlarged:
+Where the hand goes into a cuff or a gauntlet, which of them lies on top belongs to the pose, not to the loop:
 
-- The skin is flat areas in two or three steps with a thin light edge, not a gradient. Continuous light on a hand is the first thing that reads as 3D.
-- Where fingers meet, their light edges are parted by a shadow. Joined, they made closed fingers look a seventh wider at the root.
-- A light pixel with no 2 × 2 block of skin under it is suspect; nails, creases and true gaps are meant. Clean it in every frame of the run, the return included.
-- One outline, one pixel wide, not a second one from the glove beside it.
-- After any turn by code, each picture is sampled once, by nearest pixel, from its original. Never turn a turned picture.
-- Compare both arms: width, light and shadow colours.
+| The hand | On top |
+|---|---|
+| Upright, or bent away from the viewer | The cuff's near rim: the heel goes down into it |
+| Bent toward the viewer (toward the palm, where the palm is seen): the snap of a throw and the frames after it | The heel, with its own outline, over the near rim |
+| The painted pose, held | As painted |
+
+Near a bend of zero, ask the rig which of the two is nearer. Change the order between two poses, never inside a hold: in a throw at the release, where the hand comes forward, and again as it settles into the painted pose. Give it a column in the table.
+
+In one run the cuff stayed on top in every frame, as in the painting. Every still passed, and the first person who saw it play said that the wrist was in front of the hand. The order by pose is the answer to that and has not been drawn yet. A painted forearm that stands quite still while the hand snaps may add to the fault: where the request lets the arm move, try in the block-out a lean of cuff and forearm by a pixel or two, in the release and the frame after (not tried; what it uncovers joins the plates).
+
+## The calls and their price
+
+For the plan, before anything is paid:
+
+- **The first call for drawing over holds the four key poses**, closed, release, open and the hardest of the return, and fills its free slots with other poses of the table. It is judged on the four, and the next call waits for that. By one run's receipts a call with four pictures cost what calls with eight and nine did ($0.081). How many pictures one takes goes by their size (`edit_animation`: 16 up to 64 pixels a side, 9 up to 80, 4 above; 2026-12): choose the hand's canvas by it.
+- **Every later call gives up two slots** to finished hands (drawing-over.md): count the calls so.
+- **Ask the prices of the tool**, free: PixelLab's `search_help(tool="<name>")` for `inpaint_image`, `inpaint_image_pro_flash`, `animate_image`, `animate_image_pixminimax` and `edit_animation`, and `get_pro_flash_capabilities` for the size. They answer in generations, or only say that the call's own answer will. An account with no generations left pays in money, which does not follow from them: 10 generations were charged as $0.081, 5 as $0.025 (one run). `https://www.pixellab.ai/pixellab-api` lists the operations with a switch between money and generations (2026-12), by the names of the REST API: `edit_animation` is Edit animation (Pro) there. `get_balance` shows which of the two the person will pay in: give them one sum, in that unit.
+- **In reserve** a quarter, and at least the dearest call once: a quarter of a short plan does not buy one hand call.
+- While others use the account, a run counts its spend by the receipts, not by the balance.

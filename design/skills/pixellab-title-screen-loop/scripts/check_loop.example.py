@@ -4,13 +4,19 @@ Optional help for references/finish.md: every check here can be made by hand.
 Needs Python 3.9 or later with Pillow; --video also needs ffprobe on the PATH.
 
   python3 check_loop.example.py --frames frames --fps 8 \
-      --closing closing.png --sheet sheet.png --columns 6 --webp loop.webp \
-      --video loop.mp4 --video-scale 2 --baseline last-approved --allow allow.png
+      --closing closing.png --painting painting.png --moving moving \
+      --sheet sheet.png --columns 6 --webp loop.webp \
+      --video loop.mp4 --video-scale 2 --baseline last-shown --allow allow.png
 
 Only --frames and --fps are required. The sheet is read row by row, without
 margins. RGB under fully clear pixels is ignored. An encoder may join held
 frames that are identical, so the WebP is compared by time and not by count.
 The video is checked for its size, rate and frame count, not for its pixels.
+
+--moving and --allow are pictures of the frames' size, black where nothing may
+differ: --moving from the painting (all that the loop moves or uncovers; one
+picture, or a folder with one for each frame), --allow from the baseline (only
+what this version was meant to change).
 """
 import argparse
 import json
@@ -129,26 +135,50 @@ def check_video(path, size, total, fps, scale):
     print(f"PASS video {v['codec_name']} {v['pix_fmt']}, {times}x, {total} frames. Its pixels are not compared")
 
 
+def fixed(path, size):
+    """A mask of the pixels that must stay: the black ones of the picture, or all without one."""
+    if not path:
+        return Image.new("L", size, 255)
+    with Image.open(path) as image:
+        require(image.size == size, f"{path}: size {image.size}, expected {size}.")
+        return image.convert("L").point(lambda v: 0 if v else 255)
+
+
+def leaks(pairs):
+    """Each frame's pixels that differ where they must not, as lines to print."""
+    found = []
+    for i, (a, b, kept) in enumerate(pairs):
+        outside = ImageChops.multiply(changed(a, b), kept)
+        if count(outside):
+            found.append(f"frame {i}: {count(outside)} pixels in box {outside.getbbox()}")
+    return found
+
+
+def check_painting(path, frames, moving):
+    painting, size = read(path), frames[0].size
+    require(painting.size == size, f"Painting: size {painting.size}, expected {size}: bring it to the working grid.")
+    if moving and moving.is_dir():
+        kept = [fixed(p, size) for p in numbered(moving)]
+        require(len(kept) == len(frames), f"{moving}: {len(kept)} pictures, expected {len(frames)}.")
+    else:
+        kept = [fixed(moving, size)] * len(frames)
+    found = leaks((painting, frame, keep) for frame, keep in zip(frames, kept))
+    require(not found, "Not the painting outside the moving area:\n  " + "\n  ".join(found))
+    least = min(count(keep) for keep in kept)
+    print(f"PASS outside the moving area every frame is the painting: {least} or more of {size[0] * size[1]} pixels")
+
+
 def check_baseline(folder, frames, allow):
     old = [read(p) for p in numbered(folder)]
     require(len(old) == len(frames), f"Baseline: {len(old)} frames, expected {len(frames)}.")
     size = frames[0].size
-    kept = Image.new("L", size, 255)
-    if allow:
-        with Image.open(allow) as image:
-            require(image.size == size, "Allowed area: another size than the frames.")
-            kept = image.convert("L").point(lambda v: 0 if v else 255)
-    moved, leaks = [], []
-    for i, (a, b) in enumerate(zip(old, frames)):
+    for i, a in enumerate(old):
         require(a.size == size, f"Baseline: frame {i} has another size.")
-        mask = changed(a, b)
-        if count(mask):
-            moved.append(i)
-        outside = ImageChops.multiply(mask, kept)
-        if count(outside):
-            leaks.append(f"frame {i}: {count(outside)} pixels in box {outside.getbbox()}")
+    kept = fixed(allow, size)
+    moved = [i for i, (a, b) in enumerate(zip(old, frames)) if count(changed(a, b))]
     print(f"INFO frames changed against the baseline: {moved or 'none'}")
-    require(not leaks, "Changed outside the allowed area:\n  " + "\n  ".join(leaks))
+    found = leaks((a, b, kept) for a, b in zip(old, frames))
+    require(not found, "Changed outside the allowed area:\n  " + "\n  ".join(found))
     print("PASS nothing changed outside the allowed area")
 
 
@@ -158,13 +188,15 @@ def main():
     parser.add_argument("--glob", default="*.png", help="which PNGs of the folder, such as f*.png")
     parser.add_argument("--fps", type=Fraction, required=True, help="such as 8 or 24000/1001")
     parser.add_argument("--closing", type=Path, help="frame N, rendered apart: must equal the first frame")
+    parser.add_argument("--painting", type=Path, help="the approved picture on the working grid")
+    parser.add_argument("--moving", type=Path, help="picture, or folder of one for each frame, not black where a frame may differ from the painting")
     parser.add_argument("--sheet", type=Path)
     parser.add_argument("--columns", type=int)
     parser.add_argument("--webp", type=Path)
     parser.add_argument("--video", type=Path)
     parser.add_argument("--video-scale", type=int)
     parser.add_argument("--baseline", type=Path, help="folder of the last approved version's frames")
-    parser.add_argument("--allow", type=Path, help="picture that is not black where a change is allowed")
+    parser.add_argument("--allow", type=Path, help="picture that is not black where a change against the baseline is allowed")
     args = parser.parse_args()
     try:
         require(args.fps > 0, "--fps must be above zero.")
@@ -178,6 +210,8 @@ def main():
         if args.closing:
             same(frames[0], read(args.closing), "Closing frame")
             print("PASS the closing frame equals the first")
+        if args.painting:
+            check_painting(args.painting, frames, args.moving)
         if args.sheet:
             check_sheet(args.sheet, frames, args.columns)
         if args.webp:
