@@ -75,10 +75,17 @@ Past 16 KiB the entries move to a page per area, `docs/decisions/<area>.md`, and
 <What follows from it, where the statement does not say it.>
 
 - Why: <the reason that decided it.>
-- Turned down: <what someone would propose again, and why not; no line where there is nothing.>
+- Turned down: <what someone would propose again, and why not; a line for each, none where there is nothing.>
 ```
 
-An entry has no date, which git keeps and an edit would make untrue, and no number until code must point at one. A repository set up earlier is not rewritten in bulk: when a decision in its file of dated lines is next touched, the file gains this opening, and that decision's lines, the superseded ones too, become one entry below the rest.
+An entry has no date, which git keeps and an edit would make untrue, and no number until code must point at one.
+
+A repository set up earlier, whose file holds dated lines, keeps it until a change next touches a decision. That change makes the whole file over first, in a commit of its own, so that no file holds both shapes:
+
+- The file gains the opening above, and its dated lines go.
+- Each decision that still holds, by the opening's own test, becomes one entry. What its lines say was superseded or refused goes under its "Turned down", where someone would propose it again.
+- Something that was taken out again is turned down too: it stands in the entry it touches, or in one of its own that says the project does without it.
+- A line that only gives a value the code or a document states gets no entry.
 
 ## The languages
 
