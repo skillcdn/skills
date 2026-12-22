@@ -307,7 +307,7 @@ skillcdn.ai/gh/skillcdn/skills/marketing/skills/higgsfield-shorts-ad  one skill
 skillcdn.ai/gh/skillcdn/skills@<commit>                               pinned to a commit
 ```
 
-1. **Connect it.** Add an address as a remote MCP server in your agent. An agent with only a shell reads the same pack with the `skillcdn` command, and an agent on a console with `console skills`.
+1. **Connect it.** Add an address as a remote MCP server in your agent. The whole pack stays small in every request and its skills are found by searching; an area of a few skills, such as `marketing`, also appears in the skill list of an app that has one, such as Claude Code's. An agent with only a shell reads the same pack with the `skillcdn` command, and an agent on a console with `console skills`.
 2. **Ask.** In your own words. The agent is told on connect what kinds of work the pack does, searches for the skill and loads it; [docs/pack/finding-a-skill.md](docs/pack/finding-a-skill.md) says how it finds one, and what it does when none fits.
 3. **Connect what the skill names.** Each skill lists the tools it drives under "Requirements", checks for them before its first message, and says exactly what to add when one is missing.
 
