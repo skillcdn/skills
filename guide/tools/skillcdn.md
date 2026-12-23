@@ -59,8 +59,7 @@ The session that folds a release in is the one that cannot see the gaps of its c
 The pack review keeps its second reading apart (`references/pack-review.md`, "The two readings"): steps that were unsafe were found only by a reader asked what the change makes an agent do and nothing else.
 Read first the pages that sessions and accounts meet whatever their job, `docs/pack/finding-a-skill.md`, the desk skill and the studio pages: the sentences that made an agent act wrongly stood there.
 The `skillcdn` command's help ends with the address of the documentation of the version installed, a pack for `skillcdn find` or a connection (0.8.0, 2026-12).
-The last release reviewed is SkillCDN 0.7.1 with the console 0.7.1 to 0.7.4 (2026-12): the next review reads from those versions on.
-What the served pages say of either was read against both at 0.8.0 since (2026-12), which mends what was false and adds nothing those releases bring.
+The last release reviewed is SkillCDN 0.8.0 with the console 0.8.0 (2026-12): the next review reads from those versions on.
 
 What a release changes in this pack, by kind, each with the pages it lands in:
 

@@ -100,6 +100,7 @@ The spec recommends the order from a summary through requirements, inputs and th
   Where the tool is a capability that every assistant provides under another name (a browser it can drive, a shell), name the capability and say how to recognize it: a product's tool names do not carry over to the next agent or outlast the next release.
 - Do not pin versions of models, products or APIs.
   Tell the agent to discover the latest through the tool's own catalog, and say how to choose when several qualify.
+  Where a skill breaks because a parameter or a model went away, mend how it finds the value and not the value alone, or it breaks the same way again.
 - Where a number matters (a limit, a cost), say how to obtain it at run time.
   A dated snapshot may illustrate the shape, clearly marked as such.
 - Decision points get a table: condition, choice, why.
