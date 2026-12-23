@@ -58,7 +58,7 @@ What to read in the checkout, and when.
 The format is SkillCDN's and is not restated here:
 [the format](skill://gh/skillcdn/skillcdn/docs/specs/skill-repo.md) and its page for authors, [writing skills](skill://gh/skillcdn/skillcdn/docs/guide/write-skills.md), are files of the pack `skillcdn/skillcdn` (on the git host, under `github.com/skillcdn/skillcdn/blob/main/docs/`), read when the checkout's agreement asks for it or a check reports what the guide does not explain.
 `AGENTS.md` is the working agreement for every change: in the agent's context in this checkout, read first elsewhere.
-`guide/adding.md` has the list of areas and the steps for an area, a tool family and a document set: read in phase 1.
+`guide/adding.md` has the steps for an area, a tool family and a document set, and the root `README.md` the list of areas: read in phase 1.
 The target area's `SKILLCDN.md` carries rules the new skill inherits and must not restate, beside the root's; the rules that arrived with this skill are the engineering area's, so read the target area's before the design.
 `guide/skill-authoring.md` (what this layout adds to the format, the body skeleton, the style, the shape of a knowledge page), `guide/roadmap.md` (the index; the row the skill gets is on its milestone's page under `guide/roadmap/`) and `guide/tools/<family>.md`, where one exists: read before phase 4.
 Where they differ from this skill, follow them: a fork changes its conventions there, not here.
@@ -96,13 +96,13 @@ Produces the **frame**: the job as one line of each kind ("You say", "You get"),
 
 1. Find the job in the session: the user's first request for it and the result they accepted.
    A run that did two jobs (a research, then a production from it) is two skills; the seam, which result the second takes and how it chooses, is written in the skill that needs the other's result, with a link to the other's `SKILL.md`, and the other stays general.
-2. Look for a skill that already does the job: the root `README.md` and the area READMEs in the checkout, and `search_repo` over the skills' descriptions where the repository is connected (a README is not searched).
+2. Look for a skill that already does the job: `docs/pack/jobs.md` and the area READMEs in the checkout, and `search_repo` over the skills' descriptions where the repository is connected (a README is not searched).
    The test is the "You get" line: the same deliverable from the same family is the same job, and the run improves that skill ("Improving a skill from a run", below); a different deliverable from the same tool is a new skill, with the seam written in the one that needs the other's result.
    The design checkpoint says which it is.
 3. The family is the tool the run drove: an MCP server, a website, a CLI, a document tool.
-   The area is the people who do this work, by the area manifests' descriptions in the checkout; none fits: a new area, named from the list in `guide/adding.md` and added as that page says.
+   The area is the people who do this work, by the area manifests' descriptions in the checkout; none fits: a new area, named and added as `guide/adding.md` says.
    The name is `<family>-<job>`, lowercase letters and hyphens, the job said as the user would say it.
-   Where the family, or a capability the run used beside it (a browser it drove, a page it rendered, a variation it made), has a document set in the checkout already (`docs/<family>/` at the root or `<area>/docs/<family>/`, listed in the root README), its pages are what the new skill includes or links, and nothing they say is written again in the skill; the design names them.
+   Where the family, or a capability the run used beside it (a browser it drove, a page it rendered, a variation it made), has a document set in the checkout already (`docs/<family>/` at the root or `<area>/docs/<family>/`, listed in the README of that `docs/`), its pages are what the new skill includes or links, and nothing they say is written again in the skill; the design names them.
 
 ### Phase 2: Evidence
 

@@ -2,18 +2,17 @@
 
 How the skills of the learning area are written and kept in step, for authors.
 What every course shares at run time is the area's document set [`learning/docs/study/`](../../learning/docs/study/README.md), which agents read; the folder a course lives in is the family [`docs/folder/`](../../docs/folder/README.md) ([folder.md](folder.md)).
-This page says where the method came from, what goes in the set and what stays in a skill, how a skill for a subject is written, and how a course is tested.
+This page says what the method rests on, what goes in the set and what stays in a skill, how a skill for a subject is written, and how a course is tested.
 
 ## The result is the learner, not a file
 
 Every other area delivers something a user can hold.
-Here the user does the work and the skill's product is what they can do in a month, which no run shows at its end.
-Three things follow, and they are the area's rules: the task comes before the answer, a sitting is short and opens with the first task, and progress is a measurement set beside the learner's own earlier one.
+Here the user does the work and the skill's product is what they can do in a month, which no run shows at its end; the area's rules follow from it (`learning/SKILLCDN.md`).
 A skill that explains well and does the learner's work for them looks good in a transcript and teaches nothing.
 
-## Where the method came from
+## What the method rests on
 
-Read on 2026-11-29 at the level of abstracts and summaries, by three research passes; no full text was audited, so the sizes are as reported.
+The sources were read at the level of abstracts and summaries and no full text was audited, so the sizes are as reported (2026-11).
 A row that says "one study" or "no study found" is a design choice, not a finding, and is the first to test.
 
 | In the set or the skill | Rests on |
@@ -45,9 +44,8 @@ A row that says "one study" or "no study found" is a design choice, not a findin
 | The recall as one list answered in one reply, the form set by the box | No study: a sitting of ten minutes has no room for a round trip an item, and a form that depends on the last sitting needs a record nobody keeps |
 | Typed answers for anything a record depends on | What a learner taps or flips in an app's widget is not documented to come back to the session (the help pages of three apps, read 2026-11-29) |
 
-No published test's items and no word list are in the pack.
-The measures are made of texts the tutor writes for the learner, which keeps them fresh for the next check.
-A course toward an exam is the exception in what it uses, not in what the pack holds: it finds the test's practice tests, sample questions and past papers on the web when it is set up, keeps their addresses in the learner's folder and measures on them, and writes its own tasks in the test's form for the daily sittings.
+No published test's items and no word list are in the pack: the measures are made of texts the tutor writes for the learner, which keeps them fresh for the next check.
+A course toward an exam is the exception in what it uses, not in what the pack holds: it measures on the test's own practice material, found on the web at setup and kept as addresses in the learner's folder (the English skill's `references/practice.md`, "A goal that is an exam").
 
 ## What is shared and what stays in the skill
 
@@ -76,7 +74,7 @@ No skill includes a page; each is read before the phase that needs it.
 
 ## Testing a course
 
-A setup run proves little here: what matters is the tenth sitting and the first level check.
+The method is that of every family ([skillcdn.md](skillcdn.md#testing)), and a setup run proves little here: what matters is the tenth sitting and the first level check.
 A course is tested with stand-in learners at different levels, each over several simulated days.
 
 - **Who:** at least three learners, a low, a middle and a high step, with different goals, minutes and tempers (one who answers in two words, one who asks why, one who misses days).

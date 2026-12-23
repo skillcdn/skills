@@ -39,7 +39,7 @@ The split inside it is by who needs a page and when:
 
 | In `SKILL.md` | In `references/` |
 |---|---|
-| What no system changes: the entries, the phases and their stops, the verdicts, the rules | A page a phase (the watch, the reading, leftovers, updates, runners), and a page a system (macOS, Linux, Windows), read on that system alone |
+| What no system changes: the entries, the phases and their stops, the verdicts, the rules | A page a phase (the watch, the reading, leftovers, updates, runners), a page a system (macOS, Linux, Windows), read on that system alone, and a page for accounts that each have a machine of their own |
 
 The skill includes none of its references: each is read at its phase, and `SKILL.md` alone comes to the one page a skill aims at, so a sentence added there takes another out.
 A sentence that needs a command of the system belongs on that system's page; the main page and the phase pages name the reading in words, and carry only the console's commands and the example script's.
@@ -47,7 +47,7 @@ A system's page says at its top what of it was run and on which version, and a p
 A number (a line of the alarm, an account's weight, what a login costs) is an illustration with what it was measured on and the month, and the skill's first values are where a keeper begins, not a setting.
 What the console does for one account (what keeps its runner, the notice of a process that passed a day) is linked and never written again; the skill starts where that ends, at the machine as a whole.
 
-What a fresh reader stalls on first is what the keeper knows between conversations and what takes more than one turn: so the skill names one folder for the keeper's notes, the record of what runs and a look's tables, and every step that ends a turn (jobs the runner takes between two turns, an install at its hour, a restart) names the wake that begins the next.
+The skill names one folder for the keeper's notes, the record of what runs and a look's tables, and every step that ends a turn (jobs the runner takes between two turns, an install at its hour, a restart) names the wake that begins the next: a fresh reader stalls first on what the keeper knows between conversations and on what takes more than one turn.
 The example script is run on the system it was written on; its paths for another system are tried on made-up files, and both the script and that system's page say so.
 
 It is tested by reading: the frame, a look to its briefing and an update to its plan change nothing, and are run on a machine the tester keeps.
@@ -55,12 +55,14 @@ The watch installed, an owner asked, a process ended, an install with its restar
 
 ## Practice, on a public page
 
-The set is written from practice, and nothing of any organization is in it: no name of a person, a product, an account, a host, a channel or an amount, no dated incident, no head count, no decision of theirs as theirs.
+The set is written from practice, and its README ("How these pages are written") keeps every organization out of it: for an author that is also no channel, no dated incident, no head count and no decision of theirs as theirs.
 A practice is written as what holds (a reviewer is never the worker) with the fact behind it as behavior (a queue grows faster than a person reads).
 The examples are invented and say so.
 Before a push of such material a fresh agent reads the diff for anything that belongs to an organization ([the gotcha](../agreement/gotchas.md) on a secret scan).
 
 ## Testing the family
+
+The method is that of every family ([skillcdn.md](skillcdn.md#testing)); what this one adds follows.
 
 None of the skills can be run to its end without changing what others see: accounts, seats, a project's rules, channels, a task's worker.
 A fresh run therefore goes to the first checkpoint, the plan, the team sheet or the assignment sheet, on a console the tester may read, and that checkpoint is left unanswered; a sweep is read-only up to its briefing and is run to there.

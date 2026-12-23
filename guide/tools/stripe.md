@@ -1,7 +1,7 @@
 # Stripe skills
 
 How the skills that take payments with Stripe and read its ledger (`stripe-payments`, and the payments panel of `cloudflare-admin-dashboard`) are written and kept in step, for authors.
-What they share at run time is the document set [`engineering/docs/stripe/`](../../engineering/docs/stripe/README.md), which agents read; this page says what goes there, what stays in a skill, and how the family is tested.
+What they share at run time is the document set [`engineering/docs/stripe/`](../../engineering/docs/stripe/README.md), which agents read; this page says what goes there, what stays in a skill, where the seams are written, and how the family is tested.
 
 ## The tool is the API, the CLI and the sandbox
 
@@ -19,26 +19,25 @@ A fee, a payment method's availability by country and the account's API version 
 
 The test for a sentence: would it be true for the next skill of the family (a skill that sells through Payment Links, one that adds invoicing, one that reads the ledger for a report)?
 Then it belongs in the set.
-A sentence about one skill's phase stays in that skill's reference; how a tool behaved in that phase goes in its `references/tool-notes.md`.
-
 The set sits in the area's `docs/` because every skill of the family is an engineering skill.
-The payments skill includes `checkout.md`; the admin skill links `ledger.md` from its payments panel.
-Its own `build.md` stays included beside it, because the plan, the build and the live phase all read both; a split of `build.md` into what the plan needs and what the code needs wants a run behind it.
-A change to `checkout.md` changes the served digest of the payments skill: edit deliberately.
+The payments skill includes `checkout.md`, so an edit to that page changes the skill's served digest; who links the other pages, and from which phase, is the set's README, "Who reads this".
+Placeholders are `item-unlock`, `10 USD` and `acct_<id>`; what running payment code showed is written as behavior ("a cap reached mid-window loses the oldest days"), and no amount a customer paid appears anywhere.
 
 ## The seams
 
-`stripe-payments` leaves hooks (`src/lib/payments/hooks.ts`: metadata providers, paid, refunded and disputed callbacks) that `meta-ads-setup` attaches to for the purchase event and the attribution metadata; the payments skill knows nothing of ads beyond the hook.
-It writes `docs/payments.md` with the panel's spec, which the admin skill reads; the admin skill knows nothing of Stripe beyond the ledger page and that spec.
-A change to what the panel shows is made in the payments skill's template; a change to how a panel is added, in the admin skill's contract.
-
-## Examples name no one
-
-Products, prices, account ids and domains in the set and the skills are placeholders (`item-unlock`, `10 USD`, `acct_<id>`); what running payment code taught is written as behavior ("a cap reached mid-window loses the oldest days"), never as their names, and no amount a customer paid appears anywhere.
+- **Payments and ads.**
+  `stripe-payments` leaves hooks (`src/lib/payments/hooks.ts`, in its `references/build.md`: metadata providers, and paid, refunded and disputed callbacks) that `meta-ads-setup` attaches to for the purchase event and the attribution metadata.
+  The payments skill knows nothing of ads beyond the hook.
+- **Payments and the admin.**
+  `stripe-payments` writes `docs/payments.md` from the template in `references/build.md`, with the panel's spec, which the admin skill reads.
+  The admin skill knows nothing of Stripe beyond the set's pages it links (`ledger.md`, and `access.md` for its keys) and that spec.
+- **What changes where.**
+  A change to what the panel shows is made in the payments skill's template; a change to how a panel is added, in the admin skill's `references/panels.md`, "The panel contract".
 
 ## Testing
 
-The payments skill is exercised by a fresh agent adding payments to a stand-in project with a sandbox key the user supplies, through the plan, the build, the Stripe-side setup and the sandbox verification (the CLI's listener,
-a triggered event, a test card payment made by the agent with a browser it drives or by the user), stopping before the live switch, which costs the user's attention and, after it, real money; a run to the live switch is confirmed as such.
-The admin's payments panel is exercised with the same sandbox's ledger.
-A change to either skill is dry-read before it is pushed; a run is read against the files as `skillcdn-skill-verification` says; what the API or the CLI did differently goes into the sentence of the set it bears on.
+The method is that of every family ([skillcdn.md](skillcdn.md#testing)); what this one runs without spending:
+
+- A fresh agent adds payments to a stand-in project with a sandbox key the user supplies, through the plan, the build, the Stripe-side setup and the sandbox verification: the CLI's listener, a triggered event, and a test card payment made by the agent with a browser it drives or by the user.
+- The run stops before the live switch, which costs the user's attention and, after it, real money; a run to the live switch is confirmed as such.
+- The admin's payments panel is exercised with the same sandbox's ledger.

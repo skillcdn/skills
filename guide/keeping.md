@@ -29,7 +29,7 @@ A skill added, merged (one commit), taken out, renamed or moved is the keeper's 
 a new one is written by the authoring skill from a run of the job, one the notes point to or one the keeper does itself where that costs a model's time alone, and one renamed, moved or taken out says why in its commit, since its path is what users load it by.
 A round goes on from skill to skill while the hours are idle and the allowance has room; when it comes and what holds it back is the console's to say.
 
-Whatever the keeper judges, these hold: one skill or one set a commit; a fresh agent that knows nothing of the round dry-reads the change, the old text beside the new, before it is pushed, since a push to `main` reaches everyone within a minute; both checks pass.
+Whatever the keeper judges, these hold: one skill or one set a commit; a fresh agent that knows nothing of the round dry-reads the change, the old text beside the new, before it is pushed, since a push to `main` reaches everyone within minutes; both checks pass.
 A person's each time: the license, the repository's or a skill's, any spend, and what the table above leaves to an administrator, put to them as the organization's board has it.
 
 Where `AGENTS.md` leaves them to its keeper, as this repository's does, the keeper changes `AGENTS.md`, the body of a `SKILLCDN.md` (and so a new area), `scripts/check.mjs` and continuous integration as it does a skill, but for a sentence that keeps something for a person, which stays until a person changes it; where it says nothing of one, that one is a person's.
@@ -53,7 +53,7 @@ A change to any of these, the keeper's or another session's, keeps the holds abo
 | In a fork | As above; the fork's keeper mends its copy, and tells the pack it came from what anyone would meet, as below |
 | Any other way | Says it in the delivery, as every skill's delivery says what was left out, and the user passes it on |
 
-This repository keeps no note of a run: it is public, and a note is of someone's work ([the gotcha](agreement/gotchas.md) on notes from real runs).
+This repository keeps no note of a run: it is public, and a note is of someone's work ([skill-authoring.md](skill-authoring.md) "Knowledge pages" says what of a run goes into a page).
 What its issues take is a fault a fork has already sifted.
 
 ## A fork and the pack it came from
@@ -74,28 +74,29 @@ A point the keeper cannot see for itself without a spend goes in where it is gen
 a point whose call or behavior the issue does not make plain is left out and asked on the issue, which then stays open.
 The commit that mends the last of its points closes it.
 
-## What was weighed
+## Weighed and turned down
 
-- **A table of what a keeper changes alone and what waits for a person,** as this page had it.
-  A new skill waited for a person however clear the notes were, and a fork that carried the table held its keeper to this repository's caution.
+- **A table of what a keeper changes alone and what waits for a person.**
+  A new skill then waits for a person however clear the notes are, and a fork that carries the table holds its keeper to this repository's caution.
   What stays a person's is what only an owner answers for.
-- **The agreement, a manifest's rules and the check a person's each time,** as this page had it.
-  A rule a round found wrong would wait for a person while every session went on following it, and a fresh reader weighs the change of a rule as it weighs a skill's.
+- **The agreement, a manifest's rules and the check a person's each time.**
+  A rule a round found wrong then waits for a person while every session goes on following it, and a fresh reader weighs the change of a rule as it weighs a skill's.
   The license and any spend stay a person's.
 - **One skill a round.**
   A commit a skill stays; the pace is what idle hours and the allowance give.
 - **One rule for public and private.**
-  Carried into a private fork, it kept the fork's know-how in its agents' memories, where the next account never reads it.
+  Carried into a private fork, it keeps the fork's know-how in its agents' memories, where the next account never reads it.
 - **A fork's faults told here always, or never.**
   Always sends out of a private repository what its owner never agreed to send; never leaves every fork to meet the same fault alone.
 - **Every push confirmed by a person.**
   A keeper with nobody at its terminal then changes nothing.
-  **A push with no fresh reader:** the session that writes a change is the one that cannot see its gaps ([tools/skillcdn.md](tools/skillcdn.md)).
+- **A push with no fresh reader.**
+  The session that writes a change is the one that cannot see its gaps ([tools/skillcdn.md](tools/skillcdn.md)).
 - **A rule in the root manifest that every run reports what its skill lacked.**
   Every load of every skill would pay for it; the console says it at the load, to those it can take a note from.
 
 ## Not seen
 
-Written from what the console's rounds cost under the earlier rules, as its decision records ([its ADR-0262](https://github.com/skillcdn/console/blob/main/docs/adr/skills.md)).
-Not seen yet: a skill added, taken out or renamed by a keeper alone; the agreement, a manifest's rule or the check changed by one; a fork that keeps the private row; a merge from the parent reported.
-What the first of each shows goes into this page and the round's (2026-12).
+Not seen yet (2026-12): a skill added, taken out or renamed by a keeper alone; the agreement, a manifest's rule or the check changed by one; a fork that keeps the private row; a merge from the parent reported.
+What the first of each shows goes into this page and the round's.
+What a round costs, which these rules were written from, is the console's to record ([its ADR-0262](https://github.com/skillcdn/console/blob/main/docs/adr/skills.md)).

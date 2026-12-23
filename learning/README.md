@@ -27,5 +27,5 @@ The folder a course lives in is the repository's set [`docs/folder/`](../docs/fo
 
 How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md).
 How to add one here: [guide/adding.md](../guide/adding.md).
-Where the method came from and how a learning skill is tested: [guide/tools/study.md](../guide/tools/study.md).
+What the method rests on and how a learning skill is tested: [guide/tools/study.md](../guide/tools/study.md).
 The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.

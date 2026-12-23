@@ -29,7 +29,6 @@ Each milestone has a page of its own under `roadmap/`, so that whoever changes o
   What a version changed, what a run found and what was folded in are the commits' to say (`git log -- <the skill's folder>`).
 - **No history.**
   No order of events, no account of each version, no sizes in bytes (`skillcdn check` prints what a skill weighs); a month only on what was seen and can go stale.
-  The account of every version that a row once carried is git's: `git show 8e50662:guide/roadmap/<page>` prints it.
 - **A row changes in the commit** that ships, changes or retires its skill ([agreement/docs.md](agreement/docs.md)).
 
 Below, each stage with how many of its rows stand at each status, a count `node scripts/check.mjs` holds to the page's table.

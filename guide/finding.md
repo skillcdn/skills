@@ -19,7 +19,7 @@ A session with other tools or another connection at hand that passes the pack by
 ## Through a console
 
 An agent that reads the pack through a console's command, an agent account in its desk or a person's agent in a checkout, connects to nothing, so nothing tells it what the pack is for: the connection instructions reach it only where it lists the whole pack (`console skills`).
-It searches only where it expects a skill, and a search never says that there is none ([gotchas.md](agreement/gotchas.md)).
+It searches only where it expects a skill, and a search never says that there is none.
 What works is one read of the pack's kinds of work (`console skills --kinds`), once in a conversation: a job of one of the kinds goes on to a search kept to the kind's folder and the load, and a job of none costs no read ([the round](finding-rounds.md#the-round-through-a-console), [its result](finding-rounds.md#latest-results)).
 
 - The kinds are the areas' descriptions, each by its first sentence ([its bound](#what-bounds-it-as-the-pack-grows)).
@@ -44,26 +44,27 @@ Weighed and left aside, each for what it costs:
 - **The connection instructions: 2,000 characters, and this pack fills them.**
   The areas' lines are cut first, the longest to one length ([Connection and prompt](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md#connection-and-prompt), SkillCDN 0.8.0): with eleven areas at 104 characters, which takes the end of `engineering/` and `product/` alone, and at 64 for the minutes in which a new commit is indexed, when the first line says so (2026-12).
   Every area added, and every word added to a line, moves the cut down for all.
-  `npx @skillcdn/cli@latest check` prints the length and the lines as a client gets them, save that it names the pack by the checkout's folder: say in the change that adds an area what it then prints.
-  The root description is cut at 240 characters of its own and never for the areas.
+  `npx @skillcdn/cli@latest check` prints the length and the lines much as a client gets them: it names the pack by the checkout's folder and says that the search matches words alone, where the service's line is longer, so the live cut is tighter than the one it prints (118 characters against 104, 2026-12).
+  Say in the change that adds an area what it then prints, and read the live instructions once the commit is served.
+  The root description is cut at 240 characters of its own, and for the areas only last, after every other cut, which has not come here.
 - **The kinds a console reads: 1,500 characters**, a line for each area that holds skills, the first sentence of its description.
   Once they do not all fit, every line is cut to one length, which hides what a long sentence names past the cut; the eleven stood whole at 864 once their sentences were cut to nouns (2026-12).
-  A skill that no described area holds is a line of its own, so an area without a manifest costs a line a skill.
+  A skill that no described area holds is a line of its own, so an area with neither a manifest nor a README that describes it costs a line a skill.
 - **What one host shows its model: 250 characters.**
   Codex 0.179 shows the first 250 of the connection's first line and nothing more until the model looks for the tools; from SkillCDN 0.8.0 that line begins with the pack's name and its description.
   Claude Code gives its model the whole instructions.
 - **What a host lists of a mount itself: 4,000 characters of names and descriptions**, every skill or none (SkillCDN 0.8.0; [serving.md](../engineering/docs/skillcdn/serving.md) "What each way of receiving a skill brings").
   This pack comes to some 49,000, so connected at its root it stands in no host's list and every session finds a skill through the tools, as every round of [finding-rounds.md](finding-rounds.md) does.
   The larger areas stay over the bound on purpose: a description short enough to fit gives up words the search needs.
-  Six of the eleven areas hold one skill and `marketing/` three, 2,815 characters: connected by its own address such an area is named, and SkillCDN's own test saw Claude Code (2.1.354) take the three as skills of its own, for 1,436 tokens a request, and load one in its first request ([tools.md](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md), "What a listing names").
+  Six of the eleven areas hold one skill and `marketing/` three, 2,815 characters: connected by its own address such an area is named whole, and Claude Code (2.1.354) loaded a listed skill with its own skill tool in the first request of the task ([tools.md](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md), "What one host does with it").
 - **`finding-a-skill.md`: under 3,000 bytes**, the method only ([how it and the jobs index are kept](../docs/pack/README.md)).
   Not in it: the pack's layout ([adding.md](adding.md), the root README), how results are ranked (the standard; [searching.md](../engineering/docs/skillcdn/searching.md) says what it means for a search), what the pack holds (the jobs index, the catalogs, the connection) and the evidence that the method works (this page).
 - **`jobs.md` grows with every skill** and is searched and read a section at a time, so its size costs nothing until a search misses.
 
 ## What a description says
 
-The rules for a manifest's description are in [agreement/gotchas.md](agreement/gotchas.md) (a folder's jobs at the front, two sentences at most, only what its skills do today) and in "A new area" of [adding.md](adding.md); a skill's are in "Style" of [skill-authoring.md](skill-authoring.md).
-What finding adds to them:
+The root's, an area's and a skill's are each written for what reads it.
+These sections are their rules, and no other page of the guide states them; the authoring skill carries a skill's in its `references/distillation.md` "The description", as a skill must, and the two change together.
 
 ### The root description
 
@@ -87,27 +88,45 @@ The pack has more jobs than the description has room for, so the words are chose
 
 ### An area's description
 
-Its first sentence is the area's line for two readers: the connection, which cuts it to one length for every folder, and the read of the kinds, which takes it whole.
+Two sentences at most; tool names and the list of skills belong in the area's README.
+The first is the area's line, read alone by two readers: the connection, which quotes the front of each folder's description and cuts every line to one length, and the read of the kinds, which takes the sentence whole.
+An agent decides from it whether a job has a skill there, and an author where a new skill goes.
 
-- Put the area's kinds of work first, in a user's words, the most asked before the fortieth character; for an area of many skills, name the kinds rather than the skills, so that none is hidden past the cut.
+- It names the jobs the area's skills do today, in the words a user asks with, and nothing that is only planned: a job it names that no skill does costs a search for a skill that is not there, and a job it leaves out is done by hand.
+  What is planned stays in the area's README and the roadmap, and joins the sentence with the skill that does it; an area with no skill yet names its scope and says that the skills are to come.
+  `scripts/check.mjs` holds the sentence of an area with skills to 200 characters; that each job in it has its skill is read in review, since no script can tell.
+- Put the kinds of work first, the most asked before the fortieth character; for an area of many skills, name the kinds rather than the skills, so that none is hidden past the cut.
   A job named late in the sentence is the first one a new area hides.
 - Nouns carry the line ("competitor ad research"), and what a skill works from or how it proves its result waits for the second sentence: the eleven sentences together went from 1,376 characters to 722, and a line that is short leaves its room to the long ones (2026-12).
 - Shorter has a floor: "Customer lookup and reply drafts" drew the replies to App Store reviews, a job no skill does, to the support skill in two of six fresh sessions, and "A customer's records looked up, a reply drafted" in none of six.
 - The next job a sentence names is paid for by words taken out of a sentence, and a clause that names no job goes first.
 
+The second sentence begins "Use when" and draws the border: whose matter it is and what the result is, then what the area is not, said against the area a job could be mistaken for ("not to have a text written").
+A job that two areas' borders fit equally is a finding about those sentences.
+
 ### A skill's description
 
+It is what search ranks first, with the name the one text a search by meaning compares for the skill as a whole (`name: description`), and the whole of what a client sees of a skill before it loads it:
+the connection's instructions quote none of it, a `browse_repo` listing shows its first 240 characters and a search result its first 160 (SkillCDN 0.6.4, checked 2026-12).
 It is not cut short to fit a host's list, since the search reads it.
-A new skill's job is weighed against the words of the root description and against its area's line, as above.
-Where a word of the root description draws to a skill a job it does not do, its description says so: `godot-game-production` says that it is not for coding a small game.
-That moves the load and not the look: the host that goes by the root description then loaded the next game skill for the same request, so the word costs such a request one skill read whichever skill says so ([finding-rounds.md](finding-rounds.md#latest-results)).
+A host that lists the skills of a session itself may keep the names and drop the descriptions, so the name says the job as well: with this pack connected none of its descriptions reached Claude Code's model, which chose by the name (2026-12).
+
+- The first sentence says what comes out from what, in the nouns a user would say (the job, the input, the result, with their common synonyms): the job within the 160 characters a search result keeps, and the sentence within 200, which `scripts/check.mjs` holds, since it is also the skill's row in its area's README (`skillcdn catalog`).
+  How it is done comes later, never in that sentence.
+- The second begins "Use when" and quotes the user's own phrases, formal and casual, in English, so that a listing cut short still says when.
+- Then come which skill of the pack its input comes from and which takes its result, where one does; which neighbouring skill to use instead where their purposes overlap; how, in a clause or two; and what it costs where that is nothing ("Nothing is spent.").
+- The `translations` description says the same in the other language, with the phrases as a user of that language says them, and changes in the same edit.
+  A query written in another script than the pack's finds a skill by its translations, while a phrase of that script in the `description` is indexed in fragments and ranks the skill for unrelated queries that share one: one such description stood first for two of 38 Korean queries it does not answer (SkillCDN 0.6.5, checked 2026-12).
+- A new skill's job is weighed against the words of the root description and against its area's line, as above.
+- Where a word of the root description draws to a skill a job it does not do, its description says so: `godot-game-production` says that it is not for coding a small game.
+  That moves the load and not the look: the host that goes by the root description then loaded the next game skill for the same request, so the word costs such a request one skill read whichever skill says so ([finding-rounds.md](finding-rounds.md#latest-results)).
 
 ## How it is checked
 
 | Check | Run when |
 |---|---|
 | `node scripts/check.mjs`, which fails a skill with no section in `jobs.md` | Before every commit |
-| [Search examples](finding-rounds.md#search-examples) | The search changes (a release of SkillCDN that changes ranking), or a skill is renamed or added |
+| [Search examples](finding-rounds.md#search-examples) | The search changes (a release of SkillCDN that changes ranking), or a skill is added, renamed or described anew |
 | [The fresh-agent round](finding-rounds.md#the-fresh-agent-round) | `finding-a-skill.md`, the root description or an area's description changes, or an area is added |
 | [The round through a console](finding-rounds.md#the-round-through-a-console) | The console changes what a take or a desk says of the pack |
 

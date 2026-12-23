@@ -26,34 +26,31 @@ This page adds what this repository asks on top of the spec, and how to write th
 - A skill does not restate the rules of the repository or of its area.
   They are the bodies of the `SKILLCDN.md` files above it, and SkillCDN hands them to the agent before the skill's own body.
   A skill's own hard rules cover what is specific to it; where a shared rule takes a specific form in the skill (which step costs money, what is confirmed before it), the skill states that form, so that it holds when it is copied or installed without SkillCDN.
+   A rule a tool family shares stays in the hard rules of each of its skills: a manifest's rules reach only the skills below it, and a family can span areas.
 - A handover is written in the skill that needs it.
   A skill that can start from another skill's result says where that input comes from when the user has none, how it chooses among what the other skill returns, and what it takes over; it names the other skill in a sentence, with a link to its `SKILL.md`, and does not restate its method.
   The skill that is used stays general: it says what it delivers and is not narrowed to one use of it.
   A skill mounted alone still works, and says what to add.
   How such a run goes is the root rule "Skills chain" (the other skill first, on the user's word, at its own stops, its result taken as the user's input); the skill says only which skill, and what it takes over.
+  The seam is tested with one request that needs both skills: two skills that are each complete alone say nothing of it, and a fresh agent that improvises it well proves nothing about the next one.
 - No rendered media, screenshots or generated output.
   Skills ship text.
   Data an agent must read is small JSON in `assets/`.
-- What goes into a skill is weighed by who reads the repository (`AGENTS.md`, rule 2, and [keeping.md](keeping.md) "What the pack keeps"), beyond the format's own rule.
-  The format asks only that a public repository hold nothing that is not for everyone, since the repository's visibility is what decides who reads a pack (its required point 7, from SkillCDN 0.4.1);
-  rule 2 keeps real people's identity and likeness and a customer's or a partner's material out of every repository, public or private, and this repository, being public, also keeps out what a run's subject could be found by (a company or a product shows only on an administrator's word), because its skills are examples that anyone forks.
-  A private fork keeps the rest of its owner's know-how in its skills.
+- What goes into a skill is weighed by who reads the repository: rule 2 of `AGENTS.md`, with its rows in [keeping.md](keeping.md) "What the pack keeps".
   A placeholder is plainly one (`<url>`, `<token>`): a fake-looking secret trips the secret scanner as a real one does.
-- `license` is `MIT` unless stated, and it decides whether SkillCDN serves the skill in full or only describes it: keep it a license the indexer recognizes as permissive.
+- `license` is `MIT` unless stated, and it decides whether SkillCDN serves the skill in full or only describes it: keep it a license the indexer recognizes as permissive, with `LICENSE.md` at the root, and read the license `npx @skillcdn/cli@latest check` prints for each skill.
   `metadata.tools` names the tool family.
   Quote a `version` so it stays text, and keep `metadata` flat.
+  Quote a `description` that holds a colon followed by a space, or a space followed by a hash: unquoted, either leaves the whole `SKILL.md` unreadable and the skill unserved, which the check fails.
 - What SkillCDN adds to the front-matter lives under `skillcdn`: `include` lists the files every run needs, the skill's own relative to its directory and a shared page under `docs/` by its root-relative path, so that `load_skill` and the MCP skills extension return them with the skill (the rest stay linked from the phase that needs them and are read when it comes);
   `translations` carries a `title` and a `description` per language tag for people who read the page in that language, and for a query written in it in another script than the pack's, which finds the skill by them (SkillCDN 0.6.5, checked 2026-12).
   The `name` and the `description` stay in English, the language the root manifest declares; agents read those.
   The `skillcdn` key stays in the source: the `SKILL.md` a host receives is re-serialized without it, with the rules and the included files inside, so what arrives is a plain Agent Skills document.
-- Size: an agent reads a skill whole before it acts, so every page is paid on every run.
-  The measure is the indexer's own: `npx @skillcdn/cli@latest check` prints under each skill `context: N bytes, read in P pages (rules R, instructions I, included C)` and, where the instructions and the included files are over the 16,384 bytes a skill aims at, what each included file weighs, the largest first.
-  A skill stays within that aim where the work allows; a production with many phases that cannot is named by that line of the check, and a change to a skill leaves it no larger than it was, unless the change is a phase.
+- Size: an agent reads a skill whole before it acts, so every page is paid on every run, and a skill in one page is read to its end by every agent, one in seven by fewer.
+  The measure is the indexer's own, the `context:` line `npx @skillcdn/cli@latest check` prints under each skill; [serving.md](../engineering/docs/skillcdn/serving.md) "The two checks" says what each of its lines means.
+  A skill stays within the 16,384 bytes of instructions and included files it aims at where the work allows; a production with many phases that cannot is named by that line, and a change to a skill leaves it no larger than it was, unless the change is a phase.
   Cut first (Style, below), then move out of the includes what only one phase or one branch reads: it is linked from that phase with a sentence that says to read it before the phase, and costs no page of the load.
-  A page is 16 KiB and ends between two blocks of Markdown where it can; a table or a fenced code block is kept whole only up to 4,096 bytes (some 1,300 characters of Korean), so one that must be read at once stays under that, and a longer table is split by topic under headings; the check lists the pages that end inside one.
-  A pack read through a command (`skillcdn skill`, a console's `console skill`) comes in parts where it is over what a host's shell shows of one output, each part saying how many pages follow: a skill in one page is read to its end by every agent, and one in seven by fewer.
-  The skills extension lists a skill only when a host can hold it whole; the check prints whether it is listed and, if not, why, and which listed ones are served as a document longer than a tool result is kept within (`served_large`):
-  what its model gets of that is the host's to decide, Claude Code gave it whole, in one message (2.1.333, 2026-12), and a client that reads it with a tool of its own cuts what is past its bound.
+  A table or a fenced code block that must be read at once stays under the 4,096 bytes a page keeps whole (some 1,300 characters of Korean), and a longer table is split by topic under headings; the check lists the pages that end inside one.
 
 ## The agent's own judgment
 
@@ -115,16 +112,9 @@ The spec recommends the order from a summary through requirements, inputs and th
 - A character that compatibility normalization (NFKC) turns into another names its code point beside it in prose (`①`, U+2460) and is an escape in code and in data.
   Claude Code normalizes a skill taken through the skills extension before its model reads it (2026-12): a circled number in a house style read as a plain digit, and a range in a pattern ended at another letter.
   `scripts/check.mjs` holds it; the ellipsis, which becomes three dots, and the modern Hangul letters, which become the same letters of another block, are left as they are.
-- The `description` field is what search ranks first, with the name the one text a search by meaning compares for the skill as a whole (`name: description`), and the whole of what a client sees of a skill before it loads it:
-  the connection's instructions quote none of it (only the root's and each area's), a `browse_repo` listing shows its first 240 characters and a search result its first 160 (SkillCDN 0.6.4, checked 2026-12).
-  A host that lists the skills of a session itself may keep the names and drop the descriptions: Claude Code fits every description of a session into one budget of characters, and with this pack connected none of its descriptions reached the model, which chose by the name (2026-12), so the name says the job as well.
-  Its first sentence says what comes out from what, in the nouns a user would say (the job, the input, the result, with their common synonyms), the job within the 160 characters a search result keeps and the sentence within 200, since it is also the skill's row in the READMEs' tables (`skillcdn catalog`), which `scripts/check.mjs` holds; how it is done comes later, never in that sentence.
-  The second begins "Use when" and quotes the user's own phrases, formal and casual, in English, so that a listing cut short still says when;
-  then which skill of the pack its input comes from and which takes its result, where one does, and which neighbouring skill to use instead where their purposes overlap; then how, in a clause or two; and what it costs where that is nothing ("Nothing is spent.").
-  The `translations` description says the same in the other language, with the phrases as a user of that language says them, and changes in the same edit:
-  a query written in another script than the pack's finds a skill by its translations, while a phrase of that script in the `description` is indexed in fragments and ranks the skill for unrelated queries that share one (eight descriptions held Korean phrases, and one of them stood first for two of 38 Korean queries it does not answer; SkillCDN 0.6.5, checked 2026-12).
-  Every skill also has a section in `docs/pack/jobs.md`, the index that says which of two skills that look alike a job is; `scripts/check.mjs` fails without it.
+- The `description` is what a skill is found by and the whole of what a client sees of it before it loads it: write it, and its `translations`, as [finding.md](finding.md) "A skill's description" says, sentence by sentence.
 - `metadata.version` is quoted text, "1.0" for a new skill; a change that alters what an agent does in a run (a step, a stop, a verdict, a rule, a value it uses) raises the minor number, and a change of wording alone leaves it.
+  A change to a shared page raises the version of no skill that reads it: what moves is the served digest of each skill that includes the page.
   The skill's coverage notes on its milestone's page under `guide/roadmap/` say what a fresh run reached, at which version, and what stays untried; they are rewritten where they stand, never added to ([roadmap.md](roadmap.md)).
 
 ## Knowledge pages
@@ -141,5 +131,5 @@ A page that holds what skills know about a tool (a skill's `references/tool-note
 - The evidence that makes a fact credible (a number, an error text, what the decoders wrote) goes into the sentence it supports, as a clause.
   What a run taught replaces or sharpens the sentence it bears on; it is not appended.
 - A number that illustrates a shape is marked as illustrative; the run's own measurement is the number.
-- What a run produced (its product, persona, lines, story) stays out; the behavior goes in.
+- What a run produced (its product, persona, lines, story) and what it read (its reference, the advertisers it looked at) stay out; the behavior goes in.
   Beside it goes, as an example and never in its place, what rule 2 of `AGENTS.md` keeps for the repository's readers: here a measured number or a failure, in a private fork the owner's own figures and cases too.

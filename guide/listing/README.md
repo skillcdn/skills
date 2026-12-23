@@ -2,7 +2,7 @@
 
 What the pack is listed with in the directories of AI apps: one plugin, [`plugin/`](plugin/), in the two formats those directories take, and the words it is listed under.
 It follows the listing of [SkillCDN Console](https://github.com/skillcdn/console/tree/main/listing), which was made first.
-Nothing here is part of the pack: `guide/` stays on the git host and is served to no agent.
+Nothing here is part of the pack: `guide/` stays on the git host, listed and searched for no agent.
 
 The plugin is a connection and nothing else: the pack's public address, `https://skillcdn.ai/gh/skillcdn/skills`.
 It reads, asks for no sign-in, and does no work itself; the AI that connects reads the first page the address names, finds the skill for the job and does the work with its own tools.

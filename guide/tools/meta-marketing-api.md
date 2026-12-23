@@ -1,8 +1,8 @@
 # Meta Marketing API skills
 
 How the skills that connect a site to Meta ads and run them (`meta-ads-setup`, and the ads panel of `cloudflare-admin-dashboard`) are written and kept in step, for authors.
-What they share at run time is the document set [`engineering/docs/meta-marketing-api/`](../../engineering/docs/meta-marketing-api/README.md), which agents read; this page says what goes there, what stays in a skill, and how the family is tested.
-The Meta Ad Library, the public website the marketing skills read, is another family with its own set and its own page.
+What they share at run time is the document set [`engineering/docs/meta-marketing-api/`](../../engineering/docs/meta-marketing-api/README.md), which agents read; this page says what goes there, what stays in a skill, where the seams are written, and how the family is tested.
+The Meta Ad Library, the public website the creative research and the rising products skills read, is another family ([meta-ad-library.md](meta-ad-library.md)).
 
 ## The tool is the Graph API and the business's dashboards
 
@@ -21,25 +21,25 @@ Budgets, minimums, currencies and time zones are never written as facts: the acc
 
 The test for a sentence: would it be true for the next skill of the family (a marketing-only skill that runs a campaign on an account already wired, a skill that reads a weekly report)?
 Then it belongs in the set.
-A sentence about one skill's phase stays in that skill; how the API behaved in that phase goes in its `references/tool-notes.md`.
-
-The set sits in the area's `docs/` because every skill of the family is an engineering skill today; when a marketing skill joins the family, the set moves to the root `docs/` as the Higgsfield set did, with the root-relative links unchanged in meaning.
-The ads skill includes `access.md` and `measurement.md`, and its own `wiring.md`, because its plan names what they hold; the admin skill links `campaigns.md` and `monitoring.md`.
-A change to an included page changes the served digest of the ads skill: edit deliberately.
+The set sits in the area's `docs/` because every skill of the family is an engineering skill; when a skill of another area joins the family, the set moves to the root `docs/`, since the format serves an included page to skills of two areas only from there.
+The ads skill includes `access.md` and `measurement.md` because its plan names what they hold, so an edit to either changes its served digest; who links the other pages, and from which phase, is the set's README, "Who reads this".
+Placeholders are `act_<id>`, `<dataset id>` and `hook-a`; what the reference accounts' structure showed is written as shapes and ranges ("daily budgets per ad set at two to twenty times the account's minimum"), and what their operators' analyses showed as rules with their reasons, never as names, products or amounts spent.
 
 ## The seams
 
-`meta-ads-setup` attaches to the hooks of `stripe-payments` for the checkout and purchase events and the attribution metadata, and says what to do when the payments module is absent; it takes a finished creative from `higgsfield-shorts-ad` or any file the user gives, and says what a creative must be when there is none.
-It writes `docs/ads.md` with the panel's spec, which the admin skill reads.
+They are written in `meta-ads-setup`, the skill that needs the other's result:
+
+- `references/wiring.md`, "Hooks into payments": the hooks of `stripe-payments` it attaches to for the checkout and purchase events and the attribution metadata, and what it leaves when the payments module is absent.
+- `references/campaign.md`, "When there is no creative": it takes a finished creative from `higgsfield-shorts-ad` or any file the user gives, and says what a creative must be when there is none.
+- `references/optimization.md`, the `docs/ads.md` template: the panel's spec, which the admin skill reads.
+
 A change to the rules' defaults is made in `monitoring.md` (the reasons) and `references/optimization.md` (the parameters) together.
-
-## Examples name no one
-
-Accounts, datasets, Pages, campaigns and creatives are placeholders (`act_<id>`, `<dataset id>`, `hook-a`); what the reference accounts' structure taught is written as shapes and ranges ("daily budgets per ad set at two to twenty times the account's minimum"), never as names, products or amounts spent; what their operators' analyses taught is written as rules with their reasons.
 
 ## Testing
 
-The ads skill is exercised by a fresh agent wiring a stand-in project (phases 1 to 3 cost nothing and need no account), then, with a business the user lends, creating the datasets and sending a test event (no spend), then building a campaign from a stand-in creative to the activation checkpoint, left unanswered, so that nothing is spent;
-a run that activates is a spend the user confirms with its daily total.
-The admin's ads panel is exercised against the same account's insights.
-A change to either skill is dry-read before it is pushed; a run is read against the files as `skillcdn-skill-verification` says.
+The method is that of every family ([skillcdn.md](skillcdn.md#testing)); what this one runs without spending:
+
+- A fresh agent wires a stand-in project: phases 1 to 3 cost nothing and need no account.
+- With a business the user lends, it creates the datasets and sends a test event, which spends nothing.
+- It builds a campaign from a stand-in creative to the activation checkpoint, left unanswered so that nothing is spent; a run that activates is a spend the user confirms with its daily total.
+- The admin's ads panel is exercised against the same account's insights.

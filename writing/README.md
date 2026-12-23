@@ -30,5 +30,5 @@ Documents for this area alone go in `docs/` next to this file, where SkillCDN di
 
 How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md).
 How to add one here: [guide/adding.md](../guide/adding.md).
-What went into the writing set and what stays in each skill: [guide/writing.md](../guide/writing.md).
+What went into the writing set and what stays in each skill: [guide/tools/writing.md](../guide/tools/writing.md).
 The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.

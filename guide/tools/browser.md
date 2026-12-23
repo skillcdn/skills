@@ -1,14 +1,12 @@
 # Browser skills
 
 How the skills that read a website or render a page with a browser are written and kept in step, for authors.
-What the skills share at run time is the document set [`docs/browser/`](../../docs/browser/README.md), which agents read; this page says what goes there, what stays in a skill or in a site's own family set, how the facts are dated, and how the family is tested.
-The family spans areas (marketing's card-news skills and Meta Ad Library skills, design's deck draft, operations' minutes draft and quotation, engineering skills that look at a page they built), which is why the set sits at the root.
+What the skills share at run time is the document set [`docs/browser/`](../../docs/browser/README.md), which agents read; this page says what goes there, what stays in a skill or in a site's own family set, and how the family is tested.
+The set sits at the root because its readers are skills of several areas.
 
 ## The tool is a capability
 
-A browser is not one product.
-A skill's Requirements name what it needs (a browser the agent drives that can navigate, click with real input, zoom and run a script in the page; a shell with a Chromium-family browser `playwright-core` can launch; a fetch tool) and how to recognize each by what a tool does.
-The browsing tools of every host are renamed and replaced within months: a product's tool name appears only as a dated example, and the set names a host only as "one host".
+A browser is not one product: a skill's Requirements name the capabilities it needs and how to recognize each, and a product's tool name appears only as a dated example (the set's README, "What every browser skill does the same way" and "How these pages are written").
 The `metadata.tools` value is `browser` for a skill whose tool is the browser itself (a page the agent wrote, rendered to PNG or PDF); a skill whose tool is a site it reads with a browser keeps the site as its family (`instagram`, `meta-ad-library`, `web`).
 
 ## What is shared and what stays where
@@ -28,28 +26,24 @@ The test for a sentence: would it hold for the next skill that opens a browser o
 Then it belongs in the set.
 A sentence about one site belongs with that site's readers; a sentence about one skill's artifact belongs in the skill.
 The quotation skill's instructions are over the size a skill aims at for that reason: its composition rules and the preview's list are read on every run, so they stay in its `SKILL.md`.
-A skill includes the page every run of it reads (`skillcdn.include`, root-relative) and links the rest from the phase that reads them; the included page is digested with the skill, so a change to it re-asks every host that verified those skills, as a manifest change does.
-The scripts stay in the skills that use them, and the set links them by root-relative path; a skill mounted alone or copied has no linked page of the set, and its Requirements end with the one sentence on where it reads one.
+No skill includes a page of the set (the indexer's check prints each skill's includes): each links the pages from the phases that read them, so an edit to the set changes no skill's served digest.
+The scripts stay in the skills that use them, and the set links them by root-relative path.
 
 ## Facts are dated
 
-A host's browser behaves differently from one month to the next and a site changes without notice.
-A fact about a host (a screenshot that timed out in a background window, a zoom that cropped instead of re-rendering, a port that did or did not arrive in the environment) carries the month it was seen and says "one host";
-a fact about a site carries the day and the way to find the value again, and lives with the site's readers; a fact about how a browser works (a synthetic click, `document.fonts.ready`, a clip at scale 1) carries no date and changes when a run finds it wrong ([skill-authoring.md](../skill-authoring.md) "Knowledge pages").
+The shape is [skill-authoring.md](../skill-authoring.md) "Knowledge pages" and the set's README, "How these pages are written": a host's fact carries the month and says "one host", and a site's fact carries the day and lives with that site's readers.
 A fact about an agent account's browser also names the system it was seen on, and is not said of another until it is tried there, on a page of the run's own: the key chord that pastes on Windows did nothing on a Mac (2026-12).
 What the console's own tools do (the relay's `fill_secret` and `keep_secret`, the clipboard's forms of `console secret`) is its skill running-an-agent's to say: `signing-in.md` links it with the console version it was read at, and is read again against a release whose changelog changes it.
-No run narrative, no product, account, outlet or client from a run.
 
 ## Manners are part of the skill
 
-No sign-in by a skill that only reads (a skill that works in an account says so in its hard rules, and the way is `signing-in.md`'s), nothing past a wall, a check that the visitor is a person carried through, one page at a time, a download only with consent, no window on the user's screen but one they agreed to, to pass a check in.
-A wall of the host (a site that refuses the host's network from its first page, as some do to the sandboxes of chat assistants) is said so;
-the ways around it in their order, with the go-ahead that takes the first the host allows, are written once in `walls.md`, each site's set names where else its material is published, each skill names its own rungs, and the root rule has the agent say which way was taken.
-The set states them once for agents; each skill states what applies to it in its hard rules, because a copied or installed skill has only those.
+The conventions every browser skill keeps are listed once, for agents, in the set's README, "What every browser skill does the same way".
+Each skill states what applies to it in its hard rules, because a copied or installed skill has only those.
 
 ## Testing
 
+The method is that of every family ([skillcdn.md](skillcdn.md#testing)); what this one adds follows.
+
 Each skill is exercised from a fresh session with the browser the host has:
 a driven browser from an assistant that offers one, the headless route from an agent with a shell, and an agent account's browser by starting its product with that one server in the words the console's runner gives it, the command's relay before the program among them where a sign-in is tried, a profile folder of the run's own named beside them.
-A change to a page of the set is read against every skill that includes or links it before it is pushed, and the included pages are checked with `npx @skillcdn/cli@latest check`, which prints them under each skill as "shared pages returned with the skill", with what the skill weighs.
-What a fresh agent had to guess goes back into the files; what a host did differently changes the sentence of the set that it bears on, with the month.
+A change to a page of the set is read against every skill that links it before it is pushed: no skill includes one, so the indexer's check does not print them, and a search of the checkout for `docs/browser/<file>` under the areas and `docs/` does.

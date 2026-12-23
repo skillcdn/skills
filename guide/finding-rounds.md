@@ -2,7 +2,7 @@
 
 For whoever runs one of the checks [finding.md](finding.md) names under "How it is checked".
 The method of a round, the requests and the searches it is run on, the latest results, what the rounds taught and what no round has seen.
-It says what holds today: the rounds as they were run are in git (`git log -- guide/finding.md guide/finding-rounds.md`; `git show 8e50662:guide/finding.md` prints the last page that told them one by one).
+It says what holds today; the rounds as they were run are in git.
 
 ## The fresh-agent round
 
