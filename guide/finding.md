@@ -53,7 +53,7 @@ Weighed and left aside, each for what it costs:
   Codex 0.179 shows the first 250 of the connection's first line and nothing more until the model looks for the tools; from SkillCDN 0.8.0 that line begins with the pack's name and its description.
   Claude Code gives its model the whole instructions.
 - **What a host lists of a mount itself: 4,000 characters of names and descriptions**, every skill or none (SkillCDN 0.8.0; [serving.md](../engineering/docs/skillcdn/serving.md) "What each way of receiving a skill brings").
-  This pack comes to some 49,000, so connected at its root it stands in no host's list and every session finds a skill through the tools, as every round on this page does.
+  This pack comes to some 49,000, so connected at its root it stands in no host's list and every session finds a skill through the tools, as every round of [finding-rounds.md](finding-rounds.md) does.
   The larger areas stay over the bound on purpose: a description short enough to fit gives up words the search needs.
   Six of the eleven areas hold one skill and `marketing/` three, 2,815 characters: connected by its own address such an area is named, and SkillCDN's own test saw Claude Code (2.1.354) take the three as skills of its own, for 1,436 tokens a request, and load one in its first request ([tools.md](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md), "What a listing names").
 - **`finding-a-skill.md`: under 3,000 bytes**, the method only ([how it and the jobs index are kept](../docs/pack/README.md)).
