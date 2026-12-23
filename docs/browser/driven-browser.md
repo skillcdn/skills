@@ -24,15 +24,16 @@ A browser the agent cannot drive at all is not replaced by a fetch tool where th
 
 ## An agent account's browser
 
-An agent account of a SkillCDN Console that runs on Claude Code is started with the browser its desk's `runner.json` names as `browser`, a headless one where it names none; under another product it is started with none (console 0.6.2, its specification, read 2026-11).
+An agent account of a SkillCDN Console is started with the browser its desk's `runner.json` names as `browser`, a headless one where it names none: under Claude Code, under Codex and under a product behind the Agent Client Protocol alike (console 0.8.0, its specification, read 2026-12).
+A runner older than that starts only Claude Code with one.
 Which name it uses is the account's own to choose, as the job needs it, and the runner takes the change between two turns; nobody may tell it to but someone whose word instructs the account, as its session's first words say who that is.
 
 | `browser` | What the account drives |
 |---|---|
 | `headless` | A Chrome with no window and a profile of its own, through the tools of a server called `chrome-devtools` |
 | `window` | The same browser and profile with its window, on the desktop the account's OS account is logged in at. A runner the machine starts in no login (`launchd-daemon` on a Mac) opens no window, and `chrome` none either, whoever is logged in (console 0.6.5, its specification and its skill running-an-agent, read 2026-12) |
-| `chrome` | The product's own browser tool in the Chrome of the account's machine, another profile |
-| `none`, or another product | No browser tool: a skill that names the scripted route takes it ([headless.md](headless.md) "Driving a page from a script"), and any other stops as it does where a browser is missing |
+| `chrome` | The product's own browser tool in the Chrome of the account's machine, another profile: Claude Code's alone, and `none` under a product that has no such tool |
+| `none` | No browser tool: a skill that names the scripted route takes it ([headless.md](headless.md) "Driving a page from a script"), and any other stops as it does where a browser is missing |
 
 - **No `chrome-devtools` tools in a session that should have them:** Google Chrome or the program is missing on the machine (`npm install -g chrome-devtools-mcp@latest`, on a Node.js it runs on).
   The account keeps its own machine's programs, as the console has it: it installs what is missing, says so in its next report and has the tools from the next session on; what its OS account may not install it asks of whoever keeps the machine.
