@@ -167,7 +167,7 @@ a Wrangler file's `migrations_table` renames it and its `migrations_dir` the fol
 Compare them with the spec's `proven`: its `indexes` are every index of the three tables with its `sql`, the rows of the proof's own `indexes` statement on the local database, written into the spec before the proof's fold; its `migrations` the files the proof was built from, each by its name as `d1_migrations` lists it (`0001_init.sql`, no folder).
 An index added, missing or changed (its `sql` compared with the spacing collapsed) stops the run, and the script's `rows` prints it as `STOP`; the proof is then built again from the migrations the live list names, and so it is where that list differs from the spec's.
 
-Then send one statement of each shape, a key's count before its other two, and read the cost D1 returns with the rows: `meta.rows_read` and `meta.duration` in the endpoint's answer (API reference, checked 2026-12), and in a CLI's JSON as it prints it, not exercised by this skill's first run, so read the answer's own field names.
+Then send one statement of each shape, a key's count before its other two, and read the cost D1 returns with the rows: `meta.rows_read` and `meta.duration` in the endpoint's answer (API reference, checked 2026-12), and in a CLI's JSON as it prints it, which no run of this skill has read, so go by the answer's own field names.
 Each should read about: a walk, three entries a key; a count, its reach; sessions, its count's n; checkouts, its count's reach and a seek for each; paid, two a paid order of the eight days (the order and its session); sent marks, one an id.
 Near that: go on, one statement at a time, a second or so apart.
 Far over it (four times and a thousand rows): stop.

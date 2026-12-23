@@ -53,7 +53,7 @@ Each skill states these in its hard rules, in the form its workflow gives them, 
 This set holds what is true of a variation in any medium.
 A signal, a test or a rule that is true of one medium only lives with that medium's skill, and this set names it as an example at most: the ad skill's hook table, written for a spoken hook in a short video, stays in the ad skill and is cited in `not-ai.md`; the card news build's register checks and the deck's design floor likewise.
 Where a producing skill's list says the same thing in sharper words, the sharper words win there.
-The ad and drama skills were not changed when this set was written, and their seams with it are marked untried in `handoff.md` until a run of them can be made.
+The ad skill runs the concept skill on its reference and takes the pick as `handoff.md` says; its other pages and the drama skill's keep their own forms, and both seams are marked untried in `handoff.md`.
 
 ## How these pages are written
 

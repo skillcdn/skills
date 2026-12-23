@@ -3,7 +3,7 @@
 The skills that read a website or render a page with a browser (the card-news study, research and build, the deck draft, the minutes draft, the two Meta Ad Library skills, and any skill that looks at a page it made) share how browsers behave for an agent:
 what a browser the agent drives can do and how hosts differ, how a headless Chromium-family browser is launched from a shell, how a page is read in full and its images taken, what stops a reading and the ways around a wall of the host, how an HTML page the agent wrote becomes PNG or PDF, how frames of a public clip are captured, and how a clip is cut from a video and laid into a rendered page.
 That lives here once, one file per topic, kept current in one place.
-Each skill includes the page every run of it needs, links the rest from the phase that reads them, and carries its own workflow, checkpoints, verdicts and rules itself.
+Each skill reads a page here at the phase that needs it, and carries its own workflow, checkpoints, verdicts and rules itself.
 What one site does (its labels, its prompts, the keys of its JSON) stays with the skill or the family that reads that site.
 
 | Document | Holds | Read |
@@ -19,24 +19,10 @@ What one site does (its labels, its prompts, the keys of its JSON) stays with th
 
 ## Who reads this
 
-What each skill reads here, and for which step.
-Whether a page arrives with a skill or is read when its phase comes is the skill's own choice and moves as a skill is trimmed: the skill's phases say when each page is read, and `npx @skillcdn/cli@latest check` prints for every skill the shared pages returned with it.
+The skills of every area that read a website or render a page they wrote: each names the page it reads, and the step it reads it at, in its own phases.
+The two Meta Ad Library skills reach these pages through their own set, [`docs/meta-ad-library/`](/docs/meta-ad-library/README.md), which keeps what the library's site does and links here for what any browser does; what Instagram itself does is in [`docs/instagram/`](/docs/instagram/README.md).
 
-- [`instagram-card-news-format-study`](/design/skills/instagram-card-news-format-study/SKILL.md) (design) steps carousels in a driven browser:
-  `driven-browser.md` when a browser tool misbehaves, `headless.md` for a host with a shell and no browser tool, where a script of the run's own drives a headless browser the same way, and `walls.md` from the check before its first message, for the site's wall against some hosts; what Instagram itself does is in the repository's set [`docs/instagram/`](/docs/instagram/README.md).
-- [`web-card-news-topic-brief`](/product/skills/web-card-news-topic-brief/SKILL.md) (product): `reading-pages.md` for its reading of the articles, `walls.md` for a source's site the host cannot reach, and `video-frames.md`, `video-clips.md` and `headless.md` for the phase that captures a clip.
-- [`html-card-news-from-brief`](/design/skills/html-card-news-from-brief/SKILL.md) (design): `rendering-html.md` for the build of its page, `headless.md` for the export and `video-clips.md` for its video slides; it carries the helper that cuts a clip and composes a slide's mp4.
-- [`html-card-news-batch`](/design/skills/html-card-news-batch/SKILL.md) (design): `rendering-html.md` for the contact sheet it makes of each post.
-- [`html-design-variations`](/design/skills/html-design-variations/SKILL.md) (design): `rendering-html.md` and `headless.md` for the render of its looks.
-- [`html-deck-from-outline`](/design/skills/html-deck-from-outline/SKILL.md) (design): `rendering-html.md` and `headless.md` for the print and the review.
-- [`html-product-deck`](/design/skills/html-product-deck/SKILL.md) (design): `rendering-html.md` for the look at its render and `headless.md` for the driver its helper launches.
-- [`html-meeting-minutes-from-notes`](/operations/skills/html-meeting-minutes-from-notes/SKILL.md) (operations): `rendering-html.md` and `headless.md` for the print and the review; its helper prints an A4 document with the browser's page numbers.
-- [`html-korean-quotation-from-request`](/operations/skills/html-korean-quotation-from-request/SKILL.md) (operations): `rendering-html.md` and `headless.md` for the print; its helper measures each A4 page in the browser before it prints, and continues a detail sheet that is over.
-- [`meta-ad-library-creative-research`](/marketing/skills/meta-ad-library-creative-research/SKILL.md) and [`meta-ad-library-rising-products`](/product/skills/meta-ad-library-rising-products/SKILL.md) (marketing and product) reach these pages through their own set,
-  [`docs/meta-ad-library/`](/docs/meta-ad-library/README.md), which keeps what the library's site does and links here for what any browser does, and `walls.md` for the order of the ways when no route into the library works.
-- [`instagram-post-scheduling`](/marketing/skills/instagram-post-scheduling/SKILL.md) (marketing): `driven-browser.md` for the capabilities of the signed-in browser, and `signing-in.md` for an agent account that holds the sign-in; what the site's own dialogs do is in [`docs/instagram/`](/docs/instagram/README.md).
-
-A page a skill includes is declared in its `skillcdn.include` by its root-relative path (`/docs/browser/<topic>.md`) and arrives with the skill wherever SkillCDN serves it; the rest are read with `read_repo_file` at `docs/browser/<file>` through the repository connection when the phase that links them comes.
+A page is read with `read_repo_file` at `docs/browser/<file>` through the repository connection when the phase that links it comes; a skill that needs one on every run declares it in its `skillcdn.include` by its root-relative path, and `npx @skillcdn/cli@latest check` prints which skills do.
 A mount below the root, a plugin and a copy of a skill lack the linked pages, and each skill's Requirements say in one sentence where a file of the pack is read then.
 What a skill cannot work without (its workflow, its checkpoints, its verdicts, its hard rules) stays in the skill.
 

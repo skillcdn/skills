@@ -14,8 +14,9 @@ The Meta Ad Library, the public website the creative research and the rising pro
 
 ## Who reads this
 
-[`meta-ads-setup`](../../skills/meta-ads-setup/SKILL.md) and [`cloudflare-admin-dashboard`](../../skills/cloudflare-admin-dashboard/SKILL.md), both in this area.
-The ads skill declares `access.md` and `measurement.md` in its `skillcdn.include`, so that they arrive with the skill wherever SkillCDN serves it, and links the other two from the phases that read them; the dashboard links `campaigns.md` and `monitoring.md` from its ads panel.
+[`meta-ads-setup`](../../skills/meta-ads-setup/SKILL.md) and [`cloudflare-admin-dashboard`](../../skills/cloudflare-admin-dashboard/SKILL.md) in this area, [`cloudflare-d1-daily-numbers-report`](/data/skills/cloudflare-d1-daily-numbers-report/SKILL.md) in data and [`sql-customer-lookup-reply`](/support/skills/sql-customer-lookup-reply/SKILL.md) in support.
+The ads skill declares `access.md` and `measurement.md` in its `skillcdn.include`, so that they arrive with the skill wherever SkillCDN serves it, and links the other two from the phases that read them;
+the dashboard links `access.md` for its keys and `campaigns.md` and `monitoring.md` from its ads panel, the daily report `access.md`, `monitoring.md` and `measurement.md`, and the customer lookup `access.md`.
 A page is at `engineering/docs/meta-marketing-api/<topic>.md`; a copy, a plugin or a mount below the root that lacks one reads it through the pack's connection or at the git host, as each skill's Requirements say.
 A change to an included page changes the served digest of the skill that includes it: edit deliberately.
 

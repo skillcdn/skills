@@ -12,7 +12,7 @@ That lives here once, one file per topic, kept current in one place; each skill 
 ## Who reads this
 
 [`stripe-payments`](../../skills/stripe-payments/SKILL.md) and [`cloudflare-admin-dashboard`](../../skills/cloudflare-admin-dashboard/SKILL.md), both in this area.
-The payments skill declares `checkout.md` in its `skillcdn.include`, so that it arrives with the skill wherever SkillCDN serves it, and links the other two from the phases that read them; the dashboard links `ledger.md` from its data phase.
+The payments skill declares `checkout.md` in its `skillcdn.include`, so that it arrives with the skill wherever SkillCDN serves it, and links the other two from the phases that read them; the dashboard links `access.md` for its keys and `ledger.md` from its payments panel.
 A page is at `engineering/docs/stripe/<topic>.md`; a copy, a plugin or a mount below the root that lacks one reads it through the pack's connection or at the git host, as each skill's Requirements say.
 What a skill cannot work without (its workflow, its checkpoints, its verdicts, its hard rules) stays in the skill.
 A change to an included page changes the served digest of the skill that includes it, as a change to a manifest does: edit it deliberately.
