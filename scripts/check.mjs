@@ -19,13 +19,14 @@
 //   5. No rendered media or binaries but the pack's picture and the three pictures of its listing; JSON
 //      parses; text carries no control or invisible characters, and a character that NFKC normalization
 //      turns into another names its code point (Markdown) or is an escape.
-//   6. Every area, skill and document set is listed in its catalog README and in the root README, every
+//   6. Every area is listed in the root README, every skill in its area's README and every document set in
+//      the README of its docs/ directory: a thing is listed once, where its folder is. Every
 //      area with skills is one plugin in .claude-plugin/marketplace.json, which lists beside the areas only
 //      the pack's own plugin (guide/listing/plugin), and, where docs/pack/jobs.md exists, every skill has a
 //      section in it (the jobs index an agent searches first).
 //   7. An area with skills says what they do in the first sentence of its description, and a skill what comes
 //      out from what in its own, each within the length of one row of a listing. That an area's sentence names
-//      only jobs a skill of the area does today is read in review (guide/agreement/gotchas.md): no script can tell a
+//      only jobs a skill of the area does today is read in review (guide/finding.md): no script can tell a
 //      job that is planned from one that is done.
 //   8. A file an agent is handed whole at the start of every session there (AGENTS.md, AGENTS.override.md,
 //      CLAUDE.md, at the root or in a folder) stays within 200 lines and 12 KiB, and is noted over 8 KiB;
@@ -41,7 +42,7 @@
 // marketplace is the one hidden file this repository maintains by hand, so it is checked on its own.
 //
 // The indexer's own verdict, with the same parser and the same limits, comes from the skillcdn command:
-// `npx @skillcdn/cli check` in this directory (Node.js 24 or newer).
+// `npx @skillcdn/cli@latest check` in this directory (Node.js 24 or newer).
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
@@ -646,7 +647,7 @@ for (const area of areaDirs) {
   if (dirname(area) !== root) fail(area, "an area is a directory at the repository root");
   if (!NAME_RE.test(name)) fail(area, `area directory must be lowercase letters, digits and single hyphens: ${name}`);
   if (!exists(join(area, "README.md"))) fail(area, "area without a README.md catalog");
-  if (!listedIn(rootReadme, `${name}/`)) fail(area, "area not listed in the root README.md");
+  if (!listedIn(rootReadme, `](${name}/)`)) fail(area, "area without a row that links it in the root README.md");
   const skills = join(area, "skills");
   if (!isDirectory(skills)) continue;
   // The area's line in a listing of the pack's kinds of work. A description that is missing or blank is
@@ -664,7 +665,6 @@ for (const area of areaDirs) {
     const item = join(skills, entry.name);
     if (!exists(join(item, "SKILL.md"))) fail(item, "skill directory without SKILL.md");
     if (!listedIn(join(area, "README.md"), `${entry.name}/`)) fail(item, `skill not listed in ${toPosix(area)}/README.md`);
-    if (!listedIn(rootReadme, `${entry.name}/`)) fail(item, "skill not listed in the root README.md catalog");
     if (exists(jobsIndex) && !listedIn(jobsIndex, `${entry.name}/`)) fail(item, "skill has no section in docs/pack/jobs.md, the jobs index");
   }
 }
@@ -675,7 +675,6 @@ for (const dir of documentDirs) {
     documentSets += 1;
     const item = join(dir, entry.name);
     if (!listedIn(join(dir, "README.md"), `${entry.name}/`)) fail(item, `document set not listed in ${toPosix(dir)}/README.md`);
-    if (!listedIn(rootReadme, `${entry.name}/`)) fail(item, "document set not listed in the root README.md catalog");
   }
 }
 

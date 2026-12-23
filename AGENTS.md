@@ -32,7 +32,7 @@ README.md  assets/banner.webp  .claude-plugin/  .github/ (CI)
 
 - **Verify, before every commit:** `node scripts/check.mjs`, `node --test guide/listing/listing.test.mjs` (Node.js 24, no install).
 - What an agent is told, what each skill weighs: `npx @skillcdn/cli@latest check`.
-- The READMEs' skill tables, after a skill is added or its description's first sentence changes: `npx @skillcdn/cli@latest catalog --write README.md --write <area>/README.md`.
+- An area README's skill table, after a skill is added or its description's first sentence changes: `npx @skillcdn/cli@latest catalog --write <area>/README.md`.
 
 CI runs the first two and `catalog --check`.
 

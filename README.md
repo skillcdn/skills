@@ -126,189 +126,21 @@ With no console yet, [skillcdn.ai/start](https://skillcdn.ai/start) says where a
 ## Skills
 
 By area of work.
-A row is the skill's own first sentence; its `SKILL.md` says the rest.
+Each area's README has the table of its skills, a row a skill; [docs/pack/jobs.md](docs/pack/jobs.md) has every job on one page.
 
-### Marketing
-
-Ads, ad research, promotional video, posting to social accounts.
-[`marketing/`](marketing/)
-
-<!-- skillcdn:catalog folder=marketing -->
-| Skill | What it does |
+| Area | What its skills do |
 |---|---|
-| [higgsfield-shorts-ad](marketing/skills/higgsfield-shorts-ad/SKILL.md) | Makes a short-form vertical AI ad, promo or commercial on Higgsfield from a product link and a reference video, found among the ads running now when the user has none. |
-| [instagram-post-scheduling](marketing/skills/instagram-post-scheduling/SKILL.md) | Schedules approved Instagram posts (card news carousels of images and video slides with their captions) on the account's web interface, in a browser signed in to it. |
-| [meta-ad-library-creative-research](marketing/skills/meta-ad-library-creative-research/SKILL.md) | Researches ad creatives in the Meta Ad Library for a keyword, a product or a competitor by reading the public library with a browser, because its API leaves out most commercial ads. |
-
-3 skills.
-<!-- /skillcdn:catalog -->
-
-### Design
-
-Slides and decks, card news posts and the formats they are built in, looks on a contact sheet.
-[`design/`](design/)
-
-<!-- skillcdn:catalog folder=design -->
-| Skill | What it does |
-|---|---|
-| [figma-slides-from-content](design/skills/figma-slides-from-content/SKILL.md) | Moves a document (a proposal, a report, any PDF) into an existing Figma Slides deck as new slides, one per page, built in the deck's own design system rather than a generic one. |
-| [html-card-news-batch](design/skills/html-card-news-batch/SKILL.md) | Makes several card news posts at once from picked topics and one format. |
-| [html-card-news-from-brief](design/skills/html-card-news-from-brief/SKILL.md) | Builds an Instagram card news carousel from a sourced topic brief in a format spec's format, as HTML rendered to PNG, with an mp4 for a slide whose picture is a clip of the brief's. |
-| [html-deck-from-outline](design/skills/html-deck-from-outline/SKILL.md) | Drafts a slide deck as one HTML file and a PDF from notes, a meeting plan or an idea, as a corporate report or an external proposal, each register with its own cover, page frame and blocks. |
-| [html-design-variations](design/skills/html-design-variations/SKILL.md) | Shows four looks for one design (a page's first screen, a deck's cover, a card news format) as HTML tiled on one contact sheet, from a reference, a concept or the thing as it is. |
-| [html-market-report-deck](design/skills/html-market-report-deck/SKILL.md) | Makes one issue of a market report a brand hands out, as a slide deck in one HTML file and a PDF, from market research already done. |
-| [html-product-deck](design/skills/html-product-deck/SKILL.md) | Makes a product deck that sells a product or one of its features to buyers, as one HTML file and a PDF, every slide one message under a title that hooks in the buyer's words. |
-| [instagram-card-news-format-study](design/skills/instagram-card-news-format-study/SKILL.md) | Studies the card news of a reference Instagram account, of one reference post, or of a few accounts of a genre, and writes the format as a spec a new post can be built in. |
-| [pixellab-game-pixel-art](design/skills/pixellab-game-pixel-art/SKILL.md) | Makes a game's pixel art with PixelLab: a style sheet first, then characters in eight directions with their animations, buildings, tiles and map backdrops, effects, UI pieces and scenes, in one style. |
-| [pixellab-title-screen-loop](design/skills/pixellab-title-screen-loop/SKILL.md) | Animates a finished pixel-art picture into a looping title or menu screen for a game: a hand opens and throws an object, the figure breathes, smoke and lamps move, and the painting stays as painted. |
-
-10 skills.
-<!-- /skillcdn:catalog -->
-
-### Product
-
-What is worth building before anything is built: markets, signals, a sourced brief, concept directions, a name, a game's design on one page and in pictures.
-[`product/`](product/)
-
-<!-- skillcdn:catalog folder=product -->
-| Skill | What it does |
-|---|---|
-| [dart-company-figures](product/skills/dart-company-figures/SKILL.md) | Finds a Korean company's revenue and operating profit in its filings on DART, the Financial Supervisory Service's disclosure site, and checks what the company announced against them. |
-| [html-game-design-pictures](product/skills/html-game-design-pictures/SKILL.md) | Draws a game's design as pictures a team corrects by pointing: flow and system pictures of labelled boxes, each marked built, decided, open or proposed, the built facts read from the game's own data. |
-| [meta-ad-library-rising-products](product/skills/meta-ad-library-rising-products/SKILL.md) | Finds what is taking off in a market or a field of work, such as AI tools, by what its advertisers are putting new money behind, read from the public Meta Ad Library with a browser. |
-| [web-business-idea-deep-dive](product/skills/web-business-idea-deep-dive/SKILL.md) | Reviews one business idea in depth before anything is built, in one document: who buys and pays, the market, who already sells it, supply, the legal risks, a verdict and a pilot plan. |
-| [web-card-news-topic-brief](product/skills/web-card-news-topic-brief/SKILL.md) | Finds what is worth a card news post now in the categories an account covers, lets the user pick, and turns the pick into a sourced topic brief a post can be built from. |
-| [web-concept-variations](product/skills/web-concept-variations/SKILL.md) | Shows four to six concept directions that get a reference's effect by other means, for a product, a post, a page, a deck or a campaign. |
-| [web-game-design-document-prototype-test-plan](product/skills/web-game-design-document-prototype-test-plan/SKILL.md) | Writes a one-page game design document and a prototype test plan for an indie game before production: what the prototype must show, how each thing is measured, and the pass marks. |
-| [web-market-entry-signals](product/skills/web-market-entry-signals/SKILL.md) | Finds which markets are worth entering now, from official statistics, filings, app stores and the ads running, and measures the watched markets again later. |
-| [web-product-naming](product/skills/web-product-naming/SKILL.md) | Names a product, an app or a game before it is made, with candidate names in each market's language screened for same and near names on the store it will sell in and on the web. |
-| [web-store-release-count](product/skills/web-store-release-count/SKILL.md) | Counts what one store has released in a category, by quarter or year, with price bands, the sign of sales each product shows and the products announced, into one data file graded measured. |
-
-10 skills.
-<!-- /skillcdn:catalog -->
-
-### Engineering
-
-Apps put live with payments, ads and an admin; repositories, studios and working folders set up; documents made searchable; skills made from work done.
-[`engineering/`](engineering/)
-
-<!-- skillcdn:catalog folder=engineering -->
-| Skill | What it does |
-|---|---|
-| [cloudflare-admin-dashboard](engineering/skills/cloudflare-admin-dashboard/SKILL.md) | Builds the operator's admin dashboard as a separate Cloudflare Worker that only the operator can open, bound to the project's own database. |
-| [cloudflare-deploy](engineering/skills/cloudflare-deploy/SKILL.md) | Puts a web project live on Cloudflare Workers and makes it deploy itself from then on. |
-| [cloudflare-new-app](engineering/skills/cloudflare-new-app/SKILL.md) | Builds a new web app from an idea and puts it live on Cloudflare. |
-| [folder-ongoing-work-setup](engineering/skills/folder-ongoing-work-setup/SKILL.md) | Sets up a working folder in which one person and an AI app keep a long piece of work going from session to session: a start page, the person's profile, a plan, a log and the work's own records. |
-| [git-desk-setup](engineering/skills/git-desk-setup/SKILL.md) | Sets up a member's own desk as a private git repository, committed and pushed to their own git account as <account>/desk. |
-| [git-repo-setup](engineering/skills/git-repo-setup/SKILL.md) | Sets up a new git repository so a team and its agents keep developing in it, with its working agreement, README, documents, one check and a SkillCDN console project. |
-| [git-studio-setup](engineering/skills/git-studio-setup/SKILL.md) | Sets up a studio, the shared git repository in which a team and its agents keep producing one kind of thing or running one kind of round, with what it learns kept for the next session. |
-| [godot-game-production](engineering/skills/godot-game-production/SKILL.md) | Sets up how a small team makes a 2D game in Godot and plans its week: who decides and owns what, the data files the game reads, the checks and clips reviews stand on, tasks cut by discipline. |
-| [meta-ads-setup](engineering/skills/meta-ads-setup/SKILL.md) | Connects a web project to Meta ads and runs them end to end, with the agent doing every step a token allows. |
-| [skillcdn-document-answer](engineering/skills/skillcdn-document-answer/SKILL.md) | Answers a question from a pack of documents served through SkillCDN (a handbook, a manual, a policy set, an archive), with every citation verified against the section it quotes. |
-| [skillcdn-document-pack](engineering/skills/skillcdn-document-pack/SKILL.md) | Turns documents a person has (PDF, Word, slides, spreadsheets, HTML, wiki and chat exports, plain text) into a pack in the SkillCDN Format that agents browse, search and read. |
-| [skillcdn-document-research](engineering/skills/skillcdn-document-research/SKILL.md) | Answers a question from a large pack of documents (a handbook, a manual, an archive) through SkillCDN, compiles a reference or checks a claim, and keeps what it learned for the next time. |
-| [skillcdn-skill-authoring](engineering/skills/skillcdn-skill-authoring/SKILL.md) | Turns work a person and an agent have already done together into a skill in the SkillCDN Format, in a checkout of this repository or a fork of it. |
-| [skillcdn-skill-verification](engineering/skills/skillcdn-skill-verification/SKILL.md) | Verifies a skill in a repository of the SkillCDN Format the way a user's agent will meet it. |
-| [stripe-payments](engineering/skills/stripe-payments/SKILL.md) | Takes payments on a web project with Stripe, from a sandbox to live money, with the agent doing every setup step a key allows. |
-
-15 skills.
-<!-- /skillcdn:catalog -->
-
-### Media
-
-Original video and audio content.
-[`media/`](media/)
-
-<!-- skillcdn:catalog folder=media -->
-| Skill | What it does |
-|---|---|
-| [higgsfield-shorts-drama](media/skills/higgsfield-shorts-drama/SKILL.md) | Makes one episode of an original vertical short drama (9:16, about 150 seconds by default) on Higgsfield from a premise or an existing series bible. |
-
-1 skill.
-<!-- /skillcdn:catalog -->
-
-### Operations
-
-The records a company and its clients' work keep day to day, and the team of agent accounts it works with.
-[`operations/`](operations/)
-
-<!-- skillcdn:catalog folder=operations -->
-| Skill | What it does |
-|---|---|
-| [console-agent-accounts-setup](operations/skills/console-agent-accounts-setup/SKILL.md) | Sets up several agent accounts of a SkillCDN Console at once, from the administrator's side: each account, its identity, its machine user, its product seat and its runner, checked as running. |
-| [console-agent-shared-machine-keeping](operations/skills/console-agent-shared-machine-keeping/SKILL.md) | Keeps the machine several agent accounts of a SkillCDN Console share: use recorded by account, one alarm a problem, how many fit, what was left running, OS updates, runners that outlive a login. |
-| [console-agent-task-assignment](operations/skills/console-agent-task-assignment/SKILL.md) | Assigns a SkillCDN Console project's open tasks among its agent accounts and people: a worker and a reviewer for each by its lane, a start by the account's allowance, a handover where one runs low. |
-| [console-agent-team-operations](operations/skills/console-agent-team-operations/SKILL.md) | Puts a team of agent accounts and people to work on one project of a SkillCDN Console: roles, who decides what, a review rule, channels and the week's goals, then sweeps the board for what waits. |
-| [html-korean-quotation-from-request](operations/skills/html-korean-quotation-from-request/SKILL.md) | Makes a Korean quotation (a price quote, an estimate) as an A4 PDF from a customer's request, on one page or as a cover sheet with a detail sheet, with VAT shown separately or included. |
-| [html-meeting-minutes-from-notes](operations/skills/html-meeting-minutes-from-notes/SKILL.md) | Writes the minutes of a client meeting as one HTML file and an A4 PDF from the notes a person brings back, for sending the same day. |
-
-6 skills.
-<!-- /skillcdn:catalog -->
-
-### Writing
-
-Text that is the result itself, read or heard as it is.
-[`writing/`](writing/)
-
-<!-- skillcdn:catalog folder=writing -->
-| Skill | What it does |
-|---|---|
-| [web-news-anchor-report-script](writing/skills/web-news-anchor-report-script/SKILL.md) | Writes the script of a news anchor report from a sourced story, with the screen planned cut by cut for a video made later, about ninety seconds unless asked otherwise. |
-
-1 skill.
-<!-- /skillcdn:catalog -->
-
-### Learning
-
-Learning something yourself over weeks and months, a short sitting on most days.
-[`learning/`](learning/)
-
-<!-- skillcdn:catalog folder=learning -->
-| Skill | What it does |
-|---|---|
-| [folder-english-self-study](learning/skills/folder-english-self-study/SKILL.md) | Runs a daily course of English self-study in the AI app a learner already uses, from a level check and a plan toward their goal to short sittings of reading, writing and vocabulary kept in a folder. |
-
-1 skill.
-<!-- /skillcdn:catalog -->
-
-### Life
-
-Your own everyday matters, with advice that says how well it is supported: skin and face care first.
-[`life/`](life/)
-
-<!-- skillcdn:catalog folder=life -->
-| Skill | What it does |
-|---|---|
-| [web-beauty-skin-care-plan](life/skills/web-beauty-skin-care-plan/SKILL.md) | Makes a care plan for the face and skin from a person's concern and their own photos: what the photos show by area, a routine, and ingredients and procedures with their evidence. |
-
-1 skill.
-<!-- /skillcdn:catalog -->
-
-### Data
-
-What a product's own records say, put before the people who decide on the numbers: a daily report from a live app's database first.
-[`data/`](data/)
-
-<!-- skillcdn:catalog folder=data -->
-| Skill | What it does |
-|---|---|
-| [cloudflare-d1-daily-numbers-report](data/skills/cloudflare-d1-daily-numbers-report/SKILL.md) | Sends a team each morning yesterday's numbers from a live web app's own database, by ad source, campaign and ad, sessions, checkouts and paid orders against the same weekday a week earlier. |
-
-1 skill.
-<!-- /skillcdn:catalog -->
-
-### Support
-
-A product's customers answered for the operator who speaks to them: a customer looked up in a live app's records and the reply drafted first.
-[`support/`](support/)
-
-<!-- skillcdn:catalog folder=support -->
-| Skill | What it does |
-|---|---|
-| [sql-customer-lookup-reply](support/skills/sql-customer-lookup-reply/SKILL.md) | Looks a customer up in a live web app's own database from their email and drafts the reply for the operator to send, with what they bought, entered and got, and which ad brought them. |
-
-1 skill.
-<!-- /skillcdn:catalog -->
+| [`marketing/`](marketing/) | Ads, ad research, promotional video, posting to social accounts. |
+| [`design/`](design/) | Slides and decks, card news posts and the formats they are built in, looks on a contact sheet, a game's pixel art. |
+| [`product/`](product/) | What is worth building before anything is built: markets, signals, a sourced brief, concept directions, a name, a game's design on one page and in pictures. |
+| [`engineering/`](engineering/) | Apps put live with payments, ads and an admin; repositories, studios and working folders set up; documents made searchable; skills made from work done. |
+| [`media/`](media/) | Original video and audio content. |
+| [`operations/`](operations/) | The records a company and its clients' work keep day to day, and the team of agent accounts it works with. |
+| [`writing/`](writing/) | Text that is the result itself, read or heard as it is. |
+| [`learning/`](learning/) | Learning something yourself over weeks and months, a short sitting on most days. |
+| [`life/`](life/) | Your own everyday matters, with advice that says how well it is supported: skin and face care first. |
+| [`data/`](data/) | What a product's own records say, put before the people who decide on the numbers: a daily report from a live app's database first. |
+| [`support/`](support/) | A product's customers answered for the operator who speaks to them: a customer looked up in a live app's records and the reply drafted first. |
 
 Areas to come, each with its first skill: sales, finance, legal, people.
 What is planned is in [guide/roadmap.md](guide/roadmap.md).
@@ -317,26 +149,8 @@ What is planned is in [guide/roadmap.md](guide/roadmap.md).
 
 What the skills of one tool family share is written once, as documents an agent searches and reads without a skill.
 A skill includes the page every run needs and links the rest.
-
-| Set | What it holds |
-|---|---|
-| [`docs/pack/`](docs/pack/) | How an agent finds the skill for a job, and the jobs index. |
-| [`docs/browser/`](docs/browser/) | A browser the agent drives or runs headless: an agent account's own sign-in, reading a page in full, the ways around a wall, rendering HTML to PNG and PDF, clips. |
-| [`docs/writing/`](docs/writing/) | What every text shares: the reader, sentences, facts and figures, what stays inside, the house style. |
-| [`docs/variation/`](docs/variation/) | Making variations: the effect brief, the axes, the signals of the AI feel, the comparison sheet. |
-| [`docs/card-news/`](docs/card-news/) | The format spec, the topic brief, and the record an account that keeps posting holds. |
-| [`docs/instagram/`](docs/instagram/) | Reading Instagram signed out, and booking posts in a session signed in to the account. |
-| [`docs/meta-ad-library/`](docs/meta-ad-library/) | What the public ad library is evidence of, its routes and parameters, counting by age, manners. |
-| [`docs/market-research/`](docs/market-research/) | The grades of a number, the watch list a market is measured on again, the public sources by country. |
-| [`docs/higgsfield/`](docs/higgsfield/) | The sandbox, models and credits, first frames, decoding a take, the sounds of each language. |
-| [`docs/folder/`](docs/folder/) | A working folder for work that goes on across sessions: its layout, where it lives so that a later session opens it, a session's routine. |
-| [`learning/docs/study/`](learning/docs/study/) | A course of self-study, whatever the subject: the stages, the round of sittings and the level check, one sitting's frame, recall over time, what a sitting looks like in the app. |
-| [`operations/docs/agent-team/`](operations/docs/agent-team/) | A team of agent accounts at a console: what an account is made of and a person's part in setting it up, roles and who decides what, who takes which task and what a handover carries, a board and its pace, reviews by agents, channels and pages. |
-| [`engineering/docs/cloudflare/`](engineering/docs/cloudflare/) | Accounts and tokens, the platform's parts, deploys, domains, mail, as the app skills use them. |
-| [`engineering/docs/stripe/`](engineering/docs/stripe/) | Sandboxes and keys, the Checkout flow and its webhooks, the balance ledger. |
-| [`engineering/docs/meta-marketing-api/`](engineering/docs/meta-marketing-api/) | Tokens, datasets and the Conversions API, campaigns, insights. |
-| [`engineering/docs/git/`](engineering/docs/git/) | A repository's layout, agreement and README, its console project, a studio and how its know-how is kept. |
-| [`engineering/docs/skillcdn/`](engineering/docs/skillcdn/) | From a push to what an agent gets, searching a pack of documents, fresh agents, transcripts. |
+[`docs/`](docs/) holds the sets that serve every area, and an area's `docs/` the sets of its own: [`engineering/docs/`](engineering/docs/), [`learning/docs/`](learning/docs/), [`operations/docs/`](operations/docs/).
+Each of those folders has a README with the table of its sets.
 
 ## Using the pack
 
@@ -407,12 +221,12 @@ It is the reference pack for the [SkillCDN Format](https://github.com/skillcdn/s
    Keep the rules that hold for you; change the rest.
 3. Read [AGENTS.md](AGENTS.md) as yours, rewrite its Project section and change what you want otherwise, since an agent follows the file it finds: as it stands, a private fork's skills keep its own know-how (its rule 2), and a fork's keeper judges alone what to add and change, in `AGENTS.md`, the manifests' rules, the check and CI as in the skills; the license and any spend stay yours to decide.
 4. Keep a license SkillCDN can pass on.
-   It serves a skill in full only under a license it recognizes as permissive; under another, in a public repository, the skill is only described, with a link to its source.
-5. Keep the areas you need and delete the others.
+   Under a license it does not recognize as permissive, a skill of a public repository is only described, with a link to its source.
+5. Keep the areas you need and delete the others, with their rows in "Skills" above and their READMEs in the catalog check of `.github/workflows/ci.yml`.
    A new area is a folder with a `SKILLCDN.md` and a `README.md`; the steps are in [guide/adding.md](guide/adding.md).
 6. Write your skills at `<area>/skills/<name>/`, following [guide/skill-authoring.md](guide/skill-authoring.md), or have an agent write them from work already done with the authoring skill in [`engineering/`](engineering/).
    Put what the skills of one tool share in `docs/<tool>/`.
-   Run `node scripts/check.mjs`, and `npx @skillcdn/cli@latest catalog --write README.md` to fill the tables above; CI runs both.
+   Run `node scripts/check.mjs`, and `npx @skillcdn/cli@latest catalog --write <area>/README.md` to fill each area's table of skills; CI runs the first and checks the second.
    Replace [guide/roadmap.md](guide/roadmap.md) and its pages under `guide/roadmap/` with your own plan, or delete them.
 7. Rewrite this README and each area's README for your repository, their tops first.
    The lockup and the symbol are SkillCDN's marks, so put your own there or none ([trademark policy](https://github.com/skillcdn/skillcdn/blob/main/TRADEMARKS.md)); keep the badge and give it your address, in its link and in its picture's URL (`https://skillcdn.ai/badge/gh/<you>/<repo>`).
@@ -451,7 +265,7 @@ node --test guide/listing/listing.test.mjs   # the listing's words, pictures and
 ```
 
 Name `@latest`: without it `npx` runs whichever copy its cache holds, and an older indexer reads the pack by older rules.
-CI runs both on every push and the indexer's once a week, so that a release of SkillCDN that reads the pack differently shows before an agent meets it.
+CI runs all three on every push and once a week, so that a release of SkillCDN that reads the pack differently shows before an agent meets it.
 
 ## License
 
