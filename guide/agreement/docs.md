@@ -2,7 +2,6 @@
 
 Read before you change a skill, a manifest, a document set, the check or the repository itself: the documents that change with it in the same change.
 A change to the root `AGENTS.md`, a manifest's rule or the check is committed and dry-read as [`guide/keeping.md`](../keeping.md) says.
-Moved word for word from the root `AGENTS.md`, which names this page.
 
 | When you change... | Update in the same change |
 |---|---|
@@ -16,6 +15,8 @@ Moved word for word from the root `AGENTS.md`, which names this page.
 | How skills are written or checked, beyond the spec | `guide/skill-authoring.md`; `scripts/check.mjs` if the rule is mechanical. No package manager, build or framework: a rule one script cannot check belongs in SkillCDN's indexer. A change to the format itself belongs in SkillCDN's spec, not here |
 | The process for adding things | `guide/adding.md` |
 | A skill you add, change in what it does, or retire | Its rows in the area's and the root `README.md` tables (`catalog --write`) and its section in `docs/pack/jobs.md`; on its milestone's page under `guide/roadmap/`, its row (the status, and the name once it is built) and its coverage notes, rewritten where they stand; the first sentence of its area's `description`, which names the jobs the area's skills do today and no other ([gotchas.md](gotchas.md)); where `guide/listing/` names the job, its words there, in both manifests |
+| A job the pack plans, with no skill yet | Its row on its milestone's page under `guide/roadmap/`, and the stage's count in `guide/roadmap.md`, which the check holds |
+| The root's description, an area's or a skill's, in its words alone | What [`guide/finding.md`](../finding.md) asks of it, the figures that page states of it, and the check it names for such a change |
 | A new document set | The `README.md` of its `docs/` and the root `README.md` |
 | A new tool family | Root `README.md` table; `docs/<family>/` once two skills share knowledge or a second skill of the family is planned, and `guide/tools/<family>.md` for how authors keep the skills and the set in step |
 | What a run taught about a tool, where every skill of its family meets it | The sentence it bears on in `docs/<family>/<topic>.md`, with the model and the month where the fact can go stale, as behavior and never as the run's words (`guide/skill-authoring.md` "Knowledge pages"); an edge of one skill's own phase in that skill's `references/tool-notes.md`, in the same shape |
@@ -26,10 +27,10 @@ Moved word for word from the root `AGENTS.md`, which names this page.
 ## One fact, one place
 
 A fact is written once, in the document of its row above, and every other place links it.
-A skill says what it does and how, in its own directory; a document set says what several skills share; the READMEs' tables and the jobs index name a skill in a sentence and send the reader to it; a roadmap row says that a skill is there and what no run has reached.
+A skill says what it does and how, in its own directory; a document set says what several skills share; the READMEs' tables and the jobs index name a skill in a sentence and send the reader to it; a roadmap page says that a skill is there and what no run has reached.
 None of them says again what another states.
 When you find a fact written twice, delete the copy in the change at hand and leave a link.
-A count or a list that must stand in two places is held by the check, as the roadmap's counts of rows are.
+The roadmap's counts of rows stand in two places, so the check holds them; a count that nothing holds stands in one.
 The overview in the root `README.md` is the one deliberate summary.
 
 A page says what holds today, and is edited where it stands when that changes: no dated lines added below, no account of versions, no note of what it said before.
@@ -43,11 +44,12 @@ A line break inside a paragraph is a space to every reader of Markdown, so the p
 
 - `node scripts/check.mjs` holds a line of prose to 400 characters and a row of a table, which cannot be broken, to 800.
   A sentence longer than that is broken where a clause ends, after a colon, a semicolon or a comma.
+  The check measures length alone: that a line holds one sentence is read in review.
 - A line added inside a list costs its indent, and a skill is read in pages.
-  A `SKILL.md` within a few bytes of a page (its `context:` line in `npx @skillcdn/cli@latest check`) is broken inside a list only where the bound asks.
+  A `SKILL.md` that `npx @skillcdn/cli@latest check` shows within a few bytes of 16,384, in its instructions with the included files or at the end of a page of its `context:` line, is broken inside a list only where a line would pass 400.
 - A table is for what a reader looks up by a key and compares across rows: a name, a default, a type, a clause that says what the thing is.
   A cell that needs a paragraph keeps that clause, and the rest stands right under the table, in a list keyed by the row's first cell, in the table's order, under a line that says so ("More on a row, by its first cell:").
   What changes what a reader does stays in the cell, or the cell says that more is below: a row is read alone, and a cell that reads as complete is taken as complete.
   Where most cells would be paragraphs, write a list or a subsection a row in place of the table.
 - Not measured: front matter and fenced code, the files an agent is handed whole (their lines are counted), the license, and a skill's `assets/`, which are data.
-- Many paragraphs written long are broken by the tool that broke this repository's, `scripts/check-doc-lines.mjs` of SkillCDN's repository (its `reflow`, which writes a file only when it renders as it did); a few are broken by hand.
+- To break many long paragraphs at once, use `scripts/check-doc-lines.mjs` of SkillCDN's repository, whose `reflow` writes a file only when it renders as it did; break a few by hand.

@@ -35,7 +35,7 @@ The sharper list wins in its skill, as `not-ai.md` says of its own.
 Every skill that writes a text a person reads links the set's pages from the phase that writes, read before the first draft, and names in its Requirements that a plugin install, a copy or a mount below the root lacks them.
 It links and does not include them: the pages together are larger than what most skills may add to a load, and the deck skill must stay in two pages.
 A general sentence a skill's own files repeated was cut when the skill was linked to the set; what its medium adds stayed.
-Each skill's change was read against the set by a fresh agent, not run end to end: a run of each skill is still owed and is noted in its roadmap row.
+Each skill's change was read against the set by a fresh agent, not run end to end: a run of each skill is still owed and is noted in its roadmap entry.
 
 ## Where the skills disagree today
 

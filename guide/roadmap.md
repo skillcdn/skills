@@ -11,27 +11,28 @@ No product, no market and no plan of any business is named here: the repository 
 | Status | Meaning |
 |---|---|
 | done | Shipped, and exercised at least once from a fresh session that followed the files alone. |
-| next | Being built, or the next to build. |
+| next | Being built, built and not yet run by a fresh agent, or the next to build. |
 | candidate | The job is known. The tool is chosen when the job is first done with it. |
 
 ## How a stage's page is kept
 
 Each milestone has a page of its own under `roadmap/`, so that whoever changes one row reads one stage.
 
-- **A row is the job in the user's words**, then the skill, the area, the tool family and the status.
+- **A row says no more than that.**
   What the skill makes, how it works and what it reads are the skill's own to say, in its description and in its section of [`docs/pack/jobs.md`](../docs/pack/jobs.md): a row with a skill does not say them again.
-  A job with no skill yet keeps the sentence that says what is to come out, since no other page says it; where more is known of it, the rest stands under the table in a list keyed by the request.
+  A job with no skill yet keeps the sentence that says what is to come out, since no other page says it; where more is known of it, the rest stands in a section after the coverage notes, "Jobs with no skill yet", in a list keyed by the request.
   A job that another stage's skill does is a row that names the skill and the stage its own row is in, with that row's status.
 - **Coverage notes stand under the table**, an entry a skill, keyed by the skill's name: what a fresh run reached and at which version, then after `Untried:` what no run has reached.
-  An entry says what holds today, in one to five sentences.
+  The number after the name is the skill's version today; a run is said with the version it ran at, where that is known, and its month.
+  An entry says what holds today, in one to five sentences: what any fresh run reached that no later version changed, and which versions no run has had.
 - **An entry is rewritten where it stands** when a run or a version changes it, and never added to.
   What a version changed, what a run found and what was folded in are the commits' to say (`git log -- <the skill's folder>`).
 - **No history.**
   No order of events, no account of each version, no sizes in bytes (`skillcdn check` prints what a skill weighs); a month only on what was seen and can go stale.
-  Until 2026-12-23 a row carried the account of every version: `git show 8e50662:guide/roadmap/<page>` prints a page as it was.
+  The account of every version that a row once carried is git's: `git show 8e50662:guide/roadmap/<page>` prints it.
 - **A row changes in the commit** that ships, changes or retires its skill ([agreement/docs.md](agreement/docs.md)).
 
-Below, each stage in a line, with how many of its rows stand at each status, a count `node scripts/check.mjs` holds to the page's table.
+Below, each stage with how many of its rows stand at each status, a count `node scripts/check.mjs` holds to the page's table.
 What a stage takes in and leaves to another is said at the top of its page.
 
 ## M0: Making skills
@@ -51,7 +52,6 @@ Deciding what it is, and finding out cheaply whether anyone wants it.
 
 ## M3: Brand and design
 
-The `design` area was created with its first skill.
 [The stage's rows](roadmap/m3-brand-and-design.md): 4 done, 1 next, 2 candidate.
 
 ## M4: Engineering, documents and continuous development

@@ -3,7 +3,7 @@
 For whoever maintains this repository or a fork of it.
 How an agent that has just connected finds the skill for a request, what bounds that as the pack grows, what a description says because of it, and how it is checked.
 The pages the agent reads are [`docs/pack/finding-a-skill.md`](../docs/pack/finding-a-skill.md) and [`docs/pack/jobs.md`](../docs/pack/jobs.md); this page is for the people who keep them true, and no page an agent reads sends it here.
-A change to a description or to the finding page needs this page alone.
+A change to a description or to the finding page needs this page and the ones it names.
 Whoever runs a check reads [finding-rounds.md](finding-rounds.md) as well: the method, the test sets, the latest results and what the rounds taught.
 
 ## What an agent does

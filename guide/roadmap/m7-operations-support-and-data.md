@@ -2,7 +2,6 @@
 
 One stage of the [roadmap](../roadmap.md): what each status means is said there.
 
-The `operations`, `data` and `support` areas were each created with their first skill.
 After the minutes and the quotation, `operations` is to take status reports, visit logs and handovers, as its README names them; each enters the table as a row when its job is known as a user would say it.
 It also holds the skills for the team of agent accounts an organization runs at a console.
 
@@ -20,9 +19,9 @@ It also holds the skills for the team of agent accounts an organization runs at 
 | "Write the support macros." From the tickets that repeat. | | support | Intercom or Zendesk | candidate |
 | "Look this customer up and draft the reply." | [`sql-customer-lookup-reply`](../../support/skills/sql-customer-lookup-reply/) | support | An app's SQL database, its admin and the ad platform | next |
 | "Send the team yesterday's numbers every morning." | [`cloudflare-d1-daily-numbers-report`](../../data/skills/cloudflare-d1-daily-numbers-report/) | data | Cloudflare D1; the ad platform's reporting | next |
-| "Make the weekly report deck." The M3 slides skill on the week's readout. | | operations | Figma | candidate |
-| "Make the transaction statement for this delivery." A Korean transaction statement (거래명세서) as an A4 PDF for what was delivered, in the quotation's form. Not built: a skill here is written from the job done once. What it shares with [`html-korean-quotation-from-request`](../../operations/skills/html-korean-quotation-from-request/) (the supplier record, the amount in Korean words, the tax worked out once, the seal) moves to a document set of the area (`operations/docs/<set>/`) when it is built, and it runs the quotation's helper from that skill as it is. | | operations | Browser | candidate |
-| "Make this quote in English." A quotation in English for a customer abroad, from the same request and the same records. Not built, for the same reason. It shares the same four things with the quotation, which move to that document set when the first of the two is built, the helper run from the quotation skill as it is. | | operations | Browser | candidate |
+| "Make the weekly report deck." [`figma-slides-from-content`](../../design/skills/figma-slides-from-content/) ([M3](m3-brand-and-design.md)) on the week's readout. | | operations | Figma | candidate |
+| "Make the transaction statement for this delivery." A Korean transaction statement (거래명세서) as an A4 PDF for what was delivered, in the quotation's form. | | operations | Browser | candidate |
+| "Make this quote in English." A quotation in English for a customer abroad, from the same request and the same records. | | operations | Browser | candidate |
 
 ## Coverage
 
@@ -37,7 +36,7 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   Untried: a feedback round, a board entry as the record, minutes in another language, the sheet with PyMuPDF, and a logo the organization does not hold.
 - `html-korean-quotation-from-request` (1.2): three fresh runs of the served 1.0 on invented companies reached the delivery with the expected amounts (2026-12, on a Mac): a service on one page, goods for four rooms on a cover and a detail sheet, and a quote sent a week before, read from its PDF.
   A rerun of the goods request on the served 1.1 reached the preview, and a fresh run of the served 1.2, on a quote sent a week before with a term to relabel, reached the delivery with the effort sheet (2026-12).
-  Not folded in from the 1.1 rerun: which of two names in a signature is the recipient, where a lump that belongs to no heading stands, and whether a size from the price list is wanted under every name.
+  Left to the agent's judgment after the 1.1 rerun: which of two names in a signature is the recipient, where a lump that belongs to no heading stands, and whether a size from the price list is wanted under every name.
   Untried: a go-ahead with no preview, a correction after the preview, both VAT versions made and one picked, a quote from a spreadsheet or a scan, a one-page quote sent back by exit 3, the routes without Playwright or without a browser, the fonts of Windows and Linux, an organization's own typeface, and a house style other than the usual set.
   Untried on the effort sheet: a request that names kinds of cost to show, a line that is goods, and a customer who asks for the cost guide's columns.
 - `console-agent-accounts-setup` (1.4): fresh runs of the served 1.0 and 1.1, on requests for several accounts on one machine, reached the plan by reading alone and were left unanswered, so that nothing was made (2026-12).
@@ -51,10 +50,9 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   It stays next until a run on a console, which waits for a project whose owner asks for its tasks to be given out.
   Untried: every command and every write on a console, the lane sheet derived from a real board, and a rehearsal by an understudy.
 - `console-agent-shared-machine-keeping` (1.4): written from some weeks of one account keeping a Mac that several agent accounts shared; the Linux and Windows pages are written from the manuals and the console's own pages.
-  At 1.0 its author ran it on that Mac, reading only, and fresh agents dry-read it four times (2026-12).
-  On that Mac, a fresh agent then made a look from the served files, reading only, and a second used 1.1 for a week's look, a capacity sheet and the checks before an update on a real record (2026-12).
-  Its keeper then installed a system update from these pages, with one restart and every runner and job back (2026-12).
-  1.4 takes the way back a runner gives a turn the restart cut, from console 0.8.0: a fresh agent dry-read an update on a runner that has it and on an older one, and nothing was installed with it.
+  On that Mac two fresh agents worked from the served files, reading only: one made a look, and one used 1.1 for a week's look, a capacity sheet and the checks before an update on a real record (2026-12).
+  Its keeper installed a system update from these pages, with one restart and every runner and job back (2026-12).
+  The way back a runner gives a turn the restart cut (1.4, from console 0.8.0) was dry-read by a fresh agent, on a runner that has it and on an older one; nothing was installed with it.
   Untried: a restart that cuts the keeper's turn under a runner that brings it back, the watch installed from these pages on a machine that has none, an owner asked and a process ended on a word, an install with a login open at the screen, a runner moved, Linux beyond the script's paths on made-up files, Windows, and a machine with no console.
 - `sql-customer-lookup-reply` (1.2): never run by a fresh agent, and never on a live service.
   It was written from a member's account of three lookups and replies done on a live app with a SQL database, Stripe and Meta ads (2026-12).
@@ -65,3 +63,14 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   It was written from the job done once on a made-up SQLite database in the shape [`stripe-payments`](../../engineering/skills/stripe-payments/) and [`meta-ads-setup`](../../engineering/skills/meta-ads-setup/) leave, with the platform's side as a fixture and the counts equal to a count of every row on three pairs of days (2026-12).
   A fresh agent dry-read it once, and its findings were tested on the same database (2026-12).
   Untried: a fresh agent's run, a live D1 (Wrangler, `cf` or the query endpoint with a D1 Read token, the cost D1 returns with a statement, `sqlite_master` read live), a real insights read, an ad account in another zone than the business day, the chat send and the schedule on any host, the admin Worker route, and an app of another shape.
+
+## Jobs with no skill yet
+
+What is known of a job beyond its row, keyed by its request.
+
+- "Make the transaction statement for this delivery."
+  Not built: a skill here is written from the job done once.
+  What it shares with [`html-korean-quotation-from-request`](../../operations/skills/html-korean-quotation-from-request/) (the supplier record, the amount in Korean words, the tax worked out once, the seal) moves to a document set of the area (`operations/docs/<set>/`) when it is built, and it runs the quotation's helper from that skill as it is.
+- "Make this quote in English."
+  Not built, for the same reason.
+  It shares the same four things with the quotation, which move to that document set when the first of the two is built, the helper run from the quotation skill as it is.
