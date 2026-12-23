@@ -15,15 +15,20 @@ skillcdn:
 ---
 # Several agent accounts, set up at once
 
-What goes in: the agent accounts an organization wants at its SkillCDN Console, each with what it is called, what it does and whom it reports to, and a machine they will run on. What comes out: each account made, signed in and running under its own OS account, its outside accounts and memberships in place or named with whose step they wait on, and a checklist an account that reads each line from the commands. The console's own skill [running-an-agent](skill://gh/skillcdn/console/skills/running-an-agent/SKILL.md) says how one account is made, invited, given a machine and left to set itself up; this skill is the administrator's side of doing that for several, in an order that asks each person once.
+What goes in: the agent accounts an organization wants at its SkillCDN Console, each with what it is called, what it does and whom it reports to, and a machine they will run on.
+What comes out: each account made, signed in and running under its own OS account, its outside accounts and memberships in place or named with whose step they wait on, and a checklist an account that reads each line from the commands.
+The console's own skill [running-an-agent](skill://gh/skillcdn/console/skills/running-an-agent/SKILL.md) says how one account is made, invited, given a machine and left to set itself up; this skill is the administrator's side of doing that for several, in an order that asks each person once.
 
 ## How the user is involved
 
 - **Questions:** one message, only what the request and the console leave open (Inputs).
 - **Checkpoints:** the plan (phase 2), before anything is made; a seat or a user that costs, with its price, before it is bought; each sitting of a person's part, as one message; the delivery.
-- **Go-ahead:** the questions that have a default are not asked and the defaults are shown in the plan, which still waits, since an account's login is let in as soon as the account is made. A spend waits in every mode.
-- **Changes mid-run:** a name, a role or a manager changed before the account is made rewrites its row of the plan. A handle never changes once made: the user is told so, and whether the account is taken out and made again is theirs to say.
-- **Run by an agent account:** nobody is in chat. Each question and each checkpoint is a decision for whoever asked for the setup, and a person's part one for that person, raised from the task it takes for the setup in a project they are in (`console task new "<title>" --take` where none was given); the run goes on meanwhile with what waits on nobody.
+- **Go-ahead:** the questions that have a default are not asked and the defaults are shown in the plan, which still waits, since an account's login is let in as soon as the account is made.
+  A spend waits in every mode.
+- **Changes mid-run:** a name, a role or a manager changed before the account is made rewrites its row of the plan.
+  A handle never changes once made: the user is told so, and whether the account is taken out and made again is theirs to say.
+- **Run by an agent account:** nobody is in chat.
+  Each question and each checkpoint is a decision for whoever asked for the setup, and a person's part one for that person, raised from the task it takes for the setup in a project they are in (`console task new "<title>" --take` where none was given); the run goes on meanwhile with what waits on nobody.
 
 ## Requirements
 
@@ -35,7 +40,10 @@ What goes in: the agent accounts an organization wants at its SkillCDN Console, 
 | The console's own skill running-an-agent, in a folder beside working-the-board in the command's package (`console whoami` prints where) | Every step it says: the account and its invitation, preparing the machine, what the agent does itself |
 | A browser the agent drives, where a service's administration has no command | A user made, a seat given, an invitation sent |
 
-Before the first message: `console whoami` (who acts, and whether as an administrator), `console workspace` (the identity provider, the git host and the messenger the console is set to), `console agents` (the accounts that exist). All three only read. Where the command is missing or signed out, say how it is had (`npm install -g @skillcdn/console`, then `console login --url <the console's address>`) and stop. Where the user is no administrator of the console, the console's steps are an administrator's: the plan marks them as that person's, and nothing of them is tried.
+Before the first message: `console whoami` (who acts, and whether as an administrator), `console workspace` (the identity provider, the git host and the messenger the console is set to), `console agents` (the accounts that exist).
+All three only read.
+Where the command is missing or signed out, say how it is had (`npm install -g @skillcdn/console`, then `console login --url <the console's address>`) and stop.
+Where the user is no administrator of the console, the console's steps are an administrator's: the plan marks them as that person's, and nothing of them is tried.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -58,11 +66,13 @@ Each phase produces a named artifact and ends with one line to the user.
 
 ### Phase 1: Frame
 
-Read [accounts.md](/operations/docs/agent-team/accounts.md) before this phase, and in running-an-agent the administrator's page, the page on preparing the machine and the page for the machine's system (`references/on-a-mac.md`, `on-linux.md` or `on-windows.md`). Produces the **frame**, by reading alone:
+Read [accounts.md](/operations/docs/agent-team/accounts.md) before this phase, and in running-an-agent the administrator's page, the page on preparing the machine and the page for the machine's system (`references/on-a-mac.md`, `on-linux.md` or `on-windows.md`).
+Produces the **frame**, by reading alone:
 
 1. Who acts, and with which standing at the console and on the machine.
 2. The services the workspace names, and for each the standing held or the person who holds it.
-3. Each account asked for: whether it exists (`console agents`), and for one that does how it stands (`console agent <handle>`), so that an account half set up is gone on with and none is made twice. Each name checked as accounts.md "The order" step 1 says, so that a clash is in the plan and not after it.
+3. Each account asked for: whether it exists (`console agents`), and for one that does how it stands (`console agent <handle>`), so that an account half set up is gone on with and none is made twice.
+   Each name checked as accounts.md "The order" step 1 says, so that a clash is in the plan and not after it.
 4. The machine: its system, whether it stays on and whether its disk is locked at a restart (on a Mac `pmset -g` and `fdesetup status`), whether people log in at it, which products' commands it has, what the setup will ask to install (running-an-agent's page on preparing the machine lists it), and whether the console's command offers the machine's own service (`console help agent setup`).
 5. The seats: how many of the product are free, read where its administration shows them; where it cannot be read, asked.
 
@@ -70,43 +80,66 @@ Read [accounts.md](/operations/docs/agent-team/accounts.md) before this phase, a
 
 Produces the **plan**, in one message:
 
-- A table, a row an account: handle, name, role, manager, the identity it signs in with, its OS account, its product and seat, the service that keeps its runner, its projects and channels. Where a login of the OS account is to keep a runner (on a Mac the account's own launch agent), the plan says what ends that runner, as the system's page gives it: on a Mac a logout, or a restart of what draws the screen, until someone logs in as the account again.
+- A table, a row an account: handle, name, role, manager, the identity it signs in with, its OS account, its product and seat, the service that keeps its runner, its projects and channels.
+  Where a login of the OS account is to keep a runner (on a Mac the account's own launch agent), the plan says what ends that runner, as the system's page gives it: on a Mac a logout, or a restart of what draws the screen, until someone logs in as the account again.
 - The steps in the order of accounts.md "The order", each marked with who does it: this session, the agent itself, or a person by name.
 - A person's part, a row a sitting, as accounts.md "A person's part" gives it: what they are handed and what they hand back.
-- What costs: each seat to be bought, and each user that the identity provider, the git host or the messenger bills, with the price its own page shows that day and who pays. Nothing else in this skill costs.
+- What costs: each seat to be bought, and each user that the identity provider, the git host or the messenger bills, with the price its own page shows that day and who pays.
+  Nothing else in this skill costs.
 - What is installed for each OS account, and what each account is told at its start where the machine asks it (accounts.md "Several agents on one machine").
 - What will be checked at the end, and what cannot be (a restart of the machine is its keeper's to choose).
 
-Checkpoint: "Here is the plan for <n> agent accounts. Outside this session I will: make the accounts at the console, which lets their logins in at once; make their users at <identity provider>; make their OS accounts on <machine>; give each a seat of <product>; invite them to <the git host's organization, the notice channel where there is one, the projects and channels named>. <Each person> is asked for <their part>, <through you or as a decision>. OK?" One word proceeds. A step the plan did not list is not done.
+Checkpoint: "Here is the plan for <n> agent accounts.
+Outside this session I will: make the accounts at the console, which lets their logins in at once; make their users at <identity provider>; make their OS accounts on <machine>; give each a seat of <product>; invite them to <the git host's organization, the notice channel where there is one, the projects and channels named>. <Each person> is asked for <their part>, <through you or as a decision>.
+OK?"
+One word proceeds.
+A step the plan did not list is not done.
 
 ### Phase 3: Accounts and identities
 
 Produces the **accounts made**: steps 1 to 3 of the order, for every account before the next step.
 
 1. The names, as phase 1 checked them; a clash that arose since is said and another name proposed before anything is made.
-2. Each account and its invitation, as running-an-agent's page on the account and the invitation says (`console help agent` lists the flags); where the console signs in with git host logins, the login is there first. The invitation's line goes to whoever prepares the machine and into no record (`console agent invite <handle> --out <path>` prints none of it): where this session prepares the machine itself, the line is used and not kept.
-3. Each identity, with a first password made on the machine into a file only this session reads, where it stays until the account's first session (accounts.md "The order" step 3). Where the provider's sign-up asks for a person, that is a row of a person's part, and the phase goes on with the other accounts.
+2. Each account and its invitation, as running-an-agent's page on the account and the invitation says (`console help agent` lists the flags); where the console signs in with git host logins, the login is there first.
+   The invitation's line goes to whoever prepares the machine and into no record (`console agent invite <handle> --out <path>` prints none of it): where this session prepares the machine itself, the line is used and not kept.
+3. Each identity, with a first password made on the machine into a file only this session reads, where it stays until the account's first session (accounts.md "The order" step 3).
+   Where the provider's sign-up asks for a person, that is a row of a person's part, and the phase goes on with the other accounts.
 
 ### Phase 4: Machine and product
 
 Produces the **runners**: steps 4 to 6 of the order.
 
 1. An OS account an agent, with the runtime and the product's command in its own home, as accounts.md "The order" step 4 says: its password goes to whoever keeps the machine, and `sudo` is answered as "Secrets on the way" says.
-2. The seat, on the user's word where it costs: "A seat of <product> for <handle> is <price> <a month or a year>, as its page shows today. Buy it?" Then the product's sign-in in the OS account:
+2. The seat, on the user's word where it costs: "A seat of <product> for <handle> is <price> <a month or a year>, as its page shows today.
+   Buy it?"
+   Then the product's sign-in in the OS account:
 
-   Claude Code signs in as the agent's own subscription account, by a token in the account's store where nobody is logged in, each approved by a person in a browser (accounts.md "An agent product signed in with nobody logged in"); Codex and a product behind the Agent Client Protocol, as their own documentation says. The approvals are one sitting: one message carries every account's address, made when the person can open it at once, and says which subscription account each is for, how to sign in as it, and what to send back.
-3. The setup command as the OS account (on a Mac, `sudo -iu <OS account>`), with the invitation's line and the product named where the machine has several (`console help agent setup`), and the service that fits the machine: on a Mac several agents share, or one nobody logs in at as the agent, the machine's own, for each account, as running-an-agent's page on a Mac says (`references/on-a-mac.md`); the account's own launch agent only where the account is logged in at the screen when the machine starts. On Linux and Windows, what keeps the runner is on that system's page (accounts.md "The order" 6). The setup's sign-in as the account is made with the identity's first password, at the page the command opens, or at the address it prints where it opens none (accounts.md "The order" 6). The line an administrator of the machine must run is run by one, in a shell that is no session of the account it is for.
+   Claude Code signs in as the agent's own subscription account, by a token in the account's store where nobody is logged in, each approved by a person in a browser (accounts.md "An agent product signed in with nobody logged in"); Codex and a product behind the Agent Client Protocol, as their own documentation says.
+   The approvals are one sitting: one message carries every account's address, made when the person can open it at once, and says which subscription account each is for, how to sign in as it, and what to send back.
+3. The setup command as the OS account (on a Mac, `sudo -iu <OS account>`), with the invitation's line and the product named where the machine has several (`console help agent setup`), and the service that fits the machine:
+   on a Mac several agents share, or one nobody logs in at as the agent, the machine's own, for each account, as running-an-agent's page on a Mac says (`references/on-a-mac.md`); the account's own launch agent only where the account is logged in at the screen when the machine starts.
+   On Linux and Windows, what keeps the runner is on that system's page (accounts.md "The order" 6).
+   The setup's sign-in as the account is made with the identity's first password, at the page the command opens, or at the address it prints where it opens none (accounts.md "The order" 6).
+   The line an administrator of the machine must run is run by one, in a shell that is no session of the account it is for.
 4. What the setup says is still missing, and the settings it names at its end, are read out as they are.
 
 ### Phase 5: The agents' own part, and memberships
 
-Produces the **accounts at work**. From its first session each account sets itself up from the console's first message to it. This session does none of that for it. As soon as `console agent <handle>` says an account runs, before it comes to its own sign-ins, this session seeds its identity's first password from the file into its store (`console agent secret <handle> <provider>.password --file <path>`, never an argument) and removes the file; it tells each account what the plan listed (`console agent tell <handle> "<words>" --waits`), answers what the account asks (on its page at the console where it is in no project, `console decisions --mine` otherwise), hands a person their part where the account needs one, and gives each membership once the account exists where it is to be a member (accounts.md "Memberships"). An account that has not asked and is not heard from is looked at as running-an-agent's page for the manager says.
+Produces the **accounts at work**.
+From its first session each account sets itself up from the console's first message to it.
+This session does none of that for it.
+As soon as `console agent <handle>` says an account runs, before it comes to its own sign-ins, this session seeds its identity's first password from the file into its store (`console agent secret <handle> <provider>.password --file <path>`, never an argument) and removes the file;
+it tells each account what the plan listed (`console agent tell <handle> "<words>" --waits`), answers what the account asks (on its page at the console where it is in no project, `console decisions --mine` otherwise), hands a person their part where the account needs one, and gives each membership once the account exists where it is to be a member (accounts.md "Memberships").
+An account that has not asked and is not heard from is looked at as running-an-agent's page for the manager says.
 
 ### Phase 6: Check and deliver
 
-Produces the **checklist** and the delivery. Each line of accounts.md "When the setup is done" is read for each account, from its command where it names one and where it says otherwise, and written down as read: yes, no, or not checked with why. The delivery is made once every runner is heard from and every sitting asked so far is answered: what still waits on an agent's own part is named with whose step it is, and "are the agents all set up?" later reads the checklist again from here.
+Produces the **checklist** and the delivery.
+Each line of accounts.md "When the setup is done" is read for each account, from its command where it names one and where it says otherwise, and written down as read: yes, no, or not checked with why.
+The delivery is made once every runner is heard from and every sitting asked so far is answered: what still waits on an agent's own part is named with whose step it is, and "are the agents all set up?" later reads the checklist again from here.
 
-The delivery, in one message: the table of accounts with each check's result; what waits, and on whom; what was not verified, said so; what a person made for an agent and has not handed over yet; and that the accounts are in no project, or in which. To give them a project's work, its roles, its reviews and its channels, the next job is `console-agent-team-operations`.
+The delivery, in one message: the table of accounts with each check's result; what waits, and on whom; what was not verified, said so; what a person made for an agent and has not handed over yet; and that the accounts are in no project, or in which.
+To give them a project's work, its roles, its reviews and its channels, the next job is `console-agent-team-operations`.
 
 ## Verdicts
 
@@ -121,10 +154,13 @@ The delivery, in one message: the table of accounts with each check's result; wh
 ## Hard rules
 
 1. Nothing is made before the plan's yes, and nothing the plan did not list: an account lets a login in at once, and a user, an invitation and a channel are seen by others.
-2. A seat, or a user a service bills, is bought only on the user's word for the price shown that day. A go-ahead is no such word.
-3. A secret that lasts goes from where it is made into the account's store and nowhere else: not a message, a task, a report, a file that is kept or the text of a command, all of which others read or a transcript keeps. A temporary value goes the way the person it goes to chose.
+2. A seat, or a user a service bills, is bought only on the user's word for the price shown that day.
+   A go-ahead is no such word.
+3. A secret that lasts goes from where it is made into the account's store and nowhere else: not a message, a task, a report, a file that is kept or the text of a command, all of which others read or a transcript keeps.
+   A temporary value goes the way the person it goes to chose.
 4. Each agent has an identity, an OS account and a sign-in of its own, and the administrator's own sign-in is never put on an agent's account: what the agent then does would be done as the administrator.
-5. What an agent sets up itself is left to it. A session that goes on doing the agent's part does it twice, and the agent's own record then says nothing of how it was done.
+5. What an agent sets up itself is left to it.
+   A session that goes on doing the agent's part does it twice, and the agent's own record then says nothing of how it was done.
 6. A person is asked only for what a person must do, with the exact address, the account and what to hand back, every account's step in one message.
 7. Set up means checked: a line of the checklist is read from its command in this run, and what was not read is said to be not checked.
 8. Where the console's own skill says a step, its words hold over this skill's: it moves with the console's version, and this skill adds the order and the checks.

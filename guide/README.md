@@ -1,6 +1,8 @@
 # Authoring guide
 
-How skills in this layout are written, for whoever maintains this repository or a fork of it. Nothing here is discoverable through SkillCDN: the manifests declare only `docs/` directories as documents, so these pages never appear in an agent's `browse_repo` or `search_repo` results. An agent can still read the pages the root `README.md` links (`skill-authoring.md`, `adding.md`, `finding.md`, `roadmap.md`) on demand, which is why they say nothing that an agent running a skill should not see.
+How skills in this layout are written, for whoever maintains this repository or a fork of it.
+Nothing here is discoverable through SkillCDN: the manifests declare only `docs/` directories as documents, so these pages never appear in an agent's `browse_repo` or `search_repo` results.
+An agent can still read the pages the root `README.md` links (`skill-authoring.md`, `adding.md`, `finding.md`, `roadmap.md`) on demand, which is why they say nothing that an agent running a skill should not see.
 
 | Document | Purpose |
 |---|---|
@@ -27,4 +29,6 @@ How skills in this layout are written, for whoever maintains this repository or 
 | [`tools/console.md`](tools/console.md) | The console skills (several agent accounts set up, a project run by a team of them, its tasks assigned, the machine they share kept): the console's command as the tool and its own skills pointed to, what lives in `operations/docs/agent-team/` and what stays in a skill, how practice is written as general behavior on a public page, testing without changing an account. |
 | [`tools/market-research.md`](tools/market-research.md) | The market research skills (the survey and its rounds, the deep dive, the company figures, the market report): public sources as the tool, the round as a second entry and not a skill, what lives in `docs/market-research/` and what stays in a skill, the files and vocabularies that change together, testing the chain. |
 
-The rules that hold for every skill are the body of [`SKILLCDN.md`](../SKILLCDN.md), and the rules of one area are the body of that area's `SKILLCDN.md`; SkillCDN hands both to the agent with every skill. Rules for changing anything in the repository, for people and agents alike, are in the root [`AGENTS.md`](../AGENTS.md). The format itself is the [SkillCDN Format specification](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/skill-repo.md) in the SkillCDN repository; nothing here restates it.
+The rules that hold for every skill are the body of [`SKILLCDN.md`](../SKILLCDN.md), and the rules of one area are the body of that area's `SKILLCDN.md`; SkillCDN hands both to the agent with every skill.
+Rules for changing anything in the repository, for people and agents alike, are in the root [`AGENTS.md`](../AGENTS.md).
+The format itself is the [SkillCDN Format specification](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/skill-repo.md) in the SkillCDN repository; nothing here restates it.

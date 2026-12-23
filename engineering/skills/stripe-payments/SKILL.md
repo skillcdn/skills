@@ -17,14 +17,23 @@ skillcdn:
 ---
 # Payments with Stripe, from a sandbox to live money
 
-What goes in: a project in a checkout, what it sells and at what price in the user's words, a Stripe account the user can create keys for, and a decision about who sells. What comes out: an order ledger in the project's database, a buy flow that sends the buyer to Stripe's hosted Checkout and settles the order exactly once on return or by webhook, with refunds, disputes and subscriptions handled, the products, prices and webhook endpoint registered on Stripe's side by the agent, the whole path proven in a sandbox with the Stripe CLI and test cards, then, on a deployed project, the live keys and the live endpoint in place with a checklist of the few things only the account's owner can set, and `docs/payments.md` in the project saying what exists, how money is read, and what the operator panel shows. The user never needs to know Stripe: every choice is derived from their answers and shown with its reason.
+What goes in: a project in a checkout, what it sells and at what price in the user's words, a Stripe account the user can create keys for, and a decision about who sells.
+What comes out: an order ledger in the project's database, a buy flow that sends the buyer to Stripe's hosted Checkout and settles the order exactly once on return or by webhook, with refunds, disputes and subscriptions handled, the products, prices and webhook endpoint registered on Stripe's side by the agent,
+the whole path proven in a sandbox with the Stripe CLI and test cards, then, on a deployed project, the live keys and the live endpoint in place with a checklist of the few things only the account's owner can set, and `docs/payments.md` in the project saying what exists, how money is read, and what the operator panel shows.
+The user never needs to know Stripe: every choice is derived from their answers and shown with its reason.
 
 ## How the user is involved
 
-- **Questions:** one message at the start, written under "Inputs": what is sold, who sells, and the sandbox key. The live keys are asked at the live phase, when the sandbox flow has passed. Everything else is derived and shown in the plan.
-- **Checkpoints:** the plan, before any file is written or anything created on Stripe; the live switch, because from then on real cards are charged; every deploy and push, which follow the deploy skill's stops and the repository's agreement. One short message each, with a recommendation, and one word continues. The files build.md names land after the plan's word, each shown as a diff as it lands, in one batch per step rather than approved one by one; an edit the plan did not name waits for a word, as the area's rule says.
-- **Go-ahead:** when the user says to go ahead alone, the reports between phases need no answer. The plan, the live switch, the deploys and the pushes hold in every mode.
-- **Changes mid-run:** applied from that point. An object already created on Stripe is kept and recorded, never silently deleted; a price change creates a new price and archives the old.
+- **Questions:** one message at the start, written under "Inputs": what is sold, who sells, and the sandbox key.
+  The live keys are asked at the live phase, when the sandbox flow has passed.
+  Everything else is derived and shown in the plan.
+- **Checkpoints:** the plan, before any file is written or anything created on Stripe; the live switch, because from then on real cards are charged; every deploy and push, which follow the deploy skill's stops and the repository's agreement.
+  One short message each, with a recommendation, and one word continues.
+  The files build.md names land after the plan's word, each shown as a diff as it lands, in one batch per step rather than approved one by one; an edit the plan did not name waits for a word, as the area's rule says.
+- **Go-ahead:** when the user says to go ahead alone, the reports between phases need no answer.
+  The plan, the live switch, the deploys and the pushes hold in every mode.
+- **Changes mid-run:** applied from that point.
+  An object already created on Stripe is kept and recorded, never silently deleted; a price change creates a new price and archives the old.
 
 ## Requirements
 
@@ -38,9 +47,14 @@ What goes in: a project in a checkout, what it sells and at what price in the us
 | For the live phase: the project deployed by [cloudflare-deploy](/engineering/skills/cloudflare-deploy/SKILL.md), with its `DEPLOY.md` and its `.cf-token` | The live address the endpoint points at, the Worker's secrets and variables, the deploy of the live code |
 | Optional: a browser the agent drives | The test payments; without one the user makes them with the test cards on the local address and the agent watches the ledger |
 
-Check these before the first message. Without the key, give the steps of access.md and wait. Without the CLI and with a machine that refuses to install it, the sandbox verification proves the return path locally and the webhook on the deployed address with a sandbox endpoint ([verification.md](references/verification.md) "On the deployed address"). Without a project, stop: this skill adds payments to a project that exists ([cloudflare-new-app](/engineering/skills/cloudflare-new-app/SKILL.md) builds one). A project not deployed yet gets everything up to the live switch, and the delivery says that the switch is a later run of this skill after `cloudflare-deploy`.
+Check these before the first message.
+Without the key, give the steps of access.md and wait.
+Without the CLI and with a machine that refuses to install it, the sandbox verification proves the return path locally and the webhook on the deployed address with a sandbox endpoint ([verification.md](references/verification.md) "On the deployed address").
+Without a project, stop: this skill adds payments to a project that exists ([cloudflare-new-app](/engineering/skills/cloudflare-new-app/SKILL.md) builds one).
+A project not deployed yet gets everything up to the live switch, and the delivery says that the switch is a later run of this skill after `cloudflare-deploy`.
 
-Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`. What the tools did in runs: [tool-notes.md](references/tool-notes.md).
+Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+What the tools did in runs: [tool-notes.md](references/tool-notes.md).
 
 ## Inputs
 
@@ -56,42 +70,86 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 
 The questions, in one message at the start, each only when the request, the brief or the project does not answer it:
 
-- "What do you sell, and at what price? For example a one-time unlock at 10 dollars, a pack of 10 credits at 5, or a monthly plan at 8 with a 7-day free trial. If prices differ by country, give each."
-- "Who should the buyer pay: your business, which is the usual choice, or Stripe as the seller of record (Managed Payments), which then handles sales tax, VAT, refund support and disputes for a higher fee? I recommend your business unless you sell digital goods in many countries and want tax handled for you."
-- "Refunds: on request within 14 days, handled by you from the dashboard? Say otherwise if you want a different window or no refunds for used content."
-- "To set things up I need the secret key of a Stripe sandbox made for this project (it moves no real money; a sandbox borrowed from another project shows that project's name on the test payment page): [Sandboxes > Create when the account has none for this project, then the steps of access.md 'Where a key is created and kept' for the sandbox]. Save it as the line `STRIPE_SECRET_KEY=<key>` in the file `<the project's local secrets file>` in the project folder and tell me; that keeps it out of this chat. If you paste it here instead, I move it there and never repeat it."
+- "What do you sell, and at what price?
+  For example a one-time unlock at 10 dollars, a pack of 10 credits at 5, or a monthly plan at 8 with a 7-day free trial.
+  If prices differ by country, give each."
+- "Who should the buyer pay: your business, which is the usual choice, or Stripe as the seller of record (Managed Payments), which then handles sales tax, VAT, refund support and disputes for a higher fee?
+  I recommend your business unless you sell digital goods in many countries and want tax handled for you."
+- "Refunds: on request within 14 days, handled by you from the dashboard?
+  Say otherwise if you want a different window or no refunds for used content."
+- "To set things up I need the secret key of a Stripe sandbox made for this project (it moves no real money; a sandbox borrowed from another project shows that project's name on the test payment page): [Sandboxes > Create when the account has none for this project, then the steps of access.md 'Where a key is created and kept' for the sandbox].
+  Save it as the line `STRIPE_SECRET_KEY=<key>` in the file `<the project's local secrets file>` in the project folder and tell me; that keeps it out of this chat.
+  If you paste it here instead, I move it there and never repeat it."
 
 In the plan: "You will make a few test payments on the local page with Stripe's test cards when I ask: one ordinary, one with a code that makes the order free, and, if you want the refund and dispute paths proven, one more each."
 
-At the live phase: "Create two live keys as the dashboard shows them today: a setup key with [the setup rows of access.md], saved in a file named `.stripe-live-setup-key` in the project folder, and a runtime key with [the runtime rows], saved as `.stripe-live-runtime-key`. Tell me when both are there. I register the live products and endpoint with the first, put the second into the live site's secrets, delete both files at the end of this step, and ask you to roll the setup key in the dashboard."
+At the live phase: "Create two live keys as the dashboard shows them today: a setup key with [the setup rows of access.md], saved in a file named `.stripe-live-setup-key` in the project folder, and a runtime key with [the runtime rows], saved as `.stripe-live-runtime-key`.
+Tell me when both are there.
+I register the live products and endpoint with the first, put the second into the live site's secrets, delete both files at the end of this step, and ask you to roll the setup key in the dashboard."
 
 ## Workflow
 
-Each phase produces a named artifact and ends with one line to the user. Nothing of the sandbox is reused in live mode: products, prices, the endpoint and the keys are created again there, under the same ids and lookup keys, so that the code does not change.
+Each phase produces a named artifact and ends with one line to the user.
+Nothing of the sandbox is reused in live mode: products, prices, the endpoint and the keys are created again there, under the same ids and lookup keys, so that the code does not change.
 
 ### Phase 1: Access
 
-Produces the **access record**, kept at the head of `docs/payments.md` from phase 4 and shown in the plan: the account's id, country and settlement currency, whether charges are enabled, whether another site shares it, the key's mode, the default payment method configuration's methods that are on, and the account's default API version from the `Stripe-Version` header of the answer. First, as shown changes, the key files' names (`.stripe-live-setup-key`, `.stripe-live-runtime-key`) and the local secrets file join `.gitignore` when missing, so that no later step can commit them. Then read the key from the local secrets file into the environment (never printed), call `GET /v1/account` and `GET /v1/payment_method_configurations` as [access.md](/engineering/docs/stripe/access.md) "Verify" says. A `permission_error` names the row the user must add; say so now. Confirm `stripe --version`. Find where the project loads local secrets (`.dev.vars` or `.env`, [platform.md](/engineering/docs/cloudflare/platform.md) "Bindings and secrets in code") and whether its Wrangler configuration declares `secrets.required`, which would hide a name not listed there.
+Produces the **access record**, kept at the head of `docs/payments.md` from phase 4 and shown in the plan: the account's id, country and settlement currency, whether charges are enabled, whether another site shares it, the key's mode, the default payment method configuration's methods that are on, and the account's default API version from the `Stripe-Version` header of the answer.
+First, as shown changes, the key files' names (`.stripe-live-setup-key`, `.stripe-live-runtime-key`) and the local secrets file join `.gitignore` when missing, so that no later step can commit them.
+Then read the key from the local secrets file into the environment (never printed), call `GET /v1/account` and `GET /v1/payment_method_configurations` as [access.md](/engineering/docs/stripe/access.md) "Verify" says.
+A `permission_error` names the row the user must add; say so now.
+Confirm `stripe --version`.
+Find where the project loads local secrets (`.dev.vars` or `.env`, [platform.md](/engineering/docs/cloudflare/platform.md) "Bindings and secrets in code") and whether its Wrangler configuration declares `secrets.required`, which would hide a name not listed there.
 
 ### Phase 2: Plan
 
-Read [build.md](references/build.md) before this phase; the build follows it, and the live phase takes its template. Produces the **payments plan**, shown at the checkpoint. From the answers and the project: the product table (`src/config/pricing.ts`), each product with its id, kind (one-time or recurring), what it grants, its price per currency and the lookup key per price; the buy flow (where the buy button sits, the hosted Checkout, the return page, the failure page); the entitlement model and where it is checked (build.md "The ledger"); the tables and routes build.md names; the webhook events; the legal pages that change (terms, privacy, a refund page); what will be created on Stripe's side in the sandbox; the seller of record (when Stripe, the eligibility page read first) and what it means for the pages; the tests; the pieces build.md leans on that the project lacks and this skill adds (a check script, a money formatter, legal pages); and the cost: Stripe's fees per transaction from the pricing page of the account's country (`stripe.com/pricing`, fetched), nothing up front. Then stop: "Here is the plan. **Sells:** <products with prices>. **Grants:** <what a purchase unlocks>. **Flow:** a buy button on <page>, Stripe's own payment page, back to <page>. **Seller:** <you / Stripe>; the account is <this site's alone, I assume / shared with <site>>. **Refunds:** <policy>. **I create on Stripe:** <n> products and <m> prices, the webhook endpoint, a promotion code for testing. **Costs:** Stripe's fee per payment, <rate from the pricing page>; nothing else. **You will do:** two to four test payments on the local page with test cards when I ask; the live keys when we switch; <the dashboard items> once. OK?"
+Read [build.md](references/build.md) before this phase; the build follows it, and the live phase takes its template.
+Produces the **payments plan**, shown at the checkpoint.
+From the answers and the project: the product table (`src/config/pricing.ts`), each product with its id, kind (one-time or recurring), what it grants, its price per currency and the lookup key per price; the buy flow (where the buy button sits, the hosted Checkout, the return page, the failure page); the entitlement model and where it is checked (build.md "The ledger");
+the tables and routes build.md names; the webhook events; the legal pages that change (terms, privacy, a refund page); what will be created on Stripe's side in the sandbox; the seller of record (when Stripe, the eligibility page read first) and what it means for the pages;
+the tests; the pieces build.md leans on that the project lacks and this skill adds (a check script, a money formatter, legal pages); and the cost: Stripe's fees per transaction from the pricing page of the account's country (`stripe.com/pricing`, fetched), nothing up front.
+Then stop: "Here is the plan.
+**Sells:** <products with prices>.
+**Grants:** <what a purchase unlocks>.
+**Flow:** a buy button on <page>, Stripe's own payment page, back to <page>.
+**Seller:** <you / Stripe>; the account is <this site's alone, I assume / shared with <site>>.
+**Refunds:** <policy>.
+**I create on Stripe:** <n> products and <m> prices, the webhook endpoint, a promotion code for testing.
+**Costs:** Stripe's fee per payment, <rate from the pricing page>; nothing else.
+**You will do:** two to four test payments on the local page with test cards when I ask; the live keys when we switch; <the dashboard items> once.
+OK?"
 
 ### Phase 3: Build
 
-Produces the **payments code**, as [build.md](references/build.md) says, each file shown as it lands: the price table, the migration with the orders, events, entitlements and (when something recurs) subscriptions tables, the Stripe client over `fetch` with the mode check, the checkout route, the return confirmation, the webhook with its signature check and idempotency, the entitlement module with its hooks, the pages, the local secrets names and the mode variable, and the tests. The project's check passes (or the check script this skill added) before the phase ends, and the phase ends with a commit as the repository's agreement says.
+Produces the **payments code**, as [build.md](references/build.md) says, each file shown as it lands:
+the price table, the migration with the orders, events, entitlements and (when something recurs) subscriptions tables, the Stripe client over `fetch` with the mode check, the checkout route, the return confirmation, the webhook with its signature check and idempotency, the entitlement module with its hooks, the pages, the local secrets names and the mode variable, and the tests.
+The project's check passes (or the check script this skill added) before the phase ends, and the phase ends with a commit as the repository's agreement says.
 
 ### Phase 4: Stripe-side setup
 
-Produces the **Stripe record** for the sandbox, written into `docs/payments.md` as [stripe-side.md](references/stripe-side.md) says: the products and prices synced by the project's own script (idempotent, by product id and lookup key), the local webhook through `stripe listen` with its secret in the local secrets file, a customer portal configuration when something recurs, a test promotion code that makes an order free, and the review of payment methods and tax settings. Every id goes into `docs/payments.md`, never into the code.
+Produces the **Stripe record** for the sandbox, written into `docs/payments.md` as [stripe-side.md](references/stripe-side.md) says:
+the products and prices synced by the project's own script (idempotent, by product id and lookup key), the local webhook through `stripe listen` with its secret in the local secrets file, a customer portal configuration when something recurs, a test promotion code that makes an order free, and the review of payment methods and tax settings.
+Every id goes into `docs/payments.md`, never into the code.
 
 ### Phase 5: Verify
 
-Produces the **verification report**, as [verification.md](references/verification.md) says: a triggered `checkout.session.completed` reaches the handler; a test payment with the test card through the site's own button settles the order once, grants what the plan says, and a resent event changes nothing; a declined card and an expired session are recorded; a sandbox refund made by the agent and a disputed test card do their bookkeeping; the free promotion code completes with no payment and no revenue; the check is green. What could not run (no browser, no CLI, a payment the user did not make) is reported as not run, with what the user can do instead.
+Produces the **verification report**, as [verification.md](references/verification.md) says: a triggered `checkout.session.completed` reaches the handler; a test payment with the test card through the site's own button settles the order once, grants what the plan says, and a resent event changes nothing;
+a declined card and an expired session are recorded; a sandbox refund made by the agent and a disputed test card do their bookkeeping; the free promotion code completes with no payment and no revenue; the check is green.
+What could not run (no browser, no CLI, a payment the user did not make) is reported as not run, with what the user can do instead.
 
 ### Phase 6: Live
 
-Produces the **live record**. The project must be deployed (`DEPLOY.md` from `cloudflare-deploy`); when it is not, the phase ends here, `docs/payments.md` says "sandbox only", and the delivery says to run the deploy skill and then this skill again for the switch. Checkpoint: "The sandbox passed <what>. Switching to live needs your two live keys and creates the products, prices and webhook endpoint on the live account; from then on real cards are charged. OK?" Then, in this order: the sync script in live mode with the setup key read from its file; the live endpoint at `https://<address>/api/webhooks/stripe` registered with the setup key, its secret into the Worker's secrets as [automation.md](/engineering/docs/cloudflare/automation.md) "Secrets" says (`npx wrangler secret put` fed from a file); the runtime key from its file into the Worker's `STRIPE_SECRET_KEY` the same way; the sandbox endpoint on that address deleted; the deployment's mode variable set to `live` (stripe-side.md "The mode of a deployment") and a deploy through the project's own path (a push on a connected repository, after the word, then automation.md's deployments check); the smoke test of verification.md "Live"; then both key files deleted and the user told to roll the setup key. Read [ledger.md](/engineering/docs/stripe/ledger.md) and complete `docs/payments.md` from [build.md](references/build.md)'s template: what exists under which ids, how to read the money, the operator panel's spec, and the dashboard checklist for the person with what `GET /v1/account` shows as already set. When the project has an operator dashboard (`admin/` from [cloudflare-admin-dashboard](/engineering/skills/cloudflare-admin-dashboard/SKILL.md)), add the payments panel as that project's `docs/admin.md` says; otherwise the delivery says that the dashboard skill will build it from `docs/payments.md`. Commit as the repository's agreement says.
+Produces the **live record**.
+The project must be deployed (`DEPLOY.md` from `cloudflare-deploy`); when it is not, the phase ends here, `docs/payments.md` says "sandbox only", and the delivery says to run the deploy skill and then this skill again for the switch.
+Checkpoint: "The sandbox passed <what>.
+Switching to live needs your two live keys and creates the products, prices and webhook endpoint on the live account; from then on real cards are charged.
+OK?"
+Then, in this order: the sync script in live mode with the setup key read from its file; the live endpoint at `https://<address>/api/webhooks/stripe` registered with the setup key, its secret into the Worker's secrets as [automation.md](/engineering/docs/cloudflare/automation.md) "Secrets" says (`npx wrangler secret put` fed from a file);
+the runtime key from its file into the Worker's `STRIPE_SECRET_KEY` the same way; the sandbox endpoint on that address deleted;
+the deployment's mode variable set to `live` (stripe-side.md "The mode of a deployment") and a deploy through the project's own path (a push on a connected repository, after the word, then automation.md's deployments check); the smoke test of verification.md "Live"; then both key files deleted and the user told to roll the setup key.
+Read [ledger.md](/engineering/docs/stripe/ledger.md) and complete `docs/payments.md` from [build.md](references/build.md)'s template: what exists under which ids, how to read the money, the operator panel's spec, and the dashboard checklist for the person with what `GET /v1/account` shows as already set.
+When the project has an operator dashboard (`admin/` from [cloudflare-admin-dashboard](/engineering/skills/cloudflare-admin-dashboard/SKILL.md)), add the payments panel as that project's `docs/admin.md` says; otherwise the delivery says that the dashboard skill will build it from `docs/payments.md`.
+Commit as the repository's agreement says.
 
 ### Phase 7: Delivery
 
@@ -107,14 +165,16 @@ One message: where the buy flow is, what a purchase grants, what was created on 
 
 ## Hard rules
 
-1. The keys and the signing secrets stay out of the repository, the logs and the agent's own words: read from their file into the environment or the Worker's secrets, never echoed, never a literal on a command line (a command substitution that reads the file is not a literal); the live key files are deleted at the end of the live phase and the setup key is rolled by the user. A leak means a rotation, which the user is told at once.
+1. The keys and the signing secrets stay out of the repository, the logs and the agent's own words: read from their file into the environment or the Worker's secrets, never echoed, never a literal on a command line (a command substitution that reads the file is not a literal); the live key files are deleted at the end of the live phase and the setup key is rolled by the user.
+   A leak means a rotation, which the user is told at once.
 2. The sandbox passes end to end before anything is created in live mode, and the live switch is confirmed in every mode, because from then on real cards are charged.
 3. An order is settled only when Stripe says the session is paid, its `livemode` matches the deployment's mode, its currency and its subtotal equal the order's own, and its total is lower only by a discount Stripe itself applied, which is recorded; the client never reports an amount, because a client is anyone.
 4. Settlement is idempotent: the event id or the order's own status decides, a failed webhook handler answers 500 so that Stripe retries, and the return path and the webhook may both run with one result.
 5. Prices live in one file and reach Stripe from it: the lookup key resolves the registered price, the inline price is the fallback, and a price change is a new price, never an edit.
 6. Every Checkout Session states the Managed Payments choice, because a new account may have it on by default and the choice changes who the buyer pays.
 7. A zero-amount order is a paid order for the buyer and nothing for the numbers: excluded from revenue, conversion and funnel statistics, marked in the ledger.
-8. The public site holds a key that can create Checkouts and read them back, and nothing that can refund, change a price or move the webhook; those keys live with the agent for one phase or with the operator's dashboard. This skill charges no real card and issues no live refund: in the sandbox it refunds its own test payments to prove the bookkeeping.
+8. The public site holds a key that can create Checkouts and read them back, and nothing that can refund, change a price or move the webhook; those keys live with the agent for one phase or with the operator's dashboard.
+   This skill charges no real card and issues no live refund: in the sandbox it refunds its own test payments to prove the bookkeeping.
 
 ## Terminology
 

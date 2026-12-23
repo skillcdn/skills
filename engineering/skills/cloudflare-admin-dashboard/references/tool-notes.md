@@ -1,18 +1,26 @@
 # Tool notes: how the tools behaved in this skill's phases
 
-By topic, in the order a run meets them. A fact that can go stale names where it was seen and the month; a fact about how the tools work carries no date and changes when a run finds it wrong. The platform-wide facts are in the Cloudflare pages of the pack; these are the edges of this skill's own phases.
+By topic, in the order a run meets them.
+A fact that can go stale names where it was seen and the month; a fact about how the tools work carries no date and changes when a run finds it wrong.
+The platform-wide facts are in the Cloudflare pages of the pack; these are the edges of this skill's own phases.
 
 ## Access
 
 - Every Access API call on an account without a Zero Trust organization answers `access.api.error.not_enabled` with the instruction to enable Access in the dashboard; the organization is created by a person, and the API token needs the Access rows before it can read the applications (seen 2026-10).
-- The per-Worker setting lives on the Worker's own Access tab (Workers & Pages > the Worker > Access > Protect this Worker with Access), not under Settings; its dialog defaults to "Preview only", which leaves the production address public, so "All traffic" is chosen for an operator's Worker; the tab then shows the AUD tag and the JWKS URL, and enabling it on an account with no Zero Trust organization created one (seen 2026-10).
+- The per-Worker setting lives on the Worker's own Access tab (Workers & Pages > the Worker > Access > Protect this Worker with Access), not under Settings;
+  its dialog defaults to "Preview only", which leaves the production address public, so "All traffic" is chosen for an operator's Worker; the tab then shows the AUD tag and the JWKS URL, and enabling it on an account with no Zero Trust organization created one (seen 2026-10).
 - The token arrives in `Cf-Access-Jwt-Assertion`; the cookie is not guaranteed on every request, so the guard reads the header only.
 
 ## Workers and D1
 
-- Every read of the project's tables (a panel's at each view, a sync's, a rule's, the digest's) runs on the live database beside the customers' requests, so it is a light read ([d1.md](/engineering/docs/cloudflare/d1.md) "Reads on a live database"): bounded by the primary key or an indexed column (a date range, a status), no indexed column wrapped in a function, and no scan of a heavy table, one that holds large JSON or text columns or grows by visit or event. Heavy tables are named when the tables are inventoried. One wide `JOIN` run for an analysis failed customers' requests at the same moment (seen 2026-12).
-- What no index serves stays off a heavy table: an all-time or wide-window figure over one is read from the admin's cache, which a sync adds to by day; a "contains" search (`instr()`, below) runs over the rows an indexed range has already narrowed, or on a table that is not heavy. A table that lacks the index a panel needs gets none from the admin, whose migrations add only its own tables: the figure is cached by a sync, or the index is put to the site's owner as a migration of the site's.
-- Each statement's plan is checked before it ships, by `EXPLAIN QUERY PLAN` on the local database the tests build from the migrations: `SEARCH` by an index passes where the constraint in its parentheses reaches the range the statement bounds by (d1.md "Reads on a live database"), and one that stops short of it visits every entry of its prefix and is judged as a scan; a `SCAN` of a heavy table fails, with `USING COVERING INDEX` too, which reads no table row but walks every entry of the index and grows with the table; a covering-index scan passes only on a table that is not heavy.
+- Every read of the project's tables (a panel's at each view, a sync's, a rule's, the digest's) runs on the live database beside the customers' requests, so it is a light read ([d1.md](/engineering/docs/cloudflare/d1.md) "Reads on a live database"):
+  bounded by the primary key or an indexed column (a date range, a status), no indexed column wrapped in a function, and no scan of a heavy table, one that holds large JSON or text columns or grows by visit or event.
+  Heavy tables are named when the tables are inventoried.
+  One wide `JOIN` run for an analysis failed customers' requests at the same moment (seen 2026-12).
+- What no index serves stays off a heavy table: an all-time or wide-window figure over one is read from the admin's cache, which a sync adds to by day; a "contains" search (`instr()`, below) runs over the rows an indexed range has already narrowed, or on a table that is not heavy.
+  A table that lacks the index a panel needs gets none from the admin, whose migrations add only its own tables: the figure is cached by a sync, or the index is put to the site's owner as a migration of the site's.
+- Each statement's plan is checked before it ships, by `EXPLAIN QUERY PLAN` on the local database the tests build from the migrations: `SEARCH` by an index passes where the constraint in its parentheses reaches the range the statement bounds by (d1.md "Reads on a live database"), and one that stops short of it visits every entry of its prefix and is judged as a scan;
+  a `SCAN` of a heavy table fails, with `USING COVERING INDEX` too, which reads no table row but walks every entry of the index and grows with the table; a covering-index scan passes only on a table that is not heavy.
 - A figure taken from Workers Logs is counted in short windows, never from one call ([logs.md](/engineering/docs/cloudflare/logs.md)); the admin's own panels take none from there.
 - Two Workers bind the same D1 database by id; the admin's `database_name` and `database_id` are copied from the site's configuration, and `npx wrangler d1 migrations apply` with the admin's configuration keeps its own migrations folder and table apart from the site's.
 - D1 refuses a `LIKE` or `GLOB` pattern longer than 50 bytes and fails the whole query; "contains" search uses `instr()` (seen 2026-09 on a list that answered 500 for long search terms).

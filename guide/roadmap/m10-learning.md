@@ -2,7 +2,9 @@
 
 One stage of the [roadmap](../roadmap.md): what each status means is said there.
 
-What a person learns themselves over weeks and months, a short sitting on most days, in the AI app they already use. The `learning` area was created with its first skill and the document set [`learning/docs/study/`](../../learning/docs/study/README.md): what every course shares, whatever its subject ([tools/study.md](../tools/study.md)). Every row below is a course in a working folder ([tools/folder.md](../tools/folder.md)) and adds its subject's kinds of sitting, steps and measures.
+What a person learns themselves over weeks and months, a short sitting on most days, in the AI app they already use.
+The `learning` area was created with its first skill and the document set [`learning/docs/study/`](../../learning/docs/study/README.md): what every course shares, whatever its subject ([tools/study.md](../tools/study.md)).
+Every row below is a course in a working folder ([tools/folder.md](../tools/folder.md)) and adds its subject's kinds of sitting, steps and measures.
 
 | Job | Area | Tool family | Status |
 |---|---|---|---|

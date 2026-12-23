@@ -1,6 +1,9 @@
 # Public sources read again
 
-The public sources a market survey reads and a round reads again, by country: what each counts, which gate it is evidence for, when it comes out and how its number is found. All are free and need no sign-in. A source is a row of `sources` in the watch list ([watch-record.md](watch-record.md)) once a metric is read from it; this page says how to read it the first time and what to expect of it later. An address was last opened in the month it carries; where a site has moved, search for the release by its name on the publisher's site and correct the row.
+The public sources a market survey reads and a round reads again, by country: what each counts, which gate it is evidence for, when it comes out and how its number is found.
+All are free and need no sign-in.
+A source is a row of `sources` in the watch list ([watch-record.md](watch-record.md)) once a metric is read from it; this page says how to read it the first time and what to expect of it later.
+An address was last opened in the month it carries; where a site has moved, search for the release by its name on the publisher's site and correct the row.
 
 ## How a source is read
 
@@ -44,4 +47,7 @@ The App Store search and charts answer for any country code, Korea included.
 
 ## When a round reads which
 
-A round every two weeks does not read every source. A monthly source is read in the first round after it comes out; the entry statistics that come out around the middle of the month are read in the round of the third week; a quarterly source in the first round of the quarter; a yearly one in the round after its release. Ads and a live source are read every round. A metric whose `cadence` is not due is left alone, and its theme's `next_check` still moves.
+A round every two weeks does not read every source.
+A monthly source is read in the first round after it comes out; the entry statistics that come out around the middle of the month are read in the round of the third week; a quarterly source in the first round of the quarter; a yearly one in the round after its release.
+Ads and a live source are read every round.
+A metric whose `cadence` is not due is left alone, and its theme's `next_check` still moves.

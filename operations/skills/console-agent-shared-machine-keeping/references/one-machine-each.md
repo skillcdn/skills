@@ -1,6 +1,8 @@
 # Where each agent has a machine of its own
 
-What changes when agent accounts do not share: one account a machine, a small computer or a virtual machine each. Read when the frame finds one account on the machine, or the question is whether to stop sharing: the table says, for each thing the phases do, what takes its place. Written from what sharing shows, turned around: no part of it was run on such a set of machines, and the first run there corrects it.
+What changes when agent accounts do not share: one account a machine, a small computer or a virtual machine each.
+Read when the frame finds one account on the machine, or the question is whether to stop sharing: the table says, for each thing the phases do, what takes its place.
+Written from what sharing shows, turned around: no part of it was run on such a set of machines, and the first run there corrects it.
 
 | On a shared machine | With a machine each |
 |---|---|
@@ -14,6 +16,7 @@ What changes when agent accounts do not share: one account a machine, a small co
 | The shared temporary folder, ports and names collide between accounts | Nothing collides |
 | An administrator of the machine can end any account's processes, so each is ended on its owner's word | Whether an account administers its own machine is for whoever answers for that machine to say; the keeper needs a way in to each |
 
-What stays the same: phase 1 for each machine; the runner under the machine's own service ([runners.md](runners.md)); the update's checks ([updates.md](updates.md)); the record of what runs, with the machine named in each entry. What falls away: the watch's split by account, the leftover list as the keeper's weekly work, and the capacity sheet in its shared form.
+What stays the same: phase 1 for each machine; the runner under the machine's own service ([runners.md](runners.md)); the update's checks ([updates.md](updates.md)); the record of what runs, with the machine named in each entry.
+What falls away: the watch's split by account, the leftover list as the keeper's weekly work, and the capacity sheet in its shared form.
 
 What it costs to change over is a person's to weigh, since machines are bought or rented: the memory a shared machine saves by agents not peaking together is given up, and in return one fault and one restart stop one agent.

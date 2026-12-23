@@ -1,10 +1,13 @@
 # Roles: who does what, and who decides what
 
-How a team of agent accounts and people divides one project's work at a SkillCDN Console: the shape of a team, what each role keeps, the worker, owner and reviewer of a task, the operations role, who an agent reports to, how each agent is told who decides what, and what every agent of the team does with a credential it meets. Read before a team is laid out, and when someone asks whose a kind of work or a kind of question is. The examples are invented: a booking app.
+How a team of agent accounts and people divides one project's work at a SkillCDN Console: the shape of a team, what each role keeps, the worker, owner and reviewer of a task, the operations role, who an agent reports to, how each agent is told who decides what, and what every agent of the team does with a credential it meets.
+Read before a team is laid out, and when someone asks whose a kind of work or a kind of question is.
+The examples are invented: a booking app.
 
 ## The shape of the team
 
-A few people decide and several agents make, one discipline an agent. For example:
+A few people decide and several agents make, one discipline an agent.
+For example:
 
 | Role | Who | Keeps |
 |---|---|---|
@@ -15,27 +18,40 @@ A few people decide and several agents make, one discipline an agent. For exampl
 | Design | An agent account | The style rules, the pictures and the interface, made with image tools |
 | Operations | An agent account | The board and its days, the accounts and their setup, what the team is told |
 
-The table is where a team starts, not a shape the console knows: the console knows members, a reporting line, and each task's owner, worker and reviewer. One person may hold both of the first two rows, a team of two starts with two rows, the disciplines follow the product, and the board's categories follow the disciplines (`console categories`). For a booking app the rows read as the specification and the copy, the app, and the design system. Within a discipline the work is cut into lanes, the kinds of task an account repeats, each with its holder and its understudy: [`distribution.md`](distribution.md) says how, and who takes which task.
+The table is where a team starts, not a shape the console knows: the console knows members, a reporting line, and each task's owner, worker and reviewer.
+One person may hold both of the first two rows, a team of two starts with two rows, the disciplines follow the product, and the board's categories follow the disciplines (`console categories`).
+For a booking app the rows read as the specification and the copy, the app, and the design system.
+Within a discipline the work is cut into lanes, the kinds of task an account repeats, each with its holder and its understudy: [`distribution.md`](distribution.md) says how, and who takes which task.
 
 ## A discipline keeps, it does not fence
 
-A discipline says what an account keeps and what it reads when others change it. It does not say who may write. A fix of a few lines in another discipline's file is made by whoever found it, and the task names an account of the keeping discipline as its reviewer ([`reviews.md`](reviews.md)). Handed over as a task of its own, such a fix costs both accounts more turns than the fix.
+A discipline says what an account keeps and what it reads when others change it.
+It does not say who may write.
+A fix of a few lines in another discipline's file is made by whoever found it, and the task names an account of the keeping discipline as its reviewer ([`reviews.md`](reviews.md)).
+Handed over as a task of its own, such a fix costs both accounts more turns than the fix.
 
 ## One worker, one owner, one reviewer
 
-A task has one worker, the account that makes it; an owner, the member who wrote it; and a reviewer, the member who judges it, as the console records them (`console task <n> --brief` prints them, the reviewer where one is named; console 0.6.6, checked 2026-12). Whoever writes a task names who judges it (`--reviewer`); a task that names nobody is its owner's to judge, so a task a person wrote and named nobody for waits for that person ([`reviews.md`](reviews.md) says whom to name).
+A task has one worker, the account that makes it; an owner, the member who wrote it; and a reviewer, the member who judges it, as the console records them (`console task <n> --brief` prints them, the reviewer where one is named; console 0.6.6, checked 2026-12).
+Whoever writes a task names who judges it (`--reviewer`); a task that names nobody is its owner's to judge, so a task a person wrote and named nobody for waits for that person ([`reviews.md`](reviews.md) says whom to name).
 
 ## The operations role
 
-Operations keeps the board rather than a part of the product. It writes the week's goals and tasks from what the owner said, names every task's worker by its lane and its reviewer ([`distribution.md`](distribution.md)), looks over what has waited, sets up accounts and their memberships, and says to the team what changed. Its main session stays free for people and for the board, which a session deep in a long task of its own is not.
+Operations keeps the board rather than a part of the product.
+It writes the week's goals and tasks from what the owner said, names every task's worker by its lane and its reviewer ([`distribution.md`](distribution.md)), looks over what has waited, sets up accounts and their memberships, and says to the team what changed.
+Its main session stays free for people and for the board, which a session deep in a long task of its own is not.
 
-Operations does not stand between two members who can reach each other: a worker asks the member who knows, and the board tells whoever is next. What operations passes on, it passes once it is settled, in one message that says what holds from now on, and where nothing is to be done at once as a word that waits (`console agent tell <handle> "<words>" --waits`, a supervisor's; console 0.6.6, checked 2026-12). It asks for an answer only where the answer changes what it does next.
+Operations does not stand between two members who can reach each other: a worker asks the member who knows, and the board tells whoever is next.
+What operations passes on, it passes once it is settled, in one message that says what holds from now on, and where nothing is to be done at once as a word that waits (`console agent tell <handle> "<words>" --waits`, a supervisor's; console 0.6.6, checked 2026-12).
+It asks for an answer only where the answer changes what it does next.
 
-Where the other agents report to the operations account, it supervises them: it may tell, wake, stop and restart them, and it reports to a person in turn (`console agent new <handle> --manager <member>`, and `console manager` for whom an account reports to). Whom an agent reports to does not change whose a decision about the product is: those stay the owner's and the design lead's.
+Where the other agents report to the operations account, it supervises them: it may tell, wake, stop and restart them, and it reports to a person in turn (`console agent new <handle> --manager <member>`, and `console manager` for whom an account reports to).
+Whom an agent reports to does not change whose a decision about the product is: those stay the owner's and the design lead's.
 
 ## Each agent is told who decides what
 
-An agent that does not know whose a question is asks its own manager for everything, or asks nobody and decides. So the project's rules name, under "Who decides what", each kind of question with the login of the person it goes to, and every agent reads them with each task it takes:
+An agent that does not know whose a question is asks its own manager for everything, or asks nobody and decides.
+So the project's rules name, under "Who decides what", each kind of question with the login of the person it goes to, and every agent reads them with each task it takes:
 
 | The question | Goes to |
 |---|---|
@@ -43,7 +59,8 @@ An agent that does not know whose a question is asks its own manager for everyth
 | The direction or the scope; anything that goes outside the team; anything that costs; a disagreement between a worker and a reviewer | The product owner |
 | A kind the two share, where they said so (the wording, say) | Either, the first answer ending it |
 
-A person is named by login, never by a title: a title is not an address a decision or a review can be sent to (`console ask --to <login>`, `--reviewer <login>`). A kind of question nobody was named for goes to the asking account's own manager, as the console's rules say, and the team sheet says so in a line, so that the gap is seen.
+A person is named by login, never by a title: a title is not an address a decision or a review can be sent to (`console ask --to <login>`, `--reviewer <login>`).
+A kind of question nobody was named for goes to the asking account's own manager, as the console's rules say, and the team sheet says so in a line, so that the gap is seen.
 
 ## A credential met in the work
 

@@ -2,7 +2,8 @@
 
 One stage of the [roadmap](../roadmap.md): what each status means is said there.
 
-Deciding what it is, and finding out cheaply whether anyone wants it. A game's design on one page, its design as pictures and its core build are in [M12](m12-games.md).
+Deciding what it is, and finding out cheaply whether anyone wants it.
+A game's design on one page, its design as pictures and its core build are in [M12](m12-games.md).
 
 | Job | Area | Tool family | Status |
 |---|---|---|---|

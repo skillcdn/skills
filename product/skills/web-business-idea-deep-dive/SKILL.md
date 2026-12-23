@@ -17,14 +17,20 @@ skillcdn:
 ---
 # One business idea, reviewed in depth
 
-An idea in one line goes in (what is sold, to whom, at about what price), in the user's words or as a row of a gates table; a review document comes out, its parts as phase 4 lists them. Four branches read public sources into notes of facts, and the review is written from them. The idea is judged twice, as given and in a changed form, because an idea stopped as given often works with a narrower scope, another source of material or another way of selling.
+An idea in one line goes in (what is sold, to whom, at about what price), in the user's words or as a row of a gates table; a review document comes out, its parts as phase 4 lists them.
+Four branches read public sources into notes of facts, and the review is written from them.
+The idea is judged twice, as given and in a changed form, because an idea stopped as given often works with a narrower scope, another source of material or another way of selling.
 
 ## How the user is involved
 
 - **Questions:** only what the request leaves open, in one message: "What is the idea in one line: what is sold, to whom, and at about what price?", and "From which country do you sell, and where are most of the buyers?" where nothing points to one (Inputs), even after a go-ahead.
-- **Checkpoints:** the idea as given with the research plan, before any search; the review, in plain words, with what the user decides. A store's count adds its terms stop and a load past its cap.
-- **Go-ahead:** the first checkpoint is stated and not waited on. The review still lists what the user decides.
-- **Changes mid-run:** a changed idea line re-enters at phase 2, for every branch. A changed country redoes the law branch from the start and reads prices, sizes and the store's storefront again in that market. A question after the review that asks more of one branch re-enters at it, then at phase 4, whole ([verdict.md](references/verdict.md) "After a section changed").
+- **Checkpoints:** the idea as given with the research plan, before any search; the review, in plain words, with what the user decides.
+  A store's count adds its terms stop and a load past its cap.
+- **Go-ahead:** the first checkpoint is stated and not waited on.
+  The review still lists what the user decides.
+- **Changes mid-run:** a changed idea line re-enters at phase 2, for every branch.
+  A changed country redoes the law branch from the start and reads prices, sizes and the store's storefront again in that market.
+  A question after the review that asks more of one branch re-enters at it, then at phase 4, whole ([verdict.md](references/verdict.md) "After a section changed").
 
 ## Requirements
 
@@ -35,7 +41,8 @@ An idea in one line goes in (what is sold, to whom, at about what price), in the
 | A file tool | The notes and the review; without one, the review goes in the reply, the notes summarized under it. |
 | Optional: a tool that starts agents side by side | The four branches at once, as [fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md) "A subagent" says. Without it, one branch after another. |
 
-Check the first two before the first message; without either, stop and say what to add. The three skills it calls check their own tools.
+Check the first two before the first message; without either, stop and say what to add.
+The three skills it calls check their own tools.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -52,17 +59,21 @@ The area's rules take this form here: what was observed stands in the notes and 
 
 ## Workflow
 
-Each phase produces a named result in the idea's folder. The reference a phase names is read before it.
+Each phase produces a named result in the idea's folder.
+The reference a phase names is read before it.
 
 ### Phase 1: Intake
 
-Produces **the idea as given**: one line (what is sold, to whom, at what price), who pays, the kinds of material the product is made from, the country, the store and the date. Split the host's search allowance between the branches, or, where the host states none, set fifteen a branch and twenty for the law with ten more for each further country, and say each branch's share, with the store's count and its pages ([branch-note.md](references/branch-note.md) "Budgets"), before any search.
+Produces **the idea as given**: one line (what is sold, to whom, at what price), who pays, the kinds of material the product is made from, the country, the store and the date.
+Split the host's search allowance between the branches, or, where the host states none, set fifteen a branch and twenty for the law with ten more for each further country, and say each branch's share, with the store's count and its pages ([branch-note.md](references/branch-note.md) "Budgets"), before any search.
 
 Checkpoint: the line, who pays, the material, the country, the store, its category, storefronts and count's cap, the four branches with their budgets, and "OK, or change the line".
 
 ### Phase 2: Branches
 
-Produces **four notes**, `notes/<branch>.md`, by [branch-note.md](references/branch-note.md). One agent a branch where the host starts them side by side; else the session works the branches in turn, by the same pages. Where the idea sells in a store, the session counts it first with [web-store-release-count](/product/skills/web-store-release-count/SKILL.md) ([sizing.md](references/sizing.md) "The count"): `law` and `supply` start meanwhile, `market` and `competition` once its snapshots are written.
+Produces **four notes**, `notes/<branch>.md`, by [branch-note.md](references/branch-note.md).
+One agent a branch where the host starts them side by side; else the session works the branches in turn, by the same pages.
+Where the idea sells in a store, the session counts it first with [web-store-release-count](/product/skills/web-store-release-count/SKILL.md) ([sizing.md](references/sizing.md) "The count"): `law` and `supply` start meanwhile, `market` and `competition` once its snapshots are written.
 
 | Branch | Finds | By |
 |---|---|---|
@@ -75,10 +86,15 @@ Produces **four notes**, `notes/<branch>.md`, by [branch-note.md](references/bra
 
 Produces the review's four **sections**, each from its note and checked against "Verdicts" before the next.
 
-1. **Competition.** From the session, in the idea's folder: [dart-company-figures](/product/skills/dart-company-figures/SKILL.md) for each Korean operator, and [meta-ad-library-creative-research](/marketing/skills/meta-ad-library-creative-research/SKILL.md) once for those that sell through ads, as [competitors.md](references/competitors.md) "Revenue" and "Ads" say.
-2. **Market.** The assumptions table, three sizes kept apart, the calendar. Figures are written by [facts.md](/docs/writing/facts.md).
-3. **Supply.** The routes table and the combination that reaches what a pilot needs, each route's legal standing the law note's row it points at.
-4. **Law.** The head, the risk table, the design principles, the questions for a lawyer.
+1. **Competition.**
+   From the session, in the idea's folder: [dart-company-figures](/product/skills/dart-company-figures/SKILL.md) for each Korean operator, and [meta-ad-library-creative-research](/marketing/skills/meta-ad-library-creative-research/SKILL.md) once for those that sell through ads, as [competitors.md](references/competitors.md) "Revenue" and "Ads" say.
+2. **Market.**
+   The assumptions table, three sizes kept apart, the calendar.
+   Figures are written by [facts.md](/docs/writing/facts.md).
+3. **Supply.**
+   The routes table and the combination that reaches what a pilot needs, each route's legal standing the law note's row it points at.
+4. **Law.**
+   The head, the risk table, the design principles, the questions for a lawyer.
 
 ### Phase 4: Verdict
 
@@ -90,11 +106,16 @@ Produces **`review.md`**, in the user's language and the shape of [review.exampl
 - **A pilot** of the form that holds, in stages measured by how the product is paid for, each with its stop line.
 - **For the user to decide**, then the sources and what was not verified.
 
-Checkpoint: both verdicts in a sentence each, the three findings that weigh most, what the user decides, what was not verified, where the file is, the ad research's shortlist where one waits, and a count the store paused. Phase 5 waits for the user's word.
+Checkpoint: both verdicts in a sentence each, the three findings that weigh most, what the user decides, what was not verified, where the file is, the ad research's shortlist where one waits, and a count the store paused.
+Phase 5 waits for the user's word.
 
 ### Phase 5: Deliver
 
-The idea's folder holds `review.md` and `notes/`. Where the market folder has a `watch.json`, change that theme's line, or add one with the status `watch`, as watch-record.md "The file" defines it: `name` (the changed form, unless the theme holds another country's gates: then the name stays and the changed form opens `note`), `ai_role`, `doc` (the review's path), `note`, and a metric with its first observation for each figure worth measuring again. No status is moved and no id renamed; `log.md` gets one dated line either way. Say in one message what was made and that the review is internal: which of its numbers may appear in anything published is the user's to say.
+The idea's folder holds `review.md` and `notes/`.
+Where the market folder has a `watch.json`, change that theme's line, or add one with the status `watch`, as watch-record.md "The file" defines it: `name` (the changed form, unless the theme holds another country's gates:
+then the name stays and the changed form opens `note`), `ai_role`, `doc` (the review's path), `note`, and a metric with its first observation for each figure worth measuring again.
+No status is moved and no id renamed; `log.md` gets one dated line either way.
+Say in one message what was made and that the review is internal: which of its numbers may appear in anything published is the user's to say.
 
 ## Verdicts
 
@@ -107,10 +128,13 @@ The idea's folder holds `review.md` and `notes/`. Where the market folder has a 
 
 ## Hard rules
 
-1. The law section begins by saying it is research and not legal advice. A statute or a case is cited by its source's address, commentary is marked as commentary, and what is unsure or disputed becomes a question for a lawyer, never a conclusion.
+1. The law section begins by saying it is research and not legal advice.
+   A statute or a case is cited by its source's address, commentary is marked as commentary, and what is unsure or disputed becomes a question for a lawyer, never a conclusion.
 2. Every figure carries its grade and its address, and is used only when its sentence was read on its page.
-3. A price is a band from the cheapest to the dearest of a kind of product. One value, or a ratio of two single values, is not a finding.
-4. A competitor is described by what was observed: its prices, its scope, when it came in, the evidence of a gap. No sentence passes judgment on a company.
+3. A price is a band from the cheapest to the dearest of a kind of product.
+   One value, or a ratio of two single values, is not a finding.
+4. A competitor is described by what was observed: its prices, its scope, when it came in, the evidence of a gap.
+   No sentence passes judgment on a company.
 5. The verdict comes in two forms, as given and changed, and says nothing its sections do not carry; an inference says it is one and names the counts it rests on.
 
 ## Terminology

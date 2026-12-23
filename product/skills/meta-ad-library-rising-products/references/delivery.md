@@ -1,6 +1,7 @@
 # Profiles, report and snapshot
 
-What phases 6 and 7 write: one profile per reported entry, the report, and the snapshot the next run is compared with. The counts, the classes and the order are in [rising-signals.md](rising-signals.md).
+What phases 6 and 7 write: one profile per reported entry, the report, and the snapshot the next run is compared with.
+The counts, the classes and the order are in [rising-signals.md](rising-signals.md).
 
 ## Profiles
 
@@ -8,18 +9,25 @@ For each reported item, from the pages already loaded:
 
 - **What it is**, and the price and offer as the ads state them, quoted.
 - **Who sells it**: the store, the number of Pages that advertise it, creators named as partners.
-- **The ads that carry it**: two or three links by Library ID: the oldest survivor, the most reused (`uses`), the newest burst. The share of video.
+- **The ads that carry it**: two or three links by Library ID: the oldest survivor, the most reused (`uses`), the newest burst.
+  The share of video.
 - **The numbers**: `A`, `new7`, `new30`, `older(30)`, `older(90)`, `life90` beside the baseline's, the class and the pace with the reason in a line, the first day when known, the change since the snapshot when there is one.
-- **Competition**: how many other sites in the pool sell the same kind of item. Several sellers with fresh creatives confirm demand; the same creative on dozens of stores is saturation.
-- **Flags**, stated as observations about the ads and not as verdicts on the seller: cure or miracle claims; income or savings promised as a figure; a health, finance or other regulated category; a general store; borrowed brand names or likely counterfeits; a seasonal push; a whole footprint launched on one day; almost every ad marked low impression; a Page that runs the same ads in many countries, whose count is not this market's alone.
+- **Competition**: how many other sites in the pool sell the same kind of item.
+  Several sellers with fresh creatives confirm demand; the same creative on dozens of stores is saturation.
+- **Flags**, stated as observations about the ads and not as verdicts on the seller: cure or miracle claims; income or savings promised as a figure; a health, finance or other regulated category; a general store;
+  borrowed brand names or likely counterfeits; a seasonal push; a whole footprint launched on one day; almost every ad marked low impression; a Page that runs the same ads in many countries, whose count is not this market's alone.
 
 A theme's profile reads across its sellers: what its ads promise, as two or three lines quoted from different sellers; who sells it (how many sellers, the most present named, and what they sell: the thing itself, or courses about it); the ads as above; the numbers; and as flags the strays its phrase matches and the spelling it misses.
 
-With a driven browser, the advertiser's `About` tab adds the day its Page was created. A web-reading tool may read the landing page for the price. Neither is required.
+With a driven browser, the advertiser's `About` tab adds the day its Page was created.
+A web-reading tool may read the landing page for the price.
+Neither is required.
 
 ## The report
 
-The run's folder holds `report.md` in the user's language and `work/`. The template's headings are written in the report's language; a class or a pace keeps its English word beside the translation, so that the report and the snapshot agree. Where the agent cannot write files, the report goes into the client's document surface and the snapshot is given as a code block to save.
+The run's folder holds `report.md` in the user's language and `work/`.
+The template's headings are written in the report's language; a class or a pace keeps its English word beside the translation, so that the report and the snapshot agree.
+Where the agent cannot write files, the report goes into the client's document surface and the snapshot is given as a code block to save.
 
 ```markdown
 # Rising products: <sector> (<market>, <date>)
@@ -50,7 +58,8 @@ The run's folder holds `report.md` in the user's language and `work/`. The templ
 
 ## The snapshot
 
-One file per run in `snapshots/` beside the run folders, named `<YYYY-MM-DD>-meta-<market>-<category>.json` ([rising-signals.md](rising-signals.md) "Seeds"), shaped like [snapshot.example.json](../assets/snapshot.example.json); a run of the watch mode writes the shape of [snapshot.watch.example.json](../assets/snapshot.watch.example.json). The field names and these values are fixed English words, and everything else is free text in the user's language:
+One file per run in `snapshots/` beside the run folders, named `<YYYY-MM-DD>-meta-<market>-<category>.json` ([rising-signals.md](rising-signals.md) "Seeds"), shaped like [snapshot.example.json](../assets/snapshot.example.json); a run of the watch mode writes the shape of [snapshot.watch.example.json](../assets/snapshot.watch.example.json).
+The field names and these values are fixed English words, and everything else is free text in the user's language:
 
 | Field | Values and meaning |
 |---|---|

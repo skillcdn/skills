@@ -17,12 +17,18 @@ skillcdn:
 ---
 # The operator's dashboard, as a Worker only the operator can open
 
-What goes in: a project in a checkout that runs on Cloudflare Workers with a D1 database, the operator's email addresses, the moments on the site that matter, the integrations the project already has (`docs/payments.md`, `docs/ads.md`) and the read-only keys for them. What comes out: a second Worker in the same repository under `admin/`, bound to the same database, serving the operator's screens over server-rendered pages, protected by Cloudflare Access with a one-time email code and checking Access's token and the operators' list on every request so that it serves nothing until protected, with its own secrets (a read-only payment key, a read-only ads token, a refund key and a management token only where the operator chose those controls), an audit log, confirmations, a cron that syncs the ledgers and sends a daily digest, `DEPLOY.md` and `docs/admin.md` saying what exists and how a later integration adds its panel. The design closes by construction the usual weaknesses of an admin built inside a public site: a shared password, a session on the public origin, a default signing key, no audit, pixels on admin pages, switches that unlock paid content.
+What goes in: a project in a checkout that runs on Cloudflare Workers with a D1 database, the operator's email addresses, the moments on the site that matter, the integrations the project already has (`docs/payments.md`, `docs/ads.md`) and the read-only keys for them.
+What comes out: a second Worker in the same repository under `admin/`, bound to the same database, serving the operator's screens over server-rendered pages, protected by Cloudflare Access with a one-time email code and checking Access's token and the operators' list on every request so that it serves nothing until protected,
+with its own secrets (a read-only payment key, a read-only ads token, a refund key and a management token only where the operator chose those controls), an audit log, confirmations, a cron that syncs the ledgers and sends a daily digest, `DEPLOY.md` and `docs/admin.md` saying what exists and how a later integration adds its panel.
+The design closes by construction the usual weaknesses of an admin built inside a public site: a shared password, a session on the public origin, a default signing key, no audit, pixels on admin pages, switches that unlock paid content.
 
 ## How the user is involved
 
-- **Questions:** one message after the inventory, written under "Inputs": who the operators are, the moments that matter, the controls they want, the chat for alerts, and the keys with the steps to create them. Everything else is derived and shown in the plan.
-- **Checkpoints:** the plan, before any file is written; the first deploy of the admin Worker, because it creates a public address (serving only a "not configured" page until protected); the one dashboard step the person takes to enable Access, which the run waits for; every push. One short message each, and one word continues. The files build.md names land after the plan's word, each shown as it lands; an edit the plan did not name waits for a word.
+- **Questions:** one message after the inventory, written under "Inputs": who the operators are, the moments that matter, the controls they want, the chat for alerts, and the keys with the steps to create them.
+  Everything else is derived and shown in the plan.
+- **Checkpoints:** the plan, before any file is written; the first deploy of the admin Worker, because it creates a public address (serving only a "not configured" page until protected); the one dashboard step the person takes to enable Access, which the run waits for; every push.
+  One short message each, and one word continues.
+  The files build.md names land after the plan's word, each shown as it lands; an edit the plan did not name waits for a word.
 - **Go-ahead:** when the user says to go ahead alone, the reports between phases need no answer; the deploys and pushes hold, as the deploy skill's rules say.
 - **Changes mid-run:** applied from that point; a panel added or removed, an operator added, a rule's threshold changed.
 
@@ -37,9 +43,12 @@ What goes in: a project in a checkout that runs on Cloudflare Workers with a D1 
 | Optional: `docs/payments.md` from [stripe-payments](/engineering/skills/stripe-payments/SKILL.md), `docs/ads.md` from [meta-ads-setup](/engineering/skills/meta-ads-setup/SKILL.md) | The payments and ads panels; without them those panels wait |
 | Optional: a chat bot token and chat id (a Telegram bot from BotFather, or another tool with a send-message call) | The daily digest and the alerts; without one they go to the system panel only |
 
-Check these before the first message. Without a Workers project with a database, stop: the admin reads the project's own tables and has nothing to show. Without the token, give the deploy skill's steps and wait.
+Check these before the first message.
+Without a Workers project with a database, stop: the admin reads the project's own tables and has nothing to show.
+Without the token, give the deploy skill's steps and wait.
 
-Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`. What the tools did in runs is [tool-notes.md](references/tool-notes.md).
+Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+What the tools did in runs is [tool-notes.md](references/tool-notes.md).
 
 ## Inputs
 
@@ -56,35 +65,73 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 
 The questions, in one message after the inventory, each only when the request or the project does not answer it:
 
-- "Who may open the admin? Give the email addresses; each person signs in with a code sent to that address, nothing to remember."
-- "Which moments matter on your site, from a first visit to the paid step? For example visit, started, reached the key page, paid. I will show the funnel in that order."
-- With payments: "Should the admin be able to refund an order, with a confirmation each time and a daily cap of <default>? If yes, create a Stripe key for refunds besides the read key: [the two keys' rows and the dashboard steps of the Stripe access page, in the project's mode], and save them in `admin/.dev.vars` as `STRIPE_READ_KEY` and `STRIPE_REFUND_KEY`." Without the control, the read key alone.
-- With ads: "Should the admin be able to pause, resume and change the budget of your ads, with a confirmation each time, or only show them? Showing needs the read-only token `meta-ads-setup` already saved; controls need a management token: [the steps of the Meta access page]." Saved in `admin/.dev.vars`.
-- "Do you want a daily summary and alerts in a chat? For Telegram: create a bot with BotFather, send it any message, save the bot token in `admin/.dev.vars` as the line `TELEGRAM_BOT_TOKEN=<token>` and tell me; I read your chat id with the bot's `getUpdates` call from that file and save it as `TELEGRAM_CHAT_ID`. Or say no."
+- "Who may open the admin?
+  Give the email addresses; each person signs in with a code sent to that address, nothing to remember."
+- "Which moments matter on your site, from a first visit to the paid step?
+  For example visit, started, reached the key page, paid.
+  I will show the funnel in that order."
+- With payments: "Should the admin be able to refund an order, with a confirmation each time and a daily cap of <default>?
+  If yes, create a Stripe key for refunds besides the read key: [the two keys' rows and the dashboard steps of the Stripe access page, in the project's mode], and save them in `admin/.dev.vars` as `STRIPE_READ_KEY` and `STRIPE_REFUND_KEY`."
+  Without the control, the read key alone.
+- With ads: "Should the admin be able to pause, resume and change the budget of your ads, with a confirmation each time, or only show them?
+  Showing needs the read-only token `meta-ads-setup` already saved; controls need a management token: [the steps of the Meta access page]."
+  Saved in `admin/.dev.vars`.
+- "Do you want a daily summary and alerts in a chat?
+  For Telegram: create a bot with BotFather, send it any message, save the bot token in `admin/.dev.vars` as the line `TELEGRAM_BOT_TOKEN=<token>` and tell me; I read your chat id with the bot's `getUpdates` call from that file and save it as `TELEGRAM_CHAT_ID`.
+  Or say no."
 
 ## Workflow
 
-Each phase produces a named artifact and ends with one line to the user. The Worker serves nothing until Access protects it, and the secrets that unlock it are set only after the protection is on.
+Each phase produces a named artifact and ends with one line to the user.
+The Worker serves nothing until Access protects it, and the secrets that unlock it are set only after the protection is on.
 
 ### Phase 1: Inventory
 
-Produces the **inventory**: the Worker's name and account from the project's configuration and `DEPLOY.md`; the database id; the tables and columns the funnel's moments map to (a moment with no record, such as a visit or the first view of a result, gets a small addition to the public site named in the plan: a daily counter by page group with no cookie, or a timestamp column), the orders, events and entitlements tables when payments exist, the spend and attribution tables when ads exist, the usage table when the project logs model calls; the cache tables the project already has (named in `docs/payments.md` and `docs/ads.md`) and the ones the admin will add; which secrets each Worker holds and the ones the admin needs instead; whether `admin/.dev.vars` is ignored (`git check-ignore -q admin/.dev.vars`), else the `.gitignore` line is added first, as a shown change; the time zone; any switch found in the public code that unlocks paid content or bypasses a payment, any admin key in the public Worker's secrets and any password page, reported as findings; and the panels that apply by [panels.md](references/panels.md) "Which panels apply". The questions of "Inputs" go out after it, in one message.
+Produces the **inventory**: the Worker's name and account from the project's configuration and `DEPLOY.md`; the database id; the tables and columns the funnel's moments map to (a moment with no record, such as a visit or the first view of a result, gets a small addition to the public site named in the plan:
+a daily counter by page group with no cookie, or a timestamp column), the orders, events and entitlements tables when payments exist, the spend and attribution tables when ads exist, the usage table when the project logs model calls; the cache tables the project already has (named in `docs/payments.md` and `docs/ads.md`) and the ones the admin will add;
+which secrets each Worker holds and the ones the admin needs instead; whether `admin/.dev.vars` is ignored (`git check-ignore -q admin/.dev.vars`), else the `.gitignore` line is added first, as a shown change; the time zone;
+any switch found in the public code that unlocks paid content or bypasses a payment, any admin key in the public Worker's secrets and any password page, reported as findings; and the panels that apply by [panels.md](references/panels.md) "Which panels apply".
+The questions of "Inputs" go out after it, in one message.
 
 ### Phase 2: Plan
 
-Produces the **admin plan**, shown at the checkpoint: the panels and what each shows, the funnel's columns, the controls and their confirmations and caps, the keys the Worker will hold and with which permissions, the syncs and their cron, the alert rules, the operators, the address, the local development switch, and the two steps the person takes. Then stop: "Here is the plan. **Admin at** `<name>-admin.<subdomain>.workers.dev`, open only to <emails>, by a code sent to the email. **Shows:** <panels>. **Can do:** <refund an order up to <cap> a day / pause, resume and re-budget ads / nothing that changes anything>, each confirmed and logged. **Keys it holds:** <list>, none of them the public site's. **Syncs:** revenue and ad spend hourly, a digest at <hour>. **Costs:** nothing on the Free plans ([platform.md](/engineering/docs/cloudflare/platform.md) "Plans"; the syncs stay small per run). **You will do:** create the keys, and enable Access on the Worker once it is deployed; I walk you through both. OK?"
+Produces the **admin plan**, shown at the checkpoint: the panels and what each shows, the funnel's columns, the controls and their confirmations and caps, the keys the Worker will hold and with which permissions, the syncs and their cron, the alert rules, the operators, the address, the local development switch, and the two steps the person takes.
+Then stop: "Here is the plan.
+**Admin at** `<name>-admin.<subdomain>.workers.dev`, open only to <emails>, by a code sent to the email.
+**Shows:** <panels>.
+**Can do:** <refund an order up to <cap> a day / pause, resume and re-budget ads / nothing that changes anything>, each confirmed and logged.
+**Keys it holds:** <list>, none of them the public site's.
+**Syncs:** revenue and ad spend hourly, a digest at <hour>.
+**Costs:** nothing on the Free plans ([platform.md](/engineering/docs/cloudflare/platform.md) "Plans"; the syncs stay small per run).
+**You will do:** create the keys, and enable Access on the Worker once it is deployed; I walk you through both.
+OK?"
 
 ### Phase 3: Build
 
-Produces the **admin Worker** under `admin/`, as [build.md](references/build.md) says, each file shown as it lands: the Wrangler configuration bound to the same database with its own migrations table, a cron and the production flag, the guard that verifies Access's token and the list and fails closed, the audit log and the nonce table, the confirmation and origin checks, the pages and the panels of the plan with their queries (the payments panel on the Stripe set's [ledger.md](/engineering/docs/stripe/ledger.md), the ads panel on the Meta set's [monitoring.md](/engineering/docs/meta-marketing-api/monitoring.md) and [campaigns.md](/engineering/docs/meta-marketing-api/campaigns.md)), the charts, the syncs, the alerts, the local development switch, the tests, and the project's check extended to the admin. `npm run check` passes before the phase ends.
+Produces the **admin Worker** under `admin/`, as [build.md](references/build.md) says, each file shown as it lands:
+the Wrangler configuration bound to the same database with its own migrations table, a cron and the production flag, the guard that verifies Access's token and the list and fails closed, the audit log and the nonce table, the confirmation and origin checks,
+the pages and the panels of the plan with their queries (the payments panel on the Stripe set's [ledger.md](/engineering/docs/stripe/ledger.md),
+the ads panel on the Meta set's [monitoring.md](/engineering/docs/meta-marketing-api/monitoring.md) and [campaigns.md](/engineering/docs/meta-marketing-api/campaigns.md)), the charts, the syncs, the alerts, the local development switch, the tests, and the project's check extended to the admin.
+`npm run check` passes before the phase ends.
 
 ### Phase 4: Protect and deploy
 
-Read [access.md](/engineering/docs/cloudflare/access.md) before this phase. Produces the **live admin**. In this order: the admin's migrations applied to the remote database (the plan named the tables); checkpoint: "Deploying creates `<address>`; until you enable Access it shows only 'not configured'. OK?"; the first deploy without the Access secrets; the person's step from access.md "Protecting a Worker" (per-Worker Access on All traffic, never the default Preview only, which leaves the production address public, with an added email policy for an operator who has no Cloudflare account), given as the exact clicks of the day in one message in the user's language with the English in parentheses, covering both the case with and without an existing Zero Trust organization; then the team domain and the AUD tag, read as access.md "Verifying the token at the origin" says, the AUD tag by the person where the token lacks the Access row; the secrets set in one bulk file (`ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ADMIN_OPERATORS`, the generated `ADMIN_CONFIRM_SECRET`, the keys and the chat token from `admin/.dev.vars`) through the deploy skill's secrets path ([automation.md](/engineering/docs/cloudflare/automation.md) "Secrets"), a redeploy, and the checks: an unauthenticated request is redirected to the Access login page and never reaches a panel; the operator signs in ("Open <address>, enter your email, type the code you receive, and tell me what you see"); the sign-in appears in the audit log; the guard's refusals (a wrong audience, an email outside the list, no secrets) are covered by the unit tests, since the edge intercepts such requests live; the active deployment is the latest build. Then the build connection for `admin/` as build.md "Deploys on push" says, or the manual deploy command recorded; `DEPLOY.md` gains its admin section and `docs/admin.md` is written from build.md's template.
+Read [access.md](/engineering/docs/cloudflare/access.md) before this phase.
+Produces the **live admin**.
+In this order: the admin's migrations applied to the remote database (the plan named the tables); checkpoint: "Deploying creates `<address>`; until you enable Access it shows only 'not configured'.
+OK?"; the first deploy without the Access secrets;
+the person's step from access.md "Protecting a Worker" (per-Worker Access on All traffic, never the default Preview only, which leaves the production address public, with an added email policy for an operator who has no Cloudflare account), given as the exact clicks of the day in one message in the user's language with the English in parentheses,
+covering both the case with and without an existing Zero Trust organization; then the team domain and the AUD tag, read as access.md "Verifying the token at the origin" says, the AUD tag by the person where the token lacks the Access row;
+the secrets set in one bulk file (`ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ADMIN_OPERATORS`, the generated `ADMIN_CONFIRM_SECRET`, the keys and the chat token from `admin/.dev.vars`) through the deploy skill's secrets path ([automation.md](/engineering/docs/cloudflare/automation.md) "Secrets"), a redeploy, and the checks:
+an unauthenticated request is redirected to the Access login page and never reaches a panel; the operator signs in ("Open <address>, enter your email, type the code you receive, and tell me what you see");
+the sign-in appears in the audit log; the guard's refusals (a wrong audience, an email outside the list, no secrets) are covered by the unit tests, since the edge intercepts such requests live; the active deployment is the latest build.
+Then the build connection for `admin/` as build.md "Deploys on push" says, or the manual deploy command recorded; `DEPLOY.md` gains its admin section and `docs/admin.md` is written from build.md's template.
 
 ### Phase 5: Data and alerts
 
-Produces the **first sync and the first digest**: the cron handler run locally through the scheduled test route, then live either at the next hourly tick or by the operator's button, with `sync_state` read from the remote database (`npx wrangler d1 execute <db> --remote --command`) to confirm it; the ledgers filled for their default windows, the panels showing figures, the digest sent to the chat (or shown on the system panel), the alert rules armed. What has no data yet (no orders, no spend) is shown as empty with the date it started counting, never as zero revenue.
+Produces the **first sync and the first digest**: the cron handler run locally through the scheduled test route, then live either at the next hourly tick or by the operator's button, with `sync_state` read from the remote database (`npx wrangler d1 execute <db> --remote --command`) to confirm it;
+the ledgers filled for their default windows, the panels showing figures, the digest sent to the chat (or shown on the system panel), the alert rules armed.
+What has no data yet (no orders, no spend) is shown as empty with the date it started counting, never as zero revenue.
 
 ### Phase 6: Delivery
 

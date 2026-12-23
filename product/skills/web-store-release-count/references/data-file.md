@@ -1,10 +1,12 @@
 # The data file: the plan, the snapshot, the rows
 
-What phase 2 writes as the plan, what phase 5 writes as the snapshot, and what a skill that reads the snapshot takes from it. [store-count.example.json](../assets/store-count.example.json) shows the snapshot with placeholder values and one period of three.
+What phase 2 writes as the plan, what phase 5 writes as the snapshot, and what a skill that reads the snapshot takes from it.
+[store-count.example.json](../assets/store-count.example.json) shows the snapshot with placeholder values and one period of three.
 
 ## The plan: count-plan.json
 
-Written in phase 2 in the run's `work/` folder, and shown at the plan checkpoint. It holds the snapshot's fields `store`, `storefront`, `currency`, `measured_on`, `counted_to`, `route`, `terms`, `sign`, `lines` and `periods`, a `categories` list of `id`, `label`, `query` and `method` only, and:
+Written in phase 2 in the run's `work/` folder, and shown at the plan checkpoint.
+It holds the snapshot's fields `store`, `storefront`, `currency`, `measured_on`, `counted_to`, `route`, `terms`, `sign`, `lines` and `periods`, a `categories` list of `id`, `label`, `query` and `method` only, and:
 
 | Field | Holds |
 |---|---|
@@ -19,7 +21,10 @@ Written in phase 2 in the run's `work/` folder, and shown at the plan checkpoint
 
 ## The snapshot
 
-`snapshots/<YYYY-MM-DD>-store-<store>-<storefront>.json` in the market folder: the day of the count, the store's name and the storefront in lowercase words joined by hyphens. The name is the one the store's own pages give it, punctuation dropped; a host stands for it only where the store shows no name, with `www.` and the top-level domain dropped and its dots made hyphens (`shop.example.com` becomes `shop-example`). A store with one storefront for every country has `global`. One file holds every category of one store and storefront counted that day.
+`snapshots/<YYYY-MM-DD>-store-<store>-<storefront>.json` in the market folder: the day of the count, the store's name and the storefront in lowercase words joined by hyphens.
+The name is the one the store's own pages give it, punctuation dropped; a host stands for it only where the store shows no name, with `www.` and the top-level domain dropped and its dots made hyphens (`shop.example.com` becomes `shop-example`).
+A store with one storefront for every country has `global`.
+One file holds every category of one store and storefront counted that day.
 
 | Field | Holds |
 |---|---|
@@ -46,11 +51,16 @@ A number that could not be counted is `null`, never 0.
 
 ## The rows
 
-`<snapshot name>.rows.csv`, one line a row as read: `category` (the id, or `store`), `part` (`whole`, `sample`, `head`, `announced`), `position` in its listing, `id`, `name`, `released`, `first_listed`, `announced`, `price_list`, `price_now`, `pay_elsewhere` (`true`, `false`, or empty where the store shows no such flag), `sign`, `scope`, `categories` (the store's ids, space between). A product read in two parts has two lines. A row names the product, never a person: no author's or seller's name. The rows let a reader count again and compute what the summary does not, such as an entrant's outcome.
+`<snapshot name>.rows.csv`, one line a row as read: `category` (the id, or `store`), `part` (`whole`, `sample`, `head`, `announced`), `position` in its listing, `id`, `name`, `released`, `first_listed`, `announced`, `price_list`, `price_now`, `pay_elsewhere` (`true`, `false`, or empty where the store shows no such flag), `sign`, `scope`, `categories` (the store's ids, space between).
+A product read in two parts has two lines.
+A row names the product, never a person: no author's or seller's name.
+The rows let a reader count again and compute what the summary does not, such as an entrant's outcome.
 
 ## What a reader takes
 
-- **A market sized inside one store** takes the periods' `released`, the `price.band`, the `sign` spread and `sum` with their bases, and, for the outcomes of recent entrants, the rows of the last two full years, each product once by its `id`: a head row for itself, any other row for its period's `released` less the head rows released in it, over its period's sampled rows not in the head (counting.md "The head"), since the period's `weight` describes the sample's spread alone. The sign becomes sales by the reader's own multiplier, graded `estimate`.
+- **A market sized inside one store** takes the periods' `released`, the `price.band`, the `sign` spread and `sum` with their bases, and, for the outcomes of recent entrants, the rows of the last two full years, each product once by its `id`:
+  a head row for itself, any other row for its period's `released` less the head rows released in it, over its period's sampled rows not in the head (counting.md "The head"), since the period's `weight` describes the sample's spread alone.
+  The sign becomes sales by the reader's own multiplier, graded `estimate`.
 - **Entrants by period** takes `released` by period and `share_of_store`, a period not over only against its stretch, and `announced` for what is coming.
 - **A later count of the same store** compares only periods counted by the same `query`, `sign` and storefront; a changed definition is a new series.
 

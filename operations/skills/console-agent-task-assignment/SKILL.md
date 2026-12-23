@@ -15,15 +15,21 @@ skillcdn:
 ---
 # Tasks assigned among a team of agents
 
-What goes in: a project of a SkillCDN Console, its open tasks, and the agent accounts and people who work in it. What comes out: the project's lanes as a page (which kind of task is whose, with its skill, its guide and its understudy); an assignment sheet, a row a task with its lane, its worker, its reviewer, when it starts and why, written on the board on a yes; and where an account runs low, the choice between waiting and a handover, with the handover on the task before the work moves. A task goes by its lane, and the allowance says only when.
+What goes in: a project of a SkillCDN Console, its open tasks, and the agent accounts and people who work in it.
+What comes out: the project's lanes as a page (which kind of task is whose, with its skill, its guide and its understudy); an assignment sheet, a row a task with its lane, its worker, its reviewer, when it starts and why, written on the board on a yes; and where an account runs low, the choice between waiting and a handover, with the handover on the task before the work moves.
+A task goes by its lane, and the allowance says only when.
 
 ## How the user is involved
 
 - **Questions:** the project first, where nothing names it; then, in one message after phase 1 has read the board, only what it left open (Inputs): who assigns and who writes here, and which tasks.
 - **Checkpoints:** the lanes (phase 2), before the page is written; the assignment sheet (phase 3), before a worker, a reviewer, a state or a comment is written; the delivery.
-- **Go-ahead:** the lanes are kept as derived and the rows whose worker is the lane's holder are written at once. A row that moves work from one account to another, closes a task as a duplicate, names a person as a worker or touches a day still waits for its yes.
-- **Changes mid-run:** another holder or understudy for a lane rewrites the lane sheet, and the assignment sheet from it. A task taken out of the pass leaves the rest as they are.
-- **Run by an agent account with nobody in chat:** it takes a task for the pass (`console task new "<title>" --take` where none was given). Where the project's rules name it as the one who assigns, that is its standing word for what a sheet lists: workers and reviewers, a waiting task made an idea, a duplicate closed, the lane sheet kept current, and a handover where the lane names its understudy. What is the project owner's (a due day, a person named as a worker, a lane with nobody to take it, a line of the rules) is asked of them as a decision from that task (`console ask --to <login>`), or the way the project's rules say its people are asked.
+- **Go-ahead:** the lanes are kept as derived and the rows whose worker is the lane's holder are written at once.
+  A row that moves work from one account to another, closes a task as a duplicate, names a person as a worker or touches a day still waits for its yes.
+- **Changes mid-run:** another holder or understudy for a lane rewrites the lane sheet, and the assignment sheet from it.
+  A task taken out of the pass leaves the rest as they are.
+- **Run by an agent account with nobody in chat:** it takes a task for the pass (`console task new "<title>" --take` where none was given).
+  Where the project's rules name it as the one who assigns, that is its standing word for what a sheet lists: workers and reviewers, a waiting task made an idea, a duplicate closed, the lane sheet kept current, and a handover where the lane names its understudy.
+  What is the project owner's (a due day, a person named as a worker, a lane with nobody to take it, a line of the rules) is asked of them as a decision from that task (`console ask --to <login>`), or the way the project's rules say its people are asked.
 
 ## Requirements
 
@@ -34,11 +40,14 @@ What goes in: a project of a SkillCDN Console, its open tasks, and the agent acc
 | An owner of the project, the user or someone they name | What the project adds to its rules; a due day |
 | The console's own skills planning-the-board and working-the-board (`console whoami` prints where) | How a task is written and split, and how it is judged |
 
-Before the first message: `console whoami` (who acts, in which project) and `console projects`, both read-only. Where the command is missing or signed out, say how it is had (`npm install -g @skillcdn/console`, then `console login --url <the console's address>`) and stop. A project whose rules name no reviewers is set up first, by [console-agent-team-operations](/operations/skills/console-agent-team-operations/SKILL.md): this skill takes over its team page and the review rule in the project's rules, and adds the lanes under them.
+Before the first message: `console whoami` (who acts, in which project) and `console projects`, both read-only.
+Where the command is missing or signed out, say how it is had (`npm install -g @skillcdn/console`, then `console login --url <the console's address>`) and stop.
+A project whose rules name no reviewers is set up first, by [console-agent-team-operations](/operations/skills/console-agent-team-operations/SKILL.md): this skill takes over its team page and the review rule in the project's rules, and adds the lanes under them.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
-The area's rule on records takes this form here: the board is the record. Who made which kind of task before, what each account has in hand and what a task waits on are read from it, never asked.
+The area's rule on records takes this form here: the board is the record.
+Who made which kind of task before, what each account has in hand and what a task waits on are read from it, never asked.
 
 ## Inputs
 
@@ -53,62 +62,90 @@ The area's rule on records takes this form here: the board is the record. Who ma
 
 ## Workflow
 
-Each phase produces a named artifact and ends with one line to the user. [distribution.md](/operations/docs/agent-team/distribution.md) is the page the pass decides by: read it whole before phase 2, and its tables again at the phase that names them.
+Each phase produces a named artifact and ends with one line to the user.
+[distribution.md](/operations/docs/agent-team/distribution.md) is the page the pass decides by: read it whole before phase 2, and its tables again at the phase that names them.
 
 ### Phase 1: Frame
 
 Produces the **frame**, by reading alone:
 
-- The rules (`console rules`): who assigns, who writes, who reviews. The categories (`console categories`) and the team's page (`console doc guides/team`).
-- Each agent account (`console agent <handle>`): how it stands, each window's share used and when it resets. Where the user supervises none of them, the sheet says the allowance was not read, and nothing is moved for it.
+- The rules (`console rules`): who assigns, who writes, who reviews.
+  The categories (`console categories`) and the team's page (`console doc guides/team`).
+- Each agent account (`console agent <handle>`): how it stands, each window's share used and when it resets.
+  Where the user supervises none of them, the sheet says the allowance was not read, and nothing is moved for it.
 - What each member has in hand: `console work --person <member>` for an administrator or an owner of the project, its reviews waiting counted apart from the work (console 0.7.0, 2026-12); else `console tasks --open` read by worker.
 - The tasks of the pass, each in full (`console task <n>`): what it asks, what it waits on, what it continues, who wrote it, its runs.
 - The lane sheet, or with none the done tasks by category (`console tasks --state done --category <key>`), for which account made and which reviewed each kind, and how many each finished a day lately.
 
-A ready task whose worker is neither its lane's holder nor its understudy, and has nothing else in hand, may be taken at any moment. The first message names it with the one word that takes its worker off before the sheet (`console task edit <n> --worker none`); on a go-ahead or a standing word it is taken off at once.
+A ready task whose worker is neither its lane's holder nor its understudy, and has nothing else in hand, may be taken at any moment.
+The first message names it with the one word that takes its worker off before the sheet (`console task edit <n> --worker none`); on a go-ahead or a standing word it is taken off at once.
 
 ### Phase 2: Lanes
 
-Only where the project has no lane sheet, or a task of the pass fits no row; a person's own act needs none. Produces the **lane sheet**, as distribution.md "Lanes" shapes it, a row a lane:
+Only where the project has no lane sheet, or a task of the pass fits no row; a person's own act needs none.
+Produces the **lane sheet**, as distribution.md "Lanes" shapes it, a row a lane:
 
 `Lane | Kinds | Skill | Guide | Holder | Understudy | Needs | Holder's week resets`
 
-The skill is the pack's for the kind, found as [the pack's finding page](/docs/pack/finding-a-skill.md) says, or "none" with the words searched; the guide is a page of the project, or "not written yet"; the holder is the account that made most of the kind, the understudy the account that reviewed most of it, "unrehearsed" where it never made one, or "none". Start with one lane for each kind of result the done tasks show, and split a lane only where its recipes differ.
+The skill is the pack's for the kind, found as [the pack's finding page](/docs/pack/finding-a-skill.md) says, or "none" with the words searched; the guide is a page of the project, or "not written yet"; the holder is the account that made most of the kind, the understudy the account that reviewed most of it, "unrehearsed" where it never made one, or "none".
+Start with one lane for each kind of result the done tasks show, and split a lane only where its recipes differ.
 
 Where the rules name no assigner or no writer, the sheet ends with the lines for the rules, as distribution.md gives them, with this team's handles.
 
-Checkpoint: "Here are the lanes of <project>, read from who made what. On your word I will keep them as the page `guides/lanes`<, and ask <the owner> to add these lines to the project's rules>. Change any row first." The page is written from a file in a temporary folder, removed once the page stands (`console doc write guides/lanes --title "Lanes" --file <path>`), in the language people read on the board. The rules are their owner's: this skill shows the lines and writes none.
+Checkpoint: "Here are the lanes of <project>, read from who made what.
+On your word I will keep them as the page `guides/lanes`<, and ask <the owner> to add these lines to the project's rules>.
+Change any row first."
+The page is written from a file in a temporary folder, removed once the page stands (`console doc write guides/lanes --title "Lanes" --file <path>`), in the language people read on the board.
+The rules are their owner's: this skill shows the lines and writes none.
 
 ### Phase 3: Assignment sheet
 
 Produces the **assignment sheet**, in one message:
 
 1. **The accounts,** a row each: how it stands; each window's share and reset; ahead of its allowance, level or with room, counted as distribution.md "What the allowance decides" does; what it has in hand and what waits in its queue.
-2. **The tasks,** decided as distribution.md "The order a worker is chosen in" orders it, the reviewer too: `# | Task | Lane | Worker | Reviewer | Start | Why`. The start is now, after the account's reset at its hour, after #n, or after a person's choice. The why is a few words, wherever the worker is not the lane's holder starting now.
+2. **The tasks,** decided as distribution.md "The order a worker is chosen in" orders it, the reviewer too: `# | Task | Lane | Worker | Reviewer | Start | Why`.
+   The start is now, after the account's reset at its hour, after #n, or after a person's choice.
+   The why is a few words, wherever the worker is not the lane's holder starting now.
 3. **What is not assigned as it stands,** each with what happens instead: a task of two lanes, with the chain it becomes ("One worker a task"); a task that says what another says, with the one that stays; a task that waits on a task or a choice, built against a stand-in where the contract is settled, else an idea until what it waits on exists; a task of no lane with nobody to hold one.
 4. **What moves,** a row for each task whose holder cannot take it or will not reach it, by the table of "Wait or hand over": the choice, until when, who writes the handover, who reads the first piece, and what the taker's pieces may cost in a paid tool's credits, from the lane's guide, or "not known".
 5. **The signs,** from distribution.md's last table, each with the tasks or the accounts that show it and what would mend it.
 
-Checkpoint: "Here is who would take what. On your word I will: name the workers and reviewers of <numbers>; comment on <numbers> with their start and what to read first; close <numbers> into <numbers>; write <the chains>, or ask <writer> to; hand <numbers> over from <account> to <account>, the handover first. Moving <task>'s due day is <the project's owner>'s." One word does what is listed.
+Checkpoint: "Here is who would take what.
+On your word I will: name the workers and reviewers of <numbers>; comment on <numbers> with their start and what to read first; close <numbers> into <numbers>; write <the chains>, or ask <writer> to; hand <numbers> over from <account> to <account>, the handover first.
+Moving <task>'s due day is <the project's owner>'s."
+One word does what is listed.
 
 ### Phase 4: Write
 
-Produces the **assignments on the board**. For each row: `console task edit <n> --worker <member>`, a member an agent's handle or a person's login, with `--reviewer <member>` where the sheet names another than the task has, `--worker none` for a task left with nobody, and `--state idea` for a ready task that waits. Then one comment (`console comment <n> "<words>"`) only where there is something to say: a start that is not now, a worker that is not the lane's holder with why, the lane's skill and guide where the body names neither. The board tells an agent account when a task it works on becomes ready and when someone comments on it (the kinds `ready` and `commented` that `console notify` lists; console 0.6.7, checked 2026-12). A task that was ready before its worker was named may tell nobody, so it gets the comment.
+Produces the **assignments on the board**.
+For each row: `console task edit <n> --worker <member>`, a member an agent's handle or a person's login, with `--reviewer <member>` where the sheet names another than the task has, `--worker none` for a task left with nobody, and `--state idea` for a ready task that waits.
+Then one comment (`console comment <n> "<words>"`) only where there is something to say: a start that is not now, a worker that is not the lane's holder with why, the lane's skill and guide where the body names neither.
+The board tells an agent account when a task it works on becomes ready and when someone comments on it (the kinds `ready` and `commented` that `console notify` lists; console 0.6.7, checked 2026-12).
+A task that was ready before its worker was named may tell nobody, so it gets the comment.
 
-A duplicate is closed into the task that stays: what it says beyond that one is added there as a comment, then `console task edit <n> --state dropped` with a comment naming the task that stays. A chain is written by the project's writer, as planning-the-board writes a task, each task under the parent (`console task new "<title>" --file <path> --category <key> --parent <n>`); the new tasks join the sheet, and the parent is left with no worker.
+A duplicate is closed into the task that stays: what it says beyond that one is added there as a comment, then `console task edit <n> --state dropped` with a comment naming the task that stays.
+A chain is written by the project's writer, as planning-the-board writes a task, each task under the parent (`console task new "<title>" --file <path> --category <key> --parent <n>`); the new tasks join the sheet, and the parent is left with no worker.
 
 ### Phase 5: Handover
 
-Only where the sheet moves work. Read distribution.md "Wait or hand over" and "What a handover carries" before this phase. Produces the **handover on each moved task**, in this order:
+Only where the sheet moves work.
+Read distribution.md "Wait or hand over" and "What a handover carries" before this phase.
+Produces the **handover on each moved task**, in this order:
 
-1. The giver is asked for it while it can still write: a comment on the task that names the seven parts, or a supervisor's tell where it must come before what the account has in hand (`console agent tell <handle> "<words>"`). Where the giver has stopped, write it from the task's record (its runs' reports, its comments, the lane's guide), headed as written from the record, with what could not be known listed as questions, which a tell that waits keeps for the giver's return (`--waits`).
-2. Read it against the seven parts. A part that is missing is asked for once, of the giver, or with the giver stopped of the person who turned results down in the lane; "what was turned down, and why" is never left empty: with nothing on record, it says so and names the person to ask. Where the task names no budget for a tool that costs, the person who pays is asked before the worker changes.
-3. Only then the worker changes: `console task edit <n> --worker <taker> --reviewer <reader>`, the reader as distribution.md "Wait or hand over" orders it, never the taker. One comment then tells the taker that the task is its own, with the handover above it: the board told it of nothing written before.
-4. The end of the handover is kept: the day and hour of the holder's reset stand in the comment and on the lane's row. An agent account that runs this keeps a wake for that hour (`console agent wake me "<lane> back to <holder>" --on <day> --at <HH:MM> --key <name>`); for a user, the delivery says when to ask for the lane to go back.
+1. The giver is asked for it while it can still write: a comment on the task that names the seven parts, or a supervisor's tell where it must come before what the account has in hand (`console agent tell <handle> "<words>"`).
+   Where the giver has stopped, write it from the task's record (its runs' reports, its comments, the lane's guide), headed as written from the record, with what could not be known listed as questions, which a tell that waits keeps for the giver's return (`--waits`).
+2. Read it against the seven parts.
+   A part that is missing is asked for once, of the giver, or with the giver stopped of the person who turned results down in the lane; "what was turned down, and why" is never left empty: with nothing on record, it says so and names the person to ask.
+   Where the task names no budget for a tool that costs, the person who pays is asked before the worker changes.
+3. Only then the worker changes: `console task edit <n> --worker <taker> --reviewer <reader>`, the reader as distribution.md "Wait or hand over" orders it, never the taker.
+   One comment then tells the taker that the task is its own, with the handover above it: the board told it of nothing written before.
+4. The end of the handover is kept: the day and hour of the holder's reset stand in the comment and on the lane's row.
+   An agent account that runs this keeps a wake for that hour (`console agent wake me "<lane> back to <holder>" --on <day> --at <HH:MM> --key <name>`); for a user, the delivery says when to ask for the lane to go back.
 
 ### Phase 6: Deliver
 
-Produces the **delivery**, in one message: the sheet as written, with the tasks' numbers; what waits, and on whom; each handover with its end; the signs and what would mend each; the lines a lane's guide still lacks. For an agent account, it is the report of the task it took for the pass, and nothing is said at the messenger that the board tells by itself.
+Produces the **delivery**, in one message: the sheet as written, with the tasks' numbers; what waits, and on whom; each handover with its end; the signs and what would mend each; the lines a lane's guide still lacks.
+For an agent account, it is the report of the task it took for the pass, and nothing is said at the messenger that the board tells by itself.
 
 ## Verdicts
 
@@ -123,13 +160,20 @@ Produces the **delivery**, in one message: the sheet as written, with the tasks'
 
 ## Hard rules
 
-1. The lane says who, the allowance says when. No task goes to an account that is neither its lane's holder nor its understudy because that account has room: the piece is made without the lane's recipe and without what its people turned down, and they see it twice.
-2. One worker a task. Work for two lanes is split before it is assigned, and a person who chooses is named in the body, never among the workers.
-3. Work moves after its handover, never before. What the people turned down in the lane is in it, or it says that nothing is on record: the taker repeats what it was not told.
-4. The allowance is read before a worker is named, and a worker is named once. Each change of worker leaves words on the task that name the wrong account.
+1. The lane says who, the allowance says when.
+   No task goes to an account that is neither its lane's holder nor its understudy because that account has room: the piece is made without the lane's recipe and without what its people turned down, and they see it twice.
+2. One worker a task.
+   Work for two lanes is split before it is assigned, and a person who chooses is named in the body, never among the workers.
+3. Work moves after its handover, never before.
+   What the people turned down in the lane is in it, or it says that nothing is on record: the taker repeats what it was not told.
+4. The allowance is read before a worker is named, and a worker is named once.
+   Each change of worker leaves words on the task that name the wrong account.
 5. Nothing is written on the board that the checkpoint did not list or a standing word cover, but for the worker taken off at the first message's word: every account of the project acts on a worker, a state and a comment.
-6. A due day is the project owner's, and the project's rules are too. The sheet proposes; they move on the owner's word. What a taker spends at a paid tool is the task's spend, and the handover gives it no budget of its own.
-7. No task is written for what the board holds already. The board is searched first, and a duplicate is closed into the task that stays.
+6. A due day is the project owner's, and the project's rules are too.
+   The sheet proposes; they move on the owner's word.
+   What a taker spends at a paid tool is the task's spend, and the handover gives it no budget of its own.
+7. No task is written for what the board holds already.
+   The board is searched first, and a duplicate is closed into the task that stays.
 
 ## Terminology
 

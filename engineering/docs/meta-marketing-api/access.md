@@ -1,6 +1,8 @@
 # Access: the business, the app, the system users and their tokens
 
-How an agent gets to read and change a business's ads and how a site gets to send its events: the pieces a business must have, the app and its access tier, the system user whose token the agent uses on the machine, the narrow tokens that go on Workers, how a call carries a token, where tokens are kept and when they are revoked, the API version and how fast it ages, and the read-only calls that prove access before anything is made. Menu names are the dashboard's of the month they were checked and are given to the user in the dashboard's language with the English in parentheses; the Marketing API documentation and the Business Help Center are the source of the current ones.
+How an agent gets to read and change a business's ads and how a site gets to send its events:
+the pieces a business must have, the app and its access tier, the system user whose token the agent uses on the machine, the narrow tokens that go on Workers, how a call carries a token, where tokens are kept and when they are revoked, the API version and how fast it ages, and the read-only calls that prove access before anything is made.
+Menu names are the dashboard's of the month they were checked and are given to the user in the dashboard's language with the English in parentheses; the Marketing API documentation and the Business Help Center are the source of the current ones.
 
 ## The pieces
 
@@ -15,7 +17,9 @@ How an agent gets to read and change a business's ads and how a site gets to sen
 
 ## Access tiers
 
-An app with the Marketing API product has Limited Access by default (renamed from Standard Access; checked 2026-10): it may manage any number of the business's own ad accounts, with heavy rate limits per account, one system user and one admin system user, and it is meant for development and for a business operating its own accounts. Full Access (renamed from Advanced Access) needs App Review and is for apps that serve other advertisers at scale; a business running its own ads never needs it (authorization page, checked 2026-10). The rate limit matters only for bulk reads: an hourly sync of a few accounts stays far below it.
+An app with the Marketing API product has Limited Access by default (renamed from Standard Access; checked 2026-10): it may manage any number of the business's own ad accounts, with heavy rate limits per account, one system user and one admin system user, and it is meant for development and for a business operating its own accounts.
+Full Access (renamed from Advanced Access) needs App Review and is for apps that serve other advertisers at scale; a business running its own ads never needs it (authorization page, checked 2026-10).
+The rate limit matters only for bulk reads: an hourly sync of a few accounts stays far below it.
 
 ## Three tokens, three holders
 
@@ -29,25 +33,39 @@ A site whose market has no dataset token sends nothing for that market; the admi
 
 ## The system users and their tokens
 
-Business settings > Users > System users > Add: a name for the project and the role, Admin for the agent's user, Employee for the dashboard's (checked 2026-10 in the dashboard). Then Add assets: for the admin user every ad account the project uses (Manage campaigns), the Page (Create content) and the app (Develop app); for the employee user the ad accounts (View performance) and the app. Then Generate new token: choose the app, an expiry of 60 days for the admin user (generated again when the campaign work goes on longer; a token that never expires only on the user's explicit word), and the permissions `ads_management`, `ads_read` and `pages_manage_ads` for the admin user, with `business_management` only on the token that creates and shares the datasets (a token generated for the campaign months leaves it out), and `ads_read` alone for the employee user (checked 2026-10). The token is shown once.
+Business settings > Users > System users > Add: a name for the project and the role, Admin for the agent's user, Employee for the dashboard's (checked 2026-10 in the dashboard).
+Then Add assets: for the admin user every ad account the project uses (Manage campaigns), the Page (Create content) and the app (Develop app); for the employee user the ad accounts (View performance) and the app.
+Then Generate new token: choose the app, an expiry of 60 days for the admin user (generated again when the campaign work goes on longer;
+a token that never expires only on the user's explicit word), and the permissions `ads_management`, `ads_read` and `pages_manage_ads` for the admin user, with `business_management` only on the token that creates and shares the datasets (a token generated for the campaign months leaves it out), and `ads_read` alone for the employee user (checked 2026-10).
+The token is shown once.
 
 Two things block the token wizard and are solved in the dashboard: "No permissions available" means the system user has not been assigned the app (Add assets > Apps); an app missing from the asset list means the app is not in the portfolio (create a new Business app from the portfolio, or claim the existing one under Business settings > Accounts > Apps).
 
 ## Where a token lives, how a call carries it
 
-`.meta-token` in the project root holds the admin token, one line; the agent adds it to `.gitignore` before asking for it, reads it into the environment for its own calls (`META_ACCESS_TOKEN` in scripts) and never prints it. The dataset tokens and the employee token reach the Workers through the deploy skill's secrets path. Every call sends the token in the `Authorization: Bearer <token>` header, never as the `access_token` query parameter, so that no log, trace or error message carries it in a URL; a script logs the path of a failed call and never its full URL or the raw error object. When the campaign work from this machine ends, the person revokes the admin token (the agent sends `DELETE /me/permissions` with the token, and a probe call must then answer error 190; when it still answers, the person removes the app from the system user's assets or removes the user in Business settings; generating a new token is not relied on to end the old one) and the file is deleted; the delivery says so.
+`.meta-token` in the project root holds the admin token, one line; the agent adds it to `.gitignore` before asking for it, reads it into the environment for its own calls (`META_ACCESS_TOKEN` in scripts) and never prints it.
+The dataset tokens and the employee token reach the Workers through the deploy skill's secrets path.
+Every call sends the token in the `Authorization: Bearer <token>` header, never as the `access_token` query parameter, so that no log, trace or error message carries it in a URL; a script logs the path of a failed call and never its full URL or the raw error object.
+When the campaign work from this machine ends, the person revokes the admin token (the agent sends `DELETE /me/permissions` with the token, and a probe call must then answer error 190;
+when it still answers, the person removes the app from the system user's assets or removes the user in Business settings; generating a new token is not relied on to end the old one) and the file is deleted; the delivery says so.
 
 ## The API version
 
-Requests name a version in the path (`https://graph.facebook.com/v26.0/...`). The Marketing API's versions live about a year while Graph API versions live two: v24.0 ended on 2026-10-06, v25.0 and v26.0 (released 2026-07-29) were current with end dates to be announced, and an automatic upgrade of Marketing API versions started on 2026-07-29 (changelog, checked 2026-10). Every response carries the version it ran on in the `facebook-api-version` header, and a call to a retired version answers an error naming the oldest version still served. The code keeps the version in one configuration value with a secret override, and the dashboard's status panel shows it next to the changelog's end date; a sync that answers "version deprecated" is the signal to raise it.
+Requests name a version in the path (`https://graph.facebook.com/v26.0/...`).
+The Marketing API's versions live about a year while Graph API versions live two: v24.0 ended on 2026-10-06, v25.0 and v26.0 (released 2026-07-29) were current with end dates to be announced, and an automatic upgrade of Marketing API versions started on 2026-07-29 (changelog, checked 2026-10).
+Every response carries the version it ran on in the `facebook-api-version` header, and a call to a retired version answers an error naming the oldest version still served.
+The code keeps the version in one configuration value with a secret override, and the dashboard's status panel shows it next to the changelog's end date; a sync that answers "version deprecated" is the signal to raise it.
 
 ## Proving access, read-only
 
 Before anything is created, a few calls prove the token and show the shape of what exists:
 
 - `GET /me?fields=id,name`: the system user the token belongs to; `GET /me/permissions` lists what the token was granted, where the token type allows it, and otherwise the errors below name what is missing.
-- `GET /me/adaccounts?fields=id,name,currency,timezone_name,account_status,amount_spent,min_daily_budget&limit=50`: the ad accounts the token sees, with `account_status` 1 active, 2 disabled, 3 unsettled, 7 to 9 in review or grace, 100 and 101 closed; `min_daily_budget` is the smallest daily budget the account accepts, in its currency's minor units; `timezone_name` decides how spend is bucketed ([monitoring.md](monitoring.md)). The account of a market is the one whose currency is the market's; when several match, the one whose name carries the market or the project, else the user chooses from the list.
+- `GET /me/adaccounts?fields=id,name,currency,timezone_name,account_status,amount_spent,min_daily_budget&limit=50`: the ad accounts the token sees, with `account_status` 1 active, 2 disabled, 3 unsettled, 7 to 9 in review or grace, 100 and 101 closed;
+  `min_daily_budget` is the smallest daily budget the account accepts, in its currency's minor units; `timezone_name` decides how spend is bucketed ([monitoring.md](monitoring.md)).
+  The account of a market is the one whose currency is the market's; when several match, the one whose name carries the market or the project, else the user chooses from the list.
 - `GET /act_<id>/adspixels?fields=id,name,enable_automatic_matching,first_party_cookie_status,last_fired_time`: the dataset the campaign needs.
 - `GET /me/accounts?fields=id,name,instagram_business_account`: the Pages; the Page of a project is the one named like the site, else the user chooses; `instagram_business_account.id` is the Instagram account linked to it, used as the creative's `instagram_user_id` when present.
 
-A `(#100) Requires business_management permission` on a field such as the account's `business` names the permission to add; a `(#200)` names an asset the system user was not assigned; a `190` is an expired or revoked token. These answers are the diagnosis to give the person, with the dashboard path above.
+A `(#100) Requires business_management permission` on a field such as the account's `business` names the permission to add; a `(#200)` names an asset the system user was not assigned; a `190` is an expired or revoked token.
+These answers are the diagnosis to give the person, with the dashboard path above.

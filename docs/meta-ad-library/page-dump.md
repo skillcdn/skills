@@ -1,6 +1,10 @@
 # The page dump
 
-The shell route of [ad-library.md](ad-library.md) "Routes": one headless run of a Chromium-family browser per URL prints the page as the browser built it, and the results are JSON inside it. No window opens, and a dump takes two to nine seconds. The code below ran on the live site on 2026-10-02; port it to whatever the agent has, the logic matters and not the language. It yields the record of [record.md](record.md). What holds for any headless run (the window that opens without `--headless=new`, the profile folder, the timeout, which browsers print the page) is in the repository's [headless.md](/docs/browser/headless.md) "The bare browser with --dump-dom"; below is what this site does.
+The shell route of [ad-library.md](ad-library.md) "Routes": one headless run of a Chromium-family browser per URL prints the page as the browser built it, and the results are JSON inside it.
+No window opens, and a dump takes two to nine seconds.
+The code below ran on the live site on 2026-10-02; port it to whatever the agent has, the logic matters and not the language.
+It yields the record of [record.md](record.md).
+What holds for any headless run (the window that opens without `--headless=new`, the profile folder, the timeout, which browsers print the page) is in the repository's [headless.md](/docs/browser/headless.md) "The bare browser with --dump-dom"; below is what this site does.
 
 ## One run per page
 
@@ -9,13 +13,21 @@ The shell route of [ad-library.md](ad-library.md) "Routes": one headless run of 
 ```
 
 - Keep the same `--user-data-dir` for every call: it holds the cookie of the site's browser check.
-- The site answers some loads with that check, a fresh profile's first load most often: an empty dump, or a page of about 500 bytes whose script posts to `/__rd_verify…` and reloads. A plain dump leaves before the script finishes, so the check comes back on every load. Give that one load time with `--virtual-time-budget=15000`: the browser finishes the check by itself, the cookie (`rd_challenge`) lands in the profile, and plain loads print results again. When both patient loads hang to the timeout, the cookie may have landed all the same: one plain load of the same address then prints results (checked 2026-10). The check returns from time to time during a run.
+- The site answers some loads with that check, a fresh profile's first load most often: an empty dump, or a page of about 500 bytes whose script posts to `/__rd_verify…` and reloads.
+  A plain dump leaves before the script finishes, so the check comes back on every load.
+  Give that one load time with `--virtual-time-budget=15000`: the browser finishes the check by itself, the cookie (`rd_challenge`) lands in the profile, and plain loads print results again.
+  When both patient loads hang to the timeout, the cookie may have landed all the same: one plain load of the same address then prints results (checked 2026-10).
+  The check returns from time to time during a run.
 - Do not add `--virtual-time-budget` to every load: the results are in the first HTML, and the flag hangs some ordinary loads (headless.md "The bare browser with --dump-dom").
 - When the output is empty for every URL, the patient load included, try another browser (headless.md says which printed the page) or the driven-browser route.
 
 ## The script
 
-`adlib.py` below does this. It builds each address from a short spec, prints one short line per result while the full records go to a file (a page costs about a thousand tokens of context instead of ten thousand), and logs every browser run, so that the page-load budget is counted and not guessed. The printed line is for the eye; the record's `group` and `page_id`, which cleaning and the advertiser views need, are read from the output file with a few lines of the agent's own. Pass about eight specs per call at most (headless.md "Long runs", with what any such script does about its output, its log and its cleanup). Save it fresh from the pack in each run's `work/` folder, never an earlier run's copy, and call it with `python` (`python3` on some systems): the output file, the country, then one spec per page.
+`adlib.py` below does this.
+It builds each address from a short spec, prints one short line per result while the full records go to a file (a page costs about a thousand tokens of context instead of ten thousand), and logs every browser run, so that the page-load budget is counted and not guessed.
+The printed line is for the eye; the record's `group` and `page_id`, which cleaning and the advertiser views need, are read from the output file with a few lines of the agent's own.
+Pass about eight specs per call at most (headless.md "Long runs", with what any such script does about its output, its log and its cleanup).
+Save it fresh from the pack in each run's `work/` folder, never an earlier run's copy, and call it with `python` (`python3` on some systems): the output file, the country, then one spec per page.
 
 ```sh
 python work/adlib.py work/pool.jsonl KR "q=<term>" "q=<term>&media=video" "q=<term>&sort=recent"
@@ -35,7 +47,14 @@ python work/adlib.py work/pool.jsonl clean
 | `id` | A Library ID alone: that one ad, its media addresses signed anew. |
 | `lines` | How many results to print for that page; `lines=0` prints the count alone. The file gets every record either way. |
 
-A full address is accepted in place of a spec. The script needs only the standard library and runs from any directory, by full paths where the shell is restricted. `CHROME` sets the browser's path when it is not found. The output file's folder is made when it is missing. The browser profile and `loads.log` are created next to the output file, so that two runs never share a profile that the first to finish would delete; `ADLIB_PROFILE` moves the profile. On Windows the script reaches its own files past 260 characters of path and, when the profile would not fit next to the output file, keeps it in the system's temporary folder, where `clean` finds it (a profile path of 265 characters made no profile and ran every load to the timeout); what the agent writes with other tools (frames, the report) still needs a run folder short enough for them. The log has one line per browser run, the first check and the retries included: that is the count the budget is held against. When the run ends, `clean` in place of the country removes the profile this run made and nothing else, the browser's read-only files included; it needs no permission to delete files beyond the one to run the script, which is why it exists.
+A full address is accepted in place of a spec.
+The script needs only the standard library and runs from any directory, by full paths where the shell is restricted.
+`CHROME` sets the browser's path when it is not found.
+The output file's folder is made when it is missing.
+The browser profile and `loads.log` are created next to the output file, so that two runs never share a profile that the first to finish would delete; `ADLIB_PROFILE` moves the profile.
+On Windows the script reaches its own files past 260 characters of path and, when the profile would not fit next to the output file, keeps it in the system's temporary folder, where `clean` finds it (a profile path of 265 characters made no profile and ran every load to the timeout); what the agent writes with other tools (frames, the report) still needs a run folder short enough for them.
+The log has one line per browser run, the first check and the retries included: that is the count the budget is held against.
+When the run ends, `clean` in place of the country removes the profile this run made and nothing else, the browser's read-only files included; it needs no permission to delete files beyond the one to run the script, which is why it exists.
 
 ```python
 import datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
@@ -226,4 +245,7 @@ if __name__ == "__main__":
         print("page loads so far:", sum(1 for _ in f))
 ```
 
-The script loads a page up to three times, the second and third with time for the check. `NOT READ` after that, and `SLOWED`, are stop signs, not prompts to retry harder: the script loads none of the specs after either, and the run goes on as "Manners and limits" in [ad-library.md](ad-library.md) says. When only the count is wanted, as in counting by age, it is on the `count=` line, and `lines=0` in the spec keeps the rest out of the context. Take the script's whole output, and have a script of the agent's own that prints ad text write UTF-8 (headless.md "Long runs").
+The script loads a page up to three times, the second and third with time for the check.
+`NOT READ` after that, and `SLOWED`, are stop signs, not prompts to retry harder: the script loads none of the specs after either, and the run goes on as "Manners and limits" in [ad-library.md](ad-library.md) says.
+When only the count is wanted, as in counting by age, it is on the `count=` line, and `lines=0` in the spec keeps the rest out of the context.
+Take the script's whole output, and have a script of the agent's own that prints ad text write UTF-8 (headless.md "Long runs").

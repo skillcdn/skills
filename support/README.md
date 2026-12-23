@@ -9,7 +9,10 @@
 
 > **Ask your AI:** "Look this customer up and draft the reply."
 
-Skills that answer a product's customers for the operator who speaks to them: today a customer looked up in a live app's own records and the reply drafted; replies to store reviews grouped by what they report, and support macros from the tickets that repeat, have no skill yet. The result is a message the operator sends to a customer, so these skills draft and never send, ask the operator what the reply concludes, in what tone and what it leaves unsaid before a word is written, and keep a customer's material to that customer's case, removed when it closes. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every support skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/support` and installs as the `support` plugin of the repository's Claude Code marketplace.
+Skills that answer a product's customers for the operator who speaks to them: today a customer looked up in a live app's own records and the reply drafted; replies to store reviews grouped by what they report, and support macros from the tickets that repeat, have no skill yet.
+The result is a message the operator sends to a customer, so these skills draft and never send, ask the operator what the reply concludes, in what tone and what it leaves unsaid before a word is written, and keep a customer's material to that customer's case, removed when it closes.
+The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every support skill follows on top of the repository's.
+The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/support` and installs as the `support` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->
 | Skill | What it does |
@@ -19,6 +22,10 @@ Skills that answer a product's customers for the operator who speaks to them: to
 1 skill.
 <!-- /skillcdn:catalog -->
 
-The area has no document set of its own yet. Its first skill reads an app's database and an ad platform, whose shared pages are the engineering area's ([`engineering/docs/cloudflare/`](../engineering/docs/cloudflare/README.md), [`engineering/docs/meta-marketing-api/`](../engineering/docs/meta-marketing-api/README.md), [`engineering/docs/stripe/`](../engineering/docs/stripe/README.md)); what a second support skill would repeat of the reply itself moves to `docs/<family>/` here, as [guide/adding.md](../guide/adding.md) says.
+The area has no document set of its own yet.
+Its first skill reads an app's database and an ad platform, whose shared pages are the engineering area's ([`engineering/docs/cloudflare/`](../engineering/docs/cloudflare/README.md), [`engineering/docs/meta-marketing-api/`](../engineering/docs/meta-marketing-api/README.md), [`engineering/docs/stripe/`](../engineering/docs/stripe/README.md));
+what a second support skill would repeat of the reply itself moves to `docs/<family>/` here, as [guide/adding.md](../guide/adding.md) says.
 
-How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md). How to add one here: [guide/adding.md](../guide/adding.md). The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.
+How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md).
+How to add one here: [guide/adding.md](../guide/adding.md).
+The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.

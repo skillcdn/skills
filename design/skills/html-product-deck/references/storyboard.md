@@ -1,10 +1,12 @@
 # The storyboard: the story, the scenes and the words
 
-What phase 3 writes from: the order a product's story is told in, the scenes a slide can be, and the forms of a product deck's titles and copy. The pack's writing set holds what every text shares; this page holds what is this deck's own.
+What phase 3 writes from: the order a product's story is told in, the scenes a slide can be, and the forms of a product deck's titles and copy.
+The pack's writing set holds what every text shares; this page holds what is this deck's own.
 
 ## The story
 
-The default order, as jobs. A job takes one slide, two where it has two hooks, none where it has no hook for this buyer.
+The default order, as jobs.
+A job takes one slide, two where it has two hooks, none where it has no hook for this buyer.
 
 | Job | The slide says |
 |---|---|
@@ -21,13 +23,16 @@ The default order, as jobs. A job takes one slide, two where it has two hooks, n
 | Who is behind it | The company, by what it has built. |
 | The ask | One way to start, and what happens next. |
 
-- A deck for one feature of a product tells the feature's story: the problem it removes, the moment it is used, what the buyer does first. The product as a whole gets one slide at most, and the cover carries the product's mark with the feature's name in type beside it.
-- A deck sent as a file is read alone: each title carries its slide's message without a speaker. A deck shown on a call takes fewer words a slide.
+- A deck for one feature of a product tells the feature's story: the problem it removes, the moment it is used, what the buyer does first.
+  The product as a whole gets one slide at most, and the cover carries the product's mark with the feature's name in type beside it.
+- A deck sent as a file is read alone: each title carries its slide's message without a speaker.
+  A deck shown on a call takes fewer words a slide.
 - The reader the brief names decides the examples: their trade, their tools, the size of their team.
 
 ## Scenes
 
-A pattern is the scene's kind. These names go into the storyboard and into `data-pattern`; a scene that is none of them takes a name of its own.
+A pattern is the scene's kind.
+These names go into the storyboard and into `data-pattern`; a scene that is none of them takes a name of its own.
 
 | Pattern | The scene |
 |---|---|
@@ -45,18 +50,21 @@ A pattern is the scene's kind. These names go into the storyboard and into `data
 | `big-figure` | One figure large, with the bar or the before and after that gives it scale. |
 | `closing` | The ask, one way to start, the marks. |
 
-Where the story needs the same kind twice in a row, the second is composed differently enough to take another name. A deck may alternate a dark and a light ground for rhythm; the ground is not the pattern.
+Where the story needs the same kind twice in a row, the second is composed differently enough to take another name.
+A deck may alternate a dark and a light ground for rhythm; the ground is not the pattern.
 
 ## Titles
 
 - A title hooks: the buyer's own question, a promise they can picture, a result, in words they use at work.
-- A line under the title that restates or extends it is a subtitle row, and there is none. A line that belongs to the scene (a speaker's turn, a caption inside a picture) is the scene's.
+- A line under the title that restates or extends it is a subtitle row, and there is none.
+  A line that belongs to the scene (a speaker's turn, a caption inside a picture) is the scene's.
 - The product's name appears where it is the answer, not in every title.
 - A line break in a title is placed by hand, where a person would pause.
 
 ## Copy
 
-- What the buyer gets, in the words they would use to tell a colleague. The product's own name for a thing stays on its screens; the copy may call the same thing by the buyer's word.
+- What the buyer gets, in the words they would use to tell a colleague.
+  The product's own name for a thing stays on its screens; the copy may call the same thing by the buyer's word.
 - Nothing carried over from the organization's internal documents: a comparison the buyer never asked for, a caveat written for a reviewer, a phrase from a plan.
 - A feature every product of the kind has is not a selling point: leave it out, or show the one thing about it the buyer would not expect.
 - The cast is the buyer's world: plausible people, names, tasks and sample figures, the same person under the same name on every slide.

@@ -17,14 +17,25 @@ skillcdn:
 ---
 # A deck in HTML and PDF from an outline
 
-A content outline goes in (a meeting plan, a document, notes in chat, an idea in a few lines); out come one deck file (JSON, one slide after another, each a type and its blocks), one self-contained HTML file in which every slide is one 16:9 page, one PDF printed from it, a layout report that is empty, and a contact sheet the agent has looked at. The deck takes one of two registers ([registers.md](references/registers.md)): a proposal, spoken over in a room and left to a designer to polish or presented as it is, or a report, read as a document and written to be sent as it is, its figures sourced and its pages measured. The only tool beyond the shell is a browser.
+A content outline goes in (a meeting plan, a document, notes in chat, an idea in a few lines); out come one deck file (JSON, one slide after another, each a type and its blocks), one self-contained HTML file in which every slide is one 16:9 page, one PDF printed from it, a layout report that is empty, and a contact sheet the agent has looked at.
+The deck takes one of two registers ([registers.md](references/registers.md)): a proposal, spoken over in a room and left to a designer to polish or presented as it is, or a report, read as a document and written to be sent as it is, its figures sourced and its pages measured.
+The only tool beyond the shell is a browser.
 
 ## How the user is involved
 
-- **Questions:** one first message, only for what nothing at hand answers: the outline, when the request has nothing to draw on (an idea in a few lines is an outline); what the register's slides need that the outline lacks or leaves ambiguous (the problem, the features, the figures and their sources, who pays whom, the team, the amount asked, the months, the author and the organization), listed so that "to be confirmed" answers any item; a finished deck of the organization's to match, where the request names none ("Is there a finished deck of yours to match, a PDF or a Figma file?"); the house style, when the deck goes outside the organization and nothing says ("Does your organization ban any characters or heading forms in external documents? The usual set is middle dots, em and en dashes, circled numbers and bracketed heads; one word keeps that set."), the usual set being the default; a photograph, where a report's cover calls for one and the organization's files hold none. Everything else is derived and stated.
-- **Checkpoints:** the plan with the look sheet, before the deck renders: one line per slide (title, section, block types; for an external proposal, what the outline said for the room's own ears and the deck leaves out) and one image with the cover and one body slide in the recommended register and in the other. "OK" takes the recommendation, the other register's name takes it instead. Then the contact sheet, with the layout report's count. One short message each.
-- **Go-ahead:** both checkpoints skipped, the recommended register taken; the delivery still shows the sheet and names what was fixed after looking at it. An answer that leaves the gaps to the agent ("use your judgment") is not a go-ahead.
-- **Changes mid-run:** a note on the whole deck's look or register re-enters at the register, chosen again from its words and shown on the look sheet first (registers.md "Mid-run notes", [reviewer-notes.md](references/reviewer-notes.md)), a note on composition at the design floor for every slide, a note on one slide at its entry in the deck file. Every round edits the deck file, renders the whole deck, measures it, reviews the sheet and delivers HTML and PDF again; neither is ever edited by hand.
+- **Questions:** one first message, only for what nothing at hand answers: the outline, when the request has nothing to draw on (an idea in a few lines is an outline);
+  what the register's slides need that the outline lacks or leaves ambiguous (the problem, the features, the figures and their sources, who pays whom, the team, the amount asked, the months, the author and the organization), listed so that "to be confirmed" answers any item;
+  a finished deck of the organization's to match, where the request names none ("Is there a finished deck of yours to match, a PDF or a Figma file?"); the house style, when the deck goes outside the organization and nothing says ("Does your organization ban any characters or heading forms in external documents?
+  The usual set is middle dots, em and en dashes, circled numbers and bracketed heads; one word keeps that set."), the usual set being the default; a photograph, where a report's cover calls for one and the organization's files hold none.
+  Everything else is derived and stated.
+- **Checkpoints:** the plan with the look sheet, before the deck renders: one line per slide (title, section, block types; for an external proposal, what the outline said for the room's own ears and the deck leaves out) and one image with the cover and one body slide in the recommended register and in the other.
+  "OK" takes the recommendation, the other register's name takes it instead.
+  Then the contact sheet, with the layout report's count.
+  One short message each.
+- **Go-ahead:** both checkpoints skipped, the recommended register taken; the delivery still shows the sheet and names what was fixed after looking at it.
+  An answer that leaves the gaps to the agent ("use your judgment") is not a go-ahead.
+- **Changes mid-run:** a note on the whole deck's look or register re-enters at the register, chosen again from its words and shown on the look sheet first (registers.md "Mid-run notes", [reviewer-notes.md](references/reviewer-notes.md)), a note on composition at the design floor for every slide, a note on one slide at its entry in the deck file.
+  Every round edits the deck file, renders the whole deck, measures it, reviews the sheet and delivers HTML and PDF again; neither is ever edited by hand.
 
 ## Requirements
 
@@ -35,7 +46,9 @@ A content outline goes in (a meeting plan, a document, notes in chat, an idea in
 | A way to look at an image | The look sheet and the contact sheet are looked at by the agent; without an image reader, stop and say so. |
 | The organization's tokens and logos | From its brand file, a previous deck or its site, written into the deck file; the defaults in layout.md otherwise, said in the delivery. |
 
-Check the shell, the browser and the image reader before the first message. How the helper and the browsers behaved in runs is in [tool-notes.md](references/tool-notes.md), read before phase 1. Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+Check the shell, the browser and the image reader before the first message.
+How the helper and the browsers behaved in runs is in [tool-notes.md](references/tool-notes.md), read before phase 1.
+Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
 ## Inputs
 
@@ -57,34 +70,50 @@ Check the shell, the browser and the image reader before the first message. How 
 
 ### Phase 1: Read the outline into slides
 
-Read the whole outline, then, before the first slide's text, the writing set's [readers.md](/docs/writing/readers.md), [sentences.md](/docs/writing/sentences.md) and [facts.md](/docs/writing/facts.md), and for an external deck [outside-readers.md](/docs/writing/outside-readers.md) and [house-style.md](/docs/writing/house-style.md); the deck's own forms win. Derive the register and plan the slides with that register's composition rules and block table in registers.md: every slide a type and one to three blocks, so that nothing has to shrink; no two consecutive slides share a layout; a report opens with its contents (that slide carries no section label) and carries a section label on every other body slide. A section the outline gives nothing for is one slide that says what is to be confirmed, or is dropped and listed at the checkpoint. Keep the outline's own words. Apply the design floor while planning.
+Read the whole outline, then, before the first slide's text, the writing set's [readers.md](/docs/writing/readers.md), [sentences.md](/docs/writing/sentences.md) and [facts.md](/docs/writing/facts.md), and for an external deck [outside-readers.md](/docs/writing/outside-readers.md) and [house-style.md](/docs/writing/house-style.md); the deck's own forms win.
+Derive the register and plan the slides with that register's composition rules and block table in registers.md: every slide a type and one to three blocks, so that nothing has to shrink; no two consecutive slides share a layout; a report opens with its contents (that slide carries no section label) and carries a section label on every other body slide.
+A section the outline gives nothing for is one slide that says what is to be confirmed, or is dropped and listed at the checkpoint.
+Keep the outline's own words.
+Apply the design floor while planning.
 
-Produce the **slide plan** (one line per slide: title, section, block types) and the **look sheet**: write the deck file of phase 2 far enough for the cover and the body slide that carries a table, a schedule or the figures, and run the helper's `--look` (`--look-slide <index>` picks another body slide, 0 being the cover, while `--page` counts from 1; no style check), which prints the two slides in each register's frame, the blocks the recommended register's in both. Show both (checkpoint).
+Produce the **slide plan** (one line per slide: title, section, block types) and the **look sheet**: write the deck file of phase 2 far enough for the cover and the body slide that carries a table, a schedule or the figures, and run the helper's `--look` (`--look-slide <index>` picks another body slide, 0 being the cover, while `--page` counts from 1;
+no style check), which prints the two slides in each register's frame, the blocks the recommended register's in both.
+Show both (checkpoint).
 
 ### Phase 2: Write the deck file
 
-Write the deck file as [deck-spec.md](references/deck-spec.md) defines it: `meta` (register, client, date, brand, document name, logos, `external`, `style`, `theme`), then `slides`; the cover and the closing are their own types, a report's contents is a `toc` block. Every string is final presentation text, in the forms of its "Writing the strings"; a proposal carries nothing the outline said for the room's own ears (registers.md).
+Write the deck file as [deck-spec.md](references/deck-spec.md) defines it: `meta` (register, client, date, brand, document name, logos, `external`, `style`, `theme`), then `slides`; the cover and the closing are their own types, a report's contents is a `toc` block.
+Every string is final presentation text, in the forms of its "Writing the strings"; a proposal carries nothing the outline said for the room's own ears (registers.md).
 
 ### Phase 3: Render and check
 
-Run the helper, or write the HTML by hand from [layout.md](references/layout.md). The helper is `scripts/render.py` in this skill's directory, through SkillCDN read in sections with `read_repo_file` and saved beside the deck file. Run it with `python` (`python3` where `python` is not Python 3):
+Run the helper, or write the HTML by hand from [layout.md](references/layout.md).
+The helper is `scripts/render.py` in this skill's directory, through SkillCDN read in sections with `read_repo_file` and saved beside the deck file.
+Run it with `python` (`python3` where `python` is not Python 3):
 
 ```
 python render.py <deck.json> <out.html> --pdf <out.pdf> --report <out.report.json> --sheet <out.sheet.png>
 python render.py <deck.json> <look.html> --look <look.png>
 ```
 
-It refuses an external deck that fails the style check and lists each offending string with its path: fix the deck file and run again (`--no-check` renders a draft anyway; never a delivery). It writes the HTML with the images embedded, prints the PDF through the first browser route the host has and says which, writes the layout report when a driver is there, and tiles the sheet (layout.md "Printing, the layout report and the contact sheet").
+It refuses an external deck that fails the style check and lists each offending string with its path: fix the deck file and run again (`--no-check` renders a draft anyway; never a delivery).
+It writes the HTML with the images embedded, prints the PDF through the first browser route the host has and says which, writes the layout report when a driver is there, and tiles the sheet (layout.md "Printing, the layout report and the contact sheet").
 
 ### Phase 4: Review
 
-Read the layout report first: every finding (a block beyond the page, text cut in its box, two texts that overlap, a lone word on a last line, a value that wraps, a box four times taller than its text, a slide filled under the threshold) is fixed in the deck file and rendered again until the report is empty. Then look at the contact sheet, and at any suspect page at full size (`--page <n> <png>`), for what the report does not measure (layout.md "Review"): a line broken inside a word, elements that touch, a mark recolored, a section label that is not the contents' entry, a figure without its source or tag, the design-floor defaults; the titles, the cover, the closing and the count as planned. What a reader calls the AI feel beyond this floor is in [not-ai.md](/docs/variation/not-ai.md), read when a slide passes the floor and still reads as a default.
+Read the layout report first: every finding (a block beyond the page, text cut in its box, two texts that overlap, a lone word on a last line, a value that wraps, a box four times taller than its text, a slide filled under the threshold) is fixed in the deck file and rendered again until the report is empty.
+Then look at the contact sheet, and at any suspect page at full size (`--page <n> <png>`), for what the report does not measure (layout.md "Review"): a line broken inside a word, elements that touch, a mark recolored, a section label that is not the contents' entry, a figure without its source or tag, the design-floor defaults; the titles, the cover, the closing and the count as planned.
+What a reader calls the AI feel beyond this floor is in [not-ai.md](/docs/variation/not-ai.md), read when a slide passes the floor and still reads as a default.
 
 Show the contact sheet, by its path or attached, with the report's count (checkpoint).
 
 ### Phase 5: Deliver
 
-Deliver the HTML and the PDF by path, the deck file beside them, the slide count, the register, the house-style and layout-report verdicts, and which browser route printed. Say what was derived (theme source, slide types, what was matched, which marks and photographs were used and where from) and, for a proposal, what the designer would take over. List what the user should confirm: a figure tagged to be confirmed, a name or version taken as spoken, a split the outline left open, a line left out on purpose. The report and the sheet stay beside the deck file as the review's record; the look files, the sheet's page and the full-size pages are removed; the helper stays. The next change is made in the deck file.
+Deliver the HTML and the PDF by path, the deck file beside them, the slide count, the register, the house-style and layout-report verdicts, and which browser route printed.
+Say what was derived (theme source, slide types, what was matched, which marks and photographs were used and where from) and, for a proposal, what the designer would take over.
+List what the user should confirm: a figure tagged to be confirmed, a name or version taken as spoken, a split the outline left open, a line left out on purpose.
+The report and the sheet stay beside the deck file as the review's record; the look files, the sheet's page and the full-size pages are removed; the helper stays.
+The next change is made in the deck file.
 
 ## Verdicts
 
@@ -101,7 +130,8 @@ Deliver the HTML and the PDF by path, the deck file beside them, the slide count
 
 ## Design floor
 
-Rejected on sight in both registers; registers.md adds each register's own. Checked on the sheet in phase 4.
+Rejected on sight in both registers; registers.md adds each register's own.
+Checked on the sheet in phase 4.
 
 - Same-size cards of icon plus heading plus text as the page structure, and nested cards.
 - Big-number tiles with small labels as the way to show figures; a report's `kpi` carries its source or tag and a sentence, one to three per deck.
@@ -113,11 +143,16 @@ Rejected on sight in both registers; registers.md adds each register's own. Chec
 
 ## Hard rules
 
-- Content comes from the outline and the user's answers. No figures, names, prices or promises they do not contain; a figure computed from theirs alone shows its formula and is listed in the delivery; where they are silent, the slide stays silent or says what is to be confirmed; an undated milestone sits after the last dated step, said to be undated. A license, a version or a package name is read from the repository, not recalled.
-- An external deck passes the declared house-style check before delivery, and never carries another party's document text, screenshots or prices unless the outline supplies them for that purpose. A client's logo only from an asset the organization holds; a tool's mark from its official assets.
+- Content comes from the outline and the user's answers.
+  No figures, names, prices or promises they do not contain; a figure computed from theirs alone shows its formula and is listed in the delivery; where they are silent, the slide stays silent or says what is to be confirmed; an undated milestone sits after the last dated step, said to be undated.
+  A license, a version or a package name is read from the repository, not recalled.
+- An external deck passes the declared house-style check before delivery, and never carries another party's document text, screenshots or prices unless the outline supplies them for that purpose.
+  A client's logo only from an asset the organization holds; a tool's mark from its official assets.
 - The HTML and the PDF are rendered from the deck file, never edited by hand; every change goes through the deck file, and both files are delivered every time.
-- The layout report is read and the contact sheet is looked at before the delivery. A deck with findings on the report, or a render the agent has not seen, is not delivered; a finding the full-size page shows to be false is named in the delivery instead.
-- A photograph comes from the organization or the user. Nothing is generated by a model and nothing is spent.
+- The layout report is read and the contact sheet is looked at before the delivery.
+  A deck with findings on the report, or a render the agent has not seen, is not delivered; a finding the full-size page shows to be false is named in the delivery instead.
+- A photograph comes from the organization or the user.
+  Nothing is generated by a model and nothing is spent.
 
 ## Terminology
 

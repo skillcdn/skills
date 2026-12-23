@@ -15,11 +15,15 @@ skillcdn:
 ---
 # A game on one page, and what its prototype must show
 
-An idea for a game goes in, as a few lines, a conversation or a folder of notes, and three files come out. The page (`one-page.md`) holds the hook line, the opening scene, the loop with its lengths, the rules a first session needs, the scope by counts, what the game will not do, the nearest games and the risks, each line with a code to point at and a mark: decided by the person, proposed by the run, open, or, once a build was played, built. The test plan (`prototype-tests.md`) holds the prototype's stages, each a build that closes a named question, the rows that test the risks, what follows a miss, and the rule for going on, fixing or stopping. The notes (`notes.md`) hold what both rest on.
+An idea for a game goes in, as a few lines, a conversation or a folder of notes, and three files come out.
+The page (`one-page.md`) holds the hook line, the opening scene, the loop with its lengths, the rules a first session needs, the scope by counts, what the game will not do, the nearest games and the risks, each line with a code to point at and a mark: decided by the person, proposed by the run, open, or, once a build was played, built.
+The test plan (`prototype-tests.md`) holds the prototype's stages, each a build that closes a named question, the rows that test the risks, what follows a miss, and the rule for going on, fixing or stopping.
+The notes (`notes.md`) hold what both rest on.
 
 ## How the user is involved
 
-- **Questions:** in one message at the end of phase 1, only what the reading leaves open; the run waits for the answers once. "What is the game in a few lines: what does the player do, on what, and what should a stranger notice in its first seconds?" where there is no idea yet. "Who decides what the game is, and who will play each build and say whether it is good: you, or someone else?" "How long do you give the prototype before you decide whether to go on (weeks, and hours a week), and who builds it?" "How many people who have not seen the game could try it, friends and strangers apart?" And, where the idea does not show it: "Could a round be played out with no screen, on paper or by a program, as a card game's can? 'Don't know' is an answer."
+- **Questions:** in one message at the end of phase 1, only what the reading leaves open; the run waits for the answers once. "What is the game in a few lines: what does the player do, on what, and what should a stranger notice in its first seconds?" where there is no idea yet. "Who decides what the game is, and who will play each build and say whether it is good: you, or someone else?"
+  "How long do you give the prototype before you decide whether to go on (weeks, and hours a week), and who builds it?" "How many people who have not seen the game could try it, friends and strangers apart?" And, where the idea does not show it: "Could a round be played out with no screen, on paper or by a program, as a card game's can? 'Don't know' is an answer."
 - **Checkpoints:** the page, with the nearest games and the proposals that wait for a yes; the test plan, whose pass marks and rule are the person's commitment; the delivery.
 - **Go-ahead:** "go ahead alone" asks nothing that has a default, shows the page and the plan and waits for neither. Every proposal stays proposed and the plan says its pass marks are not agreed.
 - **Changes mid-run:** a change to the hook, the scene or the loop re-enters at the page, edited in place, and the plan's rows are derived again from its risks. A change of the means (fewer weeks, no players) re-enters at the plan. Any other change given at a checkpoint is made, said at the top of the next message, and the run goes on. A word after a build was seen is phase 6.
@@ -54,43 +58,80 @@ The area's rules take this form here: the marks keep what the person said apart 
 
 ## Workflow
 
-Each phase produces a named artifact in the files' folder. The shapes of the three files are in [pages.example.md](assets/pages.example.md).
+Each phase produces a named artifact in the files' folder.
+The shapes of the three files are in [pages.example.md](assets/pages.example.md).
 
 ### Phase 1: Frame
 
-Produces the **frame**, the first section of `notes.md`, by reading alone: every statement the person has made about the game, in their words, with where and when it was said (the request counts, as "the request, <day>"); which parts of the page nobody has spoken to yet; the means; the store; and the **working sentence**, the game as the run reads it: what the player does (its verb), on what (its object), and what makes that this game (its twist: the limit, the tool or the consequence no near game has). A line of an earlier design page counts as decided only where the person's own word stands behind it and nothing later replaced it. Then one message: "I read the game as: <the working sentence>. Say so if not.", the questions still open, the store and the working title taken, and where the files will go. The run waits for the answers, which go under "Questions asked and answered" in the notes; on a go-ahead each takes its default from Inputs.
+Produces the **frame**, the first section of `notes.md`, by reading alone: every statement the person has made about the game, in their words, with where and when it was said (the request counts, as "the request, <day>"); which parts of the page nobody has spoken to yet;
+the means; the store; and the **working sentence**, the game as the run reads it: what the player does (its verb), on what (its object), and what makes that this game (its twist: the limit, the tool or the consequence no near game has).
+A line of an earlier design page counts as decided only where the person's own word stands behind it and nothing later replaced it.
+Then one message: "I read the game as: <the working sentence>.
+Say so if not.", the questions still open, the store and the working title taken, and where the files will go.
+The run waits for the answers, which go under "Questions asked and answered" in the notes; on a go-ahead each takes its default from Inputs.
 
 ### Phase 2: Nearest games
 
-Read [page-parts.md](references/page-parts.md) "Finding the nearest games" before this phase. Produces the **nearest games**, the second section of `notes.md`: three to five games whose store pages were opened, found by the words of the working sentence as well as by tags, each written as that section says, with its address and the day read. A game whose own sentence has the working sentence's verb, object and twist is a **twin**: it is named first at the page's checkpoint, never left for the person to find. They are said at the page's checkpoint.
+Read [page-parts.md](references/page-parts.md) "Finding the nearest games" before this phase.
+Produces the **nearest games**, the second section of `notes.md`: three to five games whose store pages were opened, found by the words of the working sentence as well as by tags, each written as that section says, with its address and the day read.
+A game whose own sentence has the working sentence's verb, object and twist is a **twin**: it is named first at the page's checkpoint, never left for the person to find.
+They are said at the page's checkpoint.
 
 ### Phase 3: The page
 
-Read [page-parts.md](references/page-parts.md) whole before this phase, and for its sentences [sentences.md](/docs/writing/sentences.md) and [facts.md](/docs/writing/facts.md) of the pack's writing set; this skill's forms win. Produces **`one-page.md`**, in the person's language, part by part as page-parts.md orders them, each part held to its test there and the page to its size, its lines carrying their codes and marks. What the person did not say is proposed or left open by page-parts.md "Propose or leave open", the reason of each proposal in `notes.md`; the run invents no decision. Where the idea leaves the scene or the loop open, the page proposes one and the checkpoint names one alternative. The risks' rows, and the stage each rule marked "later" comes back at, stay blank until phase 4.
+Read [page-parts.md](references/page-parts.md) whole before this phase, and for its sentences [sentences.md](/docs/writing/sentences.md) and [facts.md](/docs/writing/facts.md) of the pack's writing set; this skill's forms win.
+Produces **`one-page.md`**, in the person's language, part by part as page-parts.md orders them, each part held to its test there and the page to its size, its lines carrying their codes and marks.
+What the person did not say is proposed or left open by page-parts.md "Propose or leave open", the reason of each proposal in `notes.md`; the run invents no decision.
+Where the idea leaves the scene or the loop open, the page proposes one and the checkpoint names one alternative.
+The risks' rows, and the stage each rule marked "later" comes back at, stay blank until phase 4.
 
-Checkpoint: "Here is <working title> on one page: <path>. From your own words: <what, in a line>. Proposed by me, each waiting for your yes: <one line each, the most consequential first>. Open, yours to answer: <questions, those that block the first build first>. Nearest games: <names, and what ours shows that they do not>. <The twin and what it means, where there is one.> Change anything by its code ("R2: three, not four"), accept by code or with "yes to all", or answer what you can. A plain OK goes on to what the prototype must show and leaves the proposals proposed."
+Checkpoint: "Here is <working title> on one page: <path>.
+From your own words: <what, in a line>.
+Proposed by me, each waiting for your yes: <one line each, the most consequential first>.
+Open, yours to answer: <questions, those that block the first build first>.
+Nearest games: <names, and what ours shows that they do not>. <The twin and what it means, where there is one.> Change anything by its code ("R2: three, not four"), accept by code or with "yes to all", or answer what you can.
+A plain OK goes on to what the prototype must show and leaves the proposals proposed."
 
 ### Phase 4: The test plan
 
-Read [test-plan.md](references/test-plan.md) before this phase. Produces **`prototype-tests.md`**, from the page's risks and the means:
+Read [test-plan.md](references/test-plan.md) before this phase.
+Produces **`prototype-tests.md`**, from the page's risks and the means:
 
 1. **Stages**: the builds in the order they will be seen, the most dangerous question first, each with its week, what is seen, the question it closes, who judges and how it is shown.
-2. **Rows**: for each risk, at the stage that tests it, either a look (who plays, the question they are asked, and the answers that count as a pass and as a miss) or a measure (its way, its pass mark, how often luck passes it), each with what a miss leads to. A risk with no row goes under "Not tested in this prototype" with what would make it testable. Rows for the market are written only where the person asks for them, and stand outside the rule.
+2. **Rows**: for each risk, at the stage that tests it, either a look (who plays, the question they are asked, and the answers that count as a pass and as a miss) or a measure (its way, its pass mark, how often luck passes it), each with what a miss leads to. A risk with no row goes under "Not tested in this prototype" with what would make it testable.
+   Rows for the market are written only where the person asks for them, and stand outside the rule.
 3. **What measuring needs**: what must be built into the build or arranged, each a task with its owner and the stage it must be ready for.
 4. **The rule**: which rows must pass, and what result means go on, fix and test once more, or change direction or stop.
 5. **The record**: an empty table, a line a stage.
 
-Then the page is completed from the plan: each risk ends with its row or "not tested", each rule marked "later" with its stage, and a number a pass mark needed that the page lacked is added as proposed. The page is held to its size once more.
+Then the page is completed from the plan: each risk ends with its row or "not tested", each rule marked "later" with its stage, and a number a pass mark needed that the page lacked is added as proposed.
+The page is held to its size once more.
 
-Checkpoint: "The prototype answers <n> questions in <k> stages over <weeks>. <Stage: what is seen, the question it closes, one line each.> Counted against a pass mark: <row: pass mark, its floor, and what a miss leads to>. Judged by a look: <row: who answers what>. Not tested: <risks, why, and what would make each testable>. Measuring needs: <tasks and people>. Assumed: <what you did not say>. Added to the page: <lines, by code>. It goes on if <...>, is fixed and tested once more if <...>, and changes direction or stops if <...>. The pass marks, the looks' answers, the page's numbers they count and the rule are fixed from your OK, before the first build is seen. OK, or change one?"
+Checkpoint: "The prototype answers <n> questions in <k> stages over <weeks>. <Stage: what is seen, the question it closes, one line each.> Counted against a pass mark: <row: pass mark, its floor, and what a miss leads to>.
+Judged by a look: <row: who answers what>.
+Not tested: <risks, why, and what would make each testable>.
+Measuring needs: <tasks and people>.
+Assumed: <what you did not say>.
+Added to the page: <lines, by code>.
+It goes on if <...>, is fixed and tested once more if <...>, and changes direction or stops if <...>.
+The pass marks, the looks' answers, the page's numbers they count and the rule are fixed from your OK, before the first build is seen.
+OK, or change one?"
 
 ### Phase 5: Deliver
 
-Produces the **delivery**, in one message: the three files with their paths; how many of the page's lines are decided, proposed and open, with the open questions that block the first stage; the stages and the week of the first look; the tasks for people; where the pass marks are not agreed, that nothing will be scored until the person's OK, which must come before the first build is seen; what was not verified (a game named and not opened, a benchmark not read, a pass mark that is the run's own judgment, a page over its size); and that, for a game built in Godot in a repository, [godot-game-production](/engineering/skills/godot-game-production/SKILL.md) sets up its production from the page and takes the plan's stages as what its weeks end with, and that once the game has data and art, [html-game-design-pictures](/product/skills/html-game-design-pictures/SKILL.md) draws its design with the same marks. Files the run saved only to read them (a store page, a screenshot) are removed first: the notes carry what was read.
+Produces the **delivery**, in one message: the three files with their paths; how many of the page's lines are decided, proposed and open, with the open questions that block the first stage; the stages and the week of the first look; the tasks for people; where the pass marks are not agreed, that nothing will be scored until the person's OK, which must come before the first build is seen;
+what was not verified (a game named and not opened, a benchmark not read, a pass mark that is the run's own judgment, a page over its size);
+and that, for a game built in Godot in a repository, [godot-game-production](/engineering/skills/godot-game-production/SKILL.md) sets up its production from the page and takes the plan's stages as what its weeks end with, and that once the game has data and art, [html-game-design-pictures](/product/skills/html-game-design-pictures/SKILL.md) draws its design with the same marks.
+Files the run saved only to read them (a store page, a screenshot) are removed first: the notes carry what was read.
 
 ### Phase 6: A build was seen
 
-Entered on its own, when a stage's build was played or its numbers came in. Reads the three files from the folder the delivery named, or asks where they are. Read [test-plan.md](references/test-plan.md) "After a look" before this phase. Produces the **record** and the changed page: the stage's line of the record; each of the stage's rows set against its pass mark or its look's answers as written, a look's question asked in its own words where the report does not answer it; the rule applied; the page's marks moved, and what the look overturned rewritten the same day. A pass mark is never moved after its result is known: a changed one is a new row with its date and its reason. A result that came before the pass marks were agreed is recorded as seen and scored against nothing.
+Entered on its own, when a stage's build was played or its numbers came in.
+Reads the three files from the folder the delivery named, or asks where they are.
+Read [test-plan.md](references/test-plan.md) "After a look" before this phase.
+Produces the **record** and the changed page: the stage's line of the record; each of the stage's rows set against its pass mark or its look's answers as written, a look's question asked in its own words where the report does not answer it; the rule applied; the page's marks moved, and what the look overturned rewritten the same day.
+A pass mark is never moved after its result is known: a changed one is a new row with its date and its reason.
+A result that came before the pass marks were agreed is recorded as seen and scored against nothing.
 
 ## Verdicts
 

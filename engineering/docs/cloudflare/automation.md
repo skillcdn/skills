@@ -1,8 +1,14 @@
 # Automation: what the token does and what a person does once
 
-What an agent with the token does by itself (resources, secrets, deploys, domains, builds, analytics) and the few steps only a signed-in person can take in the dashboard, with the command or call for each. An agent does everything under "What the agent does with the token" before asking for anything under "What a person does once in the dashboard". Commands and endpoints are as the Wrangler reference, the `cf` help and the API reference gave them when checked (Wrangler 2026-10, `cf` 2026-11); `npx wrangler <command> --help`, `npx cf <command> --help` and the API reference at `developers.cloudflare.com/api/` are the source when one has moved. Every path below is under `https://api.cloudflare.com/client/v4`, with the token as a bearer header on curl's standard input (`-H @-`, [tokens.md](tokens.md)).
+What an agent with the token does by itself (resources, secrets, deploys, domains, builds, analytics) and the few steps only a signed-in person can take in the dashboard, with the command or call for each.
+An agent does everything under "What the agent does with the token" before asking for anything under "What a person does once in the dashboard".
+Commands and endpoints are as the Wrangler reference, the `cf` help and the API reference gave them when checked (Wrangler 2026-10, `cf` 2026-11); `npx wrangler <command> --help`, `npx cf <command> --help` and the API reference at `developers.cloudflare.com/api/` are the source when one has moved.
+Every path below is under `https://api.cloudflare.com/client/v4`, with the token as a bearer header on curl's standard input (`-H @-`, [tokens.md](tokens.md)).
 
-A project has one of two configuration generations ([platform.md](platform.md) "The configuration file"): a Wrangler file, whose CLI is Wrangler (`npx wrangler`), or the typed `cloudflare.config.ts`, whose CLI is `cf` (the project's dev dependency, `npx cf`; in beta, so its commands carry the month they were checked, and `npx cf cli search "<the task in plain words>"` finds one that moved, `--help` on the match lists its options, and `--dry-run` prints the request without sending it; checked 2026-11). Each row gives the Wrangler form and the `cf` form. `cf` takes the ids the API uses where Wrangler takes names, and prints JSON on standard output; both read `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the environment.
+A project has one of two configuration generations ([platform.md](platform.md) "The configuration file"): a Wrangler file, whose CLI is Wrangler (`npx wrangler`), or the typed `cloudflare.config.ts`, whose CLI is `cf` (the project's dev dependency, `npx cf`;
+in beta, so its commands carry the month they were checked, and `npx cf cli search "<the task in plain words>"` finds one that moved, `--help` on the match lists its options, and `--dry-run` prints the request without sending it; checked 2026-11).
+Each row gives the Wrangler form and the `cf` form.
+`cf` takes the ids the API uses where Wrangler takes names, and prints JSON on standard output; both read `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the environment.
 
 ## What the agent does with the token
 
@@ -23,7 +29,13 @@ A project has one of two configuration generations ([platform.md](platform.md) "
 
 ### Secrets
 
-A JSON file outside the repository `{"NAME":"value"}` (a key set to `null` deletes). Wrangler: on a Worker that exists, `npx wrangler secret bulk <file>`; on one never deployed, `npx wrangler deploy --secrets-file <file>` sets them with the first version; `npx wrangler secret list` to confirm names. `cf`: `npx cf deploy --prebuilt --secrets-file <file>` sets them with the version it uploads, first or later (JSON or `.env` lines; the deploy's bindings table shows them as `Environment Variable (hidden)` although they are stored as `secret_text`); a deploy is refused while a declared secret has no value, and a "later" one is sent as an empty string (checked 2026-11); `npx cf workers secrets list --worker <name>` to confirm names; a change of several on a Worker that exists: `npx cf workers secrets bulk --worker <name> --secrets @<file>` in the API's own shape (`{"NAME":{"type":"secret_text","text":"<value>"}}`; `cf schema workers secrets bulk` prints it), which makes one new version from the active code and a deployment annotated `workers/triggered_by: secret` (checked 2026-11); one value: `npx wrangler secret put <NAME> --name <name>`, which reads it from standard input and works beside `cf` (`cf workers secrets update` takes the value as an option, which puts it on the command line; checked 2026-11). In a typed configuration every secret the code reads is declared in `worker.env` as `NAME: bindings.secret()` (platform.md). Delete the file.
+A JSON file outside the repository `{"NAME":"value"}` (a key set to `null` deletes).
+Wrangler: on a Worker that exists, `npx wrangler secret bulk <file>`; on one never deployed, `npx wrangler deploy --secrets-file <file>` sets them with the first version; `npx wrangler secret list` to confirm names.
+`cf`: `npx cf deploy --prebuilt --secrets-file <file>` sets them with the version it uploads, first or later (JSON or `.env` lines; the deploy's bindings table shows them as `Environment Variable (hidden)` although they are stored as `secret_text`); a deploy is refused while a declared secret has no value, and a "later" one is sent as an empty string (checked 2026-11);
+`npx cf workers secrets list --worker <name>` to confirm names; a change of several on a Worker that exists: `npx cf workers secrets bulk --worker <name> --secrets @<file>` in the API's own shape (`{"NAME":{"type":"secret_text","text":"<value>"}}`;
+`cf schema workers secrets bulk` prints it), which makes one new version from the active code and a deployment annotated `workers/triggered_by: secret` (checked 2026-11); one value: `npx wrangler secret put <NAME> --name <name>`, which reads it from standard input and works beside `cf` (`cf workers secrets update` takes the value as an option, which puts it on the command line; checked 2026-11).
+In a typed configuration every secret the code reads is declared in `worker.env` as `NAME: bindings.secret()` (platform.md).
+Delete the file.
 
 ### Deploy and logs
 

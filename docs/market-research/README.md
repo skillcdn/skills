@@ -1,6 +1,7 @@
 # Market research: what its skills share
 
-The skills that find a market to enter, look into one business idea, count a store's releases, read a company's figures and put the result out as a market report issue share three things: the words a number and a verdict are tagged with, the file a watched market is measured again in, and the public sources read again. They live here once, one file per topic; each skill carries its own method (what it searches, what it counts, what it accepts) itself.
+The skills that find a market to enter, look into one business idea, count a store's releases, read a company's figures and put the result out as a market report issue share three things: the words a number and a verdict are tagged with, the file a watched market is measured again in, and the public sources read again.
+They live here once, one file per topic; each skill carries its own method (what it searches, what it counts, what it accepts) itself.
 
 | Document | Holds | Read |
 |---|---|---|
@@ -23,14 +24,21 @@ The skills that find a market to enter, look into one business idea, count a sto
 
 ## What every skill of the set does the same way
 
-- **A number carries its grade and its address.** A number is used in a verdict only after the sentence that holds it was read in its source.
-- **A count can be counted again.** An entrant count, an ad count and a metric name the source, the query and the day; names met in passing are a floor and are not written as a number.
-- **A price is a band**, from the cheap end to the expensive one for each kind of product. One value divided by another is not a comparison.
-- **Like is compared with like**: the same source, the same query, the same definition. A changed definition is a new metric.
-- **The user's own plans stay out of what is shown**: which markets they dropped and why, what they will try. A skill reports the signal and the user decides.
+- **A number carries its grade and its address.**
+  A number is used in a verdict only after the sentence that holds it was read in its source.
+- **A count can be counted again.**
+  An entrant count, an ad count and a metric name the source, the query and the day; names met in passing are a floor and are not written as a number.
+- **A price is a band**, from the cheap end to the expensive one for each kind of product.
+  One value divided by another is not a comparison.
+- **Like is compared with like**: the same source, the same query, the same definition.
+  A changed definition is a new metric.
+- **The user's own plans stay out of what is shown**: which markets they dropped and why, what they will try.
+  A skill reports the signal and the user decides.
 
 Each skill states these in its hard rules, in the form its workflow gives them, so that they hold where these pages do not travel.
 
 ## How these pages are written
 
-By topic, saying what holds now. A fact about a site carries the month it was checked and the way to find the value again; a threshold or a share that illustrates a shape is marked as an illustration. Examples carry placeholder values and name no company and no market anyone chose.
+By topic, saying what holds now.
+A fact about a site carries the month it was checked and the way to find the value again; a threshold or a share that illustrates a shape is marked as an illustration.
+Examples carry placeholder values and name no company and no market anyone chose.

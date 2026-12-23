@@ -15,14 +15,30 @@ skillcdn:
 ---
 # A Korean quotation as an A4 PDF, from a customer's request
 
-A customer's request goes in (a mail, a message, a list of what they want priced), with what the organization holds: its supplier details, an earlier quote to that customer, a price list, and the prices and terms its person decides. Out come one quote file (JSON), one self-contained HTML file and one A4 PDF printed from it, on one page or as a cover sheet (갑지) with a detail sheet (을지), in the customer's folder, with a list of what the person still decides before it is sent. Where the customer asks for the effort behind a quote they hold, the detail sheet is an effort sheet (산출내역서), with each line's role and M/M. A Korean quotation (견적서) has no statutory form, so an old spreadsheet is copied forward with its blank rows, its 규격 column where nothing has one and its tax on every line. This skill's form keeps what the receiver reads: who quotes to whom, for what, how much and on which VAT basis, the lines in units they recognize, and the terms. The form is fixed and is the run's reference, so none is asked for; an earlier quote gives names and terms, never its layout. Nothing is spent.
+A customer's request goes in (a mail, a message, a list of what they want priced), with what the organization holds: its supplier details, an earlier quote to that customer, a price list, and the prices and terms its person decides.
+Out come one quote file (JSON), one self-contained HTML file and one A4 PDF printed from it, on one page or as a cover sheet (갑지) with a detail sheet (을지), in the customer's folder, with a list of what the person still decides before it is sent.
+Where the customer asks for the effort behind a quote they hold, the detail sheet is an effort sheet (산출내역서), with each line's role and M/M.
+A Korean quotation (견적서) has no statutory form, so an old spreadsheet is copied forward with its blank rows, its 규격 column where nothing has one and its tax on every line.
+This skill's form keeps what the receiver reads: who quotes to whom, for what, how much and on which VAT basis, the lines in units they recognize, and the terms.
+The form is fixed and is the run's reference, so none is asked for; an earlier quote gives names and terms, never its layout.
+Nothing is spent.
 
 ## How the user is involved
 
-- **Questions:** one message, in the user's language, only for what nothing at hand answers: the request, when there is nothing to price; a unit price ("What is the unit price of <line>, per <unit>, before tax?"); the recipient company; for an effort sheet, each line's role and M/M; and once per organization the supplier block ("For the supplier block I need your business registration number, trade name, representative's name, address, a phone number and an email. A logo and a seal image are optional. Tell me too if the business does not charge VAT at 10 percent (a tax-exempt business, a simplified taxpayer). I will keep them in <the path of supplier.json> for the next quote."). The house-style question, where it is open, goes with this message, or with the preview when nothing else is asked. Everything else is derived and stated.
-- **Checkpoint:** one, the preview, after the render: the page pictures, the amounts, what was derived, and what to decide before sending. "OK" delivers the quote as shown: it confirms what the preview listed as taken from the request, the earlier quote or the price list, keeps the choices named there (the VAT basis, the last day of validity, the seal) and, where the house-style question went with the preview, the usual set. Where two versions were shown, the user names the one to send.
-- **Go-ahead:** when the user says to go ahead alone, the preview stop is skipped. What the request or the earlier quote stated stays in and the delivery lists it as resting on them, with everything else to decide; no price or term is invented to close the list, and sending stays the user's.
-- **Changes mid-run:** every correction goes into the quote file, and the whole quote is rendered and looked at again. A request to trim the form re-enters at the composition rules for the whole form, not for the line named; a changed term changes the terms alone; the detail sheet is dropped or added by `layout`, and its kind set by `detailSheet`; a choice of one version sets `vat` to it and removes the other's files, and the files kept carry no version in their name.
+- **Questions:** one message, in the user's language, only for what nothing at hand answers: the request, when there is nothing to price; a unit price ("What is the unit price of <line>, per <unit>, before tax?"); the recipient company;
+  for an effort sheet, each line's role and M/M; and once per organization the supplier block ("For the supplier block I need your business registration number, trade name, representative's name, address, a phone number and an email.
+  A logo and a seal image are optional.
+  Tell me too if the business does not charge VAT at 10 percent (a tax-exempt business, a simplified taxpayer).
+  I will keep them in <the path of supplier.json> for the next quote.").
+  The house-style question, where it is open, goes with this message, or with the preview when nothing else is asked.
+  Everything else is derived and stated.
+- **Checkpoint:** one, the preview, after the render: the page pictures, the amounts, what was derived, and what to decide before sending.
+  "OK" delivers the quote as shown: it confirms what the preview listed as taken from the request, the earlier quote or the price list, keeps the choices named there (the VAT basis, the last day of validity, the seal) and, where the house-style question went with the preview, the usual set.
+  Where two versions were shown, the user names the one to send.
+- **Go-ahead:** when the user says to go ahead alone, the preview stop is skipped.
+  What the request or the earlier quote stated stays in and the delivery lists it as resting on them, with everything else to decide; no price or term is invented to close the list, and sending stays the user's.
+- **Changes mid-run:** every correction goes into the quote file, and the whole quote is rendered and looked at again.
+  A request to trim the form re-enters at the composition rules for the whole form, not for the line named; a changed term changes the terms alone; the detail sheet is dropped or added by `layout`, and its kind set by `detailSheet`; a choice of one version sets `vat` to it and removes the other's files, and the files kept carry no version in their name.
 
 ## Requirements
 
@@ -32,9 +48,11 @@ A customer's request goes in (a mail, a message, a list of what they want priced
 | A Chromium-family browser the agent can drive | Measuring the pages and printing A4 with backgrounds on. The helper launches the Chrome or Edge already installed; `python render.py --browser-check` proves the launch. Another route to the same PDF is in [rendering-html.md](/docs/browser/rendering-html.md) "PDF at a declared page size" and [headless.md](/docs/browser/headless.md) "Playwright from Python" (a browser download is asked first). Without one, deliver the HTML and say the PDF is printed from the browser's print dialog at A4, with no margins and background graphics on. |
 | The organization's records | The supplier record, the logo and the seal image, earlier quotes to this customer, a price list, the customer's folder, the house style: read where they exist, never asked for first. Look next to the request, in the customer's folder, in the folder that holds the customers' folders, in the organization's company and brand folders, and on the page or board it keeps for this customer where it has one. |
 
-Check before the first message that a Python has Playwright and that Chrome or Edge is installed, so that the message can say what is missing; that check is of presence alone, and the launch is proven in phase 3. Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+Check before the first message that a Python has Playwright and that Chrome or Edge is installed, so that the message can say what is missing; that check is of presence alone, and the launch is proven in phase 3.
+Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
-What stays internal, in a quotation: the organization's costs, hours and margin (an effort sheet shows each line's role and M/M on the user's word, and no more), the lowest price it would take, its price list, what another customer paid, and its remarks about this customer. None of it enters a name, a description or a term; the plan lists what was held back, and phase 5 records it.
+What stays internal, in a quotation: the organization's costs, hours and margin (an effort sheet shows each line's role and M/M on the user's word, and no more), the lowest price it would take, its price list, what another customer paid, and its remarks about this customer.
+None of it enters a name, a description or a term; the plan lists what was held back, and phase 5 records it.
 
 ## Inputs
 
@@ -55,21 +73,33 @@ What stays internal, in a quotation: the organization's costs, hours and margin 
 
 ### Phase 1: Read the request and plan the quote
 
-Produces the **plan**. Read the request whole, then the earlier quote, the price list and the records. Set the items with their names, quantities, units and prices by the composition rules, and sort what the user said into what the customer reads and what stays internal. Ask, in one message, for what is missing (a price, the recipient, the supplier block), and wait for the answer; a term nobody stated is not asked here, since the preview lists it, except the 하자보증 cases the Terms row names. Then say the plan in a few lines and go on without waiting: the items with their amounts, the layout, the VAT basis, the terms, and what was held back as internal.
+Produces the **plan**.
+Read the request whole, then the earlier quote, the price list and the records.
+Set the items with their names, quantities, units and prices by the composition rules, and sort what the user said into what the customer reads and what stays internal.
+Ask, in one message, for what is missing (a price, the recipient, the supplier block), and wait for the answer; a term nobody stated is not asked here, since the preview lists it, except the 하자보증 cases the Terms row names.
+Then say the plan in a few lines and go on without waiting: the items with their amounts, the layout, the VAT basis, the terms, and what was held back as internal.
 
 ### Phase 2: Write the quote file
 
-Produces the **quote file**, in the customer's folder. Read [quote-spec.md](references/quote-spec.md) before this phase, and write the file as it says, within the house style. Put a total the user stated in `total`, so that the helper checks the lines against it. Write the supplier record the first time, with nothing that was not given or found.
+Produces the **quote file**, in the customer's folder.
+Read [quote-spec.md](references/quote-spec.md) before this phase, and write the file as it says, within the house style.
+Put a total the user stated in `total`, so that the helper checks the lines against it.
+Write the supplier record the first time, with nothing that was not given or found.
 
 ### Phase 3: Render and check
 
-Produces the **render**. Read [tool-notes.md](references/tool-notes.md) before this phase. The run has a folder of its own in the host's scratch or temporary space, outside the organization's records, with a `draft` folder in it for every render, so that no draft and no picture is written where the quotes are kept. The helper is run from where it is when this skill is on disk; through SkillCDN, read `scripts/render.py` to its end at its path and save it whole in the run's folder. Run it with the Python that has Playwright, after `--browser-check` once (an exit of 1 there: tool-notes.md "The browser launch"):
+Produces the **render**.
+Read [tool-notes.md](references/tool-notes.md) before this phase.
+The run has a folder of its own in the host's scratch or temporary space, outside the organization's records, with a `draft` folder in it for every render, so that no draft and no picture is written where the quotes are kept.
+The helper is run from where it is when this skill is on disk; through SkillCDN, read `scripts/render.py` to its end at its path and save it whole in the run's folder.
+Run it with the Python that has Playwright, after `--browser-check` once (an exit of 1 there: tool-notes.md "The browser launch"):
 
 ```
 python render.py <quote.json> --out <draft folder> --png
 ```
 
-It prints the amounts it worked out and the quote amount in words, then writes `<file>.html`, `<file>.pdf` and a picture of each page (`<file>-preview.png`, or `-preview-1.png` and on). Its exit says what to do:
+It prints the amounts it worked out and the quote amount in words, then writes `<file>.html`, `<file>.pdf` and a picture of each page (`<file>-preview.png`, or `-preview-1.png` and on).
+Its exit says what to do:
 
 | Exit | Meaning | Then |
 |---|---|---|
@@ -81,7 +111,8 @@ It prints the amounts it worked out and the quote amount in words, then writes `
 
 ### Phase 4: Look, and show the preview
 
-Open every page picture and fix through the quote file until the verdicts hold. Then show the preview (checkpoint): the pictures, attached or by path; the quote amount with its VAT basis, the supply total and the tax; what was derived (the names and descriptions taken from the request or the earlier quote, the layout, the date, the file name and folder); what of an earlier quote's form is gone, and why; and **what to decide before sending**:
+Open every page picture and fix through the quote file until the verdicts hold.
+Then show the preview (checkpoint): the pictures, attached or by path; the quote amount with its VAT basis, the supply total and the tax; what was derived (the names and descriptions taken from the request or the earlier quote, the layout, the date, the file name and folder); what of an earlier quote's form is gone, and why; and **what to decide before sending**:
 
 - each price and term taken from the request or the earlier quote and not from the user's own word, and each figure read from a picture; the prices of a price list in one line, with the list's file and its tax basis;
 - that the prices were taken as before tax, and the VAT basis where the request did not say, with both totals;
@@ -94,13 +125,20 @@ An effort sheet's preview also carries what [effort-sheet.md](references/effort-
 
 ### Phase 5: Deliver
 
-Apply the answers in the quote file; where they change `file`, the quote file is renamed with it. One version is delivered: where two were made, set `vat` to the one the user picked, so that the files take the name without a version. Render once more into the draft folder with `--png`, look at every page, and copy the PDF and the HTML into the customer's folder, beside the quote file; a file already there is not written over without the user's word. Deliver, by path, the PDF, the HTML and the quote file; say what was derived, what differs from the earlier quote and why where a column of theirs is gone ([form-notes.md](references/form-notes.md)), what is still open, and that the PDF alone is what is sent.
+Apply the answers in the quote file; where they change `file`, the quote file is renamed with it.
+One version is delivered: where two were made, set `vat` to the one the user picked, so that the files take the name without a version.
+Render once more into the draft folder with `--png`, look at every page, and copy the PDF and the HTML into the customer's folder, beside the quote file; a file already there is not written over without the user's word.
+Deliver, by path, the PDF, the HTML and the quote file; say what was derived, what differs from the earlier quote and why where a column of theirs is gone ([form-notes.md](references/form-notes.md)), what is still open, and that the PDF alone is what is sent.
 
-Write what the run learned into the organization's records: the supplier record; the house style, where its page says; and what was held back as internal with what the run learned of the customer (its official name, the person's title), on the page or the board the organization keeps for this customer, else in `<file>-internal.md` beside the quote file, written only when there is something to record and never sent with the PDF. Remove the run's folder, and stop: sending is the user's own step.
+Write what the run learned into the organization's records: the supplier record; the house style, where its page says;
+and what was held back as internal with what the run learned of the customer (its official name, the person's title), on the page or the board the organization keeps for this customer, else in `<file>-internal.md` beside the quote file, written only when there is something to record and never sent with the PDF.
+Remove the run's folder, and stop: sending is the user's own step.
 
 ## Composition rules
 
-The judgments of the form. Apply them in phase 1, not after; the layout alone is settled by the render, which sends an overfull page back here. [form-notes.md](references/form-notes.md) holds the reasons at length.
+The judgments of the form.
+Apply them in phase 1, not after; the layout alone is settled by the render, which sends an overfull page back here.
+[form-notes.md](references/form-notes.md) holds the reasons at length.
 
 | When | Choice | Why |
 |---|---|---|
@@ -130,14 +168,23 @@ Read before the preview and before the delivery; an effort sheet has its own as 
 
 ## Hard rules
 
-- No price, discount or term is invented: not a payment schedule, not a delivery date, not a warranty. A quotation is an offer the customer can accept as written, and what it says binds the organization. What nobody stated is left out and listed.
-- An effort sheet gives the cover's rows, their lines, and each line's role and M/M for its whole quantity, from the user and never estimated. It works no cost out: no wage or rate, no overhead, no price per M/M, no comparison, no note of its own. The customer's reviewer compares, and a benchmark the organization picked becomes the thing argued about.
-- Nothing the receiver does not use: no blank rows, no line saying the rest is blank, no 규격 for a service, no tax per line, no doubled honorific, no registration number of the recipient, no trace of a spreadsheet. Each is the mark of a form filled in by habit, and the receiver reads the sheet as one nobody looked at.
-- Every amount is worked out again from quantity and unit price, and the tax once from the supply total. A difference stops the run; it is settled in the quote file or by the user, never in the HTML.
-- The VAT basis is printed beside the quote amount and in the closing row of the table. An amount with no mark is taken by law as including the tax (부가가치세법 제29조 제7항, checked 2026-12), and the organization would bear the tenth.
-- The seal is the organization's signature. It is drawn only from the image the user gave for it, the one the supplier record names, and never redrawn, generated or lifted from an earlier PDF.
+- No price, discount or term is invented: not a payment schedule, not a delivery date, not a warranty.
+  A quotation is an offer the customer can accept as written, and what it says binds the organization.
+  What nobody stated is left out and listed.
+- An effort sheet gives the cover's rows, their lines, and each line's role and M/M for its whole quantity, from the user and never estimated.
+  It works no cost out: no wage or rate, no overhead, no price per M/M, no comparison, no note of its own.
+  The customer's reviewer compares, and a benchmark the organization picked becomes the thing argued about.
+- Nothing the receiver does not use: no blank rows, no line saying the rest is blank, no 규격 for a service, no tax per line, no doubled honorific, no registration number of the recipient, no trace of a spreadsheet.
+  Each is the mark of a form filled in by habit, and the receiver reads the sheet as one nobody looked at.
+- Every amount is worked out again from quantity and unit price, and the tax once from the supply total.
+  A difference stops the run; it is settled in the quote file or by the user, never in the HTML.
+- The VAT basis is printed beside the quote amount and in the closing row of the table.
+  An amount with no mark is taken by law as including the tax (부가가치세법 제29조 제7항, checked 2026-12), and the organization would bear the tenth.
+- The seal is the organization's signature.
+  It is drawn only from the image the user gave for it, the one the supplier record names, and never redrawn, generated or lifted from an earlier PDF.
 - The HTML and the PDF are rendered from the quote file, never edited by hand, so that what is sent is what was checked and the next change has one place; a page the agent has not looked at is not delivered.
-- One version is delivered, and the user sends it. The skill never mails, posts or shares a quotation.
+- One version is delivered, and the user sends it.
+  The skill never mails, posts or shares a quotation.
 
 ## Terminology
 

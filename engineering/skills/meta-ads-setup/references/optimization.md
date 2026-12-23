@@ -1,26 +1,45 @@
 # Monitoring and optimization: the sync, the join, the rules, the record
 
-What phase 6 writes and sets so that the campaigns are watched on the site's own numbers and changed by rules the user fixed in the plan: the spend table and its sync, the join to the site's rows, the rules' parameters, the actions and their log, the alerts, and the `docs/ads.md` template with the operator panel's spec. The insights call, the time zones, the review method and the rules' reasons are in [monitoring.md](/engineering/docs/meta-marketing-api/monitoring.md); this page is what goes into the project.
+What phase 6 writes and sets so that the campaigns are watched on the site's own numbers and changed by rules the user fixed in the plan: the spend table and its sync, the join to the site's rows, the rules' parameters, the actions and their log, the alerts, and the `docs/ads.md` template with the operator panel's spec.
+The insights call, the time zones, the review method and the rules' reasons are in [monitoring.md](/engineering/docs/meta-marketing-api/monitoring.md); this page is what goes into the project.
 
 ## The spend table
 
-A migration adds `ad_spend` (`day`, `channel` `meta`, `account_id`, `campaign_id`, `campaign_name`, `adset_id`, `adset_name`, `ad_id`, `ad_name`, `market`, `currency`, `amount`, `amount_converted`, `impressions`, `reach`, `clicks`, `purchases_meta`, `leads_meta`, `updated_at`, primary key `(day, channel, account_id, ad_id)`), `fx_rates` (`day`, `currency`, `per_unit`, `source`) and a `sync_state` key in the project's settings table (last run, window, status, detail, the accounts' info). The business day is the operator's time zone from the project's configuration.
+A migration adds `ad_spend` (`day`, `channel` `meta`, `account_id`, `campaign_id`, `campaign_name`, `adset_id`, `adset_name`, `ad_id`, `ad_name`, `market`, `currency`, `amount`, `amount_converted`, `impressions`, `reach`, `clicks`, `purchases_meta`,
+`leads_meta`, `updated_at`, primary key `(day, channel, account_id, ad_id)`), `fx_rates` (`day`, `currency`, `per_unit`, `source`) and a `sync_state` key in the project's settings table (last run, window, status, detail, the accounts' info).
+The business day is the operator's time zone from the project's configuration.
 
 ## The sync
 
-`scripts/meta/sync-spend.mjs [--days 14] [--remote]`, and the same module exported for the dashboard's cron: with the employee token (`META_ADS_ACCESS_TOKEN`) and the mapping (`META_AD_ACCOUNT_IDS`) read from the local secrets file, for each account of the mapping, the insights call at `level=ad` with `time_increment=1` over the window (one day wider on each side with the hourly breakdown when the account's day boundary differs, re-bucketed), the rows replaced per account for the window, exchange rates fetched for the account currencies and the order currencies over the window (ECB rates through `api.frankfurter.dev`, `open.er-api.com` for currencies it lacks; checked 2026-10) and cached, the converted amount at the day's rate (null when missing, never zero), `sync_state` written with `ok`, `partial` or `error` and the accounts' name, currency, time zone and status. A failed account keeps its rows. The default window is 14 days, 120 when the table is empty. From the shell the script writes the local database; with `--remote` it writes the same statements to the remote database through `npx wrangler d1 execute <db> --remote --file` in batches, which is how the cache is filled until the dashboard's cron exists.
+`scripts/meta/sync-spend.mjs [--days 14] [--remote]`, and the same module exported for the dashboard's cron:
+with the employee token (`META_ADS_ACCESS_TOKEN`) and the mapping (`META_AD_ACCOUNT_IDS`) read from the local secrets file, for each account of the mapping, the insights call at `level=ad` with `time_increment=1` over the window (one day wider on each side with the hourly breakdown when the account's day boundary differs, re-bucketed), the rows replaced per account for the window,
+exchange rates fetched for the account currencies and the order currencies over the window (ECB rates through `api.frankfurter.dev`, `open.er-api.com` for currencies it lacks; checked 2026-10) and cached, the converted amount at the day's rate (null when missing, never zero), `sync_state` written with `ok`, `partial` or `error` and the accounts' name, currency, time zone and status.
+A failed account keeps its rows.
+The default window is 14 days, 120 when the table is empty.
+From the shell the script writes the local database; with `--remote` it writes the same statements to the remote database through `npx wrangler d1 execute <db> --remote --file` in batches, which is how the cache is filled until the dashboard's cron exists.
 
 ## The join
 
-A view or a query module `src/lib/ads/attribution-stats.ts`: per day, market and campaign (and down to the ad), the site's sessions, leads, checkouts, paid orders and revenue (orders' amounts converted at the day's rate, zero-amount orders and their sessions excluded, opted-out sessions counted apart), joined to `ad_spend` by `campaign_id`, `adset_id` and `ad_id`; derived: cost per session, cost per lead, cost per paid order, ROAS on the site's revenue, alongside Meta's `purchases_meta` and its own ROAS. Settled revenue from the payments ledger is the money across campaigns and is shown apart. Meta's automatic parameters (`utm_campaign` numeric, `utm_term`, `utm_content`) stand in for the ids when the explicit ids are absent.
+A view or a query module `src/lib/ads/attribution-stats.ts`: per day, market and campaign (and down to the ad), the site's sessions, leads, checkouts, paid orders and revenue (orders' amounts converted at the day's rate, zero-amount orders and their sessions excluded, opted-out sessions counted apart), joined to `ad_spend` by `campaign_id`, `adset_id` and `ad_id`;
+derived: cost per session, cost per lead, cost per paid order, ROAS on the site's revenue, alongside Meta's `purchases_meta` and its own ROAS.
+Settled revenue from the payments ledger is the money across campaigns and is shown apart.
+Meta's automatic parameters (`utm_campaign` numeric, `utm_term`, `utm_content`) stand in for the ids when the explicit ids are absent.
 
 ## The rules' parameters
 
-`src/config/ads.ts`, the one place, filled from the plan: `targetCostPerOrder` per market (the user's, else a third of the product's price), `targetRoas` (default 1.5), `testSpendFloor` (the kill rule's minimum spend, default three times the daily budget), `killDays` 3, `scaleDays` 4, `budgetStepPercent` 20, `newCreativeShareMax` 0.5, `newMarketOrderThreshold` 50, `fatigueCtrDrop` 0.3, `fatigueFrequency` 2, `reviewAfterDays` 3, `dailySpendCap` per market (the plan's weekly total divided by 7, rounded up), and `autoRules` off by default. The dashboard's panel reads these, shows them, and lets the operator change them with a confirmation.
+`src/config/ads.ts`, the one place, filled from the plan:
+`targetCostPerOrder` per market (the user's, else a third of the product's price), `targetRoas` (default 1.5), `testSpendFloor` (the kill rule's minimum spend, default three times the daily budget), `killDays` 3, `scaleDays` 4, `budgetStepPercent` 20,
+`newCreativeShareMax` 0.5, `newMarketOrderThreshold` 50, `fatigueCtrDrop` 0.3, `fatigueFrequency` 2, `reviewAfterDays` 3, `dailySpendCap` per market (the plan's weekly total divided by 7, rounded up), and `autoRules` off by default.
+The dashboard's panel reads these, shows them, and lets the operator change them with a confirmation.
 
 ## The review and the actions
 
-Written in phase 6 together with the sync, because the first review comes three days after activation and the panel needs the same module. `src/lib/ads/review.ts`: `reviewAds(day)` computes, per ad set over the rule windows, the figures and the rule that fires (kill, hold, fatigue, scale, mix guard, new market cap, change window), and returns recommendations with their evidence. `applyAction(action, actor)`: pause or resume an ad set (`POST /<adset id>` with `status`), set a daily budget (`POST /<adset id>` with `daily_budget`, refused when the step exceeds `budgetStepPercent` or the new budget exceeds the cap), each written to the audit log with the actor and the figures; from the shell it uses the admin token of `.meta-token`, from the dashboard the management token the operator chose to give it. The script `scripts/meta/review.mjs` prints the review for the shell; the dashboard runs it on its cron and shows it on the ads panel with an apply button per recommendation. When `autoRules` is on, the cron applies only pauses and decreases, never above the cap, and writes each to the audit log and the daily alert.
+Written in phase 6 together with the sync, because the first review comes three days after activation and the panel needs the same module.
+`src/lib/ads/review.ts`: `reviewAds(day)` computes, per ad set over the rule windows, the figures and the rule that fires (kill, hold, fatigue, scale, mix guard, new market cap, change window), and returns recommendations with their evidence.
+`applyAction(action, actor)`: pause or resume an ad set (`POST /<adset id>` with `status`), set a daily budget (`POST /<adset id>` with `daily_budget`, refused when the step exceeds `budgetStepPercent` or the new budget exceeds the cap), each written to the audit log with the actor and the figures;
+from the shell it uses the admin token of `.meta-token`, from the dashboard the management token the operator chose to give it.
+The script `scripts/meta/review.mjs` prints the review for the shell; the dashboard runs it on its cron and shows it on the ads panel with an apply button per recommendation.
+When `autoRules` is on, the cron applies only pauses and decreases, never above the cap, and writes each to the audit log and the daily alert.
 
 ## Alerts
 

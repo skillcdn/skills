@@ -1,6 +1,7 @@
 # Git: what every repository of this pack shares
 
-The skills that set up or build a repository (`git-repo-setup`, and `cloudflare-new-app` and `git-studio-setup`, which run it for an app's repository and for a studio) give every repository the same layout, the same working agreement, the same test structure and the same binding to a console, so that a person or an agent who has worked in one finds everything in the next. That shape lives here once, one file per topic; each skill reads a page before the phase that needs it, and carries its own method (what it asks, where it stops, what it accepts, its rules) itself.
+The skills that set up or build a repository (`git-repo-setup`, and `cloudflare-new-app` and `git-studio-setup`, which run it for an app's repository and for a studio) give every repository the same layout, the same working agreement, the same test structure and the same binding to a console, so that a person or an agent who has worked in one finds everything in the next.
+That shape lives here once, one file per topic; each skill reads a page before the phase that needs it, and carries its own method (what it asks, where it stops, what it accepts, its rules) itself.
 
 | Document | Holds | Read |
 |---|---|---|
@@ -16,4 +17,8 @@ The skills that set up or build a repository (`git-repo-setup`, and `cloudflare-
 
 ## Who reads this
 
-[`git-repo-setup`](../../skills/git-repo-setup/SKILL.md), [`cloudflare-new-app`](../../skills/cloudflare-new-app/SKILL.md) and [`git-studio-setup`](../../skills/git-studio-setup/SKILL.md), all in this area; an agent at work in a studio reads `studio-know-how.md` by the path the studio's agreement names. None includes a page: each is read before the phase that needs it, so that the skill, with the pack's rules before it, stays within what a command prints whole. A page is at `engineering/docs/git/<topic>.md`: through a console `console skill --file <path>`, through a connection of the host's `read_repo_file`, or the file at `docs/git/` of the engineering plugin. A skill of another area that writes into a repository reads layout.md before it adds a file. Work one person keeps going in a plain folder, with no git and no team, has this layout made small: the root set [`docs/folder/`](/docs/folder/README.md).
+[`git-repo-setup`](../../skills/git-repo-setup/SKILL.md), [`cloudflare-new-app`](../../skills/cloudflare-new-app/SKILL.md) and [`git-studio-setup`](../../skills/git-studio-setup/SKILL.md), all in this area; an agent at work in a studio reads `studio-know-how.md` by the path the studio's agreement names.
+None includes a page: each is read before the phase that needs it, so that the skill, with the pack's rules before it, stays within what a command prints whole.
+A page is at `engineering/docs/git/<topic>.md`: through a console `console skill --file <path>`, through a connection of the host's `read_repo_file`, or the file at `docs/git/` of the engineering plugin.
+A skill of another area that writes into a repository reads layout.md before it adds a file.
+Work one person keeps going in a plain folder, with no git and no team, has this layout made small: the root set [`docs/folder/`](/docs/folder/README.md).

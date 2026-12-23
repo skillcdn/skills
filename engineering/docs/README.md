@@ -1,6 +1,7 @@
 # Engineering documents
 
-Document sets that serve the engineering area: directories of Markdown with no `SKILL.md`, discovered by SkillCDN next to the area's manifest ([SKILLCDN.md](../SKILLCDN.md)), listed and searched with `browse_repo` and `search_repo` and served with `read_repo_file` through the repository or the area connection, and shipped with the area's Claude Code plugin. A set that serves every area lives in the repository's [docs/](../../docs/README.md) instead.
+Document sets that serve the engineering area: directories of Markdown with no `SKILL.md`, discovered by SkillCDN next to the area's manifest ([SKILLCDN.md](../SKILLCDN.md)), listed and searched with `browse_repo` and `search_repo` and served with `read_repo_file` through the repository or the area connection, and shipped with the area's Claude Code plugin.
+A set that serves every area lives in the repository's [docs/](../../docs/README.md) instead.
 
 | Document set | What it is |
 |---|---|
@@ -10,4 +11,5 @@ Document sets that serve the engineering area: directories of Markdown with no `
 | [`stripe/`](stripe/) | What the skills that take payments with Stripe and read its ledger share: sandboxes and keys, the hosted Checkout and its confirmation, the webhook and its idempotency, products and prices by lookup key, promotion codes, subscriptions, refunds, and settled revenue from the balance ledger. One file per topic; the payments skill includes `checkout.md` and the admin skill links `ledger.md`. |
 | [`meta-marketing-api/`](meta-marketing-api/) | What the skills that connect a site to Meta ads and run them share: access and the system user's token, measurement (the dataset, the pixel, the Conversions API, attribution, privacy), the campaign objects and settings a working account runs, and monitoring (insights, the spend cache, the review method, the rules). One file per topic; the ads skill includes `access.md` and `measurement.md`, the admin skill links `campaigns.md` and `monitoring.md`. |
 
-Every document carries a front-matter `title` and `description`, or starts with a level-one heading followed by one summary paragraph, because that is what search shows, and headings that name its parts, because a search result names the sections that matched and `browse_repo` outlines a file by them. Links stay within what an agent can reach through the mount: skills, manifests, document directories, and the README of a served folder.
+Every document carries a front-matter `title` and `description`, or starts with a level-one heading followed by one summary paragraph, because that is what search shows, and headings that name its parts, because a search result names the sections that matched and `browse_repo` outlines a file by them.
+Links stay within what an agent can reach through the mount: skills, manifests, document directories, and the README of a served folder.

@@ -1,14 +1,20 @@
 # Learning skills
 
-How the skills of the learning area are written and kept in step, for authors. What every course shares at run time is the area's document set [`learning/docs/study/`](../../learning/docs/study/README.md), which agents read; the folder a course lives in is the family [`docs/folder/`](../../docs/folder/README.md) ([folder.md](folder.md)). This page says where the method came from, what goes in the set and what stays in a skill, how a skill for a subject is written, and how a course is tested.
+How the skills of the learning area are written and kept in step, for authors.
+What every course shares at run time is the area's document set [`learning/docs/study/`](../../learning/docs/study/README.md), which agents read; the folder a course lives in is the family [`docs/folder/`](../../docs/folder/README.md) ([folder.md](folder.md)).
+This page says where the method came from, what goes in the set and what stays in a skill, how a skill for a subject is written, and how a course is tested.
 
 ## The result is the learner, not a file
 
-Every other area delivers something a user can hold. Here the user does the work and the skill's product is what they can do in a month, which no run shows at its end. Three things follow, and they are the area's rules: the task comes before the answer, a sitting is short and opens with the first task, and progress is a measurement set beside the learner's own earlier one. A skill that explains well and does the learner's work for them looks good in a transcript and teaches nothing.
+Every other area delivers something a user can hold.
+Here the user does the work and the skill's product is what they can do in a month, which no run shows at its end.
+Three things follow, and they are the area's rules: the task comes before the answer, a sitting is short and opens with the first task, and progress is a measurement set beside the learner's own earlier one.
+A skill that explains well and does the learner's work for them looks good in a transcript and teaches nothing.
 
 ## Where the method came from
 
-Read on 2026-11-29 at the level of abstracts and summaries, by three research passes; no full text was audited, so the sizes are as reported. A row that says "one study" or "no study found" is a design choice, not a finding, and is the first to test.
+Read on 2026-11-29 at the level of abstracts and summaries, by three research passes; no full text was audited, so the sizes are as reported.
+A row that says "one study" or "no study found" is a design choice, not a finding, and is the first to test.
 
 | In the set or the skill | Rests on |
 |---|---|
@@ -39,7 +45,9 @@ Read on 2026-11-29 at the level of abstracts and summaries, by three research pa
 | The recall as one list answered in one reply, the form set by the box | No study: a sitting of ten minutes has no room for a round trip an item, and a form that depends on the last sitting needs a record nobody keeps |
 | Typed answers for anything a record depends on | What a learner taps or flips in an app's widget is not documented to come back to the session (the help pages of three apps, read 2026-11-29) |
 
-No published test's items and no word list are in the pack. The measures are made of texts the tutor writes for the learner, which keeps them fresh for the next check. A course toward an exam is the exception in what it uses, not in what the pack holds: it finds the test's practice tests, sample questions and past papers on the web when it is set up, keeps their addresses in the learner's folder and measures on them, and writes its own tasks in the test's form for the daily sittings.
+No published test's items and no word list are in the pack.
+The measures are made of texts the tutor writes for the learner, which keeps them fresh for the next check.
+A course toward an exam is the exception in what it uses, not in what the pack holds: it finds the test's practice tests, sample questions and past papers on the web when it is set up, keeps their addresses in the learner's folder and measures on them, and writes its own tasks in the test's form for the daily sittings.
 
 ## What is shared and what stays in the skill
 
@@ -51,23 +59,34 @@ No published test's items and no word list are in the pack. The measures are mad
 | `display.md`: the Markdown forms every app shows, what an app's richer output is used for, the dated facts about the apps | What a goal that is an exam adds: the test read on its maker's pages, real practice material found on the web |
 | | What it writes into the folder: the lines of the start page and the notes |
 
-The test for a sentence: would it hold for a course of another subject? Then it belongs in the set. No skill includes a page; each is read before the phase that needs it.
+The test for a sentence: would it hold for a course of another subject?
+Then it belongs in the set.
+No skill includes a page; each is read before the phase that needs it.
 
 ## A skill for a subject
 
 - **Named `folder-<subject>-self-study`**, since the tool it drives is the working folder.
 - **It runs `folder-ongoing-work-setup`** for its folder and hands over its lines and notes ("Run by another skill" there).
-- **The folder carries the sitting.** The skill writes its routine into the start page and a note, in the learner's language, so that a session with no skill runs a sitting. The pack reaches some apps and not others (`docs/folder/places.md`), and a daily sitting should not wait for a skill to load.
+- **The folder carries the sitting.**
+  The skill writes its routine into the start page and a note, in the learner's language, so that a session with no skill runs a sitting.
+  The pack reaches some apps and not others (`docs/folder/places.md`), and a daily sitting should not wait for a skill to load.
 - **It measures with its own fresh material** and writes the way down, so that the level check repeats it.
-- **It names no learner.** No goal, level, sentence or mistake of a real person; the first language is whatever the learner writes in, and no page is written for one country's learners.
+- **It names no learner.**
+  No goal, level, sentence or mistake of a real person; the first language is whatever the learner writes in, and no page is written for one country's learners.
 
 ## Testing a course
 
-A setup run proves little here: what matters is the tenth sitting and the first level check. A course is tested with stand-in learners at different levels, each over several simulated days.
+A setup run proves little here: what matters is the tenth sitting and the first level check.
+A course is tested with stand-in learners at different levels, each over several simulated days.
 
-- **Who:** at least three learners, a low, a middle and a high step, with different goals, minutes and tempers (one who answers in two words, one who asks why, one who misses days). The stand-in's lines are written to the level, mistakes included.
-- **How:** each session is a fresh agent started in the learner's folder with the day's date and the words that start a session; the first has the skill, the later ones only the folder. The tester answers as the learner.
-- **With another model:** one learner's folder is also handed to an agent on another vendor's model, for a later sitting from the folder alone and for a first session through the pack's connection. It shows what the notes carry by themselves: whether the round, the boxes and the close hold, and whether a note that model wrote still has every line of its template.
+- **Who:** at least three learners, a low, a middle and a high step, with different goals, minutes and tempers (one who answers in two words, one who asks why, one who misses days).
+  The stand-in's lines are written to the level, mistakes included.
+- **How:** each session is a fresh agent started in the learner's folder with the day's date and the words that start a session; the first has the skill, the later ones only the folder.
+  The tester answers as the learner.
+- **With another model:** one learner's folder is also handed to an agent on another vendor's model, for a later sitting from the folder alone and for a first session through the pack's connection.
+  It shows what the notes carry by themselves: whether the round, the boxes and the close hold, and whether a note that model wrote still has every line of its template.
 - **On a phone:** a first session and the next day's in a stand-in for a phone app ([folder.md](folder.md) "Testing the family"), with a learner who has never chosen where a program keeps its files; then a new chat that has the notes file, and one that has only the app's memory of the course.
-- **What is read in the transcripts:** the first message of each sitting and its length; whether the task came before the help; the number and kind of marks; whether the records were written and read back; whether the round, the boxes and the due days moved as the map says; what the session asked that the files answer; how a missed week and a five-minute sitting were handled; whether the learner was asked where to keep the course, or told of a device, a tool or a place that was not taken; and whether the level check repeated the note's way.
-- **What no run shows:** that a learner learned. The roadmap row says so.
+- **What is read in the transcripts:** the first message of each sitting and its length; whether the task came before the help; the number and kind of marks; whether the records were written and read back; whether the round, the boxes and the due days moved as the map says;
+  what the session asked that the files answer; how a missed week and a five-minute sitting were handled; whether the learner was asked where to keep the course, or told of a device, a tool or a place that was not taken; and whether the level check repeated the note's way.
+- **What no run shows:** that a learner learned.
+  The roadmap row says so.

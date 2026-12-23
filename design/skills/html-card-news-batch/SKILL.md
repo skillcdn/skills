@@ -17,14 +17,22 @@ skillcdn:
 ---
 # Card news in a batch: a worker per post, a reviewer that made none
 
-Picked topics and one format go in; that many posts come out at review, each in its own folder with its brief, its slides and its caption, gathered in one message with a contact sheet per post. The skill is the orchestration alone. Every post is made by the two skills that make one, [web-card-news-topic-brief](/product/skills/web-card-news-topic-brief/SKILL.md) and [html-card-news-from-brief](/design/skills/html-card-news-from-brief/SKILL.md), run by a worker agent that is handed everything those skills would ask, so that it never stops; it is read by a reviewer that made none of it; and this session, the orchestrator, keeps what only one agent may hold: the picks, the ledger, the number of slides, the fixes and the person's approval.
+Picked topics and one format go in; that many posts come out at review, each in its own folder with its brief, its slides and its caption, gathered in one message with a contact sheet per post.
+The skill is the orchestration alone.
+Every post is made by the two skills that make one, [web-card-news-topic-brief](/product/skills/web-card-news-topic-brief/SKILL.md) and [html-card-news-from-brief](/design/skills/html-card-news-from-brief/SKILL.md), run by a worker agent that is handed everything those skills would ask, so that it never stops;
+it is read by a reviewer that made none of it; and this session, the orchestrator, keeps what only one agent may hold: the picks, the ledger, the number of slides, the fixes and the person's approval.
 
 ## How the user is involved
 
-- **Questions:** the topics, where the request gives a count and no stories: the research's candidate list is shown and the person picks ("Which of these? Numbers, or 'the top N'"); the count, where neither the request nor the account's policy gives one ("How many posts?"); the format, where none is beside the run, as the build asks for it. What a post's research and build would ask is answered once for the whole batch, at the plan.
-- **Checkpoints:** the batch plan with its estimate, and the delivery, where the person approves post by post. The two skills' own checkpoints are not shown: the workers run under a go-ahead.
+- **Questions:** the topics, where the request gives a count and no stories: the research's candidate list is shown and the person picks ("Which of these?
+  Numbers, or 'the top N'"); the count, where neither the request nor the account's policy gives one ("How many posts?"); the format, where none is beside the run, as the build asks for it.
+  What a post's research and build would ask is answered once for the whole batch, at the plan.
+- **Checkpoints:** the batch plan with its estimate, and the delivery, where the person approves post by post.
+  The two skills' own checkpoints are not shown: the workers run under a go-ahead.
 - **Go-ahead:** "go ahead alone" skips nothing here (hard rule 3).
-- **Changes mid-run:** a change for every post ("shorter", "calmer", "video first") goes to every worker in one line, and each post is rendered and reviewed again; a change to one post goes to that post's worker. "I cannot follow these" at the delivery means clarity, not facts: each post goes back to its worker with the slide the person halted at, and a new reviewer gives it a first read. More posts than the estimate named is a new estimate.
+- **Changes mid-run:** a change for every post ("shorter", "calmer", "video first") goes to every worker in one line, and each post is rendered and reviewed again; a change to one post goes to that post's worker.
+  "I cannot follow these" at the delivery means clarity, not facts: each post goes back to its worker with the slide the person halted at, and a new reviewer gives it a first read.
+  More posts than the estimate named is a new estimate.
 
 ## Requirements
 
@@ -35,7 +43,9 @@ Picked topics and one format go in; that many posts come out at review, each in 
 | What the two skills need: a web search tool, a page reader, a shell with Node.js, a Chromium-family browser `playwright-core` can launch | Checked once here, as each skill's Requirements say: every worker meets the same host. |
 | A way to show images, or their paths | The contact sheets at the delivery. |
 
-Check all four before the first message. Without the second or the third, stop and say what to add. Without the first, say so and offer the one alternative, the posts made one after another in this session, as tool-notes.md "One after another" says.
+Check all four before the first message.
+Without the second or the third, stop and say what to add.
+Without the first, say so and offer the one alternative, the posts made one after another in this session, as tool-notes.md "One after another" says.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -59,55 +69,81 @@ The area's rule to check the render takes this form here: every post is judged o
 
 ### Phase 1: Plan
 
-Read [tool-notes.md](references/tool-notes.md) before this phase. Produces the **batch record** (`batch.md`: a row per post with its topic, sources, folders, port, worker, reviewer and researcher ids, return, verdict and state) and the first checkpoint.
+Read [tool-notes.md](references/tool-notes.md) before this phase.
+Produces the **batch record** (`batch.md`: a row per post with its topic, sources, folders, port, worker, reviewer and researcher ids, return, verdict and state) and the first checkpoint.
 
-1. Settle the topics, the count and the format. In an account, read [account.md](/docs/card-news/account.md), then the policy and the ledger, first: a named topic that overlaps a row goes into the plan with the rule that caught it, and the days of "this week" are the policy's Cadence, else asked.
+1. Settle the topics, the count and the format.
+   In an account, read [account.md](/docs/card-news/account.md), then the policy and the ledger, first: a named topic that overlaps a row goes into the plan with the rule that caught it, and the days of "this week" are the policy's Cadence, else asked.
 2. Mark the delicate topics.
 3. Choose the roles, and estimate: per post, one worker and two reviewer passes, at the sizes of tool-notes.md "What a batch costs", illustrative until this batch's first return replaces them.
 
-Checkpoint, one message: the posts in a numbered list (the topic line, its sources, its folder, delicate or not); the format and the ceiling; the answers every worker will carry (readers, stance, tone, the policy's lines); the roles as chosen and how many run at once; whether the browser driver is borrowed or will be installed; the estimate in tokens and minutes, marked rough. "OK" starts the workers. The run waits, whatever was said before: this is the consent to spend.
+Checkpoint, one message: the posts in a numbered list (the topic line, its sources, its folder, delicate or not); the format and the ceiling; the answers every worker will carry (readers, stance, tone, the policy's lines); the roles as chosen and how many run at once; whether the browser driver is borrowed or will be installed; the estimate in tokens and minutes, marked rough.
+"OK" starts the workers.
+The run waits, whatever was said before: this is the consent to spend.
 
 ### Phase 2: Prepare
 
 Produces the **post folders** and a filled **worker brief** per post.
 
-1. The folders. In an account each pick gets its folder, its ledger row and its `post.json` at `idea`, as account.md says, by the repository's own command where it has one; elsewhere an empty brief folder.
-2. The browser: `playwright-core` resolved once, borrowed or installed into the tools folder as the build's Requirements say, its `PLAYWRIGHT_FROM` path written into every brief. A worker installs nothing.
+1. The folders.
+   In an account each pick gets its folder, its ledger row and its `post.json` at `idea`, as account.md says, by the repository's own command where it has one; elsewhere an empty brief folder.
+2. The browser: `playwright-core` resolved once, borrowed or installed into the tools folder as the build's Requirements say, its `PLAYWRIGHT_FROM` path written into every brief.
+   A worker installs nothing.
 3. A port per worker for the build's preview server, which otherwise all take the same one, and a scratch folder per worker.
-4. A delicate topic has its research run first, beside the wave, by an agent of this session's tier started with the worker's brief and the line "stop after the research's delivery"; its worker starts from the finished brief when that agent returns. In such stories that research overturned the topic line's premise in two posts of three: a story that is then no longer the one picked leaves the batch with its reason.
-5. Fill the block of [worker-brief.md](references/worker-brief.md) for each post. A topic line taken from a candidate card says so.
+4. A delicate topic has its research run first, beside the wave, by an agent of this session's tier started with the worker's brief and the line "stop after the research's delivery"; its worker starts from the finished brief when that agent returns.
+   In such stories that research overturned the topic line's premise in two posts of three: a story that is then no longer the one picked leaves the batch with its reason.
+5. Fill the block of [worker-brief.md](references/worker-brief.md) for each post.
+   A topic line taken from a candidate card says so.
 
 ### Phase 3: Workers
 
-Produces the **returns**. Start the workers of a wave in one message, each with its brief and nothing else, at the worker's model and effort, in this checkout and not an isolated copy of it, in the background where the host allows. Record each id in `batch.md` as it starts: a fix goes back to the same agent.
+Produces the **returns**.
+Start the workers of a wave in one message, each with its brief and nothing else, at the worker's model and effort, in this checkout and not an isolated copy of it, in the background where the host allows.
+Record each id in `batch.md` as it starts: a fix goes back to the same agent.
 
-While they run, this session keeps to hard rule 1. A worker that ends without its return block is resumed once with "finish and return the block"; one that cannot be resumed is replaced by a new worker with the same brief and the line "the folder holds the work so far: go on from it".
+While they run, this session keeps to hard rule 1.
+A worker that ends without its return block is resumed once with "finish and return the block"; one that cannot be resumed is replaced by a new worker with the same brief and the line "the folder holds the work so far: go on from it".
 
 ### Phase 4: Gather
 
 Produces a **contact sheet** per post (`out/contact-sheet.png` in its post folder) and this session's own check of each.
 
-1. For each `draft` returned, see that the files the build delivers are there and the PNGs number what the return says. Make the sheet with [contact-sheet.example.mjs](scripts/contact-sheet.example.mjs), or as [rendering-html.md](/docs/browser/rendering-html.md) "A contact sheet of many pages" says, and look at it.
-2. Hold it against what a worker gets wrong most: more slides than the ceiling, or a slide with nothing to say; a cover that does not show what its headline names; a picture that only relates to the story; one picture used twice. Then hold the posts against each other, which no worker could: two with the same sequence of slide types, where the build varies it, is a fix for the later one.
+1. For each `draft` returned, see that the files the build delivers are there and the PNGs number what the return says.
+   Make the sheet with [contact-sheet.example.mjs](scripts/contact-sheet.example.mjs), or as [rendering-html.md](/docs/browser/rendering-html.md) "A contact sheet of many pages" says, and look at it.
+2. Hold it against what a worker gets wrong most: more slides than the ceiling, or a slide with nothing to say; a cover that does not show what its headline names; a picture that only relates to the story; one picture used twice.
+   Then hold the posts against each other, which no worker could: two with the same sequence of slide types, where the build varies it, is a fix for the later one.
 3. Where the repository has a check of its own, run it on the post folders.
 
 What fails here is settled before any reviewer reads the post (Verdicts).
 
 ### Phase 5: Review
 
-Produces the **verdicts**. Start one reviewer per clean post, all in one message, each with [reviewer-brief.md](references/reviewer-brief.md) filled and nothing else (hard rule 2).
+Produces the **verdicts**.
+Start one reviewer per clean post, all in one message, each with [reviewer-brief.md](references/reviewer-brief.md) filled and nothing else (hard rule 2).
 
-Rule on each list of fixes before anything goes back (hard rule 5), and drop a point that is taste in wording. Then:
+Rule on each list of fixes before anything goes back (hard rule 5), and drop a point that is taste in wording.
+Then:
 
-- **Fixes.** A fix of a line or two this session makes in the slide plan itself, once that post's worker has returned, and renders again by the build's export and review. Anything more goes to the worker that made the post, resumed with its context, in one message: each item with what is wrong, where, and the limit it must stay within (the spec's characters per line for that element); and the slides to cut. The worker returns the same block.
-- **Second pass.** The same reviewer, resumed, reads the fixes and what they touched. Two passes are the most.
-- **A pass.** The sheet is made again where slides changed. In an account the post's `post.json` goes to `review` and its ledger row with it, both written by this session, by the repository's command where it has one.
+- **Fixes.**
+  A fix of a line or two this session makes in the slide plan itself, once that post's worker has returned, and renders again by the build's export and review.
+  Anything more goes to the worker that made the post, resumed with its context, in one message: each item with what is wrong, where, and the limit it must stay within (the spec's characters per line for that element); and the slides to cut.
+  The worker returns the same block.
+- **Second pass.**
+  The same reviewer, resumed, reads the fixes and what they touched.
+  Two passes are the most.
+- **A pass.**
+  The sheet is made again where slides changed.
+  In an account the post's `post.json` goes to `review` and its ledger row with it, both written by this session, by the repository's command where it has one.
 
 ### Phase 6: Deliver
 
-One message. Per post: the contact sheet attached, or its path; the headline, the folder and the slide count; the reviewer's verdict with what was fixed after it; what was corrected in the topic line; the brief's unverified items and anything a person must decide. Then the posts that left the batch, each with its reason; the tokens and the time against the estimate; and "Which may be posted? Numbers, or all."
+One message.
+Per post: the contact sheet attached, or its path; the headline, the folder and the slide count; the reviewer's verdict with what was fixed after it; what was corrected in the topic line; the brief's unverified items and anything a person must decide.
+Then the posts that left the batch, each with its reason; the tokens and the time against the estimate; and "Which may be posted?
+Numbers, or all."
 
-In an account the answer is written to each named post's record as `approved`, with when and by whom, the ledger following as at a pass; booking is [instagram-post-scheduling](/marketing/skills/instagram-post-scheduling/SKILL.md)'s, and a remade post that was already booked keeps its booking until the person approves the remake. In a repository the posts are committed as its agreement (`AGENTS.md`) says.
+In an account the answer is written to each named post's record as `approved`, with when and by whom, the ledger following as at a pass; booking is [instagram-post-scheduling](/marketing/skills/instagram-post-scheduling/SKILL.md)'s, and a remade post that was already booked keeps its booking until the person approves the remake.
+In a repository the posts are committed as its agreement (`AGENTS.md`) says.
 
 ## Verdicts
 
@@ -124,11 +160,17 @@ Read before phase 4 and before a fix goes back.
 
 ## Hard rules
 
-1. One writer per file. A worker writes its own two folders and its scratch folder; the ledger, every record outside a post's folder, git and the board are this session's, and it writes no post folder and runs no git command while a worker is writing. Two workers that shared a scratch folder overwrote each other's script, and a pull that stashed took the folders from under workers still writing.
-2. The reviewer made nothing of the post it reads and is given no word of its worker's; its fixes are checked by the same reviewer. Posts their makers had reviewed and passed each showed a fresh reader a problem on the first pass.
-3. The picks, the word on the estimate and `approved` are the person's. No worker starts before that word, the running count is held against the estimate, and a post goes no further than `review` without their answer.
-4. Two review passes at most. A third round of fact fixes left the sentences worse than the first, and the person read them as rambling.
-5. This session rules on the slide count and the pictures and sends limits, never sentences. Workers made more slides than the story held in most posts of a batch, and an example sentence sent with a fix broke the line limit and was copied.
+1. One writer per file.
+   A worker writes its own two folders and its scratch folder; the ledger, every record outside a post's folder, git and the board are this session's, and it writes no post folder and runs no git command while a worker is writing.
+   Two workers that shared a scratch folder overwrote each other's script, and a pull that stashed took the folders from under workers still writing.
+2. The reviewer made nothing of the post it reads and is given no word of its worker's; its fixes are checked by the same reviewer.
+   Posts their makers had reviewed and passed each showed a fresh reader a problem on the first pass.
+3. The picks, the word on the estimate and `approved` are the person's.
+   No worker starts before that word, the running count is held against the estimate, and a post goes no further than `review` without their answer.
+4. Two review passes at most.
+   A third round of fact fixes left the sentences worse than the first, and the person read them as rambling.
+5. This session rules on the slide count and the pictures and sends limits, never sentences.
+   Workers made more slides than the story held in most posts of a batch, and an example sentence sent with a fix broke the line limit and was copied.
 6. Nothing is posted.
 
 ## Terminology

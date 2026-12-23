@@ -15,7 +15,10 @@ skillcdn:
 ---
 # A looping title screen from a finished pixel-art picture
 
-A painted picture and one sentence about what happens in it go in. Out comes a loop of a few seconds for the game's title screen: numbered frames, a sheet, a preview and, where the game plays one, a video. The painting is approved, so its pixels stay: only what the motion uncovers is restored, only the hand's poses are drawn, and the rest is moved by code on whole pixels. The motion comes first, as a free block-out, because a wrong motion costs most once it is drawn.
+A painted picture and one sentence about what happens in it go in.
+Out comes a loop of a few seconds for the game's title screen: numbered frames, a sheet, a preview and, where the game plays one, a video.
+The painting is approved, so its pixels stay: only what the motion uncovers is restored, only the hand's poses are drawn, and the rest is moved by code on whole pixels.
+The motion comes first, as a free block-out, because a wrong motion costs most once it is drawn.
 
 ## How the user is involved
 
@@ -39,7 +42,9 @@ A painted picture and one sentence about what happens in it go in. Out comes a l
 | PixelLab, by its MCP server at `https://api.pixellab.ai/mcp` with the user's token as a Bearer header, or its REST API | What the motion uncovers; drawing over the hand's poses. Its account and uploads: [pixellab-game-pixel-art](/design/skills/pixellab-game-pixel-art/SKILL.md) |
 | `ffmpeg` with `ffprobe` | Only for a video |
 
-Before the first message, check the picture (phase 1, step 1) and the tools. Without PixelLab, say so with the plan: another image editor of the user's restores the plates, whoever draws gets the guides, or the loop takes an action that needs no new hand pose. Without a way to look at an image, stop.
+Before the first message, check the picture (phase 1, step 1) and the tools.
+Without PixelLab, say so with the plan: another image editor of the user's restores the plates, whoever draws gets the guides, or the loop takes an action that needs no new hand pose.
+Without a way to look at an image, stop.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -57,13 +62,15 @@ The area's rule on matching what exists takes this form here: the painting is th
 
 ## Workflow
 
-Work in a run folder outside the repository. Phases 1 to 3 and 6 to 8 are free.
+Work in a run folder outside the repository.
+Phases 1 to 3 and 6 to 8 are free.
 
 ### Phase 1: Read the painting
 
 Produces the **brief** (`brief.md`):
 
-1. The frame, before any motion is planned: is the picture as wide as its screen, and the whole hand in it, wrist included, with room for the wind-up? If not, propose a wider picture, or this one widened (pixellab-game-pixel-art, priced): "The hand is cut by the edge and the picture is narrower than the screen: the throw will be hard to see. Widen it first?" If the person keeps it: timing.md "A hand cut by the picture's edge".
+1. The frame, before any motion is planned: is the picture as wide as its screen, and the whole hand in it, wrist included, with room for the wind-up? If not, propose a wider picture, or this one widened (pixellab-game-pixel-art, priced): "The hand is cut by the edge and the picture is narrower than the screen: the throw will be hard to see. Widen it first?"
+   If the person keeps it: timing.md "A hand cut by the picture's edge".
 2. The working grid: the largest n for which every n × n block has one colour. Take one pixel of each block; all work happens at that size. If only 1 fits and the painted pixels look larger than that, the file was resampled: ask for the original.
 3. Colour ramps, sampled part by part: skin (from both hands and the face), cloth, metal, wood, smoke, outline. New drawing uses only these.
 4. What the painting shows of the action, and which poses are missing.
@@ -72,37 +79,58 @@ Produces the **brief** (`brief.md`):
 
 ### Phase 2: The frame table
 
-Read [timing.md](references/timing.md). Produces the **frame table** (`frames.json`, shown as a table): hold, wind-up, release, overshoot, settle, long hold, return, rest, every other part on the same rows. The angles come with the rig, in phase 3.
+Read [timing.md](references/timing.md).
+Produces the **frame table** (`frames.json`, shown as a table): hold, wind-up, release, overshoot, settle, long hold, return, rest, every other part on the same rows.
+The angles come with the rig, in phase 3.
 
 ### Phase 3: Guides, block-out, plan
 
-Read [hand.md](references/hand.md), [thrown-object.md](references/thrown-object.md), timing.md "The block-out" and, for smoke, fire or lamps, their part of [scene.md](references/scene.md). Produces the **guides** (one flat picture for each hand pose, palm and fingers apart), the **object's path** as numbers, the **block-out** (a lossless animated WebP at the real rate, the painted hand itself in its own pose) and the **plan** (`plan.md`). `scripts/check_loop.example.py` checks the block-out already (finish.md "The check"): the join, and every frame against the painting.
+Read [hand.md](references/hand.md), [thrown-object.md](references/thrown-object.md), timing.md "The block-out" and, for smoke, fire or lamps, their part of [scene.md](references/scene.md).
+Produces the **guides** (one flat picture for each hand pose, palm and fingers apart), the **object's path** as numbers, the **block-out** (a lossless animated WebP at the real rate, the painted hand itself in its own pose) and the **plan** (`plan.md`).
+`scripts/check_loop.example.py` checks the block-out already (finish.md "The check"): the join, and every frame against the painting.
 
 The plan lists each generated picture (each uncovered area, runs of in-betweens if wanted, the calls for the hands) with its price and a reserve, and one sum in the unit the person will pay in: hand.md "The calls and their price".
 
-Checkpoint, with the clip: "This is the motion in flat shapes, on the real rate: <the action in a sentence>, <length>, the object ends <where>. Stays as painted: <parts>. Drawn by code: <object, smoke, hair>. Generated: <n> pictures, about <price>, <reserve> of it for repeats, of <balance>. Is the motion right, may code draw those parts, and may I spend that?" Go round here until it is right.
+Checkpoint, with the clip: "This is the motion in flat shapes, on the real rate: <the action in a sentence>, <length>, the object ends <where>.
+Stays as painted: <parts>.
+Drawn by code: <object, smoke, hair>.
+Generated: <n> pictures, about <price>, <reserve> of it for repeats, of <balance>.
+Is the motion right, may code draw those parts, and may I spend that?"
+Go round here until it is right.
 
 ### Phase 4: Plates
 
-Read scene.md "Plates". Produces the **plates and layers**: the background and the covered parts whole, every visible pixel the painting's own.
+Read scene.md "Plates".
+Produces the **plates and layers**: the background and the covered parts whole, every visible pixel the painting's own.
 
 ### Phase 5: The hand
 
-Read [drawing-over.md](references/drawing-over.md). Produces the **hand pictures**, on the wrist's fixed point: turned from a finished hand, free up to about 7° at the wrist, tidied by a call up to about 17°, else drawn over.
+Read [drawing-over.md](references/drawing-over.md).
+Produces the **hand pictures**, on the wrist's fixed point: turned from a finished hand, free up to about 7° at the wrist, tidied by a call up to about 17°, else drawn over.
 
-Checkpoint after the first call: its key poses (hand.md), at the game's size and four times as large, beside the painting: "These carry the hand. Right, or what changes?" The next call waits for the yes.
+Checkpoint after the first call: its key poses (hand.md), at the game's size and four times as large, beside the painting: "These carry the hand.
+Right, or what changes?"
+The next call waits for the yes.
 
 ### Phase 6: Object, body, face, background
 
-Read thrown-object.md "Drawing it" and the rest of scene.md. Produces the **moving layers**, each from the table's columns.
+Read thrown-object.md "Drawing it" and the rest of scene.md.
+Produces the **moving layers**, each from the table's columns.
 
 ### Phase 7: Put together and check
 
-Read finish.md. Produces the **loop**: frames 0 to N − 1, frame N equal to frame 0, the exports read back, every look done. A fault goes back to its phase by the verdicts below.
+Read finish.md.
+Produces the **loop**: frames 0 to N − 1, frame N equal to frame 0, the exports read back, every look done.
+A fault goes back to its phase by the verdicts below.
 
 ### Phase 8: Show and deliver
 
-Checkpoint: the loop at the game's size and rate, the hand slowed and enlarged: "<What happens>. As painted: <parts>. Generated: <parts>. Not tried: <the engine, if so>. Right, or what changes, and where?" After the yes, deliver the frames, the sheet with its columns and rate, the preview, the video where asked, the source (table, layers, renderer, licence of the rig), what was spent against the estimate, and the list of what was approved.
+Checkpoint: the loop at the game's size and rate, the hand slowed and enlarged: "<What happens>.
+As painted: <parts>.
+Generated: <parts>.
+Not tried: <the engine, if so>.
+Right, or what changes, and where?"
+After the yes, deliver the frames, the sheet with its columns and rate, the preview, the video where asked, the source (table, layers, renderer, licence of the rig), what was spent against the estimate, and the list of what was approved.
 
 ## Verdicts
 
@@ -121,7 +149,8 @@ Checkpoint: the loop at the game's size and rate, the hand slowed and enlarged: 
 | Body in slices, flickering trim, a restless face, smoke like cloth | Parts moved apart; too many changes; an outline that sways | scene.md |
 | A flaw nobody sees at the game's size and rate | | Accept; list it in the delivery |
 
-A generated picture is repeated at most twice for one fault, out of the reserve; then change the guide or the pose, or show the person what failed. A wrong tone or material is mended, not repeated.
+A generated picture is repeated at most twice for one fault, out of the reserve; then change the guide or the pose, or show the person what failed.
+A wrong tone or material is mended, not repeated.
 
 ## Hard rules
 

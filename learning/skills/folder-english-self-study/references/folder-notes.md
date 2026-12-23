@@ -1,12 +1,16 @@
 # What the course writes into the folder
 
-The text the course adds to its working folder, as templates: what it hands to the folder setup for the start page, the profile and the plan of a course, the two notes that carry the method (`notes/sittings.md`, `notes/measuring.md`), and the question and the lines of a reminder. The folder's own files are written by [folder-ongoing-work-setup](/engineering/skills/folder-ongoing-work-setup/SKILL.md) from its own templates.
+The text the course adds to its working folder, as templates: what it hands to the folder setup for the start page, the profile and the plan of a course, the two notes that carry the method (`notes/sittings.md`, `notes/measuring.md`), and the question and the lines of a reminder.
+The folder's own files are written by [folder-ongoing-work-setup](/engineering/skills/folder-ongoing-work-setup/SKILL.md) from its own templates.
 
 The notes are why a sitting needs no skill: a session that was handed only the folder reads the start page and `notes/sittings.md` and runs today's sitting.
 
 - **Angle brackets** mark what is replaced, and none stays in a file.
-- **The language** of every sentence is the folder's. What stays in English, since records and sessions find things by it: file and column names, the kinds (`read`, `write`, `build`, `speed`, `check`, `recall`, `level-check`) wherever they are written, and the headings of the two notes.
-- **One home for a number.** The minutes of a sitting and the anchor are in the profile, the step in use, the round, the thread and the recall's cap in the plan. The notes point there and repeat none of them.
+- **The language** of every sentence is the folder's.
+  What stays in English, since records and sessions find things by it: file and column names, the kinds (`read`, `write`, `build`, `speed`, `check`, `recall`, `level-check`) wherever they are written, and the headings of the two notes.
+- **One home for a number.**
+  The minutes of a sitting and the anchor are in the profile, the step in use, the round, the thread and the recall's cap in the plan.
+  The notes point there and repeat none of them.
 
 ## Handed to the folder setup
 
@@ -55,7 +59,11 @@ The headings of the folder's template, with these under them:
 
 ## notes/sittings.md
 
-"Every sitting" is written whole, in the folder's language. Every other section is written from the section of the same name in [practice.md](practice.md), whole and without its reasons: what is done in order, what is written, every limit and rule it states. "Exam" is written only where the goal is one, from "A goal that is an exam": the task types of the test, that a task is said to be real or written for today, that no score is predicted, what the model version shows. "Aloud" is written only once the learner chose it. A note that says less than its template has dropped a rule no later session will hear: once written, the note is held against the template, each line of "Every sitting" and each rule of a kind's section, and what is missing is written in.
+"Every sitting" is written whole, in the folder's language.
+Every other section is written from the section of the same name in [practice.md](practice.md), whole and without its reasons: what is done in order, what is written, every limit and rule it states.
+"Exam" is written only where the goal is one, from "A goal that is an exam": the task types of the test, that a task is said to be real or written for today, that no score is predicted, what the model version shows.
+"Aloud" is written only once the learner chose it.
+A note that says less than its template has dropped a rule no later session will hear: once written, the note is held against the template, each line of "Every sitting" and each rule of a kind's section, and what is missing is written in.
 
 ```markdown
 # Sittings
@@ -142,15 +150,20 @@ The whole sitting, with no recall and no task. The first message is one line tha
 
 ## The anchor and a reminder
 
-One question, at the end of the first session. Where the session has a tool that makes a scheduled task:
+One question, at the end of the first session.
+Where the session has a tool that makes a scheduled task:
 
 ```text
 After what in your day will you sit down to this: after lunch, on the way home? And do you want a short reminder then? If so, at what time?
 ```
 
-Where it has none, only the first sentence is asked: a reminder the session cannot set is never offered as if it could. The close then says once, in a line, how the learner sets one themselves: an alarm on their phone at that moment, and the line below only where their app is known to make scheduled tasks ([places.md](/docs/folder/places.md)).
+Where it has none, only the first sentence is asked: a reminder the session cannot set is never offered as if it could.
+The close then says once, in a line, how the learner sets one themselves: an alarm on their phone at that moment, and the line below only where their app is known to make scheduled tasks ([places.md](/docs/folder/places.md)).
 
-The anchor goes into the profile, and so does their answer on a reminder, a no included, which is then not asked again. A reminder is made only from what the learner said: their time, their days, else every day. Where the session has a tool that makes a scheduled task, it is set with that tool; where it has none, the close names the alarm on their phone, and the line to say to the app only where the app is known to make scheduled tasks. What was set is written under "Where this folder lives" in the start page, with when it runs.
+The anchor goes into the profile, and so does their answer on a reminder, a no included, which is then not asked again.
+A reminder is made only from what the learner said: their time, their days, else every day.
+Where the session has a tool that makes a scheduled task, it is set with that tool; where it has none, the close names the alarm on their phone, and the line to say to the app only where the app is known to make scheduled tasks.
+What was set is written under "Where this folder lives" in the start page, with when it runs.
 
 The line, for any place:
 

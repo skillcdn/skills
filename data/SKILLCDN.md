@@ -13,8 +13,14 @@ metadata:
 
 These add to the rules of the repository.
 
-**The source keeps serving.** A read of a system that serves customers is shaped so that they do not feel it, and that is shown before the read touches the live system, not found out on it. A skill reads; it changes nothing where the numbers live.
+**The source keeps serving.**
+A read of a system that serves customers is shaped so that they do not feel it, and that is shown before the read touches the live system, not found out on it.
+A skill reads; it changes nothing where the numbers live.
 
-**A number says what it counts.** Every figure carries its day and time zone, its source, and what was left out of it. Two sources that count the same thing stand side by side, each under its name, never merged into one figure. A count too small to bear a percentage is given as the count.
+**A number says what it counts.**
+Every figure carries its day and time zone, its source, and what was left out of it.
+Two sources that count the same thing stand side by side, each under its name, never merged into one figure.
+A count too small to bear a percentage is given as the count.
 
-**Counted twice before it is shown.** A figure is checked by a count made another way, and what the check could not reach is said with the result.
+**Counted twice before it is shown.**
+A figure is checked by a count made another way, and what the check could not reach is said with the result.

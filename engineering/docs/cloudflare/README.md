@@ -1,6 +1,7 @@
 # Cloudflare: what its skills share
 
-The skills that build for and deploy to Cloudflare (`cloudflare-…`) share how an agent gets access to an account, what the Workers platform means for an app and its configuration, what an agent can do with a token against what only a person can do in the dashboard, and how a live D1 database and the Workers Logs are read. That lives here once, one file per topic, kept current in one place; each skill includes or links the page from the phase that reads it and carries its own method (what it asks, where it stops, what it accepts, its rules) itself.
+The skills that build for and deploy to Cloudflare (`cloudflare-…`) share how an agent gets access to an account, what the Workers platform means for an app and its configuration, what an agent can do with a token against what only a person can do in the dashboard, and how a live D1 database and the Workers Logs are read.
+That lives here once, one file per topic, kept current in one place; each skill includes or links the page from the phase that reads it and carries its own method (what it asks, where it stops, what it accepts, its rules) itself.
 
 | Document | Holds | Read |
 |---|---|---|
@@ -13,20 +14,34 @@ The skills that build for and deploy to Cloudflare (`cloudflare-…`) share how 
 
 ## Who reads this
 
-[`cloudflare-new-app`](../../skills/cloudflare-new-app/SKILL.md), [`cloudflare-deploy`](../../skills/cloudflare-deploy/SKILL.md) and [`cloudflare-admin-dashboard`](../../skills/cloudflare-admin-dashboard/SKILL.md), all in this area. Each declares the page every one of its runs reads in its `skillcdn.include` by its root-relative path, so that it arrives with the skill wherever SkillCDN serves it, and links the other pages from the phase that reads them, at `engineering/docs/cloudflare/<topic>.md`; a copy, a plugin or a mount below the root that lacks a page reads it through the pack's connection or at the git host, as each skill's Requirements say. What a skill cannot work without (its workflow, its checkpoints, its verdicts, its hard rules) stays in the skill. A change to an included page changes the served digest of the skill that includes it, as a change to a manifest does: edit it deliberately.
+[`cloudflare-new-app`](../../skills/cloudflare-new-app/SKILL.md), [`cloudflare-deploy`](../../skills/cloudflare-deploy/SKILL.md) and [`cloudflare-admin-dashboard`](../../skills/cloudflare-admin-dashboard/SKILL.md), all in this area.
+Each declares the page every one of its runs reads in its `skillcdn.include` by its root-relative path, so that it arrives with the skill wherever SkillCDN serves it, and links the other pages from the phase that reads them, at `engineering/docs/cloudflare/<topic>.md`;
+a copy, a plugin or a mount below the root that lacks a page reads it through the pack's connection or at the git host, as each skill's Requirements say.
+What a skill cannot work without (its workflow, its checkpoints, its verdicts, its hard rules) stays in the skill.
+A change to an included page changes the served digest of the skill that includes it, as a change to a manifest does: edit it deliberately.
 
 ## What every Cloudflare skill does the same way
 
-- **The token is the user's.** The agent asks for it with the exact steps of the day, reads it only to put it in the environment, never prints it, never writes it into the repository, and uses it for everything it can do before asking the user to do anything by hand.
-- **Money and live addresses are stops.** Buying a domain, moving to a paid plan, the first production deploy and every push are confirmed one at a time with what they cost and what they change; a go-ahead never covers them.
-- **Discovery over memory.** The adapter the framework guide recommends, a permission's name, a plan's included usage, a command's flags: read from the documentation or the tool at run time, and written down with the month when they must stand.
-- **Live before code.** A schema the code needs is applied to the remote database before the code is deployed, because a connected repository deploys on push.
-- **The project carries its own deploy record.** What was created, under which names, where secrets live and how to roll back is written into the project (`DEPLOY.md`), never only in chat.
+- **The token is the user's.**
+  The agent asks for it with the exact steps of the day, reads it only to put it in the environment, never prints it, never writes it into the repository, and uses it for everything it can do before asking the user to do anything by hand.
+- **Money and live addresses are stops.**
+  Buying a domain, moving to a paid plan, the first production deploy and every push are confirmed one at a time with what they cost and what they change; a go-ahead never covers them.
+- **Discovery over memory.**
+  The adapter the framework guide recommends, a permission's name, a plan's included usage, a command's flags: read from the documentation or the tool at run time, and written down with the month when they must stand.
+- **Live before code.**
+  A schema the code needs is applied to the remote database before the code is deployed, because a connected repository deploys on push.
+- **The project carries its own deploy record.**
+  What was created, under which names, where secrets live and how to roll back is written into the project (`DEPLOY.md`), never only in chat.
 
 ## How these pages are written
 
-Each page is organized by topic and says what holds now. A fact that can go stale (a dashboard path, a permission's name, a plan's included usage, a product's beta status, a command's flag) names its source and the month it was checked at the end of the sentence; a fact about how the platform works carries no date, and changes when a run finds it wrong. There is no chronological log and no run narrative.
+Each page is organized by topic and says what holds now.
+A fact that can go stale (a dashboard path, a permission's name, a plan's included usage, a product's beta status, a command's flag) names its source and the month it was checked at the end of the sentence; a fact about how the platform works carries no date, and changes when a run finds it wrong.
+There is no chronological log and no run narrative.
 
 ## Adding what a run taught
 
-The platform, the dashboard or a command that behaved differently from a sentence here: that sentence changes, with the source and the month. Something one skill's method learned: that skill's own `references/tool-notes.md`. Examples name no account, no zone and no project: placeholders for ids, domains and names. An agent running a skill without the repository at hand reports the finding in its delivery, for whoever maintains the skill.
+The platform, the dashboard or a command that behaved differently from a sentence here: that sentence changes, with the source and the month.
+Something one skill's method learned: that skill's own `references/tool-notes.md`.
+Examples name no account, no zone and no project: placeholders for ids, domains and names.
+An agent running a skill without the repository at hand reports the finding in its delivery, for whoever maintains the skill.

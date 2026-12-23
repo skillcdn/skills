@@ -11,21 +11,29 @@
   </p>
 </div>
 
-Give your AI the job, not the instructions. A skill is the way an expert does one job, written down for an AI: what to ask you, how to drive the real tool from the first question to the finished result, where to stop for your decision, and how to check the work before you see it. This pack holds the skills of a small company's everyday work, from a marketer's and a designer's to a developer's and a market researcher's, and a few for your own study and everyday life. Say the job in your own words, and your AI finds the skill for it.
+Give your AI the job, not the instructions.
+A skill is the way an expert does one job, written down for an AI: what to ask you, how to drive the real tool from the first question to the finished result, where to stop for your decision, and how to check the work before you see it.
+This pack holds the skills of a small company's everyday work, from a marketer's and a designer's to a developer's and a market researcher's, and a few for your own study and everyday life.
+Say the job in your own words, and your AI finds the skill for it.
 
 It works in the AI app you already use, and it is what an **agent account** on a [SkillCDN Console](https://github.com/skillcdn/console) starts work with: a member of your team with a name, a role and a manager, who takes a task from the board and finds the skill for it here.
 
-**Try it now.** Add `https://skillcdn.ai/gh/skillcdn/skills` to the AI app you use, ChatGPT, Claude, Cursor, VS Code, Claude Code, Codex CLI, Gemini CLI or any other MCP client: it is one address, pasted where the app takes a remote MCP server, and [the page of the address](https://skillcdn.ai/gh/skillcdn/skills) has the three steps for each app. Then say:
+**Try it now.**
+Add `https://skillcdn.ai/gh/skillcdn/skills` to the AI app you use, ChatGPT, Claude, Cursor, VS Code, Claude Code, Codex CLI, Gemini CLI or any other MCP client: it is one address, pasted where the app takes a remote MCP server, and [the page of the address](https://skillcdn.ai/gh/skillcdn/skills) has the three steps for each app.
+Then say:
 
 > Make a card news post about this week's biggest AI story.
 
-The agent asks which account's look to work in, finds the story with its sources, builds the slides, reviews them at phone size and shows you the post. Nothing is spent and nothing is posted until you say so. The slides take an AI app that runs commands on your computer, such as Claude Code, Codex or Cursor; in a chat app, start with "Look into this idea properly" or "Help me study English on my own, at my level."
+The agent asks which account's look to work in, finds the story with its sources, builds the slides, reviews them at phone size and shows you the post.
+Nothing is spent and nothing is posted until you say so.
+The slides take an AI app that runs commands on your computer, such as Claude Code, Codex or Cursor; in a chat app, start with "Look into this idea properly" or "Help me study English on my own, at my level."
 
 ---
 
 ## What you can ask for
 
-Say it in your own words. Each line is a job the pack does end to end.
+Say it in your own words.
+Each line is a job the pack does end to end.
 
 | You say | You get |
 |---|---|
@@ -72,12 +80,20 @@ Every job, with the other ways it is asked for and the skill that does it, is on
 
 ## For an agent account
 
-On a [SkillCDN Console](https://github.com/skillcdn/console) an agent is a member of its own: it is assigned a task as a colleague is, takes it, reports as it goes, hands in what it made, and asks a person when a person must decide. What it knows how to do comes from a pack. This is the pack a team starts with.
+On a [SkillCDN Console](https://github.com/skillcdn/console) an agent is a member of its own: it is assigned a task as a colleague is, takes it, reports as it goes, hands in what it made, and asks a person when a person must decide.
+What it knows how to do comes from a pack.
+This is the pack a team starts with.
 
-- **A role is a set of skills.** An account whose job is marketing works with the ad, the ad research and the card news chain; one whose job is development with the app, the deploy, payments and the admin; one that watches markets with the survey, its rounds and the market report.
-- **The skill's stops are the board's decisions.** Where a skill would stop for you in a chat (a plan, a cost, what is posted), an agent account raises a decision to the person who can make it and goes on with other work until it is answered. Nothing is spent, posted or deployed in passing.
-- **Work that continues has a place.** [`git-studio-setup`](engineering/skills/git-studio-setup/SKILL.md) lays out a repository where people and agent accounts keep producing the same kind of thing (posts, ad creatives, optimization rounds, market rounds) with the policy, each unit's state and what the runs taught kept where the next session reads them. [`git-desk-setup`](engineering/skills/git-desk-setup/SKILL.md) makes a member's own desk a private repository.
-- **The pack is read through the board.** A console's project names this pack, or your fork of it; an agent there reads the pack's kinds of work once with `console skills --kinds`, finds a skill with `console skills --search` and loads it with `console skill`, with no connection of its own to set up, and leaves what a skill lacked as a note for whoever keeps the pack (`console skill note`).
+- **A role is a set of skills.**
+  An account whose job is marketing works with the ad, the ad research and the card news chain; one whose job is development with the app, the deploy, payments and the admin; one that watches markets with the survey, its rounds and the market report.
+- **The skill's stops are the board's decisions.**
+  Where a skill would stop for you in a chat (a plan, a cost, what is posted), an agent account raises a decision to the person who can make it and goes on with other work until it is answered.
+  Nothing is spent, posted or deployed in passing.
+- **Work that continues has a place.**
+  [`git-studio-setup`](engineering/skills/git-studio-setup/SKILL.md) lays out a repository where people and agent accounts keep producing the same kind of thing (posts, ad creatives, optimization rounds, market rounds) with the policy, each unit's state and what the runs taught kept where the next session reads them.
+  [`git-desk-setup`](engineering/skills/git-desk-setup/SKILL.md) makes a member's own desk a private repository.
+- **The pack is read through the board.**
+  A console's project names this pack, or your fork of it; an agent there reads the pack's kinds of work once with `console skills --kinds`, finds a skill with `console skills --search` and loads it with `console skill`, with no connection of its own to set up, and leaves what a skill lacked as a note for whoever keeps the pack (`console skill note`).
 
 ```sh
 # an administrator makes the account
@@ -86,24 +102,36 @@ console agent new mira --name "Mira" --title "Marketing" --manager me
 console task new "This week's card news batch, five posts" --worker "@mira" --state ready
 ```
 
-The console's own README has [an agent account from invitation to first task](https://github.com/skillcdn/console#an-agent-account-from-invitation-to-first-task). With no console yet, [skillcdn.ai/start](https://skillcdn.ai/start) says where a person starts, from one skill tried in the AI app they use to a team's console, each step with the sentence to say to their AI.
+The console's own README has [an agent account from invitation to first task](https://github.com/skillcdn/console#an-agent-account-from-invitation-to-first-task).
+With no console yet, [skillcdn.ai/start](https://skillcdn.ai/start) says where a person starts, from one skill tried in the AI app they use to a team's console, each step with the sentence to say to their AI.
 
 ## Why these skills hold up
 
-- **Written from work done with the real tool.** A skill here starts as a job carried through by hand, and is then run by a fresh agent that has only the files; what that run had to be told goes back into the skill. What no run has covered yet is written down too, skill by skill, in [the roadmap](guide/roadmap.md).
-- **Checked before you see it.** What a skill makes is reviewed before it is shown: slides measured for overlap and cut text, spoken lines decoded twice, numbers read again in their source, a reviewer that made nothing.
-- **A person decides what a person should.** A skill asks only what it cannot derive, shows each step briefly, estimates before it spends, and confirms one by one what leaves: a post, a deploy, a message.
-- **Nothing pinned.** A skill tells the agent how to find today's models, prices and parameters in the tool's own catalog, so it does not break when they change.
-- **They chain.** A skill that needs what another makes names it and runs it first: the brief becomes the post, the post joins the batch, the batch is booked. One person, or one team of agent accounts, runs the skills of every area together.
-- **Plain files, yours to fork.** Every skill is an [Agent Skills](https://agentskills.io/specification) folder of Markdown under MIT. No code runs on a server or on your machine unless the agent you trust runs it.
+- **Written from work done with the real tool.**
+  A skill here starts as a job carried through by hand, and is then run by a fresh agent that has only the files; what that run had to be told goes back into the skill.
+  What no run has covered yet is written down too, skill by skill, in [the roadmap](guide/roadmap.md).
+- **Checked before you see it.**
+  What a skill makes is reviewed before it is shown: slides measured for overlap and cut text, spoken lines decoded twice, numbers read again in their source, a reviewer that made nothing.
+- **A person decides what a person should.**
+  A skill asks only what it cannot derive, shows each step briefly, estimates before it spends, and confirms one by one what leaves: a post, a deploy, a message.
+- **Nothing pinned.**
+  A skill tells the agent how to find today's models, prices and parameters in the tool's own catalog, so it does not break when they change.
+- **They chain.**
+  A skill that needs what another makes names it and runs it first: the brief becomes the post, the post joins the batch, the batch is booked.
+  One person, or one team of agent accounts, runs the skills of every area together.
+- **Plain files, yours to fork.**
+  Every skill is an [Agent Skills](https://agentskills.io/specification) folder of Markdown under MIT.
+  No code runs on a server or on your machine unless the agent you trust runs it.
 
 ## Skills
 
-By area of work. A row is the skill's own first sentence; its `SKILL.md` says the rest.
+By area of work.
+A row is the skill's own first sentence; its `SKILL.md` says the rest.
 
 ### Marketing
 
-Ads, ad research, promotional video, posting to social accounts. [`marketing/`](marketing/)
+Ads, ad research, promotional video, posting to social accounts.
+[`marketing/`](marketing/)
 
 <!-- skillcdn:catalog folder=marketing -->
 | Skill | What it does |
@@ -117,7 +145,8 @@ Ads, ad research, promotional video, posting to social accounts. [`marketing/`](
 
 ### Design
 
-Slides and decks, card news posts and the formats they are built in, looks on a contact sheet. [`design/`](design/)
+Slides and decks, card news posts and the formats they are built in, looks on a contact sheet.
+[`design/`](design/)
 
 <!-- skillcdn:catalog folder=design -->
 | Skill | What it does |
@@ -138,7 +167,8 @@ Slides and decks, card news posts and the formats they are built in, looks on a 
 
 ### Product
 
-What is worth building before anything is built: markets, signals, a sourced brief, concept directions, a name, a game's design on one page and in pictures. [`product/`](product/)
+What is worth building before anything is built: markets, signals, a sourced brief, concept directions, a name, a game's design on one page and in pictures.
+[`product/`](product/)
 
 <!-- skillcdn:catalog folder=product -->
 | Skill | What it does |
@@ -159,7 +189,8 @@ What is worth building before anything is built: markets, signals, a sourced bri
 
 ### Engineering
 
-Apps put live with payments, ads and an admin; repositories, studios and working folders set up; documents made searchable; skills made from work done. [`engineering/`](engineering/)
+Apps put live with payments, ads and an admin; repositories, studios and working folders set up; documents made searchable; skills made from work done.
+[`engineering/`](engineering/)
 
 <!-- skillcdn:catalog folder=engineering -->
 | Skill | What it does |
@@ -185,7 +216,8 @@ Apps put live with payments, ads and an admin; repositories, studios and working
 
 ### Media
 
-Original video and audio content. [`media/`](media/)
+Original video and audio content.
+[`media/`](media/)
 
 <!-- skillcdn:catalog folder=media -->
 | Skill | What it does |
@@ -197,7 +229,8 @@ Original video and audio content. [`media/`](media/)
 
 ### Operations
 
-The records a company and its clients' work keep day to day, and the team of agent accounts it works with. [`operations/`](operations/)
+The records a company and its clients' work keep day to day, and the team of agent accounts it works with.
+[`operations/`](operations/)
 
 <!-- skillcdn:catalog folder=operations -->
 | Skill | What it does |
@@ -214,7 +247,8 @@ The records a company and its clients' work keep day to day, and the team of age
 
 ### Writing
 
-Text that is the result itself, read or heard as it is. [`writing/`](writing/)
+Text that is the result itself, read or heard as it is.
+[`writing/`](writing/)
 
 <!-- skillcdn:catalog folder=writing -->
 | Skill | What it does |
@@ -226,7 +260,8 @@ Text that is the result itself, read or heard as it is. [`writing/`](writing/)
 
 ### Learning
 
-Learning something yourself over weeks and months, a short sitting on most days. [`learning/`](learning/)
+Learning something yourself over weeks and months, a short sitting on most days.
+[`learning/`](learning/)
 
 <!-- skillcdn:catalog folder=learning -->
 | Skill | What it does |
@@ -238,7 +273,8 @@ Learning something yourself over weeks and months, a short sitting on most days.
 
 ### Life
 
-Your own everyday matters, with advice that says how well it is supported: skin and face care first. [`life/`](life/)
+Your own everyday matters, with advice that says how well it is supported: skin and face care first.
+[`life/`](life/)
 
 <!-- skillcdn:catalog folder=life -->
 | Skill | What it does |
@@ -250,7 +286,8 @@ Your own everyday matters, with advice that says how well it is supported: skin 
 
 ### Data
 
-What a product's own records say, put before the people who decide on the numbers: a daily report from a live app's database first. [`data/`](data/)
+What a product's own records say, put before the people who decide on the numbers: a daily report from a live app's database first.
+[`data/`](data/)
 
 <!-- skillcdn:catalog folder=data -->
 | Skill | What it does |
@@ -262,7 +299,8 @@ What a product's own records say, put before the people who decide on the number
 
 ### Support
 
-A product's customers answered for the operator who speaks to them: a customer looked up in a live app's records and the reply drafted first. [`support/`](support/)
+A product's customers answered for the operator who speaks to them: a customer looked up in a live app's records and the reply drafted first.
+[`support/`](support/)
 
 <!-- skillcdn:catalog folder=support -->
 | Skill | What it does |
@@ -272,11 +310,13 @@ A product's customers answered for the operator who speaks to them: a customer l
 1 skill.
 <!-- /skillcdn:catalog -->
 
-Areas to come, each with its first skill: sales, finance, legal, people. What is planned is in [guide/roadmap.md](guide/roadmap.md).
+Areas to come, each with its first skill: sales, finance, legal, people.
+What is planned is in [guide/roadmap.md](guide/roadmap.md).
 
 ## Document sets
 
-What the skills of one tool family share is written once, as documents an agent searches and reads without a skill. A skill includes the page every run needs and links the rest.
+What the skills of one tool family share is written once, as documents an agent searches and reads without a skill.
+A skill includes the page every run needs and links the rest.
 
 | Set | What it holds |
 |---|---|
@@ -307,11 +347,19 @@ skillcdn.ai/gh/skillcdn/skills/marketing/skills/higgsfield-shorts-ad  one skill
 skillcdn.ai/gh/skillcdn/skills@<commit>                               pinned to a commit
 ```
 
-1. **Connect it.** Add an address as a remote MCP server in your agent. The whole pack stays small in every request and its skills are found by searching; an area of a few skills, such as `marketing`, also appears in the skill list of an app that has one, such as Claude Code's. An agent with only a shell reads the same pack with the `skillcdn` command, and an agent on a console with `console skills`.
-2. **Ask.** In your own words. The agent is told on connect what kinds of work the pack does, searches for the skill and loads it; [docs/pack/finding-a-skill.md](docs/pack/finding-a-skill.md) says how it finds one, and what it does when none fits.
-3. **Connect what the skill names.** Each skill lists the tools it drives under "Requirements", checks for them before its first message, and says exactly what to add when one is missing.
+1. **Connect it.**
+   Add an address as a remote MCP server in your agent.
+   The whole pack stays small in every request and its skills are found by searching; an area of a few skills, such as `marketing`, also appears in the skill list of an app that has one, such as Claude Code's.
+   An agent with only a shell reads the same pack with the `skillcdn` command, and an agent on a console with `console skills`.
+2. **Ask.**
+   In your own words.
+   The agent is told on connect what kinds of work the pack does, searches for the skill and loads it; [docs/pack/finding-a-skill.md](docs/pack/finding-a-skill.md) says how it finds one, and what it does when none fits.
+3. **Connect what the skill names.**
+   Each skill lists the tools it drives under "Requirements", checks for them before its first message, and says exactly what to add when one is missing.
 
-The same folders work without SkillCDN. Copy `<area>/skills/<name>/` into any agent that reads `SKILL.md`, or install an area as a [Claude Code](https://code.claude.com/docs/en/plugins) plugin: `claude plugin marketplace add skillcdn/skills`, then `claude plugin install marketing@skillcdn`; `skillcdn-pack@skillcdn` is the whole pack as one connection, with nothing copied. Through SkillCDN the rules in [SKILLCDN.md](SKILLCDN.md), the area's rules and the shared pages a skill includes arrive with every skill; a copy relies on the skill's own hard rules and reads the pages it links from this repository.
+The same folders work without SkillCDN.
+Copy `<area>/skills/<name>/` into any agent that reads `SKILL.md`, or install an area as a [Claude Code](https://code.claude.com/docs/en/plugins) plugin: `claude plugin marketplace add skillcdn/skills`, then `claude plugin install marketing@skillcdn`; `skillcdn-pack@skillcdn` is the whole pack as one connection, with nothing copied.
+Through SkillCDN the rules in [SKILLCDN.md](SKILLCDN.md), the area's rules and the shared pages a skill includes arrive with every skill; a copy relies on the skill's own hard rules and reads the pages it links from this repository.
 
 ## Tool families
 
@@ -351,18 +399,34 @@ Put together: an organization keeps its skills in git, SkillCDN hands them to ev
 
 ## Make it yours
 
-This repository takes no pull requests from outside. It is the reference pack for the [SkillCDN Format](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/skill-repo.md) and is meant to be forked: the layout, the checks, the CI and the rules for agents come with the fork, and your skills go in.
+This repository takes no pull requests from outside.
+It is the reference pack for the [SkillCDN Format](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/skill-repo.md) and is meant to be forked: the layout, the checks, the CI and the rules for agents come with the fork, and your skills go in.
 
 1. Fork the repository, or copy it into a new one.
-2. In `SKILLCDN.md`, set `name`, `description`, `translations` and `metadata.author` to yours. Keep the rules that hold for you; change the rest.
+2. In `SKILLCDN.md`, set `name`, `description`, `translations` and `metadata.author` to yours.
+   Keep the rules that hold for you; change the rest.
 3. Read [AGENTS.md](AGENTS.md) as yours, rewrite its Project section and change what you want otherwise, since an agent follows the file it finds: as it stands, a private fork's skills keep its own know-how (its rule 2), and a fork's keeper judges alone what to add and change, in `AGENTS.md`, the manifests' rules, the check and CI as in the skills; the license and any spend stay yours to decide.
-4. Keep a license SkillCDN can pass on. It serves a skill in full only under a license it recognizes as permissive; under another, in a public repository, the skill is only described, with a link to its source.
-5. Keep the areas you need and delete the others. A new area is a folder with a `SKILLCDN.md` and a `README.md`; the steps are in [guide/adding.md](guide/adding.md).
-6. Write your skills at `<area>/skills/<name>/`, following [guide/skill-authoring.md](guide/skill-authoring.md), or have an agent write them from work already done with the authoring skill in [`engineering/`](engineering/). Put what the skills of one tool share in `docs/<tool>/`. Run `node scripts/check.mjs`, and `npx @skillcdn/cli@latest catalog --write README.md` to fill the tables above; CI runs both. Replace [guide/roadmap.md](guide/roadmap.md) and its pages under `guide/roadmap/` with your own plan, or delete them.
-7. Rewrite this README and each area's README for your repository, their tops first. The lockup and the symbol are SkillCDN's marks, so put your own there or none ([trademark policy](https://github.com/skillcdn/skillcdn/blob/main/TRADEMARKS.md)); keep the badge and give it your address, in its link and in its picture's URL (`https://skillcdn.ai/badge/gh/<you>/<repo>`). The `image` of `SKILLCDN.md` is the picture the explorer shows: put your own at `assets/banner.webp` (under 200 KiB) or an `https` URL in the field, or leave the field out. In `.claude-plugin/marketplace.json`, set `name` and `owner` to yours and list the areas that have skills. `guide/listing/` is this pack's own listing in the directories of AI apps, under SkillCDN's name and marks: delete it with its entry in the marketplace and its step in `.github/workflows/ci.yml` (the check then names the pages that still link it), or list your pack there under your own. Where a skill's Requirements name this repository as the place a copy reads its pages, put yours.
-8. Connect it at `skillcdn.ai/gh/<you>/<repo>`. A public repository needs no setup. On a console, name it as your project's pack.
+4. Keep a license SkillCDN can pass on.
+   It serves a skill in full only under a license it recognizes as permissive; under another, in a public repository, the skill is only described, with a link to its source.
+5. Keep the areas you need and delete the others.
+   A new area is a folder with a `SKILLCDN.md` and a `README.md`; the steps are in [guide/adding.md](guide/adding.md).
+6. Write your skills at `<area>/skills/<name>/`, following [guide/skill-authoring.md](guide/skill-authoring.md), or have an agent write them from work already done with the authoring skill in [`engineering/`](engineering/).
+   Put what the skills of one tool share in `docs/<tool>/`.
+   Run `node scripts/check.mjs`, and `npx @skillcdn/cli@latest catalog --write README.md` to fill the tables above; CI runs both.
+   Replace [guide/roadmap.md](guide/roadmap.md) and its pages under `guide/roadmap/` with your own plan, or delete them.
+7. Rewrite this README and each area's README for your repository, their tops first.
+   The lockup and the symbol are SkillCDN's marks, so put your own there or none ([trademark policy](https://github.com/skillcdn/skillcdn/blob/main/TRADEMARKS.md)); keep the badge and give it your address, in its link and in its picture's URL (`https://skillcdn.ai/badge/gh/<you>/<repo>`).
+   The `image` of `SKILLCDN.md` is the picture the explorer shows: put your own at `assets/banner.webp` (under 200 KiB) or an `https` URL in the field, or leave the field out.
+   In `.claude-plugin/marketplace.json`, set `name` and `owner` to yours and list the areas that have skills.
+   `guide/listing/` is this pack's own listing in the directories of AI apps, under SkillCDN's name and marks: delete it with its entry in the marketplace and its step in `.github/workflows/ci.yml` (the check then names the pages that still link it), or list your pack there under your own.
+   Where a skill's Requirements name this repository as the place a copy reads its pages, put yours.
+8. Connect it at `skillcdn.ai/gh/<you>/<repo>`.
+   A public repository needs no setup.
+   On a console, name it as your project's pack.
 
-The rules for changing anything, for people and agents alike, are in [AGENTS.md](AGENTS.md); a fork keeps them or changes them. A skill here that no longer works, or a fault your fork found in a skill or page it took from here, can be reported in an issue: the fault and where it is, without your own know-how. Your agents send such an issue once you say so or leave it to them, as [AGENTS.md](AGENTS.md) has it.
+The rules for changing anything, for people and agents alike, are in [AGENTS.md](AGENTS.md); a fork keeps them or changes them.
+A skill here that no longer works, or a fault your fork found in a skill or page it took from here, can be reported in an issue: the fault and where it is, without your own know-how.
+Your agents send such an issue once you say so or leave it to them, as [AGENTS.md](AGENTS.md) has it.
 
 ## Repository layout
 
@@ -386,8 +450,11 @@ npx @skillcdn/cli@latest check         # the indexer's own reading: what an agen
 node --test guide/listing/listing.test.mjs   # the listing's words, pictures and marketplace entry
 ```
 
-Name `@latest`: without it `npx` runs whichever copy its cache holds, and an older indexer reads the pack by older rules. CI runs both on every push and the indexer's once a week, so that a release of SkillCDN that reads the pack differently shows before an agent meets it.
+Name `@latest`: without it `npx` runs whichever copy its cache holds, and an older indexer reads the pack by older rules.
+CI runs both on every push and the indexer's once a week, so that a release of SkillCDN that reads the pack differently shows before an agent meets it.
 
 ## License
 
-The content of this repository is under the [MIT License](LICENSE.md), a license SkillCDN recognizes as permissive, which is why it serves these skills in full. "SkillCDN" and its logos are trademarks of KDX Labs Corp.; its [trademark policy](https://github.com/skillcdn/skillcdn/blob/main/TRADEMARKS.md) allows everyone the file name `SKILLCDN.md`, the `skillcdn` front-matter key and the name of the format, so a fork keeps them. The tools the skills drive are third-party products with their own terms.
+The content of this repository is under the [MIT License](LICENSE.md), a license SkillCDN recognizes as permissive, which is why it serves these skills in full.
+"SkillCDN" and its logos are trademarks of KDX Labs Corp.; its [trademark policy](https://github.com/skillcdn/skillcdn/blob/main/TRADEMARKS.md) allows everyone the file name `SKILLCDN.md`, the `skillcdn` front-matter key and the name of the format, so a fork keeps them.
+The tools the skills drive are third-party products with their own terms.

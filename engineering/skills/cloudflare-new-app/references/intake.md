@@ -1,17 +1,41 @@
 # Intake: the questions and what they derive
 
-A question half answered by the request is asked for its missing half only. A request that is a link to a mockup or a reference site is read first: it answers what it shows (the idea, the audience, the name, the look, a sign-in its text names), the message says what was taken from it, and the questions it leaves are asked, plus one it raises: whether the sample content it shows goes in as marked sample data (stack.md's `db/seed.sql`) or the site opens empty. When the user said to go ahead alone, questions 3 to 6 are not asked: their defaults go into the plan.
+A question half answered by the request is asked for its missing half only.
+A request that is a link to a mockup or a reference site is read first: it answers what it shows (the idea, the audience, the name, the look, a sign-in its text names), the message says what was taken from it, and the questions it leaves are asked, plus one it raises: whether the sample content it shows goes in as marked sample data (stack.md's `db/seed.sql`) or the site opens empty.
+When the user said to go ahead alone, questions 3 to 6 are not asked: their defaults go into the plan.
 
 ## The questions
 
-1. **The idea.** "What should the app do, in a few sentences, and who is it for? Who runs it: you, or a company, where you are based, and a contact email for the site? If you have a name in mind, or an example site or a sketch, send it." Skipped where the request already says; the owner and contact may be "later", and the legal pages then carry a marked placeholder.
-2. **Languages.** "Which languages should it speak? Name the main one first." Default when unanswered: the language the user wrote in, alone.
-3. **Sign-in.** "Do people need an account? If yes, how should they sign in: with Google, with the sign-in most people in <the main market> use (<the provider auth.md's market table names for it>), with an email link (that one needs a sending service, set up at the launch), or a mix?" Default: Google when anything is kept per person, with the market's provider offered when the table names one; none when nothing is. In both cases the core action works for a guest first (auth.md "The guest path"). A team tool gets [team-tool.md](team-tool.md)'s question in place of this one.
-4. **Domain.** "Do you already have a web address (domain) for it, should I look for one to buy (I show the price first), or do we start on a free address and decide later?" Default: later.
-5. **The look.** "How should it feel? A site you like, a few colors, a mood in two or three words, or I propose a look." Default: a proposal from the idea and the audience.
-6. **Must-haves.** "Is there anything it must do from day one that I have not mentioned, such as taking payments, sending emails, or a page people already expect?" Default: none.
+1. **The idea.**
+   "What should the app do, in a few sentences, and who is it for?
+   Who runs it: you, or a company, where you are based, and a contact email for the site?
+   If you have a name in mind, or an example site or a sketch, send it."
+   Skipped where the request already says; the owner and contact may be "later", and the legal pages then carry a marked placeholder.
+2. **Languages.**
+   "Which languages should it speak?
+   Name the main one first."
+   Default when unanswered: the language the user wrote in, alone.
+3. **Sign-in.**
+   "Do people need an account?
+   If yes, how should they sign in: with Google, with the sign-in most people in <the main market> use (<the provider auth.md's market table names for it>), with an email link (that one needs a sending service, set up at the launch), or a mix?"
+   Default: Google when anything is kept per person, with the market's provider offered when the table names one; none when nothing is.
+   In both cases the core action works for a guest first (auth.md "The guest path").
+   A team tool gets [team-tool.md](team-tool.md)'s question in place of this one.
+4. **Domain.**
+   "Do you already have a web address (domain) for it, should I look for one to buy (I show the price first), or do we start on a free address and decide later?"
+   Default: later.
+5. **The look.**
+   "How should it feel?
+   A site you like, a few colors, a mood in two or three words, or I propose a look."
+   Default: a proposal from the idea and the audience.
+6. **Must-haves.**
+   "Is there anything it must do from day one that I have not mentioned, such as taking payments, sending emails, or a page people already expect?"
+   Default: none.
 
-Then, in a second message, so that the questions stay short: "While I plan, you can create the Cloudflare key I will need to put it online: [the steps of tokens.md with its always rows, and its Images row while the app keeps the scaffold's images binding (stack.md "Files at the root"); add the Registrar row if you want me to buy a domain]. Save it in a file named `.cf-token` in `<the parent of the project's folder>` (I move it into the project when the project exists) and tell me; that keeps it out of this chat. If you paste it here instead, I move it into that file and never repeat it. If the app writes text with AI, also create a Gemini API key (Google AI Studio > Get API key, with billing turned on so that your visitors' inputs are not used to improve Google's products) and save it as one line in a file named `.gemini-key` there; it becomes the project's `GEMINI_API_KEY`."
+Then, in a second message, so that the questions stay short: "While I plan, you can create the Cloudflare key I will need to put it online: [the steps of tokens.md with its always rows, and its Images row while the app keeps the scaffold's images binding (stack.md "Files at the root"); add the Registrar row if you want me to buy a domain].
+Save it in a file named `.cf-token` in `<the parent of the project's folder>` (I move it into the project when the project exists) and tell me; that keeps it out of this chat.
+If you paste it here instead, I move it into that file and never repeat it.
+If the app writes text with AI, also create a Gemini API key (Google AI Studio > Get API key, with billing turned on so that your visitors' inputs are not used to improve Google's products) and save it as one line in a file named `.gemini-key` there; it becomes the project's `GEMINI_API_KEY`."
 
 ## What the answers derive
 
@@ -32,10 +56,25 @@ Then, in a second message, so that the questions stay short: "While I plan, you 
 
 ## Pages every app gets
 
-Besides the pages of the idea: the home page with the one-sentence entity statement and a short FAQ; an about page (a section of the home page for a small app); terms and privacy pages per locale (a refund page only when money is taken); a not-found page; the sign-in and account pages when sign-in exists; `sitemap.xml`, `robots.txt`, `llms.txt`; the share image per locale and the favicon set. "Small" is not a reason to drop any of these: they cost minutes and the delivery is judged on them. The app's own screen, when it shows only the visitor's data, is a private page: it exists, but it is kept out of the sitemap and marked `noindex` (seo-geo.md). A team tool gets the pages team-tool.md lists, none of them made to be found. A fact the home page's entity sentence or the FAQ needs that the answers lack (where, since when, what it costs, how to join) is asked once in the plan message or left as a marked placeholder, listed with what is open.
+Besides the pages of the idea: the home page with the one-sentence entity statement and a short FAQ; an about page (a section of the home page for a small app); terms and privacy pages per locale (a refund page only when money is taken); a not-found page; the sign-in and account pages when sign-in exists; `sitemap.xml`, `robots.txt`, `llms.txt`; the share image per locale and the favicon set.
+"Small" is not a reason to drop any of these: they cost minutes and the delivery is judged on them.
+The app's own screen, when it shows only the visitor's data, is a private page: it exists, but it is kept out of the sitemap and marked `noindex` (seo-geo.md).
+A team tool gets the pages team-tool.md lists, none of them made to be found.
+A fact the home page's entity sentence or the FAQ needs that the answers lack (where, since when, what it costs, how to join) is asked once in the plan message or left as a marked placeholder, listed with what is open.
 
 ## The plan message
 
 Ten lines at most, one per label, no jargon beyond a name in parentheses:
 
-> Here is the plan. **Name:** <name> (in `<folder>`). **Pages:** home, <...>. **Keeps:** <entities in plain words>. **Languages:** <list>, <main> first. **Sign-in:** <provider or none>; saving works before signing in, on this device. **Look:** <direction>, I will show it before building the rest. **Runs on:** Cloudflare's <free plan, or the paid plan because ...>; a web address <is yours already / comes later / I look one up and show its price before buying>; changes go live once <you / the team / <names>> put them on its main line (`main`). **Also:** icons and share image, analytics, tests, a private repository on GitHub (public if you ask), set up for the team <on a console project (one you have, or a new one where you may make one) / with its open items in a file, as there is no console here>; the README in <language>, the documents agents read in English. **Made with:** <framework> on the path Cloudflare recommends today, because <one reason>. **You will do:** create the Cloudflare key (now), the Google sign-in keys (at launch, I give the exact steps), <nameservers>. OK?
+> Here is the plan.
+> **Name:** <name> (in `<folder>`).
+> **Pages:** home, <...>.
+> **Keeps:** <entities in plain words>.
+> **Languages:** <list>, <main> first.
+> **Sign-in:** <provider or none>; saving works before signing in, on this device.
+> **Look:** <direction>, I will show it before building the rest.
+> **Runs on:** Cloudflare's <free plan, or the paid plan because ...>; a web address <is yours already / comes later / I look one up and show its price before buying>; changes go live once <you / the team / <names>> put them on its main line (`main`).
+> **Also:** icons and share image, analytics, tests, a private repository on GitHub (public if you ask), set up for the team <on a console project (one you have, or a new one where you may make one) / with its open items in a file, as there is no console here>; the README in <language>, the documents agents read in English.
+> **Made with:** <framework> on the path Cloudflare recommends today, because <one reason>.
+> **You will do:** create the Cloudflare key (now), the Google sign-in keys (at launch, I give the exact steps), <nameservers>.
+> OK?

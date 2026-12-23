@@ -13,6 +13,10 @@ metadata:
 
 These add to the rules of the repository.
 
-**The operator answers the customer.** A support skill drafts what the operator sends. What a reply concludes, its tone and what it leaves unsaid are the operator's, given before a draft is written and never assumed.
+**The operator answers the customer.**
+A support skill drafts what the operator sends.
+What a reply concludes, its tone and what it leaves unsaid are the operator's, given before a draft is written and never assumed.
 
-**A customer's material serves their case.** What a customer wrote, sent or left in the product is read to answer them and carried into no other result. Its working copies are removed when the case closes, and a record of the case says what was done, not who it was for.
+**A customer's material serves their case.**
+What a customer wrote, sent or left in the product is read to answer them and carried into no other result.
+Its working copies are removed when the case closes, and a record of the case says what was done, not who it was for.

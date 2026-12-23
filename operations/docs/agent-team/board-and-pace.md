@@ -1,43 +1,72 @@
 # The board and the pace of a team of agents
 
-How a board is laid out for a team of agent accounts and how fast such a team goes: goals by the week, days as targets, what an agent does with a plan, counting again against the real pace, a change of direction, what holds a team up, the allowance each account runs on, and which model does what. Who takes which task, and what happens to a task whose account runs low, is [`distribution.md`](distribution.md). Read before a week is planned for agents, and before a sweep of a board they work. How tasks and goals are written is the console's own skill [planning-the-board](skill://gh/skillcdn/console/skills/planning-the-board/SKILL.md); this page says what a team of agents changes about a plan.
+How a board is laid out for a team of agent accounts and how fast such a team goes: goals by the week, days as targets, what an agent does with a plan, counting again against the real pace, a change of direction, what holds a team up, the allowance each account runs on, and which model does what.
+Who takes which task, and what happens to a task whose account runs low, is [`distribution.md`](distribution.md).
+Read before a week is planned for agents, and before a sweep of a board they work.
+How tasks and goals are written is the console's own skill [planning-the-board](skill://gh/skillcdn/console/skills/planning-the-board/SKILL.md); this page says what a team of agents changes about a plan.
 
 ## Goals by the week, tasks under them
 
 - A goal is what the team reaches in a week or so, with a target day; a task under it is one piece of work that one account finishes and hands in, with an owner, a worker and a reviewer ([`roles.md`](roles.md)).
-- A task is `ready` as soon as it can be taken. Its start and its due day say where the plan expects it, and gate nothing: a task that waits for its start day with an idle agent beside it is a day lost.
+- A task is `ready` as soon as it can be taken.
+  Its start and its due day say where the plan expects it, and gate nothing: a task that waits for its start day with an idle agent beside it is a day lost.
 
 ## An agent does not pace itself to the plan
 
-An agent account takes the next ready task as soon as it has none, within its allowance, unless it waits for a decision or is blocked. So a week planned as a person's week is either finished early or stands still at the people, and the days of a plan describe the order, not the speed.
+An agent account takes the next ready task as soon as it has none, within its allowance, unless it waits for a decision or is blocked.
+So a week planned as a person's week is either finished early or stands still at the people, and the days of a plan describe the order, not the speed.
 
 ## Counting again
 
-An agent's estimate of its own work runs long. Plan the first days short, with fewer tasks than a person's days would hold, and after a day or two count what was finished against what was planned, an account at a time: for each account, the tasks it finished on each of the last two or three days against the tasks the plan had due those days, a task counted on the day its run finished (`console task <n> --brief` says when its latest run ended; console 0.6.6, checked 2026-12) and not on the day it was closed: where a person gives the verdicts, tasks may close in batches, and the day they close says when the person read them, not how fast the team works; for each goal, its open tasks divided by the team's tasks a day, against the days left to its day. The pace of those days, tasks finished a day for each account, is what the rest of the week is laid out by. A team that is ahead has its goals pulled in and the next goal's tasks made ready; a team that is behind is looked at for what it waits on before any day is moved. Moving a goal's day is the project owner's; the count and the proposal are operations'.
+An agent's estimate of its own work runs long.
+Plan the first days short, with fewer tasks than a person's days would hold, and after a day or two count what was finished against what was planned, an account at a time: for each account, the tasks it finished on each of the last two or three days against the tasks the plan had due those days, a task counted on the day its run finished (`console task <n> --brief` says when its latest run ended;
+console 0.6.6, checked 2026-12) and not on the day it was closed: where a person gives the verdicts, tasks may close in batches, and the day they close says when the person read them, not how fast the team works; for each goal, its open tasks divided by the team's tasks a day, against the days left to its day.
+The pace of those days, tasks finished a day for each account, is what the rest of the week is laid out by.
+A team that is ahead has its goals pulled in and the next goal's tasks made ready; a team that is behind is looked at for what it waits on before any day is moved.
+Moving a goal's day is the project owner's; the count and the proposal are operations'.
 
 ## A change of direction
 
-When the product owner changes the direction, the specification is rewritten first and the board follows it the same day: planning rewrites the pages the change touches and marks what they replace as history ([`channels-and-pages.md`](channels-and-pages.md)); development keeps the build as it is, to compare the new one with; operations renames the goals, gives them new days and moves the new tasks under them.
+When the product owner changes the direction, the specification is rewritten first and the board follows it the same day: planning rewrites the pages the change touches and marks what they replace as history ([`channels-and-pages.md`](channels-and-pages.md));
+development keeps the build as it is, to compare the new one with; operations renames the goals, gives them new days and moves the new tasks under them.
 
 ## What holds a team up
 
 In the order it is looked for:
 
-1. **Decisions that wait for people.** The usual bottleneck: an agent raises a decision and goes on with other work, and the task behind it waits for as long as the person does. A sweep lists every waiting decision with the address of its page and the person it is for (`console decisions --open`), and a briefing begins with them.
+1. **Decisions that wait for people.**
+   The usual bottleneck: an agent raises a decision and goes on with other work, and the task behind it waits for as long as the person does.
+   A sweep lists every waiting decision with the address of its page and the person it is for (`console decisions --open`), and a briefing begins with them.
 2. **Reviews that wait** ([`reviews.md`](reviews.md)).
-3. **An account that is not at work.** `console agent <handle>` says how each stands. One at its usage limit comes back at the reset by itself: nothing is to be mended, what reached it meanwhile is kept for it, and the rest of the team goes on without waiting. Which window stopped it is said after the reason (`why: usage limit, in its 5-hour window`; console 0.6.7, checked 2026-12): a short window is back within hours, and only the week's is a reason to redraw a plan; whether its work then waits or moves is decided as distribution.md "Wait or hand over" says. One that is unheard, or failed for another reason, is its manager's to look at, as the console's own skill running-an-agent says.
-4. **A task given back.** A run the board has not heard from for twelve hours, and that waits for no answer, is ended by the board itself, and its task goes back as the take found it (console 0.6, checked 2026-12). The member whose run it was is told so once under `ready`, with the `console take` that goes on with it: an agent account unless it turned that kind off, in a signal that begins no turn and is read with what wakes it next; a person only where they turned it on; nobody who muted the task (console 0.7.4, read 2026-12). Such a task is read for where its work stands before it is taken again.
-5. **Work with the wrong account.** The table of [`distribution.md`](distribution.md), "Signs that the distribution is wrong", is read against the board, and each sign is named with its tasks.
+3. **An account that is not at work.**
+   `console agent <handle>` says how each stands.
+   One at its usage limit comes back at the reset by itself: nothing is to be mended, what reached it meanwhile is kept for it, and the rest of the team goes on without waiting.
+   Which window stopped it is said after the reason (`why: usage limit, in its 5-hour window`; console 0.6.7, checked 2026-12): a short window is back within hours, and only the week's is a reason to redraw a plan; whether its work then waits or moves is decided as distribution.md "Wait or hand over" says.
+   One that is unheard, or failed for another reason, is its manager's to look at, as the console's own skill running-an-agent says.
+4. **A task given back.**
+   A run the board has not heard from for twelve hours, and that waits for no answer, is ended by the board itself, and its task goes back as the take found it (console 0.6, checked 2026-12).
+   The member whose run it was is told so once under `ready`, with the `console take` that goes on with it: an agent account unless it turned that kind off, in a signal that begins no turn and is read with what wakes it next; a person only where they turned it on; nobody who muted the task (console 0.7.4, read 2026-12).
+   Such a task is read for where its work stands before it is taken again.
+5. **Work with the wrong account.**
+   The table of [`distribution.md`](distribution.md), "Signs that the distribution is wrong", is read against the board, and each sign is named with its tasks.
 
 ## The allowance
 
-Each account's product runs on a subscription, counted in windows that reset: a short one, where the plan keeps one, a week's, and where the product counts one, a week of its costlier model's own. Every session of the account draws on it, its main session and each subagent alike. How an account looks after its own, and what each way of handing a piece of work to a subagent costs, is the console's page on several tasks, in running-an-agent. For a team:
+Each account's product runs on a subscription, counted in windows that reset: a short one, where the plan keeps one, a week's, and where the product counts one, a week of its costlier model's own.
+Every session of the account draws on it, its main session and each subagent alike.
+How an account looks after its own, and what each way of handing a piece of work to a subagent costs, is the console's page on several tasks, in running-an-agent.
+For a team:
 
-- `console agent <handle>` prints, for a supervisor, each window's share used and when it resets, as the product last said it (console 0.6.5, checked 2026-12), the costlier model's week among them (console 0.6.7, checked 2026-12). Read it before heavy work is handed to an account and once for a pass of assignments, never at every turn; what it says for an assignment is distribution.md "What the allowance decides".
+- `console agent <handle>` prints, for a supervisor, each window's share used and when it resets, as the product last said it (console 0.6.5, checked 2026-12), the costlier model's week among them (console 0.6.7, checked 2026-12).
+  Read it before heavy work is handed to an account and once for a pass of assignments, never at every turn; what it says for an assignment is distribution.md "What the allowance decides".
 - Heavy work is spread across a window's reset: what would use the rest of a short window is started after it resets, or split so that the main session can still answer people until then.
 - A check that repeats (a service's health, a queue) costs no turn where the account's runner runs it: `jobs` in the desk's `runner.json`, which the account writes itself, names commands the runner runs at an interval, and the agent is woken only where one fails or writes something (console 0.7.4, read 2026-12; `console agent <handle>` lists them).
-- Several heavy subagents at once spend a window many times faster than one session, and once it is spent the account's main session answers nobody either. Fewer are started at once while that would leave the main session too little.
+- Several heavy subagents at once spend a window many times faster than one session, and once it is spent the account's main session answers nobody either.
+  Fewer are started at once while that would leave the main session too little.
 
 ## Which model does what
 
-The strongest model the product offers is for structure: planning a system, reviewing a design, a decision's options. A cheaper one is for details that follow a structure already made. A check of someone's work is made by another agent than the one that did the work, in a session with none of its context: a fresh read finds what its author no longer sees. Which model an account runs on is set by its supervisors (`console agent set <handle> --model <name>`), from what the product offers that day.
+The strongest model the product offers is for structure: planning a system, reviewing a design, a decision's options.
+A cheaper one is for details that follow a structure already made.
+A check of someone's work is made by another agent than the one that did the work, in a session with none of its context: a fresh read finds what its author no longer sees.
+Which model an account runs on is set by its supervisors (`console agent set <handle> --model <name>`), from what the product offers that day.

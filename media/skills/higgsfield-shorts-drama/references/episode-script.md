@@ -1,6 +1,7 @@
 # Episode script: the cut table
 
-One episode is one Markdown file: a header table, the reference table, the cut table, the edit plan, and the prompt conventions that hold for the episode. An example of the cut table as data is [cut-list.example.json](../assets/cut-list.example.json): an agent may keep the cut table as that JSON and update it per phase, writing the Markdown from it at the checkpoints; the ledger lives in the production log.
+One episode is one Markdown file: a header table, the reference table, the cut table, the edit plan, and the prompt conventions that hold for the episode.
+An example of the cut table as data is [cut-list.example.json](../assets/cut-list.example.json): an agent may keep the cut table as that JSON and update it per phase, writing the Markdown from it at the checkpoints; the ledger lives in the production log.
 
 ## Header
 
@@ -47,20 +48,27 @@ Total the lengths under the table.
 
 ## Writing lines
 
-- Short. Five to twelve words, one breath, commas where the voice should pause; within the subtitle cap of [editing.md](editing.md) (about 18 Hangul or 32 Latin characters per line, two lines), or the line is two cues. Lines in one cut are at least a second apart; the last line ends at least half a second before the cut does, or the edit cannot trim the tail.
-- Plain words. A word the viewer must decode, a coined term, or a sound the model is known to slur in the dialogue language ([/docs/higgsfield/pronunciation.md](/docs/higgsfield/pronunciation.md)) is replaced with a plain word of the same meaning before the first take. Ordinary words are otherwise left as written; a script rewritten around sounds loses its voice.
-- A character's name is never the first word of a line, and a name whose sound the model has bent before is left out of the line when the sentence survives without it. Names and key words (a secret said aloud, the ending's lines) are what the review looks at first; they carry a prompt spelling from the first take when they are not said the way they are written.
+- Short.
+  Five to twelve words, one breath, commas where the voice should pause; within the subtitle cap of [editing.md](editing.md) (about 18 Hangul or 32 Latin characters per line, two lines), or the line is two cues.
+  Lines in one cut are at least a second apart; the last line ends at least half a second before the cut does, or the edit cannot trim the tail.
+- Plain words.
+  A word the viewer must decode, a coined term, or a sound the model is known to slur in the dialogue language ([/docs/higgsfield/pronunciation.md](/docs/higgsfield/pronunciation.md)) is replaced with a plain word of the same meaning before the first take.
+  Ordinary words are otherwise left as written; a script rewritten around sounds loses its voice.
+- A character's name is never the first word of a line, and a name whose sound the model has bent before is left out of the line when the sentence survives without it.
+  Names and key words (a secret said aloud, the ending's lines) are what the review looks at first; they carry a prompt spelling from the first take when they are not said the way they are written.
 - A line that must land in a window is given one: "between 3 and 5.5 seconds".
 - The inner voice narrates the situation at turning points, in the character's own voice, in the tense the bible fixed; it is marked so the prompt keeps the mouth closed.
 - Every line is read against the knowledge table before the checkpoint: who hears it, and what do they know at this second.
 
 ## Edit plan
 
-A table of position and overlay: where the name cards go (first appearance, top of frame, name plus relationship), term cards, flash inserts (picture only), fades, freeze at the end. End it with the line "Not on screen: series title, next-episode card" unless the user asked for them.
+A table of position and overlay: where the name cards go (first appearance, top of frame, name plus relationship), term cards, flash inserts (picture only), fades, freeze at the end.
+End it with the line "Not on screen: series title, next-episode card" unless the user asked for them.
 
 ## Prompt conventions for the episode
 
-The lines that every prompt of this episode repeats: the style line, the reference mapping, the continuity clauses (hair color, a ring worn or not, a scar, the period grading), the dialogue instruction with the language named, the no-text instruction. They are written once here and copied into every cut's prompt by [prompting.md](prompting.md).
+The lines that every prompt of this episode repeats: the style line, the reference mapping, the continuity clauses (hair color, a ring worn or not, a scar, the period grading), the dialogue instruction with the language named, the no-text instruction.
+They are written once here and copied into every cut's prompt by [prompting.md](prompting.md).
 
 ## Generation order
 

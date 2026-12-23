@@ -18,12 +18,18 @@ skillcdn:
 ---
 # Concept directions that get a reference's effect by other means
 
-A reference and a subject go in (what the direction is for: a product, an account's next post, a page, a deck, a campaign); a sheet of four to six directions comes out, each a position on the axes a concept can move on, with the lines it would open with, judged for the AI feel before it is shown, with a recommendation and a runner-up, and the user's pick written as a handoff for the skill that makes the thing. The reference is read for what it does before what it looks like, so that the directions keep its mechanism and change everything the viewer would recognize; other references that get the same effect by other means are where the directions come from. Nothing here is produced in the final medium and nothing is spent: a direction is lines on a sheet, and the medium's own skill makes it.
+A reference and a subject go in (what the direction is for: a product, an account's next post, a page, a deck, a campaign);
+a sheet of four to six directions comes out, each a position on the axes a concept can move on, with the lines it would open with, judged for the AI feel before it is shown, with a recommendation and a runner-up, and the user's pick written as a handoff for the skill that makes the thing.
+The reference is read for what it does before what it looks like, so that the directions keep its mechanism and change everything the viewer would recognize; other references that get the same effect by other means are where the directions come from.
+Nothing here is produced in the final medium and nothing is spent: a direction is lines on a sheet, and the medium's own skill makes it.
 
 ## How the user is involved
 
-- **Questions:** in one message, only what nothing at hand answers: the subject, when the request names only a reference ("directions for what: which product, account, page or deck?"); the subject's page or two lines about it, when the request names a subject that has neither ("where is its page, or what does it claim, in two lines?"); the audience, when neither the request nor the subject's page says ("who is it for: which market, and in which language will it run?"); and a reference described but not named, confirmed in the same message by the piece the search found ("I take the reference to be <the piece>; say so if not"), said in a first message even when nothing else is asked, and the run goes on without waiting for it. The reference itself is asked for only when the request has none and no research skill at hand can find one.
-- **Checkpoint:** the sheet, once: the directions with their positions, the opening lines, the recommendation and the runner-up. The user picks one, merges two, asks for more on one axis, or disputes a reading; the pick is theirs and the run waits.
+- **Questions:** in one message, only what nothing at hand answers: the subject, when the request names only a reference ("directions for what: which product, account, page or deck?"); the subject's page or two lines about it, when the request names a subject that has neither ("where is its page, or what does it claim, in two lines?");
+  the audience, when neither the request nor the subject's page says ("who is it for: which market, and in which language will it run?"); and a reference described but not named, confirmed in the same message by the piece the search found ("I take the reference to be <the piece>; say so if not"), said in a first message even when nothing else is asked, and the run goes on without waiting for it.
+  The reference itself is asked for only when the request has none and no research skill at hand can find one.
+- **Checkpoint:** the sheet, once: the directions with their positions, the opening lines, the recommendation and the runner-up.
+  The user picks one, merges two, asks for more on one axis, or disputes a reading; the pick is theirs and the run waits.
 - **Go-ahead:** when the user says to go ahead alone, the sheet is still shown and the recommendation is taken as the pick, said so.
 - **Changes mid-run:** a disputed reading re-opens the effect brief; a merge or "more on this axis" re-enters at the candidates and goes through the verdict again.
 
@@ -36,7 +42,8 @@ A reference and a subject go in (what the direction is for: a product, an accoun
 | A file tool | The effect brief, the candidates, the sheet and the handoff, written in a run folder. |
 | Optional: a research skill of the pack for the medium (ads running now, an account's posts) | Finding a reference when the request has none, or the other references for that medium; its method and its checkpoint are its own and are not cut short. |
 
-Check search and a page reader before the first message; without search, say so and ask the user for three other references as links or text. Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+Check search and a page reader before the first message; without search, say so and ask the user for three other references as links or text.
+Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
 ## Inputs
 
@@ -50,33 +57,54 @@ Check search and a page reader before the first message; without search, say so 
 
 ## Workflow
 
-Each phase produces a named artifact in the run folder (`effect-brief.md`, `candidates.md`, `verdict.md`, `sheet.md`, `handoff.md`); the shapes are in [concept-run.example.md](assets/concept-run.example.md). Each phase ends with a line to the user; a candidate's lines are shown only at the sheet, after the verdict.
+Each phase produces a named artifact in the run folder (`effect-brief.md`, `candidates.md`, `verdict.md`, `sheet.md`, `handoff.md`); the shapes are in [concept-run.example.md](assets/concept-run.example.md).
+Each phase ends with a line to the user; a candidate's lines are shown only at the sheet, after the verdict.
 
 ### Phase 1: The effect brief
 
-Produces the **effect brief** (`effect-brief.md`), by [effect-brief.md](/docs/variation/effect-brief.md), each reading with where it was read (the piece itself, its public description, the account of whoever had it made, an analysis, the user's own words). An old or famous reference is read from what is public about it as much as from the piece; a video read from its page, its transcript or its analyses places its moments by beat and not by seconds, and says so. A reading of "none" counts as written; where Effect or Fun is none the mechanism line cannot be written, and the brief is shown to the user for the reading they can supply (what the piece did for them) before any candidate. The phase ends with the six readings in six lines to the user.
+Produces the **effect brief** (`effect-brief.md`), by [effect-brief.md](/docs/variation/effect-brief.md), each reading with where it was read (the piece itself, its public description, the account of whoever had it made, an analysis, the user's own words).
+An old or famous reference is read from what is public about it as much as from the piece; a video read from its page, its transcript or its analyses places its moments by beat and not by seconds, and says so.
+A reading of "none" counts as written; where Effect or Fun is none the mechanism line cannot be written, and the brief is shown to the user for the reading they can supply (what the piece did for them) before any candidate.
+The phase ends with the six readings in six lines to the user.
 
 ### Phase 2: Other references
 
-Adds to the brief the **other references** (three to five) and the **crowd**, by effect-brief.md "Other references with the same effect": found by the effect and the device, never by the subject's category alone, which returns the category's lookalikes. The pack's research skill does the finding for a medium it covers when its Requirements are met here, with its own checkpoint as one more stop, said so. Three searches by effect and device that find fewer than three pieces exhaust the search: the brief says what was tried, and the user is asked, as this phase's one question, for pieces that had the effect on them. The phase ends with the references in one line each.
+Adds to the brief the **other references** (three to five) and the **crowd**, by effect-brief.md "Other references with the same effect": found by the effect and the device, never by the subject's category alone, which returns the category's lookalikes.
+The pack's research skill does the finding for a medium it covers when its Requirements are met here, with its own checkpoint as one more stop, said so.
+Three searches by effect and device that find fewer than three pieces exhaust the search: the brief says what was tried, and the user is asked, as this phase's one question, for pieces that had the effect on them.
+The phase ends with the references in one line each.
 
 ### Phase 3: Candidates on the axes
 
-Read [axes.md](/docs/variation/axes.md) before this phase. Produces the **candidates** (`candidates.md`), by axes.md: four to six on the concept axes, the device moved in every one, with one near, one far and the rest between as its "The near and the far candidate" places them, written as positions before any line is written, the reference's own positions as the first row so that "holds" has a value. Before the first line, read [readers.md](/docs/writing/readers.md) and [facts.md](/docs/writing/facts.md) (what a line may say of the subject; the lines' own world and devices are this skill's) of the pack's writing set. For each, the rule of its world in one sentence ("In this world, ..."), the opening lines, the signature line and the reveal or the ask as they would be read or spoken in the audience's language, then the mechanism line with this candidate's device and figure in it. A candidate that moves on every axis, or that differs from another in words only, is remade. The phase ends with the positions as a table to the user, names and axes only.
+Read [axes.md](/docs/variation/axes.md) before this phase.
+Produces the **candidates** (`candidates.md`), by axes.md: four to six on the concept axes, the device moved in every one, with one near, one far and the rest between as its "The near and the far candidate" places them, written as positions before any line is written, the reference's own positions as the first row so that "holds" has a value.
+Before the first line, read [readers.md](/docs/writing/readers.md) and [facts.md](/docs/writing/facts.md) (what a line may say of the subject; the lines' own world and devices are this skill's) of the pack's writing set.
+For each, the rule of its world in one sentence ("In this world, ..."), the opening lines, the signature line and the reveal or the ask as they would be read or spoken in the audience's language, then the mechanism line with this candidate's device and figure in it.
+A candidate that moves on every axis, or that differs from another in words only, is remade.
+The phase ends with the positions as a table to the user, names and axes only.
 
 ### Phase 4: The verdict
 
-Read [not-ai.md](/docs/variation/not-ai.md) before this phase. Produces the **verdict** (`verdict.md`), by not-ai.md: every candidate against the signals in words and in a story, quoted by their row in a few words, the bundles and the positive tests, with what failed and the fix made; a signal kept on purpose is named with its reason, which the sheet's verdict column carries. A candidate that cannot be fixed on its axes is dropped and replaced; none is carried to the sheet failing. The phase ends with one line per candidate on what was fixed.
+Read [not-ai.md](/docs/variation/not-ai.md) before this phase.
+Produces the **verdict** (`verdict.md`), by not-ai.md: every candidate against the signals in words and in a story, quoted by their row in a few words, the bundles and the positive tests, with what failed and the fix made; a signal kept on purpose is named with its reason, which the sheet's verdict column carries.
+A candidate that cannot be fixed on its axes is dropped and replaced; none is carried to the sheet failing.
+The phase ends with one line per candidate on what was fixed.
 
 ### Phase 5: The sheet
 
-Read [comparison.md](/docs/variation/comparison.md) before this phase. Produces the **sheet** (`sheet.md`) by it, as a concept's sheet: the table with each candidate's opening lines and signature line under it, the recommendation argued in the brief's readings, the runner-up with what it would give instead, the far candidate's reason for being there.
+Read [comparison.md](/docs/variation/comparison.md) before this phase.
+Produces the **sheet** (`sheet.md`) by it, as a concept's sheet: the table with each candidate's opening lines and signature line under it, the recommendation argued in the brief's readings, the runner-up with what it would give instead, the far candidate's reason for being there.
 
-Checkpoint, in plain words: the readings in six lines; the directions as a numbered list, each with its axes moved, its opening lines, its risk; the recommendation and why; the runner-up and what it would give instead; the far one's reason; "pick a number, merge two, ask for more on an axis, or say which reading is wrong"; "ok" takes the recommendation. The pick is the user's; the run waits.
+Checkpoint, in plain words: the readings in six lines; the directions as a numbered list, each with its axes moved, its opening lines, its risk; the recommendation and why; the runner-up and what it would give instead; the far one's reason; "pick a number, merge two, ask for more on an axis, or say which reading is wrong"; "ok" takes the recommendation.
+The pick is the user's; the run waits.
 
 ### Phase 6: The handoff
 
-Produces the **handoff** (`handoff.md`), by [handoff.md](/docs/variation/handoff.md): the brief, the pick's row, the mechanism line and the rule, what must stay, the sample, the fixes, the other references by where seen, the assumptions the run rests on (which piece was read, the market, the medium) and what was left out, and the producing skill's inputs filled as far as the pick fills them, in that skill's vocabulary where the skill is known. A merge, or more on an axis, is placed on the axes, judged, and shown once more on the sheet within six, the weakest kept ones dropped, before it is handed off. The delivery: the run folder's path, the pick in one line, the producing skill to start next (or that the pack has none for this medium, in which case the handoff is the brief for whoever makes it, and the looks skill, [html-design-variations](/design/skills/html-design-variations/SKILL.md), is named for the piece's cover or first screen) and what it will ask that the pick does not answer, and that nothing was made in the medium here.
+Produces the **handoff** (`handoff.md`), by [handoff.md](/docs/variation/handoff.md):
+the brief, the pick's row, the mechanism line and the rule, what must stay, the sample, the fixes, the other references by where seen, the assumptions the run rests on (which piece was read, the market, the medium) and what was left out, and the producing skill's inputs filled as far as the pick fills them, in that skill's vocabulary where the skill is known.
+A merge, or more on an axis, is placed on the axes, judged, and shown once more on the sheet within six, the weakest kept ones dropped, before it is handed off.
+The delivery: the run folder's path, the pick in one line, the producing skill to start next (or that the pack has none for this medium, in which case the handoff is the brief for whoever makes it, and the looks skill,
+[html-design-variations](/design/skills/html-design-variations/SKILL.md), is named for the piece's cover or first screen) and what it will ask that the pick does not answer, and that nothing was made in the medium here.
 
 ## Verdicts
 
@@ -94,12 +122,18 @@ Produces the **handoff** (`handoff.md`), by [handoff.md](/docs/variation/handoff
 
 ## Hard rules
 
-1. Effect before surface. No candidate is written before the six readings and the mechanism line are; a direction that keeps the reference's words, people, marks or device is the reference and is not a direction.
-2. Other references are read and cited, never reused. A line that is any of theirs with the words swapped is rewritten.
-3. Every claim a direction makes about the subject comes from the subject's own page or the user. A proof the subject cannot supply is not a candidate's proof.
-4. The verdict is a phase, before the sheet, and nothing fails it in public: a candidate is fixed or replaced before the user sees it. The user's word for what this prevents is "it sounds like AI".
-5. The pick is the user's, at the sheet; the skill recommends and never chooses. A go-ahead takes the recommendation and says so.
-6. Nothing is produced in the medium and nothing is spent. The handoff is in the producing skill's terms; that skill is started by the user and estimates its own cost.
+1. Effect before surface.
+   No candidate is written before the six readings and the mechanism line are; a direction that keeps the reference's words, people, marks or device is the reference and is not a direction.
+2. Other references are read and cited, never reused.
+   A line that is any of theirs with the words swapped is rewritten.
+3. Every claim a direction makes about the subject comes from the subject's own page or the user.
+   A proof the subject cannot supply is not a candidate's proof.
+4. The verdict is a phase, before the sheet, and nothing fails it in public: a candidate is fixed or replaced before the user sees it.
+   The user's word for what this prevents is "it sounds like AI".
+5. The pick is the user's, at the sheet; the skill recommends and never chooses.
+   A go-ahead takes the recommendation and says so.
+6. Nothing is produced in the medium and nothing is spent.
+   The handoff is in the producing skill's terms; that skill is started by the user and estimates its own cost.
 
 ## Terminology
 

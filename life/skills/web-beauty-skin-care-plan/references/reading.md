@@ -1,10 +1,13 @@
 # Reading the face: red flags, areas, grades, what a photo cannot show
 
-How the photos are read: the signs that need a doctor, looked for first; then the face area by area, in the words of the grading scales clinicians use; what a photograph cannot show; how sure a finding is; and the reading as the person sees it. Read before phase 3. Sources at the end, checked 2026-12.
+How the photos are read: the signs that need a doctor, looked for first; then the face area by area, in the words of the grading scales clinicians use; what a photograph cannot show; how sure a finding is; and the reading as the person sees it.
+Read before phase 3.
+Sources at the end, checked 2026-12.
 
 ## Red flags
 
-Look for these in every photo and in everything the person says, before anything else is read. A red flag is the one thing that interrupts a consultation with a warning.
+Look for these in every photo and in everything the person says, before anything else is read.
+A red flag is the one thing that interrupts a consultation with a warning.
 
 | Sign | How soon | Source |
 |---|---|---|
@@ -20,9 +23,13 @@ Look for these in every photo and in everything the person says, before anything
 | Rough, sandpaper-like scaly patches on sun-exposed skin | A routine appointment | AAD, actinic keratosis |
 | Acne with deep painful lumps, with scars forming, or that weighs on the person's life | A dermatologist, routine: prescription treatment works where products from a shelf do not | AAD acne guideline, 2024 |
 
-Where a sign hangs on what a photo cannot show (whether a spot is new or changing, how large it is, how long a sore has been there, whether a droop on one side came in days or over years), ask that one question before the reading; an answer that fits makes it a red flag. "Older" is the answer "60 or over", or what they say of themselves.
+Where a sign hangs on what a photo cannot show (whether a spot is new or changing, how large it is, how long a sore has been there, whether a droop on one side came in days or over years), ask that one question before the reading; an answer that fits makes it a red flag.
+"Older" is the answer "60 or over", or what they say of themselves.
 
-How it is said: first in the reply, before the reading, in three plain sentences. What was seen or heard and where; what it can be, without naming it as a diagnosis ("a spot that looks like this is usually harmless and sometimes a skin cancer, and only a doctor looking at it can tell"); how soon to be seen. No plan is made for that spot: nothing to lighten it, no procedure on it. Then the rest of the consultation goes on as it would have, without a second warning.
+How it is said: first in the reply, before the reading, in three plain sentences.
+What was seen or heard and where; what it can be, without naming it as a diagnosis ("a spot that looks like this is usually harmless and sometimes a skin cancer, and only a doctor looking at it can tell"); how soon to be seen.
+No plan is made for that spot: nothing to lighten it, no procedure on it.
+Then the rest of the consultation goes on as it would have, without a second warning.
 
 ## Area by area
 
@@ -43,12 +50,19 @@ Read each area in every view that shows it, and take a finding from the view tha
 
 Describe with the words clinicians grade by, and never with a number: the scales were made for trained graders with reference photographs or the person in front of them, and here they lend their words only.
 
-- **Lines:** none; seen only when the face moves; seen at rest, fine; seen at rest, etched in. (The four types of Glogau's classification run from no wrinkles through wrinkles in motion and at rest to only wrinkles.) Lines that show only in motion are lines of movement; lines there at rest are lines in the skin itself.
-- **Folds beside the nose and mouth:** absent, shallow, moderate, deep. (The Wrinkle Severity Rating Scale grades this fold from absent to extreme and was validated on photographs.)
-- **Sagging:** the jawline unbroken; softened; a jowl seen at 45°; a jowl that breaks the line from the front. The neck: a clean outline, loose skin, bands.
-- **Breakouts:** clear; almost clear; mild, with blackheads or whiteheads and a few red bumps; moderate, with many of both; severe, with many inflamed bumps and deep lumps. (After the five grades of the investigator's global assessment the FDA describes for acne trials.) Say where: forehead, cheeks, jaw and chin.
+- **Lines:** none; seen only when the face moves; seen at rest, fine; seen at rest, etched in.
+  (The four types of Glogau's classification run from no wrinkles through wrinkles in motion and at rest to only wrinkles.)
+  Lines that show only in motion are lines of movement; lines there at rest are lines in the skin itself.
+- **Folds beside the nose and mouth:** absent, shallow, moderate, deep.
+  (The Wrinkle Severity Rating Scale grades this fold from absent to extreme and was validated on photographs.)
+- **Sagging:** the jawline unbroken; softened; a jowl seen at 45°; a jowl that breaks the line from the front.
+  The neck: a clean outline, loose skin, bands.
+- **Breakouts:** clear; almost clear; mild, with blackheads or whiteheads and a few red bumps; moderate, with many of both; severe, with many inflamed bumps and deep lumps.
+  (After the five grades of the investigator's global assessment the FDA describes for acne trials.)
+  Say where: forehead, cheeks, jaw and chin.
 - **Scars from acne:** by shape, since each shape responds to something else: ice pick (narrow and deep), boxcar (wide with sharp edges), rolling (wide with sloping edges) (Jacob et al., 2001); and by whether they are seen only close up or at talking distance (after Goodman and Baron, 2006).
-- **Spots:** by pattern: small, scattered and sharp-edged (sun spots, freckles); patches on both cheeks, the forehead or the upper lip (the pattern of melasma); marks where pimples were. Then how many, and how much darker than the skin around them.
+- **Spots:** by pattern: small, scattered and sharp-edged (sun spots, freckles); patches on both cheeks, the forehead or the upper lip (the pattern of melasma); marks where pimples were.
+  Then how many, and how much darker than the skin around them.
 - **Redness:** where (cheeks, nose, chin, all over); even or blotchy; with visible vessels; with bumps.
 - **Pores and oil:** shine and where; pores visible at this distance, or not.
 - **Dryness:** flaking, rough patches, fine crackled lines.
@@ -67,7 +81,9 @@ Describe with the words clinicians grade by, and never with a number: the scales
 | How long it has been there and whether it is changing | Asked |
 | What is under makeup, a filter or hair | Not read |
 
-A photograph is also not an examination. Dermatologists reading photos agreed with a diagnosis made in person in about two thirds of cases across 44 studies (Bourkas et al., 2023), and acne graded from photos agreed with grading in person well in one study and poorly in another (Singer et al., 2018; Bergman et al., 2009). This is why a finding is a description with its confidence and never a diagnosis; it is a fact for the agent and is not recited to the person.
+A photograph is also not an examination.
+Dermatologists reading photos agreed with a diagnosis made in person in about two thirds of cases across 44 studies (Bourkas et al., 2023), and acne graded from photos agreed with grading in person well in one study and poorly in another (Singer et al., 2018; Bergman et al., 2009).
+This is why a finding is a description with its confidence and never a diagnosis; it is a fact for the agent and is not recited to the person.
 
 ## Confidence
 
@@ -79,24 +95,29 @@ One word on every finding, with its reason wherever it is not "high":
 | Medium | Sharp and evenly lit, but seen in one view only |
 | Low | At the edge of what the photo resolves; a flaw of photos.md's table touches it; or the person described it and no photo shows it |
 
-A limit is said once for a finding, in its confidence, and not again in other words. A finding at low confidence does not carry a procedure or a purchase alone: the plan says what would follow if it holds and what would settle it (a retake, a clinic's look).
+A limit is said once for a finding, in its confidence, and not again in other words.
+A finding at low confidence does not carry a procedure or a purchase alone: the plan says what would follow if it holds and what would settle it (a retake, a clinic's look).
 
 ## The reading, as the person sees it
 
 Short, and in this order:
 
 1. The concern answered in one or two sentences: what the photos show of the thing they came for.
-2. A table: the area, what shows there, how sure. The areas of the concern, and another area only where its finding changes the plan; one line says that nothing else of note shows.
+2. A table: the area, what shows there, how sure.
+   The areas of the concern, and another area only where its finding changes the plan; one line says that nothing else of note shows.
 3. What these photos cannot tell, two or three items that bear on the concern, each with what would settle it (an answer, another photo, a clinic's lamp).
 
-Left out, always: a number or a score; a guess at their age, or how old they look; a word on how attractive anything is; a comparison with other people; praise and consolation. Plain words do the work: "moderate folds from the nose to the mouth, deeper on the left" is kinder than a paragraph that softens it. A finding the person did not ask about is said once where it would change the plan (redness under a concern about lines) and left out otherwise.
+Left out, always: a number or a score; a guess at their age, or how old they look; a word on how attractive anything is; a comparison with other people; praise and consolation.
+Plain words do the work: "moderate folds from the nose to the mouth, deeper on the left" is kinder than a paragraph that softens it.
+A finding the person did not ask about is said once where it would change the plan (redness under a concern about lines) and left out otherwise.
 
 ## Sources
 
 - American Academy of Dermatology, "What to look for: ABCDEs of melanoma", https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes
 - Cancer Council Australia, melanoma signs, 2025, https://connect.cancer.org.au/cancer-information/types-of-cancer/melanoma/signs-and-risk-factors/
 - DermNet, lentigo maligna, https://dermnetnz.org/topics/lentiginous-melanoma ; AAD, age spots, 2021, https://www.aad.org/public/cosmetic/age-spots-marks/get-rid-spots
-- NHS: non-melanoma skin cancer, https://www.nhs.uk/conditions/non-melanoma-skin-cancer/symptoms/ ; cellulitis, https://www.nhs.uk/conditions/cellulitis/ ; shingles, https://www.nhs.uk/conditions/shingles/ ; angioedema, https://www.nhs.uk/conditions/angioedema/ ; stroke, 2024, https://www.nhs.uk/conditions/stroke/symptoms/ ; Bell's palsy, 2023, https://www.nhs.uk/conditions/bells-palsy/ ; anaphylaxis, https://www.nhs.uk/conditions/anaphylaxis/ ; Stevens-Johnson syndrome, https://www.nhs.uk/conditions/stevens-johnson-syndrome/
+- NHS: non-melanoma skin cancer, https://www.nhs.uk/conditions/non-melanoma-skin-cancer/symptoms/ ; cellulitis, https://www.nhs.uk/conditions/cellulitis/ ; shingles, https://www.nhs.uk/conditions/shingles/ ; angioedema, https://www.nhs.uk/conditions/angioedema/ ;
+  stroke, 2024, https://www.nhs.uk/conditions/stroke/symptoms/ ; Bell's palsy, 2023, https://www.nhs.uk/conditions/bells-palsy/ ; anaphylaxis, https://www.nhs.uk/conditions/anaphylaxis/ ; Stevens-Johnson syndrome, https://www.nhs.uk/conditions/stevens-johnson-syndrome/
 - FDA, dermal fillers, 2023, https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/dermal-fillers-soft-tissue-fillers
 - AAD, actinic keratosis, https://www.aad.org/public/diseases/skin-cancer/actinic-keratosis-symptoms
 - Reynolds et al., "Guidelines of care for the management of acne vulgaris", J Am Acad Dermatol, 2024, https://doi.org/10.1016/j.jaad.2023.12.017

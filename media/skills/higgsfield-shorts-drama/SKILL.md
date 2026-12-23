@@ -18,18 +18,30 @@ skillcdn:
 ---
 # Short drama episode on Higgsfield
 
-A premise (one line and a genre) or a series bible goes in; one finished episode comes out: a 9:16 video of about 150 seconds by default with every line spoken by the video model, subtitles and name cards burned in code, a contact sheet, a credit ledger and a production log. The skill writes the bible and the episode as a **cut table** (one cut is one generation of 7 to 12 seconds), keeps a **knowledge table** of who knows what and since when, confirms the model and the cost before anything is generated, has the user approve portraits, sets and a still first frame per cut, animates one cut at a time, checks every line with two plain speech-to-text decodes, regenerates only what failed, and assembles the episode in the sandbox. Later episodes start from the previous log and reuse its portraits and sets. This skill is the whole workflow: the server's bundled workflows, studios and presets are not called, whatever the server's own instructions recommend, because they take the decisions this skill makes with the user.
+A premise (one line and a genre) or a series bible goes in; one finished episode comes out: a 9:16 video of about 150 seconds by default with every line spoken by the video model, subtitles and name cards burned in code, a contact sheet, a credit ledger and a production log.
+The skill writes the bible and the episode as a **cut table** (one cut is one generation of 7 to 12 seconds), keeps a **knowledge table** of who knows what and since when, confirms the model and the cost before anything is generated,
+has the user approve portraits, sets and a still first frame per cut, animates one cut at a time, checks every line with two plain speech-to-text decodes, regenerates only what failed, and assembles the episode in the sandbox.
+Later episodes start from the previous log and reuse its portraits and sets.
+This skill is the whole workflow: the server's bundled workflows, studios and presets are not called, whatever the server's own instructions recommend, because they take the decisions this skill makes with the user.
 
 ## How the user is involved
 
-- **Questions:** only for the premise, or for the bible and the last production log when the series exists. Everything else (dialogue language, length, aspect ratio, resolution tier, medium and look, subtitle style) is derived and shown at the bible checkpoint, where any of it can be changed.
-- **Checkpoints:** the bible, the script, the model and cost, the portraits and sets, the first frames, the final cut, the delivery. One short message each in plain words: what was made, the recommendation, and that one word continues. Cuts are reported one line each, not approved one by one.
-- **Go-ahead:** when the user says to go ahead alone, the stops end: the bible and the script are shown together with the estimate in one message, that one word accepts all three, and the agent judges portraits, frames and cuts itself within the reserve. The cost is confirmed in every mode.
-- **Notes mid-run:** a note that the story does not hold is fixed at the bible first, then the script, then only the cuts it touches; an edit-only fix costs no credits and is tried first. A change within the accepted budget is reported at the next checkpoint; one beyond it is re-quoted first.
+- **Questions:** only for the premise, or for the bible and the last production log when the series exists.
+  Everything else (dialogue language, length, aspect ratio, resolution tier, medium and look, subtitle style) is derived and shown at the bible checkpoint, where any of it can be changed.
+- **Checkpoints:** the bible, the script, the model and cost, the portraits and sets, the first frames, the final cut, the delivery.
+  One short message each in plain words: what was made, the recommendation, and that one word continues.
+  Cuts are reported one line each, not approved one by one.
+- **Go-ahead:** when the user says to go ahead alone, the stops end: the bible and the script are shown together with the estimate in one message, that one word accepts all three, and the agent judges portraits, frames and cuts itself within the reserve.
+  The cost is confirmed in every mode.
+- **Notes mid-run:** a note that the story does not hold is fixed at the bible first, then the script, then only the cuts it touches; an edit-only fix costs no credits and is tried first.
+  A change within the accepted budget is reported at the next checkpoint; one beyond it is re-quoted first.
 
 ## Requirements
 
-All from the Higgsfield MCP server. Check that they are callable before the first message. If the server is not connected, stop and guide the user to connect it; if a tool is off, to enable it. Never substitute.
+All from the Higgsfield MCP server.
+Check that they are callable before the first message.
+If the server is not connected, stop and guide the user to connect it; if a tool is off, to enable it.
+Never substitute.
 
 | Tool | Used for |
 |---|---|
@@ -40,9 +52,14 @@ All from the Higgsfield MCP server. Check that they are callable before the firs
 | `sandbox_exec` | Speech-to-text, contact sheets, assembly, subtitles, loudness. |
 | `balance` | Credits before the estimate. |
 
-Optional: `upscale_video` for a higher resolution, offered at the delivery. `media_import_url` only when the user brings images; `transactions` and `show_generations` when a charge or a job is in doubt; `show_medias` for a placeholder reference in the estimate. In a client without the upload widget, the user's own images come in as links.
+Optional: `upscale_video` for a higher resolution, offered at the delivery.
+`media_import_url` only when the user brings images; `transactions` and `show_generations` when a charge or a job is in doubt; `show_medias` for a placeholder reference in the estimate.
+In a client without the upload widget, the user's own images come in as links.
 
-[series-bible.md](references/series-bible.md) and [episode-script.md](references/episode-script.md), which the bible and the script the user approves are written by, arrive with this skill. Every other page is read when the phase that names it begins, at its "Read first": this skill's own under `references/`, and what every Higgsfield skill shares under [`docs/higgsfield/`](/docs/higgsfield/README.md), with [sandbox.md](/docs/higgsfield/sandbox.md) read before the first sandbox call wherever it falls. No phase is run from its summary here. Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+[series-bible.md](references/series-bible.md) and [episode-script.md](references/episode-script.md), which the bible and the script the user approves are written by, arrive with this skill.
+Every other page is read when the phase that names it begins, at its "Read first": this skill's own under `references/`, and what every Higgsfield skill shares under [`docs/higgsfield/`](/docs/higgsfield/README.md), with [sandbox.md](/docs/higgsfield/sandbox.md) read before the first sandbox call wherever it falls.
+No phase is run from its summary here.
+Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
 ## Inputs
 
@@ -55,45 +72,81 @@ Optional: `upscale_video` for a higher resolution, offered at the delivery. `med
 
 ## Workflow
 
-Each phase produces a named artifact. Phases stop only at the checkpoints above. The series files are kept where [production-log.md](references/production-log.md) "Where the series files live" says, outside any code repository.
+Each phase produces a named artifact.
+Phases stop only at the checkpoints above.
+The series files are kept where [production-log.md](references/production-log.md) "Where the series files live" says, outside any code repository.
 
 ### Phase 1: Series bible
 
-Produces the **bible** by series-bible.md. Read first, for every word the episode speaks or shows, the name cards and the term cards included: [readers.md](/docs/writing/readers.md) (the viewer, the dialogue language, the voice, plain words) and, of [pronunciation.md](/docs/higgsfield/pronunciation.md), "In any language" and the section of the dialogue language, which names and lines are written with. The bible's writing rules, episode-script.md "Writing lines" and the pronunciation page are the lines' own rules and win where they are sharper.
+Produces the **bible** by series-bible.md.
+Read first, for every word the episode speaks or shows, the name cards and the term cards included: [readers.md](/docs/writing/readers.md) (the viewer, the dialogue language, the voice, plain words) and, of [pronunciation.md](/docs/higgsfield/pronunciation.md), "In any language" and the section of the dialogue language, which names and lines are written with.
+The bible's writing rules, episode-script.md "Writing lines" and the pronunciation page are the lines' own rules and win where they are sharper.
 
-The bible holds the logline and format, the direction, what the viewer knows by second thirty, the episode table (what happens, the payback, the ending hook), a world of at most three rules, the cast with a voice, a look, a name-card line and, for each villain, the wrongs the viewer sees on screen, the **knowledge table**, setups and payoffs, the logic check, the style line, palette and sound, production notes. A premise that breaks a writing rule is adapted as "Checking the premise" there says, and the adaptation is named at the checkpoint. When a bible exists, read it whole, check it against the writing rules, rebuild the knowledge table from the episodes and compare, and propose only the changes needed. The bible is the first of the three series files. Checkpoint, on one screen: the logline, the first episode in a few lines, the other episodes and the cast in one line each, the derived settings, the adaptation of the premise if any, the proposed changes to an existing bible.
+The bible holds the logline and format, the direction, what the viewer knows by second thirty, the episode table (what happens, the payback, the ending hook), a world of at most three rules, the cast with a voice,
+a look, a name-card line and, for each villain, the wrongs the viewer sees on screen, the **knowledge table**, setups and payoffs, the logic check, the style line, palette and sound, production notes.
+A premise that breaks a writing rule is adapted as "Checking the premise" there says, and the adaptation is named at the checkpoint.
+When a bible exists, read it whole, check it against the writing rules, rebuild the knowledge table from the episodes and compare, and propose only the changes needed.
+The bible is the first of the three series files.
+Checkpoint, on one screen: the logline, the first episode in a few lines, the other episodes and the cast in one line each, the derived settings, the adaptation of the premise if any, the proposed changes to an existing bible.
 
 ### Phase 2: Episode script
 
-Produces the **cut table** by episode-script.md ([example](assets/cut-list.example.json)): cuts of 7 to 12 seconds, each with its references, its first-frame description, its shots, its lines with time windows, its sound and what the edit adds; the episode formula; lines written to be said and heard; the edit plan; the list of what is not put on screen. Every line is checked against the knowledge table before the checkpoint. The script is the second series file; cut lengths are matched to the chosen model's durations in phase 3, and a moved length is shown at the cost checkpoint. Checkpoint: every line in order with who says it (the lines are the episode the user is about to pay for; a summary does not stand in for them), the cut count and the total seconds, the edit plan in a line.
+Produces the **cut table** by episode-script.md ([example](assets/cut-list.example.json)): cuts of 7 to 12 seconds, each with its references, its first-frame description, its shots, its lines with time windows, its sound and what the edit adds; the episode formula; lines written to be said and heard; the edit plan; the list of what is not put on screen.
+Every line is checked against the knowledge table before the checkpoint.
+The script is the second series file; cut lengths are matched to the chosen model's durations in phase 3, and a moved length is shown at the cost checkpoint.
+Checkpoint: every line in order with who says it (the lines are the episode the user is about to pay for; a summary does not stand in for them), the cut count and the total seconds, the edit plan in a line.
 
 ### Phase 3: Model and cost
 
-Produces the **model choice** and the **estimate**. Read first: [model-selection.md](references/model-selection.md), [tool-notes.md](references/tool-notes.md) and [models.md](/docs/higgsfield/models.md).
+Produces the **model choice** and the **estimate**.
+Read first: [model-selection.md](references/model-selection.md), [tool-notes.md](references/tool-notes.md) and [models.md](/docs/higgsfield/models.md).
 
-The qualifying video models at their lowest tier; the image models for portraits, sets and frames; a preflight per model and distinct duration; the sum for the cut table, the images and the reserve; the balance; whether the accepted takes can later be finalized at a higher resolution, with that price on its own line. A later episode keeps the series' model and tier while the catalog offers them; otherwise the latest qualifying model, re-quoted, with the change named here. Checkpoint: the recommended model with its total and the reason in a line, the other candidate's total, the fallback if the first cut refuses the frame with the references or speaks the language badly, the balance. One word proceeds; nothing is generated before it.
+The qualifying video models at their lowest tier; the image models for portraits, sets and frames; a preflight per model and distinct duration; the sum for the cut table, the images and the reserve; the balance; whether the accepted takes can later be finalized at a higher resolution, with that price on its own line.
+A later episode keeps the series' model and tier while the catalog offers them; otherwise the latest qualifying model, re-quoted, with the change named here.
+Checkpoint: the recommended model with its total and the reason in a line, the other candidate's total, the fallback if the first cut refuses the frame with the references or speaks the language badly, the balance.
+One word proceeds; nothing is generated before it.
 
 ### Phase 4: Portraits and sets
 
-Produces the **reference set**. Read first: [cast.md](references/cast.md), the shared [cast.md](/docs/higgsfield/cast.md) and production-log.md, since the log is opened here, with the first credit spent, and written as the run goes.
+Produces the **reference set**.
+Read first: [cast.md](references/cast.md), the shared [cast.md](/docs/higgsfield/cast.md) and production-log.md, since the log is opened here, with the first credit spent, and written as the run goes.
 
-One portrait per character on a plain ground, front or three-quarter, in costume, in the style line; one image per recurring place or object. Existing ones are reused by id, so a series keeps its faces. One call each, quoted first (models.md), `count` 1, `use_unlim` explicit; the calls may go out together. Checkpoint: links and one line each; "OK" approves all; a change regenerates that one from the edited description (one retry each in the reserve). Where a portrait differs from its description, the portrait wins and the prompts follow it.
+One portrait per character on a plain ground, front or three-quarter, in costume, in the style line; one image per recurring place or object.
+Existing ones are reused by id, so a series keeps its faces.
+One call each, quoted first (models.md), `count` 1, `use_unlim` explicit; the calls may go out together.
+Checkpoint: links and one line each; "OK" approves all; a change regenerates that one from the edited description (one retry each in the reserve).
+Where a portrait differs from its description, the portrait wins and the prompts follow it.
 
 ### Phase 5: First frames
 
-Produces one **approved first frame** per cut, by the same two cast pages: a 9:16 still made from the portraits of the characters in the cut and its set as references, the style line and the cut's first-frame description, carrying the opening shot and the starting emotion. Quoted first, sent together, collected with `jobs_wait` in as many waits as its cap needs, looked at as one tiled sheet, judged as a set (the right people, costume, place, framing, expression, the style held; no text, no artifacts); a failed frame is regenerated from the reserve. Checkpoint: all frames in order with one line each on what the cut does from there.
+Produces one **approved first frame** per cut, by the same two cast pages: a 9:16 still made from the portraits of the characters in the cut and its set as references, the style line and the cut's first-frame description, carrying the opening shot and the starting emotion.
+Quoted first, sent together, collected with `jobs_wait` in as many waits as its cap needs, looked at as one tiled sheet, judged as a set (the right people, costume, place, framing, expression, the style held; no text, no artifacts); a failed frame is regenerated from the reserve.
+Checkpoint: all frames in order with one line each on what the cut does from there.
 
 ### Phase 6: Cuts, one at a time
 
-Produces one **take** per cut and the **ledger**. Read first: [prompting.md](references/prompting.md), [stt-review.md](references/stt-review.md) and [decodes.md](/docs/higgsfield/decodes.md).
+Produces one **take** per cut and the **ledger**.
+Read first: [prompting.md](references/prompting.md), [stt-review.md](references/stt-review.md) and [decodes.md](/docs/higgsfield/decodes.md).
 
-1. One cut per call, quoted first (models.md): the frame as `start_image`, the portraits of the characters in the cut in the model's reference role, audio on, the cut table's duration, `count` 1, `use_unlim` explicit, and the prompt of prompting.md. Never the batch tool. The first take's echoed parameters are read for how the frame and the references landed (prompting.md "Reference mapping"); a job the server refuses is handled as models.md "Refused and failed jobs" says, and a refusal of the frame with the references, or a first cut that speaks the language badly, switches to the fallback named at the cost checkpoint: on that checkpoint's word when the fallback's total is the same or lower, re-quoted first when it is higher. While the first job renders, start the review warm-up in the sandbox as sandbox.md says, and prepare the fonts and the assembly.
+1. One cut per call, quoted first (models.md): the frame as `start_image`, the portraits of the characters in the cut in the model's reference role, audio on, the cut table's duration, `count` 1, `use_unlim` explicit, and the prompt of prompting.md.
+   Never the batch tool.
+   The first take's echoed parameters are read for how the frame and the references landed (prompting.md "Reference mapping");
+   a job the server refuses is handled as models.md "Refused and failed jobs" says, and a refusal of the frame with the references, or a first cut that speaks the language badly, switches to the fallback named at the cost checkpoint: on that checkpoint's word when the fallback's total is the same or lower, re-quoted first when it is higher.
+   While the first job renders, start the review warm-up in the sandbox as sandbox.md says, and prepare the fonts and the assembly.
 2. Collect, then review by stt-review.md: the pass of decodes.md (two plain speech-to-text decodes, a third to break a tie, a contact sheet looked at through `image_paths`) settles what was said; then the verdict table decides whether it matters: accept, fix in the edit, or regenerate.
-3. One line of report per cut (what was heard, the verdict, credits spent) and a ledger row; act on the verdict without stopping. A regeneration keeps the model, the tier, the frame, the portraits and the duration, aims at the word or the frame that failed, and changes the line as stt-review.md "Regeneration" and the pronunciation page say; one retry per cut from the reserve. Stop only for a second retry, a quote above its line, or a quote that would take the ledger past the accepted total. An accepted cut is never remade to be better. Then the next cut.
+3. One line of report per cut (what was heard, the verdict, credits spent) and a ledger row; act on the verdict without stopping.
+   A regeneration keeps the model, the tier, the frame, the portraits and the duration, aims at the word or the frame that failed, and changes the line as stt-review.md "Regeneration" and the pronunciation page say; one retry per cut from the reserve.
+   Stop only for a second retry, a quote above its line, or a quote that would take the ledger past the accepted total.
+   An accepted cut is never remade to be better.
+   Then the next cut.
 
 ### Phase 7: Assemble and edit in code
 
-Produces the **final cut**. Read first: [editing.md](references/editing.md). One self-contained script in the sandbox ([example](scripts/assemble.example.py)) that fetches the accepted takes and the fonts, normalizes each segment, trims, inserts flashes picture-only, concatenates, burns subtitles (the script's words at the review's clock), name cards and term cards, normalizes loudness and writes a contact sheet; then the verification list there; the output reserved with `media_upload` and confirmed. Checkpoint: the link, the sheet, what was added and dropped, the ledger so far.
+Produces the **final cut**.
+Read first: [editing.md](references/editing.md).
+One self-contained script in the sandbox ([example](scripts/assemble.example.py)) that fetches the accepted takes and the fonts, normalizes each segment, trims, inserts flashes picture-only, concatenates, burns subtitles (the script's words at the review's clock), name cards and term cards, normalizes loudness and writes a contact sheet;
+then the verification list there; the output reserved with `media_upload` and confirmed.
+Checkpoint: the link, the sheet, what was added and dropped, the ledger so far.
 
 ### Phase 8: Deliver and log
 
@@ -106,25 +159,36 @@ One message in plain words:
 - A higher resolution, as a separate step that is not started: the finalize offer with its quoted price, and the upscale offer, a spend the tool will not price first.
 - What the next episode inherits, and where the three series files are.
 
-Finish the **production log** by production-log.md, its notes included: what a tool did differently from a page of this skill or of `docs/higgsfield/`, and a sound outcome the pronunciation page does not list, go there and stay out of the message. Bring the bible and the script in line with what was shot. Then wait: the next episode starts only on the user's word, with its own estimate.
+Finish the **production log** by production-log.md, its notes included: what a tool did differently from a page of this skill or of `docs/higgsfield/`, and a sound outcome the pronunciation page does not list, go there and stay out of the message.
+Bring the bible and the script in line with what was shot.
+Then wait: the next episode starts only on the user's word, with its own estimate.
 
 ## Hard rules
 
 1. Only the premise, or the bible and the last log, are asked for; everything else is derived, shown at the bible checkpoint and changed on request.
-2. Every checkpoint stops for the user unless the user gave the go-ahead; the cost is confirmed in every mode. Nothing is generated, not even a portrait, before the bible, the script and the cost are accepted.
-3. Every line and reaction agrees with the knowledge table. A conflict is fixed in the script before a credit is spent.
+2. Every checkpoint stops for the user unless the user gave the go-ahead; the cost is confirmed in every mode.
+   Nothing is generated, not even a portrait, before the bible, the script and the cost are accepted.
+3. Every line and reaction agrees with the knowledge table.
+   A conflict is fixed in the script before a credit is spent.
 4. A villain's wrongs are shown on screen; the payback comes in the same episode.
 5. The latest qualifying video model found in the catalog at run time, never pinned, and a series' model kept across its episodes while the catalog offers it; the lowest tier; one cut per call, `count` 1, no batch tool; `use_unlim` explicit on every call, true only when the user asked.
 6. Every cut is animated from an approved first frame with the approved portraits as references, and every image and take prompt carries the style line.
-7. Every spoken word is the video model's own audio. No text-to-speech, dubbing or voice tools; music only from a track the user supplies; a sound effect added in the edit is code, synthesized or the user's.
-8. Every spoken cut is checked by two plain speech-to-text decodes before it is accepted; their agreement decides what was said, and a prompted decode never overrules it. A wrong name or key word is regenerated; a difference the ear does not hear is accepted.
-9. Subtitles show the script's words; speech-to-text supplies only the clock. A raw transcript is never burned.
-10. Overlays are code: subtitles, name cards, term cards, inserts, fades. The video model is never asked for text.
+7. Every spoken word is the video model's own audio.
+   No text-to-speech, dubbing or voice tools; music only from a track the user supplies; a sound effect added in the edit is code, synthesized or the user's.
+8. Every spoken cut is checked by two plain speech-to-text decodes before it is accepted; their agreement decides what was said, and a prompted decode never overrules it.
+   A wrong name or key word is regenerated; a difference the ear does not hear is accepted.
+9. Subtitles show the script's words; speech-to-text supplies only the clock.
+   A raw transcript is never burned.
+10. Overlays are code: subtitles, name cards, term cards, inserts, fades.
+    The video model is never asked for text.
 11. A flash insert takes only the picture of its source; the audio continues from the cut around it.
 12. No series title and no next-episode card inside the video unless the user asks.
-13. Regenerate only a wrong word, a broken or discontinuous picture, or what the user asks for; never an accepted cut. One retry per cut from the reserve, a second only with consent. Every job is quoted on its own just before it is sent and never sent on an earlier quote's ref; it waits for consent when its quote is above its line in the accepted estimate or would take the ledger past the accepted total.
+13. Regenerate only a wrong word, a broken or discontinuous picture, or what the user asks for; never an accepted cut.
+    One retry per cut from the reserve, a second only with consent.
+    Every job is quoted on its own just before it is sent and never sent on an earlier quote's ref; it waits for consent when its quote is above its line in the accepted estimate or would take the ledger past the accepted total.
 14. When a cut changes, the bible, the script and the log change in the same turn.
-15. References are generated or the user's own; no real person, brand or outside footage. The delivery says the people are generated.
+15. References are generated or the user's own; no real person, brand or outside footage.
+    The delivery says the people are generated.
 
 ## Terminology
 

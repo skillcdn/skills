@@ -1,6 +1,9 @@
 # Reviewer notes: what a draft is sent back for
 
-The composition rules of each register ([registers.md](registers.md)) and the design floor in SKILL.md came out of review rounds on real decks. This page keeps what reviewers reject, in its general form, with the move that answers each, so that the next agent recognizes the default on its own draft and makes the move before a reviewer has to. Read it when a draft comes back with notes, and before planning a deck for a reviewer who has sent one back before. Nothing here names a deck, a client or a product; a note on one slide usually names a default the whole deck repeats, and the move fixes the default.
+The composition rules of each register ([registers.md](registers.md)) and the design floor in SKILL.md came out of review rounds on real decks.
+This page keeps what reviewers reject, in its general form, with the move that answers each, so that the next agent recognizes the default on its own draft and makes the move before a reviewer has to.
+Read it when a draft comes back with notes, and before planning a deck for a reviewer who has sent one back before.
+Nothing here names a deck, a client or a product; a note on one slide usually names a default the whole deck repeats, and the move fixes the default.
 
 ## The whole deck
 
@@ -60,7 +63,9 @@ The composition rules of each register ([registers.md](registers.md)) and the de
 
 ## What generalizes
 
-- A note on composition (icon card grids, predictable layouts, boxes everywhere) is answered by the design floor; a note on the whole deck's look or its professionalism is answered by the register choice, with the look sheet. Neither is answered by writing the HTML by hand.
-- Real marks beat icons every time a thing has a name. An icon is for the rare item whose meaning a word does not carry.
+- A note on composition (icon card grids, predictable layouts, boxes everywhere) is answered by the design floor; a note on the whole deck's look or its professionalism is answered by the register choice, with the look sheet.
+  Neither is answered by writing the HTML by hand.
+- Real marks beat icons every time a thing has a name.
+  An icon is for the rare item whose meaning a word does not carry.
 - A visual check is a check only when it is written down or measured: a wrapped value, a word broken inside, an overlap, an empty half page are on the layout report or the phase 4 list because each one has reached a reviewer.
 - Facts a reviewer confirms (a name, a date, a title) are recorded where the organization keeps its records, and the deck file is the only thing edited.

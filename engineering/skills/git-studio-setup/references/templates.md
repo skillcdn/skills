@@ -1,6 +1,8 @@
 # The studio's files, as templates
 
-The files phase 3 writes, each as a template to fill from the plan. A line in angle brackets is replaced or removed; nothing in angle brackets is committed. What each file is for is [studio.md](/engineering/docs/git/studio.md), [studio-know-how.md](/engineering/docs/git/studio-know-how.md) and [studio-operating.md](/engineering/docs/git/studio-operating.md); this page is their text.
+The files phase 3 writes, each as a template to fill from the plan.
+A line in angle brackets is replaced or removed; nothing in angle brackets is committed.
+What each file is for is [studio.md](/engineering/docs/git/studio.md), [studio-know-how.md](/engineering/docs/git/studio-know-how.md) and [studio-operating.md](/engineering/docs/git/studio-operating.md); this page is their text.
 
 ## studio.json
 
@@ -25,7 +27,8 @@ For a card news account, one kind of unit, whose paths are the card news set's:
 }
 ```
 
-For an ad studio, two kinds: creatives that are made, shown by their video, and the rounds that tune the running ones, which have no previews. A studio of rounds alone holds the second entry alone:
+For an ad studio, two kinds: creatives that are made, shown by their video, and the rounds that tune the running ones, which have no previews.
+A studio of rounds alone holds the second entry alone:
 
 ```json
 {
@@ -56,7 +59,8 @@ For an ad studio, two kinds: creatives that are made, shown by their video, and 
 }
 ```
 
-A round that reads (a market watch) is the round entry with `"states": ["planned", "read", "reviewed"]`, `"person": ["reviewed"]`, `"filed": "reviewed"`, `"standing": ["market/watch.json"]`, `"needs": { "read": ["report.md"] }` and `"shows": ["planned_for", "moved"]`. The standing file is written by the pack skill's first run, or laid empty in that skill's shape, before the check is run.
+A round that reads (a market watch) is the round entry with `"states": ["planned", "read", "reviewed"]`, `"person": ["reviewed"]`, `"filed": "reviewed"`, `"standing": ["market/watch.json"]`, `"needs": { "read": ["report.md"] }` and `"shows": ["planned_for", "moved"]`.
+The standing file is written by the pack skill's first run, or laid empty in that skill's shape, before the check is run.
 
 ## The template folder
 
@@ -102,7 +106,8 @@ exclude:
 
 ## docs/start.md
 
-The one page of the studio every session reads; it routes and says nothing else. The link in its last row is to this pack, by its skill URI, as the studio's skills link theirs:
+The one page of the studio every session reads; it routes and says nothing else.
+The link in its last row is to this pack, by its skill URI, as the studio's skills link theirs:
 
 ```markdown
 # Start here
@@ -137,7 +142,8 @@ A row for a page that does not exist yet (`trials.md`, a guide) is left out unti
 
 ## A studio skill
 
-`skills/<job>/SKILL.md`, an extension of one pack skill. `<pack>` is the address of the pack the console project reads, `gh/skillcdn/skills` for this one:
+`skills/<job>/SKILL.md`, an extension of one pack skill.
+`<pack>` is the address of the pack the console project reads, `gh/skillcdn/skills` for this one:
 
 ```markdown
 ---
@@ -267,7 +273,9 @@ Added to what `git-repo-setup` writes, in files it keeps and completes.
 }
 ```
 
-`.github/workflows/check.yml`, with the actions' versions as testing.md "Versions" finds them. The checkout fetches no large file, which the check does not need; the second job runs on the Node.js version the `skillcdn` command asks for (`npm view @skillcdn/cli engines`). Where the pack the studio extends is private, the second job's step gains `env` with `SKILLCDN_URL` and `SKILLCDN_TOKEN` from the repository's secrets, which a person sets; without them that pack's files are reported as not known and nothing fails:
+`.github/workflows/check.yml`, with the actions' versions as testing.md "Versions" finds them.
+The checkout fetches no large file, which the check does not need; the second job runs on the Node.js version the `skillcdn` command asks for (`npm view @skillcdn/cli engines`).
+Where the pack the studio extends is private, the second job's step gains `env` with `SKILLCDN_URL` and `SKILLCDN_TOKEN` from the repository's secrets, which a person sets; without them that pack's files are reported as not known and nothing fails:
 
 ```yaml
 name: check
@@ -296,15 +304,33 @@ jobs:
 
 ## What the agreement and the map gain
 
-Handed to `git-repo-setup`, which writes `AGENTS.md` by agreement.md; in a repository that has its agreement, added to the section named. The agreement says how the repository is worked and stays short: which job is which skill is the start page's, and what a job needs is in that job's skill.
+Handed to `git-repo-setup`, which writes `AGENTS.md` by agreement.md; in a repository that has its agreement, added to the section named.
+The agreement says how the repository is worked and stays short: which job is which skill is the start page's, and what a job needs is in that job's skill.
 
-- **Project.** What the studio produces, for whom, and its status; who approves is the policy's Approval, linked.
-- **Commands.** After the check ("its last lines say where the studio stands"): `npm run new -- <unit> <slug> --title=...` (the `--` passes the options on, which npm otherwise takes for itself; the unit's name first where the studio holds several kinds), `npm run file` ("after any change of state"), `npm run gallery` and `npm run serve` ("the review screen"), and the loading of a studio skill, `npx @skillcdn/cli@latest skill . skills/<job>/SKILL.md`.
-- **Map.** The lines of studio.md's tree that exist, and the single sources: the design in `formats/`, a unit's state in its record, what was made or tried in the ledger, the person's answers in `docs/policy.md`, what the studio knows in `docs/guides/`.
-- **Workflow.** The start and the end of a session as studio-operating.md "Which change goes where" gives them ("A session starts"), in the team's words, with a line that sends every session to the start page, its path written as a link: "Read docs/start.md before the task's first step."
+- **Project.**
+  What the studio produces, for whom, and its status; who approves is the policy's Approval, linked.
+- **Commands.**
+  After the check ("its last lines say where the studio stands"): `npm run new -- <unit> <slug> --title=...` (the `--` passes the options on, which npm otherwise takes for itself;
+  the unit's name first where the studio holds several kinds), `npm run file` ("after any change of state"), `npm run gallery` and `npm run serve` ("the review screen"), and the loading of a studio skill, `npx @skillcdn/cli@latest skill . skills/<job>/SKILL.md`.
+- **Map.**
+  The lines of studio.md's tree that exist, and the single sources: the design in `formats/`, a unit's state in its record, what was made or tried in the ledger, the person's answers in `docs/policy.md`, what the studio knows in `docs/guides/`.
+- **Workflow.**
+  The start and the end of a session as studio-operating.md "Which change goes where" gives them ("A session starts"), in the team's words, with a line that sends every session to the start page, its path written as a link: "Read docs/start.md before the task's first step."
 - **Rules**, within the eight, each with its reason: a person state is written only on that person's answer, with their words; the design changes only in `formats/` and a generated file is never edited by hand; one unit has one owner at a time; nothing leaves but through a job's skill, after the person's state.
-- **Documentation protocol.** A standing word of the person: the line of `docs/policy.md`. Something learned: the sentence of the guide page it bears on. What had to be said in chat: the job's skill. A rule a script can test: the kind's check. A technique tried: its row in `docs/trials.md`. A format changed so that finished work would render differently: a new folder and an entry in `docs/decisions.md`. A state or a field: `studio.json`, the template and `docs/architecture.md`. A job or a guide page added: its row in `docs/start.md`.
-- **Working alongside others.** The lines of studio-operating.md that hold for this team, in its own words: a clone each, which change goes where, the roles of a batch where one is run, what its sessions on a schedule do.
-- **Skills.** Under the shared paragraph, one line: "The jobs of this studio and their skills are in `docs/start.md`; each skill names the pack skill it extends, read through the console."
-- **`docs/README.md`.** Rows for `start.md`, `policy.md`, `guides/` and, once it exists, `trials.md`; the row of `architecture.md` says it holds the unit's states and who writes each.
-- **`README.md`.** The quick start gains `git lfs install`, `git lfs pull`, `npm run check`, then `npm run gallery` and `npm run serve` with the address they print.
+- **Documentation protocol.**
+  A standing word of the person: the line of `docs/policy.md`.
+  Something learned: the sentence of the guide page it bears on.
+  What had to be said in chat: the job's skill.
+  A rule a script can test: the kind's check.
+  A technique tried: its row in `docs/trials.md`.
+  A format changed so that finished work would render differently: a new folder and an entry in `docs/decisions.md`.
+  A state or a field: `studio.json`, the template and `docs/architecture.md`.
+  A job or a guide page added: its row in `docs/start.md`.
+- **Working alongside others.**
+  The lines of studio-operating.md that hold for this team, in its own words: a clone each, which change goes where, the roles of a batch where one is run, what its sessions on a schedule do.
+- **Skills.**
+  Under the shared paragraph, one line: "The jobs of this studio and their skills are in `docs/start.md`; each skill names the pack skill it extends, read through the console."
+- **`docs/README.md`.**
+  Rows for `start.md`, `policy.md`, `guides/` and, once it exists, `trials.md`; the row of `architecture.md` says it holds the unit's states and who writes each.
+- **`README.md`.**
+  The quick start gains `git lfs install`, `git lfs pull`, `npm run check`, then `npm run gallery` and `npm run serve` with the address they print.

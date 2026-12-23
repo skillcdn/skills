@@ -1,6 +1,7 @@
 # A text that leaves the organization
 
-What a document for a client, a partner or the public does not carry, where that goes instead, and how tools and other parties' words are named in it. Settled before the text is planned, because it decides what the text is made from.
+What a document for a client, a partner or the public does not carry, where that goes instead, and how tools and other parties' words are named in it.
+Settled before the text is planned, because it decides what the text is made from.
 
 ## What stays inside
 
@@ -12,7 +13,8 @@ A document that goes outside carries nothing the organization said for its own e
 - a remark about the reader;
 - anything that would read as a commitment the contract does not make.
 
-The rule follows the reader. A document the organization's own people decide from (a plan for its board, a report for its investors) keeps such a line where its reader needs it, tagged for what it is: the use of funds, a role still to be hired, a figure still open.
+The rule follows the reader.
+A document the organization's own people decide from (a plan for its board, a report for its investors) keeps such a line where its reader needs it, tagged for what it is: the use of funds, a role still to be hired, a figure still open.
 
 ## Where it goes instead
 

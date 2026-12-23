@@ -17,13 +17,18 @@ skillcdn:
 ---
 # An answer from a pack of documents, with every citation checked
 
-A question goes in, with a pack of documents served through SkillCDN; an answer comes out that leads with the answer itself, then the quotes that support it, each with the path, the heading path and the offset and limit of the section it was read from, and then what the pack does not say. Every quote is checked once more against the section before the answer is sent, so that a reader who opens the citation finds the words. Nothing is written into the pack and nothing is spent: the answer is the delivery, and a user who wants it kept for the next time starts the research skill, which writes notes.
+A question goes in, with a pack of documents served through SkillCDN; an answer comes out that leads with the answer itself, then the quotes that support it, each with the path, the heading path and the offset and limit of the section it was read from, and then what the pack does not say.
+Every quote is checked once more against the section before the answer is sent, so that a reader who opens the citation finds the words.
+Nothing is written into the pack and nothing is spent: the answer is the delivery, and a user who wants it kept for the next time starts the research skill, which writes notes.
 
 ## How the user is involved
 
 - **Questions:** one at most, at the start and only when the request leaves it open: which pack, when more than one is connected and the question does not say, asked as "Which pack is this for: <the connected packs, by name>?".
-- **Checkpoints:** none; nothing waits for a reply. Each phase ends with one line in the chat, as the rules served with this skill ask: the frame, the sets the maps named, the candidates by path and heading, the sections read, the quotes that held and any dropped; then the answer. A scope the pack cannot settle (two documents contradict each other, the question is wider than the pack) is said in the answer, with both readings quoted.
-- **Several questions:** a request that holds two (a rule, and a claim about it) gets a frame per question in the order asked, each with its own searches, and one answer that takes them in that order; a question that comes later is answered as it comes. The sections read for an earlier question are candidates for the next, and a citation reused says so; a section read for a later question that answers what an earlier answer called not stated corrects that answer in one line.
+- **Checkpoints:** none; nothing waits for a reply.
+  Each phase ends with one line in the chat, as the rules served with this skill ask: the frame, the sets the maps named, the candidates by path and heading, the sections read, the quotes that held and any dropped; then the answer.
+  A scope the pack cannot settle (two documents contradict each other, the question is wider than the pack) is said in the answer, with both readings quoted.
+- **Several questions:** a request that holds two (a rule, and a claim about it) gets a frame per question in the order asked, each with its own searches, and one answer that takes them in that order; a question that comes later is answered as it comes.
+  The sections read for an earlier question are candidates for the next, and a citation reused says so; a section read for a later question that answers what an earlier answer called not stated corrects that answer in one line.
 - **A question the pack does not cover:** said after three searches and an outline, with the nearest passage read, checked and quoted so that the user sees where the pack stops, and where else to look when the pack names it.
 
 ## Requirements
@@ -33,7 +38,9 @@ A question goes in, with a pack of documents served through SkillCDN; an answer 
 | The SkillCDN connection to the pack, or the `skillcdn` command (`skillcdn browse`, `skillcdn find`, `skillcdn file` with the pack's address, or its directory written as a path, `./<name>`) | Reading the maps, searching, reading sections by offset and limit, re-reading a cited section. The connection's instructions name the pack and its language. |
 | A pack token, where a deployment reads its own directory with a token only | The operator's token, presented as `Authorization: Bearer <token>`; without it the pack answers as absent. |
 
-Check it before the first message. Without a connection or the command, stop and say what to connect: the pack's address at a deployment, or the command on a directory. Links that start with `/` are files of the pack this skill is from, which is not the pack the question is put to: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`, never through the connection to the pack under question.
+Check it before the first message.
+Without a connection or the command, stop and say what to connect: the pack's address at a deployment, or the command on a directory.
+Links that start with `/` are files of the pack this skill is from, which is not the pack the question is put to: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`, never through the connection to the pack under question.
 
 ## Inputs
 
@@ -50,38 +57,60 @@ The answer is built from sections read, never from a result's excerpt alone.
 
 ### Phase 1: Frame
 
-Produces the **frame**: the question in one line, the shape of its answer (a number, a rule, a procedure, a list, a yes or no), and the words it is likely written with in the pack's language, translated where the user's language differs, with the pack's own term where the question uses a synonym ([searching.md](/engineering/docs/skillcdn/searching.md) "Words"); the terms the maps use are added in phase 2, before the first search.
+Produces the **frame**: the question in one line, the shape of its answer (a number, a rule, a procedure, a list, a yes or no), and the words it is likely written with in the pack's language, translated where the user's language differs, with the pack's own term where the question uses a synonym ([searching.md](/engineering/docs/skillcdn/searching.md) "Words");
+the terms the maps use are added in phase 2, before the first search.
 
 ### Phase 2: Map
 
-Produces the **map reading**: the page the connection's instructions tell an agent to start at, where they name one (`Start here, before a task: read_repo_file <path>.`), read first; the document sets the instructions name, or `browse_repo` on the root lists; and the `README.md` of each set the question could concern, read whole (the folder's overview that `browse_repo` names; a set without one is listed with `browse_repo`, and the pack's root `README.md`, where the connection names one, is read as its map); a document of many sections that the question is about is outlined with `browse_repo` on its path, whose first page also names the original the document was made from and its pictures with their words; a question about the pack itself is answered from its manifest, which the connection's instructions name. The frame's words are revised with the terms the maps use (the heading a map promised, the term a description defines). The first search takes one set, with `path`, when the maps put the question in one set, and the whole pack when they do not; a scoped search that finds nothing is run again over the whole pack with the same words before anything else, and that run is not one of the three searches.
+Produces the **map reading**: the page the connection's instructions tell an agent to start at, where they name one (`Start here, before a task: read_repo_file <path>.`), read first; the document sets the instructions name, or `browse_repo` on the root lists; and the `README.md` of each set the question could concern, read whole (the folder's overview that `browse_repo` names;
+a set without one is listed with `browse_repo`, and the pack's root `README.md`, where the connection names one, is read as its map);
+a document of many sections that the question is about is outlined with `browse_repo` on its path, whose first page also names the original the document was made from and its pictures with their words; a question about the pack itself is answered from its manifest, which the connection's instructions name.
+The frame's words are revised with the terms the maps use (the heading a map promised, the term a description defines).
+The first search takes one set, with `path`, when the maps put the question in one set, and the whole pack when they do not; a scoped search that finds nothing is run again over the whole pack with the same words before anything else, and that run is not one of the three searches.
 
 ### Phase 3: Search
 
 Produces the **candidates**: the sections a search named, with their path, heading path, offset and limit, in the order of the search.
 
-1. `search_repo` with the frame's words, at the scope phase 2 set. Where the result's last line says the ranking was by words and meaning, search once more in the agent's own words for the thing, a short phrase rather than the pack's terms, since a search by meaning finds a section near in meaning without the pack's word; where it says by words alone this time, or counts the documents embedded so far, search once more with other words of the pack's; where it says a query of numbers and names was matched as written, the document whose heading names them stands first, and the second search is in the agent's own words for what the number names ([searching.md](/engineering/docs/skillcdn/searching.md) "What a search does"). These are two of the three searches.
-2. A search finds nothing when no section it names bears on the frame: a search ranked by meaning always returns its nearest sections, so the heading path and the excerpt say so for a section far from the frame, and a section near it is read (phase 4's read of it) before it is dismissed; a search whose sections were read and gave no answer has found nothing. A search that finds nothing changes one thing at a time, in the order searching.md "When a search finds nothing" gives. Three searches, counting the two of step 1, and the outline of the document that should hold it, that find nothing mean the pack does not say it: the nearest passage any search returned becomes the candidate, is read in phase 4 and checked in phase 5 like any citation, and phase 6 says what was tried.
+1. `search_repo` with the frame's words, at the scope phase 2 set.
+   Where the result's last line says the ranking was by words and meaning, search once more in the agent's own words for the thing, a short phrase rather than the pack's terms, since a search by meaning finds a section near in meaning without the pack's word; where it says by words alone this time, or counts the documents embedded so far, search once more with other words of the pack's;
+   where it says a query of numbers and names was matched as written, the document whose heading names them stands first, and the second search is in the agent's own words for what the number names ([searching.md](/engineering/docs/skillcdn/searching.md) "What a search does").
+   These are two of the three searches.
+2. A search finds nothing when no section it names bears on the frame: a search ranked by meaning always returns its nearest sections, so the heading path and the excerpt say so for a section far from the frame, and a section near it is read (phase 4's read of it) before it is dismissed; a search whose sections were read and gave no answer has found nothing.
+   A search that finds nothing changes one thing at a time, in the order searching.md "When a search finds nothing" gives.
+   Three searches, counting the two of step 1, and the outline of the document that should hold it, that find nothing mean the pack does not say it: the nearest passage any search returned becomes the candidate, is read in phase 4 and checked in phase 5 like any citation, and phase 6 says what was tried.
 3. The sections an earlier question of the session already read are candidates too, named as such.
 
 ### Phase 4: Read
 
 Produces the **evidence**: the passages read, each quoted with its path, heading path, offset and limit.
 
-1. Read each candidate with `read_repo_file` at its offset and limit; read the neighbouring section where the passage defers to it, and follow a link to another document of the pack where the passage points there, by the section the references after the page name for it, at its offset and limit, rather than the file. A result marked `(made from other documents: quote what it points to)` is a note or a glossary: the sections its quotes link to are the candidates, read and cited in its place.
-2. Stop when a section answers the frame and a second section says the same or defers to it, or when every candidate is read. A frame one section alone answers is answered from it, and the answer says that no other section read says the same; candidates all read with no answer send the search back to phase 3 for its next change.
-3. A passage that describes a figure or transcribes a scanned page is the converting agent's words: where the answer hangs on it, the answer says so and names the original the document's outline gives, with where its bytes are and the place in words ("page 12 of the original"), since the original is a download the tools do not read ([searching.md](/engineering/docs/skillcdn/searching.md), "Reading what was found").
+1. Read each candidate with `read_repo_file` at its offset and limit; read the neighbouring section where the passage defers to it, and follow a link to another document of the pack where the passage points there, by the section the references after the page name for it, at its offset and limit, rather than the file.
+   A result marked `(made from other documents: quote what it points to)` is a note or a glossary: the sections its quotes link to are the candidates, read and cited in its place.
+2. Stop when a section answers the frame and a second section says the same or defers to it, or when every candidate is read.
+   A frame one section alone answers is answered from it, and the answer says that no other section read says the same; candidates all read with no answer send the search back to phase 3 for its next change.
+3. A passage that describes a figure or transcribes a scanned page is the converting agent's words:
+   where the answer hangs on it, the answer says so and names the original the document's outline gives, with where its bytes are and the place in words ("page 12 of the original"), since the original is a download the tools do not read ([searching.md](/engineering/docs/skillcdn/searching.md), "Reading what was found").
 
 ### Phase 5: Draft and verify
 
-Read [answer.example.md](assets/answer.example.md) before this phase. Produces the **draft** and the **verification**: the answer in the frame's shape with its quotes, then every quote re-read.
+Read [answer.example.md](assets/answer.example.md) before this phase.
+Produces the **draft** and the **verification**: the answer in the frame's shape with its quotes, then every quote re-read.
 
-1. Draft: the answer first; then each quote in the pack's language, with its citation. Before the first draft, read the writing set's [readers.md](/docs/writing/readers.md) (the reader and the language), [sentences.md](/docs/writing/sentences.md) (the lead and what is cut) and [facts.md](/docs/writing/facts.md) (quotes, claims, a rule about money, access or safety, and what the source does not say).
-2. Verify: for every citation, read the cited section once more at its path, offset and limit. Where the read returns another section (the pack moved between calls, which the `Source` line says), find the section by its heading through the document's outline and re-cite it first. Then find the quoted words in the section word for word; a table is quoted as its row's cells in order and checked cell by cell. A quote that is not there as written is corrected to the words that are, or dropped with its claim, and the answer says in one line that a quote was dropped, without its claim. Nothing that failed the check stays in the answer.
+1. Draft: the answer first; then each quote in the pack's language, with its citation.
+   Before the first draft, read the writing set's [readers.md](/docs/writing/readers.md) (the reader and the language), [sentences.md](/docs/writing/sentences.md) (the lead and what is cut) and [facts.md](/docs/writing/facts.md) (quotes, claims, a rule about money, access or safety, and what the source does not say).
+2. Verify: for every citation, read the cited section once more at its path, offset and limit.
+   Where the read returns another section (the pack moved between calls, which the `Source` line says), find the section by its heading through the document's outline and re-cite it first.
+   Then find the quoted words in the section word for word; a table is quoted as its row's cells in order and checked cell by cell.
+   A quote that is not there as written is corrected to the words that are, or dropped with its claim, and the answer says in one line that a quote was dropped, without its claim.
+   Nothing that failed the check stays in the answer.
 
 ### Phase 6: Answer
 
-Produces the **answer**, as [answer.example.md](assets/answer.example.md) shapes it: the answer in two or three sentences; the citations, each as the quote with `path`, the heading path and `offset`/`limit` (`docs/billing.md, Billing > Late fees, offset 1200 limit 800`), so that a reader with the connection opens the section in one call; where two documents disagree, both quoted and said so; what the pack does not say, and the nearest passage where the question is outside the pack; and one line on what to do next where the pack names it. The commit of the check's read, from its `Source` line, is named once, because offsets belong to it; a citation checked at another commit names its own. When the user wants the answer kept, say that [skillcdn-document-research](/engineering/skills/skillcdn-document-research/SKILL.md) writes it as a note in the pack.
+Produces the **answer**, as [answer.example.md](assets/answer.example.md) shapes it: the answer in two or three sentences; the citations, each as the quote with `path`, the heading path and `offset`/`limit` (`docs/billing.md, Billing > Late fees, offset 1200 limit 800`), so that a reader with the connection opens the section in one call;
+where two documents disagree, both quoted and said so; what the pack does not say, and the nearest passage where the question is outside the pack; and one line on what to do next where the pack names it.
+The commit of the check's read, from its `Source` line, is named once, because offsets belong to it; a citation checked at another commit names its own.
+When the user wants the answer kept, say that [skillcdn-document-research](/engineering/skills/skillcdn-document-research/SKILL.md) writes it as a note in the pack.
 
 ## Verdicts
 
@@ -98,8 +127,10 @@ Produces the **answer**, as [answer.example.md](assets/answer.example.md) shapes
 
 ## Hard rules
 
-1. Every citation is read twice: once to find it, once to check its words before the answer is sent. An excerpt in a search result is a pointer, never evidence.
-2. The pack is the source. What it does not say is said to be not said; nothing is filled in from memory or from outside the pack unless the user asks for it, and the answer then marks it as outside the pack.
+1. Every citation is read twice: once to find it, once to check its words before the answer is sent.
+   An excerpt in a search result is a pointer, never evidence.
+2. The pack is the source.
+   What it does not say is said to be not said; nothing is filled in from memory or from outside the pack unless the user asks for it, and the answer then marks it as outside the pack.
 3. Search in the pack's language, with its words; three searches and an outline that find nothing end the search, and the answer says what was tried.
 4. Sections are read by their offset and limit; a whole document is read only when it is a map or the question is about the document.
 5. Nothing is written into the pack and nothing is spent; a note is the research skill's.

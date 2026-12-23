@@ -2,7 +2,8 @@
 
 One stage of the [roadmap](../roadmap.md): what each status means is said there.
 
-Keeping a codebase one that an agent can keep working in: its documents true to the code, its agreement with agents written down, each session able to pick up where the last one ended. How a team makes a game is in [M12](m12-games.md).
+Keeping a codebase one that an agent can keep working in: its documents true to the code, its agreement with agents written down, each session able to pick up where the last one ended.
+How a team makes a game is in [M12](m12-games.md).
 
 | Job | Area | Tool family | Status |
 |---|---|---|---|

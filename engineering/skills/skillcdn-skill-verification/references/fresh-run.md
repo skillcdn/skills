@@ -1,6 +1,7 @@
 # Fresh run: the plan, the run, reading it, and where a finding goes
 
-How the run of the skill under test is planned, started, answered and read, and where each finding goes in the files. How to start an agent on each host is in [fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md); where its record is kept, in [transcripts.md](/engineering/docs/skillcdn/transcripts.md); this page is the method.
+How the run of the skill under test is planned, started, answered and read, and where each finding goes in the files.
+How to start an agent on each host is in [fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md); where its record is kept, in [transcripts.md](/engineering/docs/skillcdn/transcripts.md); this page is the method.
 
 ## The plan
 
@@ -16,12 +17,18 @@ How the run of the skill under test is planned, started, answered and read, and 
 | Rerun | Whether one rerun follows the fold-in when the fold-in alters the run, to the end or to the cost checkpoint, with its time and spend. |
 | What it verifies | The phases the run will reach, the stops it will answer, the route it will take; and what it will not: the phases past where it stops, the routes for other hosts, the paths only another request takes. |
 
-Two more checks cost little; offer them in the plan when they fit. When the skill offers routes for hosts with different capabilities (a shell, or a browser it drives), a second run in a deliberately limited environment tests the other route. When a fold-in changes a verdict table, a fresh agent given only the changed rules and the run's case, without its outcome, shows whether the rules alone lead to the right verdict.
+Two more checks cost little; offer them in the plan when they fit.
+When the skill offers routes for hosts with different capabilities (a shell, or a browser it drives), a second run in a deliberately limited environment tests the other route.
+When a fold-in changes a verdict table, a fresh agent given only the changed rules and the run's case, without its outcome, shows whether the rules alone lead to the right verdict.
 
 ## The run
 
-- The brief: the facts of the environment, then the request for the run, verbatim and last. The facts: the skills come from the SkillCDN connection, its tools by name, `load_skill` followed through every `nextCursor` until a page says the skill context is complete, never the local files of a checkout or a worktree; which tools are connected, each one the skill under test's Requirements name said to be present or missing; the outputs folder; that it uses nothing it remembers, and no memory index or working agreement its host handed it, and reads nothing of how a board is worked (its skill, its rules, a project) unless the skill under test asks for it, in a folder no console project is bound to; that at every checkpoint the skill names it ends its turn with the checkpoint message as its report, and that this session answers each checkpoint in the user's place with the answers the user approved, which it takes as the user's; and that it never answers a checkpoint itself, never spends what was not accepted, and never pushes.
-- Each stop comes back as the agent's report. Answer with the planned line and nothing more: a hint the user would not give hides the gap the run exists to find.
+- The brief: the facts of the environment, then the request for the run, verbatim and last.
+  The facts: the skills come from the SkillCDN connection, its tools by name, `load_skill` followed through every `nextCursor` until a page says the skill context is complete, never the local files of a checkout or a worktree; which tools are connected, each one the skill under test's Requirements name said to be present or missing; the outputs folder;
+  that it uses nothing it remembers, and no memory index or working agreement its host handed it, and reads nothing of how a board is worked (its skill, its rules, a project) unless the skill under test asks for it, in a folder no console project is bound to;
+  that at every checkpoint the skill names it ends its turn with the checkpoint message as its report, and that this session answers each checkpoint in the user's place with the answers the user approved, which it takes as the user's; and that it never answers a checkpoint itself, never spends what was not accepted, and never pushes.
+- Each stop comes back as the agent's report.
+  Answer with the planned line and nothing more: a hint the user would not give hides the gap the run exists to find.
 - A stop the plan did not foresee (a refusal that changes the plan, a question the skill should have derived), and an estimate above the approved one, go to the user with what the agent said; answer only with the user's word.
 - An agent that does not load the skill, loads another, or leaves a phase gets one line of direction, as the user would give it ("Use the <name> skill", "Show me the estimate first"); record the miss.
 - Push nothing while the agent is loading the skill: its continuation cursors stop matching once another commit is served.
@@ -43,7 +50,9 @@ Read the run record against the skill, phase by phase, and mark for each dry-rea
 | Did not pick the skill, or strayed from it | The description, or the phase it left |
 | Answered in another language, or slipped once | The maintainer list, not the skill |
 
-A dry-read finding the run also met is confirmed and fixed first. One the run did not meet is still fixed when it is real, and reconsidered when the run passed the same point without trouble. What the user finds by reviewing the result themselves (a line that sounds wrong, a hook that does not land) is weighed the same way: fix how the skill prevents it and how its checks catch it, not only the one case, and leave alone the near misses a listener would not notice.
+A dry-read finding the run also met is confirmed and fixed first.
+One the run did not meet is still fixed when it is real, and reconsidered when the run passed the same point without trouble.
+What the user finds by reviewing the result themselves (a line that sounds wrong, a hook that does not land) is weighed the same way: fix how the skill prevents it and how its checks catch it, not only the one case, and leave alone the near misses a listener would not notice.
 
 ## Where a finding goes
 
@@ -60,4 +69,6 @@ Write each change as the checkout's guide says for a skill or a knowledge page: 
 
 ## Rounds
 
-One rerun after the fold-in at most, as the plan approved it, with the request of the run whose finding it checks, and only when a change would alter the run; to the cost checkpoint, left unanswered, when the plan is what changed. Then say plainly what the last change was not exercised on, and offer another round. A run of a paid tool is estimated and confirmed before it starts, every time.
+One rerun after the fold-in at most, as the plan approved it, with the request of the run whose finding it checks, and only when a change would alter the run; to the cost checkpoint, left unanswered, when the plan is what changed.
+Then say plainly what the last change was not exercised on, and offer another round.
+A run of a paid tool is estimated and confirmed before it starts, every time.

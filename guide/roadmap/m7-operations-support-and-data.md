@@ -2,7 +2,9 @@
 
 One stage of the [roadmap](../roadmap.md): what each status means is said there.
 
-The `operations`, `data` and `support` areas were each created with their first skill. After the minutes and the quotation, `operations` is to take status reports, visit logs and handovers, as its README names them; each enters the table as a row when its job is known as a user would say it. It also holds the skills for the team of agent accounts an organization runs at a console.
+The `operations`, `data` and `support` areas were each created with their first skill.
+After the minutes and the quotation, `operations` is to take status reports, visit logs and handovers, as its README names them; each enters the table as a row when its job is known as a user would say it.
+It also holds the skills for the team of agent accounts an organization runs at a console.
 
 | Job | Area | Tool family | Status |
 |---|---|---|---|

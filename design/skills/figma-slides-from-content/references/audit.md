@@ -1,6 +1,8 @@
 # The audit: numbers first, then zoomed renders
 
-What is checked over every new slide before the second checkpoint, how, and what passes. Read in phase 6. The report is a text file in the scratch folder; its summary goes into the checkpoint message.
+What is checked over every new slide before the second checkpoint, how, and what passes.
+Read in phase 6.
+The report is a text file in the scratch folder; its summary goes into the checkpoint message.
 
 ## Numeric checks
 
@@ -23,11 +25,16 @@ Return each check's failures as short strings with the slide and the node name; 
 ## Visual checks
 
 - A full screenshot of every new slide, inline from the same call (`await slide.screenshot()`), read for anything the numbers cannot see: a line broken mid-word, an image showing a background box, an oversized block, a card that looks empty.
-- One zoomed render per element role at three to four times: a bullet row, a numbered row (circle, number, label, description), the title group, a timeline node, a caption pair, a tile label. Group the parts temporarily and render the group, as tool-notes.md "Zoomed renders" says. Read the glyphs against the mark as the existing slides show them: the digit's center in the circle, the mark against the first line's glyphs at the offset the deck uses, the bar's center on the title's glyphs, the dot's center on the heading's glyphs. A difference above one pixel at that zoom from what the existing slides show fails; the numbers are moved by the measured difference, and the numeric check is run again with the moved values.
+- One zoomed render per element role at three to four times: a bullet row, a numbered row (circle, number, label, description), the title group, a timeline node, a caption pair, a tile label.
+  Group the parts temporarily and render the group, as tool-notes.md "Zoomed renders" says.
+  Read the glyphs against the mark as the existing slides show them: the digit's center in the circle, the mark against the first line's glyphs at the offset the deck uses, the bar's center on the title's glyphs, the dot's center on the heading's glyphs.
+  A difference above one pixel at that zoom from what the existing slides show fails; the numbers are moved by the measured difference, and the numeric check is run again with the moved values.
 
 ## Fixing
 
-A failure in a role is fixed on every instance of the role across the new slides in one call (the mark's size and fill set, the gap set, the text moved by the measured difference), and both parts of the audit run again. A fix that changes a layout (a taller card, a re-broken list) re-centers what the card holds. The loop ends when both parts pass; what was accepted with a change is written in the report and said at the checkpoint.
+A failure in a role is fixed on every instance of the role across the new slides in one call (the mark's size and fill set, the gap set, the text moved by the measured difference), and both parts of the audit run again.
+A fix that changes a layout (a taller card, a re-broken list) re-centers what the card holds.
+The loop ends when both parts pass; what was accepted with a change is written in the report and said at the checkpoint.
 
 ## The report
 

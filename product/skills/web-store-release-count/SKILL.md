@@ -17,7 +17,10 @@ skillcdn:
 ---
 # A store's releases in a category, counted
 
-A store and a category go in, in the store's own words; one data file comes out: the products the category released in each period, the band of their list prices, the sign of sales each shows (a review or rating count, a band of downloads or users) and how it spreads, the best sellers, the products announced, and the whole store's releases beside them, every count graded `measured` with the store, the query as sent, the sort and the day. A count is worth something only when it can be made again: so the route is the store's own, small categories are read whole, large ones are counted by position and described by an even sample, and the best sellers are read whole, since a few products hold most of the sales. What the sign says of sales is the caller's estimate.
+A store and a category go in, in the store's own words; one data file comes out:
+the products the category released in each period, the band of their list prices, the sign of sales each shows (a review or rating count, a band of downloads or users) and how it spreads, the best sellers, the products announced, and the whole store's releases beside them, every count graded `measured` with the store, the query as sent, the sort and the day.
+A count is worth something only when it can be made again: so the route is the store's own, small categories are read whole, large ones are counted by position and described by an even sample, and the best sellers are read whole, since a few products hold most of the sales.
+What the sign says of sales is the caller's estimate.
 
 ## How the user is involved
 
@@ -34,7 +37,10 @@ A store and a category go in, in the store's own words; one data file comes out:
 | Load the listing in bulk | A shell with Node.js 22 or newer that reaches the store, which runs [count.example.mjs](scripts/count.example.mjs) and [tabulate.example.mjs](scripts/tabulate.example.mjs); else the same loop in the shell's own language; else a browser the agent drives, page by page, within a cap of 40 loads | The browser route: say at the plan that the count is a sample or a floor, and how far it can reach. |
 | Write the files | A file tool | The summary in the reply, the rows left out, said so. |
 
-Check the first two before the first message: the shell reaches the store when curl reads its `robots.txt`. Save the two scripts as they are served into the run's work folder (Inputs); `adapter.mjs` is written there, in the shape of [adapter.example.mjs](scripts/adapter.example.mjs), once the route is found. A store that answers only a browser engine, and one the host cannot reach, are met as [store-map.md](references/store-map.md) "Walls" says. Read [tool-notes.md](references/tool-notes.md) before phase 2.
+Check the first two before the first message: the shell reaches the store when curl reads its `robots.txt`.
+Save the two scripts as they are served into the run's work folder (Inputs); `adapter.mjs` is written there, in the shape of [adapter.example.mjs](scripts/adapter.example.mjs), once the route is found.
+A store that answers only a browser engine, and one the host cannot reach, are met as [store-map.md](references/store-map.md) "Walls" says.
+Read [tool-notes.md](references/tool-notes.md) before phase 2.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -58,20 +64,38 @@ Produces **the count as asked**, the first lines of `route.md`: the store, the s
 
 ### Phase 2: Route and plan
 
-Produces **`route.md`** and **`count-plan.json`**. Read [store-map.md](references/store-map.md) before this phase.
+Produces **`route.md`** and **`count-plan.json`**.
+Read [store-map.md](references/store-map.md) before this phase.
 
 1. Before any page of the listing: the store's terms for visitors and `robots.txt` of its host. A clause that forbids reading the store by script, bots or automated means, or a `Disallow` that covers the route, is quoted with its address and the day, and the terms checkpoint follows; a limit on calls sets the cap and the pace under it.
-2. The route, in this order: the store's documented catalog API; the request its own listing page makes for more results; its HTML listing pages; its search, term by term, which gives a floor. Read its host's `robots.txt` and its API's terms first where they differ from step 1's. Write in `route.md` the address of one page, the filters, the sort keys, the page size, where the total is, what a row carries, and which date counts as the release.
+2. The route, in this order: the store's documented catalog API; the request its own listing page makes for more results; its HTML listing pages; its search, term by term, which gives a floor. Read its host's `robots.txt` and its API's terms first where they differ from step 1's.
+   Write in `route.md` the address of one page, the filters, the sort keys, the page size, where the total is, what a row carries, and which date counts as the release.
 3. Write `adapter.mjs` and load the test page, `test <id>` with the script: dates in order, the total, the sign and its scope as a row shows them, checked on three products' own pages. Every load of this phase counts against the cap.
 4. Choose each category's method by [counting.md](references/counting.md) "Choosing the method", and write the plan to `count-plan.json` in the shape [data-file.md](references/data-file.md) gives.
 
-Terms checkpoint, even after a go-ahead: "<store>'s <terms page, or robots.txt> says: '<the clause, or the Disallow line>' (<address>, read <day>). Counting it by script would be done in your name, and your own agreement with the store and any account you hold there answer for it. I have loaded none of its listing. Go on, or stop?" Only the user's word goes on, and the file records it in `terms.user_word`.
+Terms checkpoint, even after a go-ahead: "<store>'s <terms page, or robots.txt> says: '<the clause, or the Disallow line>' (<address>, read <day>).
+Counting it by script would be done in your name, and your own agreement with the store and any account you hold there answer for it.
+I have loaded none of its listing.
+Go on, or stop?"
+Only the user's word goes on, and the file records it in `terms.user_word`.
 
-Plan checkpoint: "<store> (<storefront>, <currency>), <category> (id <id>, <n> listed). Periods <first> to <last>, the current one to <day>. Method: <the store's totals by period | read whole | positions and <k> sample pages>. Sign: <what>, <scope>. Best sellers: <n> by <sort>; announced: <sort, or none in this store>. Assumed: <the release date, the scope, the storefront>; open: <what is>. About <n> loads of 300, <minutes> minutes. Terms: <finding>. OK, or change?"
+Plan checkpoint: "<store> (<storefront>, <currency>), <category> (id <id>, <n> listed).
+Periods <first> to <last>, the current one to <day>.
+Method: <the store's totals by period | read whole | positions and <k> sample pages>.
+Sign: <what>, <scope>.
+Best sellers: <n> by <sort>; announced: <sort, or none in this store>.
+Assumed: <the release date, the scope, the storefront>; open: <what is>.
+About <n> loads of 300, <minutes> minutes.
+Terms: <finding>.
+OK, or change?"
 
 ### Phase 3: Count
 
-Produces **the rows** of each category, in `rows.csv`, and its counts by period. Read [counting.md](references/counting.md) before this phase. One load at a time, 3 s apart, every reply the adapter reads cached by its address so that nothing is loaded twice; the store's pause stops the run (hard rule 2). With the script, in the work folder and in the background where the shell cuts long commands: first `positions <id>` (or `totals <id>` where the route filters by date) for every category and then for the store, then `whole <id>` or `sample <id> [pages]` by each category's method (counting.md "The sample"). What each of its stops means is counting.md "Stops".
+Produces **the rows** of each category, in `rows.csv`, and its counts by period.
+Read [counting.md](references/counting.md) before this phase.
+One load at a time, 3 s apart, every reply the adapter reads cached by its address so that nothing is loaded twice; the store's pause stops the run (hard rule 2).
+With the script, in the work folder and in the background where the shell cuts long commands: first `positions <id>` (or `totals <id>` where the route filters by date) for every category and then for the store, then `whole <id>` or `sample <id> [pages]` by each category's method (counting.md "The sample").
+What each of its stops means is counting.md "Stops".
 
 ### Phase 4: Best sellers and announced
 
@@ -79,11 +103,16 @@ Produces the rows marked `head` and `announced`, as counting.md "The head" and "
 
 ### Phase 5: Tabulate and check
 
-Produces **the snapshot**, `snapshots/<YYYY-MM-DD>-store-<store>-<storefront>.json` with `.rows.csv` beside it, by [tabulate.example.mjs](scripts/tabulate.example.mjs) where the shell runs it, else by hand in the shape of [store-count.example.json](assets/store-count.example.json). Read [data-file.md](references/data-file.md) before this phase. Run its checks ("The checks"); a check that fails is redone within the cap or written into `limits`.
+Produces **the snapshot**, `snapshots/<YYYY-MM-DD>-store-<store>-<storefront>.json` with `.rows.csv` beside it, by [tabulate.example.mjs](scripts/tabulate.example.mjs) where the shell runs it, else by hand in the shape of [store-count.example.json](assets/store-count.example.json).
+Read [data-file.md](references/data-file.md) before this phase.
+Run its checks ("The checks"); a check that fails is redone within the cap or written into `limits`.
 
 ### Phase 6: Deliver
 
-One message: for each category the periods in a row (released, the paid band, the free share, the median sign, the share at or above the line the request or the caller names; where the store shows no prices, that in place of the band), the announced total or that the store lists none, the whole store's releases, the limits, the loads used, the files. Each number carries its grade: the counts `measured`, sample sums and shares `computed`. Called from a skill, the run ends here and that skill goes on. Either way the work folder, the run's own, is removed now, unless the count is a floor the user may resume, which the message says.
+One message: for each category the periods in a row (released, the paid band, the free share, the median sign, the share at or above the line the request or the caller names; where the store shows no prices, that in place of the band), the announced total or that the store lists none, the whole store's releases, the limits, the loads used, the files.
+Each number carries its grade: the counts `measured`, sample sums and shares `computed`.
+Called from a skill, the run ends here and that skill goes on.
+Either way the work folder, the run's own, is removed now, unless the count is a floor the user may resume, which the message says.
 
 ## Verdicts
 

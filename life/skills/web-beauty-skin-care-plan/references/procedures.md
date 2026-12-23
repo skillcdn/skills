@@ -1,8 +1,14 @@
 # Procedures: what each is for, its evidence, downtime, risks and price
 
-The clinic procedures for the face: which concern responds to which, then each procedure with how well it is supported, how often, how long it lasts, the days it takes to heal and what can go wrong; who needs care; what regulators have warned about; how a price is found; how a practitioner and a product are checked. Read in phase 4 where the person chose clinic treatments or asks about one, or the concern is one no product answers (sagging, lines of movement, scars, visible vessels). Checked 2026-12 against regulators' pages, dermatology bodies and systematic reviews; a price, a clearance and a warning are searched again at the time.
+The clinic procedures for the face: which concern responds to which, then each procedure with how well it is supported, how often, how long it lasts, the days it takes to heal and what can go wrong; who needs care; what regulators have warned about; how a price is found; how a practitioner and a product are checked.
+Read in phase 4 where the person chose clinic treatments or asks about one, or the concern is one no product answers (sagging, lines of movement, scars, visible vessels).
+Checked 2026-12 against regulators' pages, dermatology bodies and systematic reviews; a price, a clearance and a warning are searched again at the time.
 
-Evidence is graded as in [ingredients.md](ingredients.md), and each row's last cell names its entries under "Sources": the plan gives the first of them, with its year and link. A cell left empty in the tables below was not verified: search it, or say that it varies by clinic. What can go wrong, and what a regulator warned of, are facts of the procedure: they stand in its row of the plan, once and in plain words, and are not cautions. A device or a drug is named by its brand where its price or its approval goes by that name, which is not the naming of a product to buy. For a device, "cleared" by the United States regulator means it was judged similar to an earlier device, usually without a randomized trial; "approved", as fillers and toxins are, is the higher bar (FDA).
+Evidence is graded as in [ingredients.md](ingredients.md), and each row's last cell names its entries under "Sources": the plan gives the first of them, with its year and link.
+A cell left empty in the tables below was not verified: search it, or say that it varies by clinic.
+What can go wrong, and what a regulator warned of, are facts of the procedure: they stand in its row of the plan, once and in plain words, and are not cautions.
+A device or a drug is named by its brand where its price or its approval goes by that name, which is not the naming of a product to buy.
+For a device, "cleared" by the United States regulator means it was judged similar to an earlier device, usually without a randomized trial; "approved", as fillers and toxins are, is the higher bar (FDA).
 
 ## What responds to what
 
@@ -20,11 +26,19 @@ Evidence is graded as in [ingredients.md](ingredients.md), and each row's last c
 | Active acne | Medicines; a steroid injection into one large lump | Peels, lasers, light: the guideline finds too little evidence |
 | Pores | Nothing well supported was found | |
 
-For sagging, the rows are read from the reading's words. Mild: a softened jawline, or a jowl seen only at 45°. Marked: a jowl that breaks the line from the front, loose neck skin or bands, heavy lids. Moderate or deep folds count as lost volume. Where a face stands between the two is a clinic's call with the skin in hand: the plan says what the photos show and names both rows.
+For sagging, the rows are read from the reading's words.
+Mild: a softened jawline, or a jowl seen only at 45°.
+Marked: a jowl that breaks the line from the front, loose neck skin or bands, heavy lids.
+Moderate or deep folds count as lost volume.
+Where a face stands between the two is a clinic's call with the skin in hand: the plan says what the photos show and names both rows.
 
-Surgery is named, not planned: the AAD says a surgical lift gives "the most dramatic results" and that the less invasive procedures "still cannot give you the results" of a facelift, eyelid surgery or a neck lift, with less downtime. A facelift is for jowls and the middle of the face, a neck lift for loose neck skin and bands, eyelid surgery for heavy upper lids and bags below. For its evidence the plan gives the AAD's words, which stand as its grade. Its recovery, how long it lasts and its risks are searched at the time, on a surgical society's page for the person's country, else in a review article or on a hospital's page, said as that.
+Surgery is named, not planned: the AAD says a surgical lift gives "the most dramatic results" and that the less invasive procedures "still cannot give you the results" of a facelift, eyelid surgery or a neck lift, with less downtime.
+A facelift is for jowls and the middle of the face, a neck lift for loose neck skin and bands, eyelid surgery for heavy upper lids and bags below.
+For its evidence the plan gives the AAD's words, which stand as its grade.
+Its recovery, how long it lasts and its risks are searched at the time, on a surgical society's page for the person's country, else in a review article or on a hospital's page, said as that.
 
-A "non-surgical facelift" is a selling phrase with no trial behind it. Say what a procedure can do in the trial's own terms: focused ultrasound lifted a brow by up to about 2 mm.
+A "non-surgical facelift" is a selling phrase with no trial behind it.
+Say what a procedure can do in the trial's own terms: focused ultrasound lifted a brow by up to about 2 mm.
 
 ## Injections
 
@@ -63,7 +77,9 @@ Exosome products injected or needled in have no approval from the United States 
 
 ## Scars and single lumps
 
-Acid placed in each ice-pick scar gave 50% to 80% improvement over several sessions, with more complications at higher strengths; a filler under a scar is the one scar treatment with moderate-quality evidence against a placebo (Cochrane, 2016). A steroid injected into one large lump can leave a dent or a pale or dark patch. Squeezing is a clinician's job.
+Acid placed in each ice-pick scar gave 50% to 80% improvement over several sessions, with more complications at higher strengths; a filler under a scar is the one scar treatment with moderate-quality evidence against a placebo (Cochrane, 2016).
+A steroid injected into one large lump can leave a dent or a pale or dark patch.
+Squeezing is a clinician's job.
 
 ## Who needs care
 
@@ -92,22 +108,31 @@ The one that bears on a procedure in the plan stands in that procedure's row, as
 
 ## Price
 
-A price is never taken from this page. Search at the time, for the place the profile holds (the country, and a city only where they named one), and give a range with its date and what it counts:
+A price is never taken from this page.
+Search at the time, for the place the profile holds (the country, and a city only where they named one), and give a range with its date and what it counts:
 
-- What sets it: the units of toxin (one brand's units are not another's), the syringes of filler, the number of areas, the device and its shots or lines, who performs it, the city, a package. Clinics differ several times over, which the range itself shows: the plan adds no line that prices vary.
+- What sets it: the units of toxin (one brand's units are not another's), the syringes of filler, the number of areas, the device and its shots or lines, who performs it, the city, a package.
+  Clinics differ several times over, which the range itself shows: the plan adds no line that prices vary.
 - Search by the unit: "<procedure> price per unit <place> <year>", "<device> <number of shots> price <place>", in the local language.
-- Prefer a clinic's own dated list that names the brand, the units and what is included, and a consumer agency's survey. A booking platform's or a review site's price is promotional, and is given as that where nothing better is found: a consumer agency in South Korea found most chain clinics running permanent "discounts" of 17% to 50% (2025).
+- Prefer a clinic's own dated list that names the brand, the units and what is included, and a consumer agency's survey.
+  A booking platform's or a review site's price is promotional, and is given as that where nothing better is found: a consumer agency in South Korea found most chain clinics running permanent "discounts" of 17% to 50% (2025).
 - As an illustration of the order only: surgeons' average fees in the United States were about $435 for a toxin treatment, $715 for a syringe of hyaluronic acid filler, $1,829 for resurfacing, and $11,395 for a facelift before the costs of the room and the anaesthesia (American Society of Plastic Surgeons, 2023 figures).
 
 ## Checking a practitioner and a product
 
-- The practitioner: a licence on the national or regional register, a specialty in skin or facial surgery, a medical setting. Ask who performs it, who supervises, and what they do when something goes wrong.
-- The product or device: its exact name in the regulator's database, with an approval or clearance that fits this use. Ask to see the sealed box.
+- The practitioner: a licence on the national or regional register, a specialty in skin or facial surgery, a medical setting.
+  Ask who performs it, who supervises, and what they do when something goes wrong.
+- The product or device: its exact name in the regulator's database, with an approval or clearance that fits this use.
+  Ask to see the sealed box.
 
 ## Sources
 
-- FDA: dermal fillers, 2023, https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/dermal-fillers-soft-tissue-fillers ; needle-free devices, 2021, https://www.fda.gov/news-events/press-announcements/fda-brief-fda-warns-public-and-health-care-professionals-not-use-needle-free-devices-injection ; radiofrequency microneedling, 2025, https://www.fda.gov/medical-devices/safety-communications/potential-risks-certain-uses-radiofrequency-rf-microneedling-fda-safety-communication ; microneedling devices, 2025, https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices ; counterfeit toxin, 2024, https://www.fda.gov/drugs/drug-alerts-and-statements/counterfeit-version-botox-found-multiple-states ; exosome products, 2019, https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/public-safety-notification-exosome-products ; skin booster approval, 2023, https://www.fda.gov/medical-devices/recently-approved-devices/skinvive-juvederm-p110033s059 ; poly-L-lactic acid approval, 2023, https://www.fda.gov/medical-devices/recently-approved-devices/sculptra-p030050s039 ; focused ultrasound clearance, 2018, https://www.accessdata.fda.gov/cdrh_docs/pdf18/k180623.pdf
-- AAD: fillers, https://www.aad.org/public/cosmetic/wrinkles/fillers-faqs ; botulinum toxin, https://www.aad.org/public/cosmetic/wrinkles/botulinum-toxin-faqs ; firming sagging skin, https://www.aad.org/public/cosmetic/younger-looking/firm-sagging-skin ; chemical peels, https://www.aad.org/public/cosmetic/younger-looking/chemical-peels-faqs ; microneedling, 2023, https://www.aad.org/public/cosmetic/scars-stretch-marks/microneedling-fade-scars ; melasma, 2022, https://www.aad.org/public/diseases/a-z/melasma-treatment ; what lasers treat, https://www.aad.org/public/diseases/a-z/skin-conditions-lasers-treat
+- FDA: dermal fillers, 2023, https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/dermal-fillers-soft-tissue-fillers ; needle-free devices, 2021, https://www.fda.gov/news-events/press-announcements/fda-brief-fda-warns-public-and-health-care-professionals-not-use-needle-free-devices-injection ;
+  radiofrequency microneedling, 2025, https://www.fda.gov/medical-devices/safety-communications/potential-risks-certain-uses-radiofrequency-rf-microneedling-fda-safety-communication ; microneedling devices, 2025, https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices ;
+  counterfeit toxin, 2024, https://www.fda.gov/drugs/drug-alerts-and-statements/counterfeit-version-botox-found-multiple-states ; exosome products, 2019, https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/public-safety-notification-exosome-products ;
+  skin booster approval, 2023, https://www.fda.gov/medical-devices/recently-approved-devices/skinvive-juvederm-p110033s059 ; poly-L-lactic acid approval, 2023, https://www.fda.gov/medical-devices/recently-approved-devices/sculptra-p030050s039 ; focused ultrasound clearance, 2018, https://www.accessdata.fda.gov/cdrh_docs/pdf18/k180623.pdf
+- AAD: fillers, https://www.aad.org/public/cosmetic/wrinkles/fillers-faqs ; botulinum toxin, https://www.aad.org/public/cosmetic/wrinkles/botulinum-toxin-faqs ; firming sagging skin, https://www.aad.org/public/cosmetic/younger-looking/firm-sagging-skin ; chemical peels, https://www.aad.org/public/cosmetic/younger-looking/chemical-peels-faqs ;
+  microneedling, 2023, https://www.aad.org/public/cosmetic/scars-stretch-marks/microneedling-fade-scars ; melasma, 2022, https://www.aad.org/public/diseases/a-z/melasma-treatment ; what lasers treat, https://www.aad.org/public/diseases/a-z/skin-conditions-lasers-treat
 - Botulinum toxin label, 2024, https://api.fda.gov/drug/label.json?search=openfda.brand_name:%22BOTOX%20COSMETIC%22
 - Blindness after filler, Aesthet Surg J, 2024, https://doi.org/10.1093/asj/sjae091
 - Polynucleotides, systematic review, J Cosmet Dermatol, 2025, https://doi.org/10.1111/jocd.16721

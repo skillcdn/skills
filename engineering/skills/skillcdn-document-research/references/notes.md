@@ -4,7 +4,9 @@ A question answered once is answered for everyone who asks it next, when the ans
 
 ## Where notes live
 
-A document set named `notes` under the pack's document roots (`docs/notes/` where `docs` is the root), with a map, declared in the manifest like any set. A pack of several areas keeps a notes set per area where the questions belong to one area. The next run's phase 1 searches it first, scoped with `path`, before searching the pack.
+A document set named `notes` under the pack's document roots (`docs/notes/` where `docs` is the root), with a map, declared in the manifest like any set.
+A pack of several areas keeps a notes set per area where the questions belong to one area.
+The next run's phase 1 searches it first, scoped with `path`, before searching the pack.
 
 ## The shape of a note
 
@@ -39,7 +41,8 @@ derived:
 ```
 
 - The description says what the note answers, in the words someone would ask with: it is what a search ranks.
-- Every quote is a block quote of the section's own words, `…` for words left out, its last line a link to the section: the root-relative path and a fragment, the heading's first words in lower case joined by hyphens. The check holds each quote against that section word for word, so a note the pack changed under is found.
+- Every quote is a block quote of the section's own words, `…` for words left out, its last line a link to the section: the root-relative path and a fragment, the heading's first words in lower case joined by hyphens.
+  The check holds each quote against that section word for word, so a note the pack changed under is found.
 - A question asked again updates its note: the answer, the evidence and the date change; the file does not multiply.
 
 ## What stays out
@@ -49,4 +52,6 @@ derived:
 
 ## The map and the manifest
 
-The notes set has a `README.md` with one line per note, like every set; a new note adds its line. A new notes set is also a line in the map of the set it sits under (`docs/README.md` for `docs/notes/`), as any subfolder with a map is, so that a person reading the map finds the notes; and it is added to the `documents` of the manifest that governs it when the root is not the default `docs` next to the manifest. The commit follows the repository's agreement; a push to the default branch is served within minutes, and the note is found by the next run.
+The notes set has a `README.md` with one line per note, like every set; a new note adds its line.
+A new notes set is also a line in the map of the set it sits under (`docs/README.md` for `docs/notes/`), as any subfolder with a map is, so that a person reading the map finds the notes; and it is added to the `documents` of the manifest that governs it when the root is not the default `docs` next to the manifest.
+The commit follows the repository's agreement; a push to the default branch is served within minutes, and the note is found by the next run.

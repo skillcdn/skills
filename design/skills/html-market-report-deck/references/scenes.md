@@ -1,13 +1,19 @@
 # Scenes: what a slide of an issue can be
 
-The scenes an issue is planned from, each with the file it starts from under `assets/scenes/` and how its drawing is computed from the figures. Read at the plan (phase 3) and at the build. A file holds placeholder values, a `<style>` block of its own classes and one `section.slide`: its rules go into the deck's stylesheet, its section into the body, its values and words are replaced, and the drawing is recomposed for what the slide says.
+The scenes an issue is planned from, each with the file it starts from under `assets/scenes/` and how its drawing is computed from the figures.
+Read at the plan (phase 3) and at the build.
+A file holds placeholder values, a `<style>` block of its own classes and one `section.slide`: its rules go into the deck's stylesheet, its section into the body, its values and words are replaced, and the drawing is recomposed for what the slide says.
 
 ## Choosing a scene
 
-- The sentence comes first. The scene is the drawing in which a reader sees that sentence before reading it: a size as an area, a count as units, a spread as a band, a place among others as a map.
-- No scene twice in a row, and none in the same place as in the last issue. An issue tries several scenes the last one did not have; a drawing that is none of these takes a name of its own, and its section is kept as a file for the next issue.
-- A slide of stacked text (a numbered list, three lines under a heading) is not a scene. What it says becomes a drawing or leaves the issue.
-- A figure appears once at its full size. What stands beside it gives it scale: another value of the same year, never a value decades old and never a ratio of two single prices.
+- The sentence comes first.
+  The scene is the drawing in which a reader sees that sentence before reading it: a size as an area, a count as units, a spread as a band, a place among others as a map.
+- No scene twice in a row, and none in the same place as in the last issue.
+  An issue tries several scenes the last one did not have; a drawing that is none of these takes a name of its own, and its section is kept as a file for the next issue.
+- A slide of stacked text (a numbered list, three lines under a heading) is not a scene.
+  What it says becomes a drawing or leaves the issue.
+- A figure appears once at its full size.
+  What stands beside it gives it scale: another value of the same year, never a value decades old and never a ratio of two single prices.
 
 ## The frame scenes
 
@@ -43,10 +49,15 @@ The scenes an issue is planned from, each with the file it starts from under `as
 
 ## Rules of the drawings
 
-- **Counted units are counted.** A drawing of dots, blocks or people holds exactly the number its figure says and declares it in `data-count`; count them again at the look. One issue drew half as many dots again as its figure said, and no layout check saw it.
+- **Counted units are counted.**
+  A drawing of dots, blocks or people holds exactly the number its figure says and declares it in `data-count`; count them again at the look.
+  One issue drew half as many dots again as its figure said, and no layout check saw it.
 - **An axis is an arrow, and its title stands at the arrow's end:** at the top for the upward one, at the right for the rightward one.
-- **No line that is not data.** A baseline, a grid or a target line stays out unless the sentence is about it.
+- **No line that is not data.**
+  A baseline, a grid or a target line stays out unless the sentence is about it.
 - **A verdict is a signal mark,** the same three everywhere and named once in a key: three bars where those who came in earned, two where only the large ones did, one dashed bar where it is not known yet.
-- **A company card** holds the logo, the name, one line and two figures. No founding year, no adjective in place of an amount.
-- **Labels keep clear:** of each other, of the next column, of the title. A label that does not fit is shortened in the words, not in the type size.
+- **A company card** holds the logo, the name, one line and two figures.
+  No founding year, no adjective in place of an amount.
+- **Labels keep clear:** of each other, of the next column, of the title.
+  A label that does not fit is shortened in the words, not in the type size.
 - **The row the title speaks of is the accented one** (`.on` in the files), and it is one row.

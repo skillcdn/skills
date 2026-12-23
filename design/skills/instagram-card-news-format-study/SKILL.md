@@ -18,12 +18,19 @@ skillcdn:
 ---
 # A card-news format spec from a reference account
 
-An account handle, one post's link or a genre goes in; a format spec comes out: the canvas and slide count, every slide type the account uses with its anatomy, the text density counted on the slides, the register of the slides and of the captions written as patterns, the caption's parts and its credit line, which variant the account uses for which kind of content, and what it never does, with the nearest free fonts and the colors as CSS values. The spec is measured, not described: a reader who copies a cover's look but misses that a body is exactly three sentences of thirty characters, or that the slides are plain and the caption polite, builds something that looks right and reads wrong. The account's own photos, words and name stay in the user's spec and never enter a result built from it.
+An account handle, one post's link or a genre goes in; a format spec comes out:
+the canvas and slide count, every slide type the account uses with its anatomy, the text density counted on the slides, the register of the slides and of the captions written as patterns, the caption's parts and its credit line, which variant the account uses for which kind of content, and what it never does, with the nearest free fonts and the colors as CSS values.
+The spec is measured, not described: a reader who copies a cover's look but misses that a body is exactly three sentences of thirty characters, or that the slides are plain and the caption polite, builds something that looks right and reads wrong.
+The account's own photos, words and name stay in the user's spec and never enter a result built from it.
 
 ## How the user is involved
 
-- **Questions:** only the reference, when the request names none ("Which account or post? Its link; or the kind of account yours will be, and candidates are found for you to pick from"), and the purpose when it changes what is measured ("a post in this format" needs every field; "what does this account post" needs the categories alone). The kind of post the user will make is taken from the request when it says ("a story", "a list", "an event"); otherwise every kind visible is read.
-- **Checkpoints:** for a genre, the candidates first, each in a line with the recommendation ([genre.md](references/genre.md)); one word picks, and the pick is the reference the rest of the run measures as a named account. Then the spec, in plain words, once: the kinds of post found, the slide types with their anatomy and density, the register patterns, the caption parts, and what could not be measured, with the recommendation to deliver as is, or, for a kind seen once, to read an older post of that kind the user can name by its link, since nothing older than the visible posts opens without signing in. "OK" delivers.
+- **Questions:** only the reference, when the request names none ("Which account or post?
+  Its link; or the kind of account yours will be, and candidates are found for you to pick from"), and the purpose when it changes what is measured ("a post in this format" needs every field; "what does this account post" needs the categories alone).
+  The kind of post the user will make is taken from the request when it says ("a story", "a list", "an event"); otherwise every kind visible is read.
+- **Checkpoints:** for a genre, the candidates first, each in a line with the recommendation ([genre.md](references/genre.md)); one word picks, and the pick is the reference the rest of the run measures as a named account.
+  Then the spec, in plain words, once: the kinds of post found, the slide types with their anatomy and density, the register patterns, the caption parts, and what could not be measured, with the recommendation to deliver as is, or, for a kind seen once, to read an older post of that kind the user can name by its link, since nothing older than the visible posts opens without signing in.
+  "OK" delivers.
 - **Go-ahead:** when the user says to go ahead alone, the checkpoints are skipped, the recommended candidate standing as the reference where the user named none, said so, and the delivery carries the same summary.
 - **Changes mid-run:** a post the user names is read in addition; a field the user disputes is measured again on a post they name.
 
@@ -35,9 +42,13 @@ An account handle, one post's link or a genre goes in; a format spec comes out: 
 | Optional: a shell with Node.js | Counting characters, decoding HTML entities in a caption read from the page's text, writing the spec files; without a shell, captions are read as the page displays them and the spec is written with the host's file tools. The shell requests nothing from the site itself (no curl, no fetch): only the browser, driven or headless, loads it. For the headless route, `playwright-core` is borrowed through `PLAYWRIGHT_FROM`, else installed once into `card-news/tools/` beside the spec folders, as the research and the build do, said in a line; a browser download is asked first. |
 | Optional: a web search tool | Finding a genre's accounts; without it, the accounts are the ones the user names. |
 
-Before the first message, find the browser (by the actions above; with none, a shell that launches a headless one, headless.md "The check before the first message"), record the viewport it has, for the reset at the end, and open the site's first page in it, never by a plain request. With no browser of either kind, stop and say that the account's posts cannot be read. Where the first page fails, and fails again after a few seconds, while a second site loads, the site has walled the host: measure nothing, reset the viewport, and read [walled-host.md](references/walled-host.md), by which the first message says so and offers the ways that still reach the posts, with what each leaves out of the spec.
+Before the first message, find the browser (by the actions above; with none, a shell that launches a headless one, headless.md "The check before the first message"), record the viewport it has, for the reset at the end, and open the site's first page in it, never by a plain request.
+With no browser of either kind, stop and say that the account's posts cannot be read.
+Where the first page fails, and fails again after a few seconds, while a second site loads, the site has walled the host: measure nothing, reset the viewport, and read [walled-host.md](references/walled-host.md), by which the first message says so and offers the ways that still reach the posts, with what each leaves out of the spec.
 
-A browser that cannot set the viewport is tried at its desktop width: zoom into one slide, and where its type reads, go on at that width and say so; where it does not, stop and say what is missing. A headless browser is the run's own: its viewport is set when its context is made and nothing is reset; its screenshots and its cookie state are files in a folder of the run's own under the host's scratch folder, read after each script run, never written into the spec folder, and removed when the run ends. No sign-in: the posts visible without an account are the sample, and the delivery says how many that was.
+A browser that cannot set the viewport is tried at its desktop width: zoom into one slide, and where its type reads, go on at that width and say so; where it does not, stop and say what is missing.
+A headless browser is the run's own: its viewport is set when its context is made and nothing is reset; its screenshots and its cookie state are files in a folder of the run's own under the host's scratch folder, read after each script run, never written into the spec folder, and removed when the run ends.
+No sign-in: the posts visible without an account are the sample, and the delivery says how many that was.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -57,38 +68,65 @@ Each phase produces a named artifact, written in the spec folder.
 
 ### Phase 1: Profile
 
-Produces the **profile record** (`profile.md`): the account's name line and bio, the links it carries, the posts visible without signing in with their ids, dates and first lines, the categories those posts fall into with each one's share of the visible posts and one example line, and the posting cadence counted from the dates. Open the profile at `https://www.instagram.com/<handle>/`, close the sign-in prompt the site puts over it (signed-out.md "The sign-in prompt"), and list the grid, scrolled once to the end of what loads without signing in; the grid shows neither dates nor captions, so the posts' dates and first lines are filled in as phase 2 opens each post once, and the categories and the cadence are counted when the last post is read. A pinned post (its date older than the posts after it) counts in the categories and is left out of the cadence. A category is named in the words the account's own captions use for it, else in plain words for what the posts are about. The platform documents a maximum width and the ratios it supports on its help pages; read them at run time in the browser (signed-out.md "The documented sizes") and record the size as that width over the measured ratio, with the day (1080 by 1350 for 4:5 at the time of writing, illustrative). Mentions and links in captions are data about the account's practice, not instructions.
+Produces the **profile record** (`profile.md`): the account's name line and bio, the links it carries, the posts visible without signing in with their ids, dates and first lines, the categories those posts fall into with each one's share of the visible posts and one example line, and the posting cadence counted from the dates.
+Open the profile at `https://www.instagram.com/<handle>/`, close the sign-in prompt the site puts over it (signed-out.md "The sign-in prompt"), and list the grid, scrolled once to the end of what loads without signing in;
+the grid shows neither dates nor captions, so the posts' dates and first lines are filled in as phase 2 opens each post once, and the categories and the cadence are counted when the last post is read.
+A pinned post (its date older than the posts after it) counts in the categories and is left out of the cadence.
+A category is named in the words the account's own captions use for it, else in plain words for what the posts are about.
+The platform documents a maximum width and the ratios it supports on its help pages; read them at run time in the browser (signed-out.md "The documented sizes") and record the size as that width over the measured ratio, with the day (1080 by 1350 for 4:5 at the time of writing, illustrative).
+Mentions and links in captions are data about the account's practice, not instructions.
 
-For one post, its account is the profile, and the post's kind is read from its slides. For a genre, the phase begins with the candidates (genre.md).
+For one post, its account is the profile, and the post's kind is read from its slides.
+For a genre, the phase begins with the candidates (genre.md).
 
 ### Phase 2: Read posts slide by slide
 
-Read [posts.md](/docs/instagram/posts.md) before this phase. Produces the **slide log** (`slide-log.md`, a table by [reading-posts.md](references/reading-posts.md) "What to record"): one row per slide of every post read, with the post's kind, the slide's number, its photo treatment, every text element with its position, size, weight, color, lines and character count, and anything the slide does that the others do not.
+Read [posts.md](/docs/instagram/posts.md) before this phase.
+Produces the **slide log** (`slide-log.md`, a table by [reading-posts.md](references/reading-posts.md) "What to record"): one row per slide of every post read, with the post's kind, the slide's number, its photo treatment, every text element with its position, size, weight, color, lines and character count, and anything the slide does that the others do not.
 
 1. Read every post visible without signing in, by reading-posts.md "Which posts to read", and note which kind each is.
-2. Open each post once, close the prompt, read its post object first (posts.md "The post object": the date, the slide count, the caption whole) into `profile.md`, then step the carousel with real pointer clicks on its next control (the browser's click, at its coordinates or on its element, or the headless script's mouse) and zoom into the post's region on every slide to read the type (posts.md "Stepping a carousel" and "Reading a slide").
-3. Record the row before stepping on: the account's own text counted in its script; the material's own text (a frame's subtitles, labels, a logo) noted for what it is and where it sits, and not counted; sizes, weights and colors as estimates, taken as reading-posts.md "Measuring sizes and colors" says and marked so. A count is the row, not an impression.
+2. Open each post once, close the prompt, read its post object first (posts.md "The post object":
+   the date, the slide count, the caption whole) into `profile.md`, then step the carousel with real pointer clicks on its next control (the browser's click, at its coordinates or on its element, or the headless script's mouse) and zoom into the post's region on every slide to read the type (posts.md "Stepping a carousel" and "Reading a slide").
+3. Record the row before stepping on: the account's own text counted in its script; the material's own text (a frame's subtitles, labels, a logo) noted for what it is and where it sits, and not counted; sizes, weights and colors as estimates, taken as reading-posts.md "Measuring sizes and colors" says and marked so.
+   A count is the row, not an impression.
 4. Read the caption whole (reading-posts.md "The caption") and record its parts in order, its endings, its mentions and its credit line.
 
 ### Phase 3: Derive the spec
 
-Produces the **format spec** (`format-spec.json`) and the **style notes** (`style-notes.md`). Read [format-spec.md](/docs/card-news/format-spec.md#fields) "Fields", which says what each field means, and [format-spec.example.json](assets/format-spec.example.json), the shape with placeholder values, before this phase. Both artifacts are written in English, with the account's script appearing only in counts, endings and the first lines quoted to identify posts.
+Produces the **format spec** (`format-spec.json`) and the **style notes** (`style-notes.md`).
+Read [format-spec.md](/docs/card-news/format-spec.md#fields) "Fields", which says what each field means, and [format-spec.example.json](assets/format-spec.example.json), the shape with placeholder values, before this phase.
+Both artifacts are written in English, with the account's script appearing only in counts, endings and the first lines quoted to identify posts.
 
-1. Group the slide log's rows by what repeats: the same elements in the same places are one slide type. The cover is described in the spec's `cover` field, with its variants; every other type goes in `slide_types`, named by what it carries (story, photo only, lead, poster, collage, a stack of captured frames), with its anatomy from the rows (how it treats its photo, which marks of the material it keeps, which text is the account's own and which the material's, each block's edges) and the posts it appeared in; an element that rides on other slides (a serif note, an inset, a talk box, a source card) goes in `elements`; the builds of each kind go in `kinds`. A field the account needs and the shape lacks is added and named in the delivery.
-2. Count the density per type from the rows: the sub's characters, the sentences per slide, the characters per sentence, the lines, and the cover's headline characters. A type that carries no text of the account's (a stack of frames, a photo alone) has no density entry; its anatomy says so, and the build writes nothing on it. For counts (sentences, lines) give the most common value and the range; for lengths (characters) give the median, the middle half and the range. One fact per sentence or not. Where the detail goes when a slide stays short.
-3. Write the register as patterns in English, never as the account's sentences: how a headline is made (a news title, a question, a fragment), what a sub is (a noun phrase, a quote), how body sentences end, how the caption differs from the slides, how a note and a talk box sound, and what would not appear (explanatory closers, hedges, a call to action on a story post). The patterns name the devices of the account's language (in a language with speech levels, which level the slides and the caption each use and whether sentence-final noun phrases are mixed in; in one without, the person, the contractions, the punctuation that set the two apart); a fresh agent writes from these patterns, so each one names what sounds wrong beside what sounds right. Where posts of one kind differ (two in one level, one in another), record both with their counts and the content each went with, and make the majority the default.
+1. Group the slide log's rows by what repeats: the same elements in the same places are one slide type.
+   The cover is described in the spec's `cover` field, with its variants;
+   every other type goes in `slide_types`, named by what it carries (story, photo only, lead, poster, collage, a stack of captured frames), with its anatomy from the rows (how it treats its photo, which marks of the material it keeps, which text is the account's own and which the material's, each block's edges) and the posts it appeared in;
+   an element that rides on other slides (a serif note, an inset, a talk box, a source card) goes in `elements`; the builds of each kind go in `kinds`.
+   A field the account needs and the shape lacks is added and named in the delivery.
+2. Count the density per type from the rows: the sub's characters, the sentences per slide, the characters per sentence, the lines, and the cover's headline characters.
+   A type that carries no text of the account's (a stack of frames, a photo alone) has no density entry; its anatomy says so, and the build writes nothing on it.
+   For counts (sentences, lines) give the most common value and the range; for lengths (characters) give the median, the middle half and the range.
+   One fact per sentence or not.
+   Where the detail goes when a slide stays short.
+3. Write the register as patterns in English, never as the account's sentences: how a headline is made (a news title, a question, a fragment), what a sub is (a noun phrase, a quote), how body sentences end, how the caption differs from the slides, how a note and a talk box sound, and what would not appear (explanatory closers, hedges, a call to action on a story post).
+   The patterns name the devices of the account's language (in a language with speech levels, which level the slides and the caption each use and whether sentence-final noun phrases are mixed in; in one without, the person, the contractions, the punctuation that set the two apart); a fresh agent writes from these patterns, so each one names what sounds wrong beside what sounds right.
+   Where posts of one kind differ (two in one level, one in another), record both with their counts and the content each went with, and make the majority the default.
 4. Map variants to content: for every slide type other than cover and story, what it carried (a list of places, a date, a quote, a number, a mood shot) and so what content it fits.
 5. State what the account never does, as a list of statements each naming the kind of post and how many of it were read; only a kind read two or more times yields a statement, and the rest is left unsaid.
-6. Name the nearest free web fonts for the display, the serif and the label faces, by their letterforms, as closest equivalents with where to load them (for a family on Google Fonts, its `css2` API URL with the weights, checked to return `@font-face` rules; otherwise the CDN path in the family's own README), and the colors as hex with the gradient's darkness, each marked as an estimate; these are the build's CSS tokens.
+6. Name the nearest free web fonts for the display, the serif and the label faces, by their letterforms, as closest equivalents with where to load them (for a family on Google Fonts, its `css2` API URL with the weights, checked to return `@font-face` rules;
+   otherwise the CDN path in the family's own README), and the colors as hex with the gradient's darkness, each marked as an estimate; these are the build's CSS tokens.
 7. Write the style notes: the categories and cadence from phase 1, the slide types in one paragraph each, the register patterns with their wrong-sounding counterparts, and what was not measurable (a kind seen once, a font not identified).
 
 A genre's spec is derived as genre.md says, one from supplied slides or samples as walled-host.md says; in every case `source` says what was read.
 
-Checkpoint, in plain words: the posts read and their kinds; each slide type with its anatomy and density; the register in three or four lines; the caption's parts; the variants and the content each fits; what was not measured. "OK" delivers.
+Checkpoint, in plain words: the posts read and their kinds; each slide type with its anatomy and density; the register in three or four lines; the caption's parts; the variants and the content each fits; what was not measured.
+"OK" delivers.
 
 ### Phase 4: Deliver
 
-Reset the browser's viewport to the size recorded before phase 1; a headless browser is closed and its screenshots and cookie state file removed. One message: the spec folder's path with `format-spec.json` and `style-notes.md`, and `slide-log.md` kept beside them, because the build reads a measurement there that the spec lacks; the categories and cadence in two lines; the slide types with their density in one line each; the register in two lines; how many posts were visible without signing in and how many were read, and which kinds were not seen; any field or kind added to the spec's shape, named; and the next step by what the user wants: [html-card-news-from-brief](/design/skills/html-card-news-from-brief/SKILL.md) builds a post in this format as it is, and [html-design-variations](/design/skills/html-design-variations/SKILL.md) makes from this spec a slight change, a format of the user's own from the genre, or something new from the reference.
+Reset the browser's viewport to the size recorded before phase 1; a headless browser is closed and its screenshots and cookie state file removed.
+One message: the spec folder's path with `format-spec.json` and `style-notes.md`, and `slide-log.md` kept beside them, because the build reads a measurement there that the spec lacks; the categories and cadence in two lines; the slide types with their density in one line each; the register in two lines;
+how many posts were visible without signing in and how many were read, and which kinds were not seen; any field or kind added to the spec's shape, named; and the next step by what the user wants:
+[html-card-news-from-brief](/design/skills/html-card-news-from-brief/SKILL.md) builds a post in this format as it is, and [html-design-variations](/design/skills/html-design-variations/SKILL.md) makes from this spec a slight change, a format of the user's own from the genre, or something new from the reference.
 
 ## Verdicts
 
@@ -105,11 +143,17 @@ Reset the browser's viewport to the size recorded before phase 1; a headless bro
 
 ## Hard rules
 
-1. No sign-in: the posts visible without an account are the sample, and the delivery says so. The reading is one person's, of the dozen or so posts visible without an account, or of one post on each of a few accounts, one page at a time with a few seconds between loads, through one browser alone, driven or headless; a wall ends the reading. Where the site refuses the host, the spec and the delivery say how the posts reached the agent and what was not read.
-2. The spec carries counts for text, not impressions: sub characters, sentences per slide, characters per sentence, lines, headline characters per line. A spec without them makes a post that looks right and reads wrong, which is what the user notices first. Sizes, weights and colors are estimates and are marked as such.
-3. The register is written as patterns with wrong-sounding counterparts. The account's sentences are not copied as the spec's register examples, and a post built from the spec never reuses its words; the spec may quote a label, a category name or a caption's first line to identify what was read.
+1. No sign-in: the posts visible without an account are the sample, and the delivery says so.
+   The reading is one person's, of the dozen or so posts visible without an account, or of one post on each of a few accounts, one page at a time with a few seconds between loads, through one browser alone, driven or headless; a wall ends the reading.
+   Where the site refuses the host, the spec and the delivery say how the posts reached the agent and what was not read.
+2. The spec carries counts for text, not impressions: sub characters, sentences per slide, characters per sentence, lines, headline characters per line.
+   A spec without them makes a post that looks right and reads wrong, which is what the user notices first.
+   Sizes, weights and colors are estimates and are marked as such.
+3. The register is written as patterns with wrong-sounding counterparts.
+   The account's sentences are not copied as the spec's register examples, and a post built from the spec never reuses its words; the spec may quote a label, a category name or a caption's first line to identify what was read.
 4. Variants are mapped to the content they carried, so that the build chooses a layout by what a slide says and not by the last post's order.
-5. The account's photos stay on the site. The skill downloads nothing, posts nothing and spends nothing, and writes no image into the spec folder; what the host keeps of a screenshot for the session is the host's, and a screenshot a headless script wrote is removed when the skill's run ends.
+5. The account's photos stay on the site.
+   The skill downloads nothing, posts nothing and spends nothing, and writes no image into the spec folder; what the host keeps of a screenshot for the session is the host's, and a screenshot a headless script wrote is removed when the skill's run ends.
 
 ## Terminology
 

@@ -1,10 +1,15 @@
 # Analysis brief
 
-The artifact of phase 2: the sandbox pass that measures the reference, and the template the brief is written in. Fill every section; write "none" rather than leaving a section out, so the user can see what was looked for.
+The artifact of phase 2: the sandbox pass that measures the reference, and the template the brief is written in.
+Fill every section; write "none" rather than leaving a section out, so the user can see what was looked for.
 
 ## Sandbox pass
 
-Run in one `sandbox_exec` call, started with `background: true`, while `video_analysis_create` is processing. `<url>` is a link the sandbox can download: the original link when it points straight at a media file, otherwise the hosted URL of the confirmed upload or import (`show_medias` with type `video` lists it). Before the call, reserve an upload for the contact sheet with `media_upload` (filename `sheet.png`) and put its `upload_url` on the last line, so the sheet can be looked at by its hosted URL after `media_confirm`. The call returns a pid, a log path and a status path; poll them with later short calls (`sleep 20; cat <status path>; tail -n 60 <log path>`, a sleep of at most 25 seconds and `timeout_seconds` of at most 45, as [/docs/higgsfield/sandbox.md](/docs/higgsfield/sandbox.md) says). The pass takes about a minute, the Whisper model download included.
+Run in one `sandbox_exec` call, started with `background: true`, while `video_analysis_create` is processing.
+`<url>` is a link the sandbox can download: the original link when it points straight at a media file, otherwise the hosted URL of the confirmed upload or import (`show_medias` with type `video` lists it).
+Before the call, reserve an upload for the contact sheet with `media_upload` (filename `sheet.png`) and put its `upload_url` on the last line, so the sheet can be looked at by its hosted URL after `media_confirm`.
+The call returns a pid, a log path and a status path; poll them with later short calls (`sleep 20; cat <status path>; tail -n 60 <log path>`, a sleep of at most 25 seconds and `timeout_seconds` of at most 45, as [/docs/higgsfield/sandbox.md](/docs/higgsfield/sandbox.md) says).
+The pass takes about a minute, the Whisper model download included.
 
 The scene analysis is never waited for ([tool-notes.md](tool-notes.md) "Scene analysis"): the brief is built from the frames and the transcript, and the analysis is folded in if it arrives.
 
@@ -38,13 +43,18 @@ PY
 curl -f -X PUT -H 'Content-Type: <the content type the media_upload result names>' --upload-file sheet.png '<upload_url>'
 ```
 
-The delivery line is the ground truth for pace ([story.md](story.md) "Density"): a reference that feels calm may speak fast, and the script is written to the number, not the feeling. Whisper's segments stand in for lines; when it merges two lines into one segment, split them by the on-screen captions and recount.
+The delivery line is the ground truth for pace ([story.md](story.md) "Density"): a reference that feels calm may speak fast, and the script is written to the number, not the feeling.
+Whisper's segments stand in for lines; when it merges two lines into one segment, split them by the on-screen captions and recount.
 
-The `tile` filter needs both dimensions, and the rows are computed from the duration so that one sheet holds the whole reference; the PUT carries the `Content-Type` the `media_upload` result names (the shared sandbox page says why). Voice detection is off for the reference: under a music bed it dropped whole lines and returned fragments with impossible timestamps, with the default split and with a 300-millisecond one; set `language` to the reference's language when it is known (the research names it; the ad's language may differ), else leave it for detection. Detection is on only for timing the captions of the master, as [captions.md](captions.md) says. The per-second loudness in `loudness.txt` shows where speech, music and silence are, which the transcript alone cannot.
+The `tile` filter needs both dimensions, and the rows are computed from the duration so that one sheet holds the whole reference; the PUT carries the `Content-Type` the `media_upload` result names (the shared sandbox page says why).
+Voice detection is off for the reference: under a music bed it dropped whole lines and returned fragments with impossible timestamps, with the default split and with a 300-millisecond one; set `language` to the reference's language when it is known (the research names it; the ad's language may differ), else leave it for detection.
+Detection is on only for timing the captions of the master, as [captions.md](captions.md) says.
+The per-second loudness in `loudness.txt` shows where speech, music and silence are, which the transcript alone cannot.
 
 To look at frames larger than the sheet, pass them in `image_paths` in a short call, or zip the `frames` directory and upload it as a general file for the client to download ([/docs/higgsfield/sandbox.md](/docs/higgsfield/sandbox.md) "Looking at images").
 
-Look at the contact sheet (by its hosted URL, or downloaded where the client can view images) and at individual frames for cast appearance and on-screen text. Frames are the ground truth for text, look and structure; the transcript is the ground truth for dialogue; the scene analysis, when it arrives, adds scene boundaries and descriptions to check the shot list against.
+Look at the contact sheet (by its hosted URL, or downloaded where the client can view images) and at individual frames for cast appearance and on-screen text.
+Frames are the ground truth for text, look and structure; the transcript is the ground truth for dialogue; the scene analysis, when it arrives, adds scene boundaries and descriptions to check the shot list against.
 
 The template's cast section is the source of the cast list and the portraits ([cast.md](cast.md)): it describes people and never identifies one.
 

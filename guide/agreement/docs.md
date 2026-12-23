@@ -1,6 +1,8 @@
 # What changes with what
 
-Read before you change a skill, a manifest, a document set, the check or the repository itself: the documents that change with it in the same change. A change to the root `AGENTS.md`, a manifest's rule or the check is committed and dry-read as [`guide/keeping.md`](../keeping.md) says. Moved word for word from the root `AGENTS.md`, which names this page.
+Read before you change a skill, a manifest, a document set, the check or the repository itself: the documents that change with it in the same change.
+A change to the root `AGENTS.md`, a manifest's rule or the check is committed and dry-read as [`guide/keeping.md`](../keeping.md) says.
+Moved word for word from the root `AGENTS.md`, which names this page.
 
 | When you change... | Update in the same change |
 |---|---|
@@ -21,4 +23,5 @@ Read before you change a skill, a manifest, a document set, the check or the rep
 | The root `AGENTS.md`, or a file every session there is handed | Kept under 200 lines and 8 KiB (the check warns over 8 KiB, fails over 12 KiB or 200 lines): what does not fit moves to a page of `guide/agreement/`, named in its last table with when to read it |
 | A durable gotcha you learned the hard way | [gotchas.md](gotchas.md), under its heading |
 
-One topic, one file. Link instead of restating.
+One topic, one file.
+Link instead of restating.

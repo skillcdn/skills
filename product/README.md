@@ -7,9 +7,16 @@
   <a href="../LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a6dd4"></a>
 </p>
 
-> **Ask your AI:** "Find a market we could enter." · "Look into this idea properly before we build it." · "What is taking off in this market?" · "Come up with names for this product."
+> **Ask your AI:** "Find a market we could enter."
+> · "Look into this idea properly before we build it."
+> · "What is taking off in this market?"
+> · "Come up with names for this product."
 
-Skills for product planning and research: discovery (which market to enter and how the watched ones moved, what is taking off in a market, one business idea reviewed in depth, a company's figures read in its filings), research synthesis, a sourced brief of a story, concept directions and alternatives, a name for a product screened on its store and on the web before it is made, a game's design on one page with what its prototype must show and, once it is being built, drawn as pictures from its data, requirements, specifications, roadmaps, prioritization. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every product skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/product` and installs as the `product` plugin of the repository's Claude Code marketplace.
+Skills for product planning and research:
+discovery (which market to enter and how the watched ones moved, what is taking off in a market, one business idea reviewed in depth, a company's figures read in its filings), research synthesis, a sourced brief of a story, concept directions and alternatives,
+a name for a product screened on its store and on the web before it is made, a game's design on one page with what its prototype must show and, once it is being built, drawn as pictures from its data, requirements, specifications, roadmaps, prioritization.
+The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every product skill follows on top of the repository's.
+The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/product` and installs as the `product` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->
 | Skill | What it does |
@@ -28,6 +35,10 @@ Skills for product planning and research: discovery (which market to enter and h
 10 skills.
 <!-- /skillcdn:catalog -->
 
-Documents for this area go in `docs/` next to this file, where SkillCDN discovers them by default; there are none yet. The concept skill reads what every variation skill shares from the repository's [`docs/variation/`](../docs/variation/README.md); the research skill reads the shape of the brief it writes from the repository's [`docs/card-news/`](../docs/card-news/README.md), shared with the card news build in `design/`, and how a page is read in full from [`docs/browser/`](../docs/browser/README.md); the rising products skill reads what the two Meta Ad Library skills share from [`docs/meta-ad-library/`](../docs/meta-ad-library/README.md), the other being the creative research in `marketing/`.
+Documents for this area go in `docs/` next to this file, where SkillCDN discovers them by default; there are none yet.
+The concept skill reads what every variation skill shares from the repository's [`docs/variation/`](../docs/variation/README.md); the research skill reads the shape of the brief it writes from the repository's [`docs/card-news/`](../docs/card-news/README.md), shared with the card news build in `design/`, and how a page is read in full from [`docs/browser/`](../docs/browser/README.md);
+the rising products skill reads what the two Meta Ad Library skills share from [`docs/meta-ad-library/`](../docs/meta-ad-library/README.md), the other being the creative research in `marketing/`.
 
-How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md). How to add one here: [guide/adding.md](../guide/adding.md). The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.
+How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md).
+How to add one here: [guide/adding.md](../guide/adding.md).
+The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.

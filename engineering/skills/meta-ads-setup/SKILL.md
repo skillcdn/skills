@@ -18,14 +18,23 @@ skillcdn:
 ---
 # Meta ads for a web project, from the pixel to running campaigns
 
-What goes in: a project in a checkout with a live address, a Meta business portfolio with an ad account and a Page, the tokens the user creates, the markets the site sells in, the moments on the site that count as a lead and a sale, and, for the campaign phase, finished creatives and a daily budget. What comes out: the site measuring what the ads bring without sending anything private (a dataset per market, the pixel on public pages, the Conversions API for the rest, attribution from the first click to the order), the datasets, the domain's verification and the ad account mapping in place, the spend synced into the project's database, campaigns built from the creatives in the shape a working account runs them and turned on only after the user confirmed the budget, the rules by which they are watched and changed, and `docs/ads.md` saying what exists and what the operator panel shows. The user never needs to know Ads Manager: every setting is derived from their answers, shown with its reason, and changed when they ask.
+What goes in: a project in a checkout with a live address, a Meta business portfolio with an ad account and a Page, the tokens the user creates, the markets the site sells in, the moments on the site that count as a lead and a sale, and, for the campaign phase, finished creatives and a daily budget.
+What comes out: the site measuring what the ads bring without sending anything private (a dataset per market, the pixel on public pages, the Conversions API for the rest, attribution from the first click to the order), the datasets, the domain's verification and the ad account mapping in place,
+the spend synced into the project's database, campaigns built from the creatives in the shape a working account runs them and turned on only after the user confirmed the budget, the rules by which they are watched and changed, and `docs/ads.md` saying what exists and what the operator panel shows.
+The user never needs to know Ads Manager: every setting is derived from their answers, shown with its reason, and changed when they ask.
 
 ## How the user is involved
 
-- **Questions:** one message at the start, written under "Inputs": the token, the markets, the lead moment, the creatives at hand and the budget. The dataset tokens, the domain's tag and the test event code are asked when their phase comes, each with its steps. Everything else is derived and shown in the plan.
-- **Checkpoints:** the plan, before any file is written or anything created on Meta; every activation, with the daily total and the first week's spend, because turning an ad on spends money; every budget increase; every deploy and push, which follow the deploy skill's stops and the repository's agreement. One short message each, with a recommendation, and one word continues. The files wiring.md names land after the plan's word, each shown as it lands; an edit the plan did not name waits for a word.
-- **Go-ahead:** when the user says to go ahead alone, the reports between phases need no answer. Spend is confirmed in every mode: an activation, a budget increase, a new campaign; so are the deploys and pushes.
-- **Changes mid-run:** applied from that point. An object already created on Meta is kept and recorded, never silently deleted; an ad set that must stop is paused.
+- **Questions:** one message at the start, written under "Inputs": the token, the markets, the lead moment, the creatives at hand and the budget.
+  The dataset tokens, the domain's tag and the test event code are asked when their phase comes, each with its steps.
+  Everything else is derived and shown in the plan.
+- **Checkpoints:** the plan, before any file is written or anything created on Meta; every activation, with the daily total and the first week's spend, because turning an ad on spends money; every budget increase; every deploy and push, which follow the deploy skill's stops and the repository's agreement.
+  One short message each, with a recommendation, and one word continues.
+  The files wiring.md names land after the plan's word, each shown as it lands; an edit the plan did not name waits for a word.
+- **Go-ahead:** when the user says to go ahead alone, the reports between phases need no answer.
+  Spend is confirmed in every mode: an activation, a budget increase, a new campaign; so are the deploys and pushes.
+- **Changes mid-run:** applied from that point.
+  An object already created on Meta is kept and recorded, never silently deleted; an ad set that must stop is paused.
 
 ## Requirements
 
@@ -38,9 +47,12 @@ What goes in: a project in a checkout with a live address, a Meta business portf
 | An ad account with a payment method and a Page in the business, both assigned to the system user | A campaign's home and its sender; the person does these in Business settings |
 | Finished creatives: vertical videos or images, with their primary text and headline, or none yet | The campaign phase; without one, the phase waits and the delivery names the skill that makes one |
 
-Check these before the first message. Without a token, give the steps of access.md and wait; the measurement phases need only the project and run first. Without a deployed address, wire the code and stop before phase 4: the domain cannot be verified and events of a local server are not sent.
+Check these before the first message.
+Without a token, give the steps of access.md and wait; the measurement phases need only the project and run first.
+Without a deployed address, wire the code and stop before phase 4: the domain cannot be verified and events of a local server are not sent.
 
-Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`. What the tools did in runs is [tool-notes.md](references/tool-notes.md).
+Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+What the tools did in runs is [tool-notes.md](references/tool-notes.md).
 
 ## Inputs
 
@@ -57,45 +69,83 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 
 The questions, in one message at the start, each only when the request, the brief or the project does not answer it:
 
-- "To work on your Meta ads I need a token from your business portfolio. It takes a few minutes: [the app step of access.md 'The pieces' when the business has no app, then 'The system users and their tokens' for the admin user, with the assets to assign]. Save it as one line in a file named `.meta-token` in the project folder and tell me; that keeps it out of this chat."
-- "Which countries will you advertise in? I will set up one measurement set and one ad account per country. The site's languages suggest <markets>."
-- "What is the first thing a visitor does on your site that shows real interest (fills in the form, starts an item, signs up)? That becomes the 'lead' the ads learn from until purchases are frequent."
-- "Do you already have ad creatives (vertical videos or images) with their text? Send the files and the text for each, or say 'none yet' and I set up everything except the campaign; `higgsfield-shorts-ad` makes a creative from your product."
-- "How much per day per creative should a test spend, and how much in total for the first week? I suggest <amount>; I check it against the account's minimum once I can read the account."
+- "To work on your Meta ads I need a token from your business portfolio.
+  It takes a few minutes: [the app step of access.md 'The pieces' when the business has no app, then 'The system users and their tokens' for the admin user, with the assets to assign].
+  Save it as one line in a file named `.meta-token` in the project folder and tell me; that keeps it out of this chat."
+- "Which countries will you advertise in?
+  I will set up one measurement set and one ad account per country.
+  The site's languages suggest <markets>."
+- "What is the first thing a visitor does on your site that shows real interest (fills in the form, starts an item, signs up)?
+  That becomes the 'lead' the ads learn from until purchases are frequent."
+- "Do you already have ad creatives (vertical videos or images) with their text?
+  Send the files and the text for each, or say 'none yet' and I set up everything except the campaign; `higgsfield-shorts-ad` makes a creative from your product."
+- "How much per day per creative should a test spend, and how much in total for the first week?
+  I suggest <amount>; I check it against the account's minimum once I can read the account."
 
-When their phase comes: "For each market, open Events Manager > the data set > Settings > Conversions API > Generate access token, and save it in `<the local secrets file>` as `META_CAPI_ACCESS_TOKEN<market suffix>`; tell me when done." "In Business settings > Brand safety and suitability > Domains, add <domain> with the Meta-tag method and send me the `content` value it shows; after my deploy, press Verify there." "Open Events Manager > the data set > Test events and send me the code it shows (it starts with TEST)."
+When their phase comes: "For each market, open Events Manager > the data set > Settings > Conversions API > Generate access token, and save it in `<the local secrets file>` as `META_CAPI_ACCESS_TOKEN<market suffix>`; tell me when done."
+"In Business settings > Brand safety and suitability > Domains, add <domain> with the Meta-tag method and send me the `content` value it shows; after my deploy, press Verify there."
+"Open Events Manager > the data set > Test events and send me the code it shows (it starts with TEST)."
 
 ## Workflow
 
-Each phase produces a named artifact and ends with one line to the user. Nothing is turned on before phase 5's word.
+Each phase produces a named artifact and ends with one line to the user.
+Nothing is turned on before phase 5's word.
 
 ### Phase 1: Access
 
-Produces the **access record**: the token's owner and permissions, the ad accounts with their currency, time zone, status, spend so far and minimum daily budget, the Pages and their Instagram accounts, the datasets that exist, from the read-only probe of access.md; first, as shown changes, `.meta-token` joins `.gitignore`. A missing asset or permission is reported now with the Business settings path, not at the step that fails. Without a token, record "none" and continue with phase 2 and 3; the account and campaign parts of the plan are shown again when the token arrives.
+Produces the **access record**: the token's owner and permissions, the ad accounts with their currency, time zone, status, spend so far and minimum daily budget, the Pages and their Instagram accounts, the datasets that exist, from the read-only probe of access.md; first, as shown changes, `.meta-token` joins `.gitignore`.
+A missing asset or permission is reported now with the Business settings path, not at the step that fails.
+Without a token, record "none" and continue with phase 2 and 3; the account and campaign parts of the plan are shown again when the token arrives.
 
 ### Phase 2: Plan
 
-Produces the **ads plan**, shown at the checkpoint: the markets and their datasets and accounts; the public paths where the pixel runs and the private ones where only the server speaks; the consent mode per market; the events (`PageView`, `ViewContent` from the browser; `Lead`, `InitiateCheckout`, `Purchase` from the server) with where each fires and what each carries; the attribution fields and the URL tags; what will be created on Meta (datasets, their settings) and what the person adds (the domain, the dataset tokens); the campaign's shape when creatives exist (campaign.md), with the daily total, the first week's spend, the spend cap and the optimization event; the rules and their thresholds (optimization.md); the time zone; what the operator panel will show. Then stop: "Here is the plan. **Markets:** <list>, one measurement set and one ad account each. **Measures:** page views on public pages, and leads, checkouts and purchases from the server, with nothing private. **I create on Meta:** <n> datasets; you add the domain and generate one token per set when I say (I give the clicks). **Campaign:** <n> creatives, each its own ad set at <budget> a day, optimizing for <event>, in <country>, aged 18 to 65; <daily total> a day, about <week total> in the first week, capped at <cap>, turned on only when you say. **Rules:** pause after <amount> with no sale, raise winners by 20 percent a day, never more than half the spend on new creatives once the first batch runs. **You will do:** the token (now), the Page and payment method if missing, the domain and the tokens (one click each), the deploys I ask for. OK?"
+Produces the **ads plan**, shown at the checkpoint: the markets and their datasets and accounts; the public paths where the pixel runs and the private ones where only the server speaks; the consent mode per market; the events (`PageView`, `ViewContent` from the browser; `Lead`, `InitiateCheckout`, `Purchase` from the server) with where each fires and what each carries;
+the attribution fields and the URL tags; what will be created on Meta (datasets, their settings) and what the person adds (the domain, the dataset tokens); the campaign's shape when creatives exist (campaign.md), with the daily total, the first week's spend, the spend cap and the optimization event; the rules and their thresholds (optimization.md); the time zone; what the operator panel will show.
+Then stop: "Here is the plan.
+**Markets:** <list>, one measurement set and one ad account each.
+**Measures:** page views on public pages, and leads, checkouts and purchases from the server, with nothing private.
+**I create on Meta:** <n> datasets; you add the domain and generate one token per set when I say (I give the clicks).
+**Campaign:** <n> creatives, each its own ad set at <budget> a day, optimizing for <event>, in <country>, aged 18 to 65; <daily total> a day, about <week total> in the first week, capped at <cap>, turned on only when you say.
+**Rules:** pause after <amount> with no sale, raise winners by 20 percent a day, never more than half the spend on new creatives once the first batch runs.
+**You will do:** the token (now), the Page and payment method if missing, the domain and the tokens (one click each), the deploys I ask for.
+OK?"
 
 ### Phase 3: Wire
 
-Read [wiring.md](references/wiring.md) before this phase. Produces the **measurement code**, as wiring.md says, each file shown as it lands: the analytics configuration (dataset ids per market, public paths, the verification tag, the API version), the pixel loader in the public layout, the attribution module and its cookie, the server events module, the columns on the visitor's row, the hooks into the payments module, the lead event at the lead moment, the privacy switch, the privacy policy's paragraph, the test event script, the tests. `npm run check` passes, the phase ends with a commit, and the code reaches the live site through the project's deploy path (the migration applied to the remote database first, the push after the word, as `DEPLOY.md` says). With no dataset ids yet the code is complete and silent.
+Read [wiring.md](references/wiring.md) before this phase.
+Produces the **measurement code**, as wiring.md says, each file shown as it lands:
+the analytics configuration (dataset ids per market, public paths, the verification tag, the API version), the pixel loader in the public layout, the attribution module and its cookie, the server events module,
+the columns on the visitor's row, the hooks into the payments module, the lead event at the lead moment, the privacy switch, the privacy policy's paragraph, the test event script, the tests.
+`npm run check` passes, the phase ends with a commit, and the code reaches the live site through the project's deploy path (the migration applied to the remote database first, the push after the word, as `DEPLOY.md` says).
+With no dataset ids yet the code is complete and silent.
 
 ### Phase 4: Accounts
 
-Read [wiring.md](references/wiring.md) "Secrets" and "Local development and testing" before this phase, unless phase 3 read them in this session. Produces the **account record** and the first `docs/ads.md`: per market the dataset created or found and set as measurement.md says (automatic matching off, first-party cookie on), the dataset ids written into the configuration (public values) and deployed; the domain added by the person with its tag value written into the configuration and deployed, then the person's Verify click (a `workers.dev` address skips this and the record says why); the dataset's own token per market, generated by the person, into the Worker's secrets as [automation.md](/engineering/docs/cloudflare/automation.md) "Secrets" says, with the deploy status checked after a CLI secret change; the account mapping (`<market>:act_<id>`) and the employee token into the local secrets file for the spend sync (and later the dashboard's), never on the public Worker; a test event per market with the person's test event code set as a secret for the test and deleted afterwards, answered with `events_received` 1 and seen in the dataset's `stats`.
+Read [wiring.md](references/wiring.md) "Secrets" and "Local development and testing" before this phase, unless phase 3 read them in this session.
+Produces the **account record** and the first `docs/ads.md`: per market the dataset created or found and set as measurement.md says (automatic matching off, first-party cookie on), the dataset ids written into the configuration (public values) and deployed;
+the domain added by the person with its tag value written into the configuration and deployed, then the person's Verify click (a `workers.dev` address skips this and the record says why);
+the dataset's own token per market, generated by the person, into the Worker's secrets as [automation.md](/engineering/docs/cloudflare/automation.md) "Secrets" says, with the deploy status checked after a CLI secret change;
+the account mapping (`<market>:act_<id>`) and the employee token into the local secrets file for the spend sync (and later the dashboard's), never on the public Worker; a test event per market with the person's test event code set as a secret for the test and deleted afterwards, answered with `events_received` 1 and seen in the dataset's `stats`.
 
 ### Phase 5: Campaign
 
-Produces the **campaign record**, as [campaign.md](references/campaign.md) and [campaigns.md](/engineering/docs/meta-marketing-api/campaigns.md) say: the creatives uploaded and ready, the campaign with its spend cap, one ad set per creative, one creative and one ad each, all paused, named by date, market and creative, with the URL tags and the creative settings the plan chose; then the checkpoint with the exact objects and the estimate: "Created paused: <campaign> with <n> ad sets at <budget> a day each, <daily total> a day, about <week total> this week, capped at <cap>, optimizing for <event> in <country>. Turn them on, or will you switch them on yourself in Ads Manager?" On the word, activate in order, or for the second answer set the ads alone active as campaign.md says, and record the ids, the budgets and the time in `docs/ads.md`. Without creatives, the phase ends with what a creative must be (vertical video or image, the texts, the landing) and the skill that makes one, [higgsfield-shorts-ad](/marketing/skills/higgsfield-shorts-ad/SKILL.md).
+Produces the **campaign record**, as [campaign.md](references/campaign.md) and [campaigns.md](/engineering/docs/meta-marketing-api/campaigns.md) say: the creatives uploaded and ready, the campaign with its spend cap, one ad set per creative, one creative and one ad each, all paused, named by date, market and creative, with the URL tags and the creative settings the plan chose;
+then the checkpoint with the exact objects and the estimate: "Created paused: <campaign> with <n> ad sets at <budget> a day each, <daily total> a day, about <week total> this week, capped at <cap>, optimizing for <event> in <country>.
+Turn them on, or will you switch them on yourself in Ads Manager?"
+On the word, activate in order, or for the second answer set the ads alone active as campaign.md says, and record the ids, the budgets and the time in `docs/ads.md`.
+Without creatives, the phase ends with what a creative must be (vertical video or image, the texts, the landing) and the skill that makes one, [higgsfield-shorts-ad](/marketing/skills/higgsfield-shorts-ad/SKILL.md).
 
 ### Phase 6: Monitor and optimize
 
-Produces the rest of **`docs/ads.md`** and the **sync and review code**, as [optimization.md](references/optimization.md) and [monitoring.md](/engineering/docs/meta-marketing-api/monitoring.md) say: the spend table and its sync script, the join to the site's rows, the rules' parameters with the thresholds the plan fixed, the review module and its script, the actions with their log, the panel spec, the alert list, and the first review date (three full days after activation). When the project has an operator dashboard (`admin/` from [cloudflare-admin-dashboard](/engineering/skills/cloudflare-admin-dashboard/SKILL.md)), add the ads panel as that project's `docs/admin.md` says and connect the sync to its cron; otherwise the delivery says the dashboard skill will build it from `docs/ads.md`, and the sync script runs by hand until then. Commit as the repository's agreement says.
+Produces the rest of **`docs/ads.md`** and the **sync and review code**, as [optimization.md](references/optimization.md) and [monitoring.md](/engineering/docs/meta-marketing-api/monitoring.md) say:
+the spend table and its sync script, the join to the site's rows, the rules' parameters with the thresholds the plan fixed, the review module and its script, the actions with their log, the panel spec, the alert list, and the first review date (three full days after activation).
+When the project has an operator dashboard (`admin/` from [cloudflare-admin-dashboard](/engineering/skills/cloudflare-admin-dashboard/SKILL.md)), add the ads panel as that project's `docs/admin.md` says and connect the sync to its cron; otherwise the delivery says the dashboard skill will build it from `docs/ads.md`, and the sync script runs by hand until then.
+Commit as the repository's agreement says.
 
 ### Phase 7: Delivery
 
-One message: what the site now measures and how to see it (Events Manager, the test event), the datasets and accounts, the campaign and its budget and when its first review is, the rules in plain words, what the person still owes (the domain click, a token, the Page or payment method, revoking the admin token when the campaign work from this machine ends), what was verified and what was not, and how the operator sees and steers the campaigns.
+One message: what the site now measures and how to see it (Events Manager, the test event), the datasets and accounts, the campaign and its budget and when its first review is, the rules in plain words,
+what the person still owes (the domain click, a token, the Page or payment method, revoking the admin token when the campaign work from this machine ends), what was verified and what was not, and how the operator sees and steers the campaigns.
 
 ### Verdicts
 
@@ -107,7 +157,8 @@ One message: what the site now measures and how to see it (Events Manager, the t
 
 ## Hard rules
 
-1. The admin token stays on the machine and out of the repository, the logs and the agent's own words: read from its file into the environment, sent in a header and never in a URL, never set on a Worker, revoked by the user when the campaign work from this machine ends. A leak means revoking it in Business settings, which the user is told at once.
+1. The admin token stays on the machine and out of the repository, the logs and the agent's own words: read from its file into the environment, sent in a header and never in a URL, never set on a Worker, revoked by the user when the campaign work from this machine ends.
+   A leak means revoking it in Business settings, which the user is told at once.
 2. Nothing is turned on without the budget in front of the user and their word: a campaign is created paused with a spend cap, an activation and a budget increase are confirmed in every mode, and an automated rule may pause and lower but never raise.
 3. Nothing private goes to Meta: no name, nothing typed into a form, no content the visitor made or received, no page URL with a bearer key and no field that carries one (an event id is never the key of a private page); a zero-amount order and an opted-out visitor send nothing, and in a consent-first market nothing is sent before the visitor opts in; what is sent is listed in the privacy policy.
 4. One dataset per market, one token per dataset, and no fallback: an event for a market without its dataset and its own token is dropped, because a market's learning must not be fed another's visitors and a public site must never hold the business's admin token.

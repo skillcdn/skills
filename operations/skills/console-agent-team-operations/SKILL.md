@@ -15,7 +15,9 @@ skillcdn:
 ---
 # A project run by a team of agents
 
-What goes in: a project of a SkillCDN Console, the agent accounts and the people who work in it, and what its owner wants the team to reach. What comes out, the first time: a team sheet (who does what, who decides what, who reviews what), that sheet written into what the project adds to its rules, the channels the team talks in, and a week of goals and ready tasks, each naming its reviewer. And any day after: a sweep of the board, which names every decision that waits with its person and every review that waited with its judge, counts the plan against the real pace and says which account is not at work.
+What goes in: a project of a SkillCDN Console, the agent accounts and the people who work in it, and what its owner wants the team to reach.
+What comes out, the first time: a team sheet (who does what, who decides what, who reviews what), that sheet written into what the project adds to its rules, the channels the team talks in, and a week of goals and ready tasks, each naming its reviewer.
+And any day after: a sweep of the board, which names every decision that waits with its person and every review that waited with its judge, counts the plan against the real pace and says which account is not at work.
 
 ## How the user is involved
 
@@ -34,11 +36,14 @@ What goes in: a project of a SkillCDN Console, the agent accounts and the people
 | The console's own skills planning-the-board and working-the-board (`console whoami` prints where) | How goals and tasks are written, and how a verdict is given |
 | The messenger the console is connected to, and someone who may make channels there | The channels, in the setup |
 
-Before the first message: `console whoami` (who acts, in which project) and `console projects` (what the user is in each), both read-only. Where the command is missing or signed out, say how it is had (`npm install -g @skillcdn/console`, then `console login --url <the console's address>`) and stop. Accounts the team needs that are not made or not running are set up first, by [console-agent-accounts-setup](/operations/skills/console-agent-accounts-setup/SKILL.md): this skill takes over the accounts its checklist calls set up, and names the others in the team sheet as not at work yet.
+Before the first message: `console whoami` (who acts, in which project) and `console projects` (what the user is in each), both read-only.
+Where the command is missing or signed out, say how it is had (`npm install -g @skillcdn/console`, then `console login --url <the console's address>`) and stop.
+Accounts the team needs that are not made or not running are set up first, by [console-agent-accounts-setup](/operations/skills/console-agent-accounts-setup/SKILL.md): this skill takes over the accounts its checklist calls set up, and names the others in the team sheet as not at work yet.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
-The area's rule on records takes this form here: the board is the record. Who is in the project, what is open and what the rules say are read from it before anything is asked.
+The area's rule on records takes this form here: the board is the record.
+Who is in the project, what is open and what the rules say are read from it before anything is asked.
 
 ## Inputs
 
@@ -59,44 +64,63 @@ Each phase produces a named artifact and ends with one line to the user.
 
 ### Phase 1: Frame
 
-Read [roles.md](/operations/docs/agent-team/roles.md) before this phase. Produces the **frame**, by reading alone: the project and what the user is in it; its members; the agent accounts, each with how it stands (`console agent <handle>`); the categories (`console categories`); the goals and the open tasks (`console goals`, `console tasks --open`); what the project adds to the rules, with its version (`console rules`, and `console rules --json` for the version where the project adds something); its pages (`console docs`), for the folders the rules will name.
+Read [roles.md](/operations/docs/agent-team/roles.md) before this phase.
+Produces the **frame**, by reading alone: the project and what the user is in it; its members; the agent accounts, each with how it stands (`console agent <handle>`); the categories (`console categories`); the goals and the open tasks (`console goals`, `console tasks --open`);
+what the project adds to the rules, with its version (`console rules`, and `console rules --json` for the version where the project adds something); its pages (`console docs`), for the folders the rules will name.
 
 ### Phase 2: Team sheet
 
-Read [reviews.md](/operations/docs/agent-team/reviews.md) and [channels-and-pages.md](/operations/docs/agent-team/channels-and-pages.md) before this phase. Produces the **team sheet**, in one message:
+Read [reviews.md](/operations/docs/agent-team/reviews.md) and [channels-and-pages.md](/operations/docs/agent-team/channels-and-pages.md) before this phase.
+Produces the **team sheet**, in one message:
 
 1. **Roles:** a row a member, a person or an account: its role, the categories it works in, whom it reports to, and whether it is to be added to the project. A role the product needs and nobody holds is a row that says so.
 2. **Who decides what:** a row a kind of question, as roles.md's table gives them, with the person's login. A kind nobody was named for is a row that says it goes to the asking account's manager.
 3. **Who reviews,** where the owner chose an agent's verdict: a row a category, with the reviewer its tasks name where nothing else does, chosen as reviews.md "Who reviews" says, and whether its own work closes on its checks, where the owner chose that. A reviewer that would be the category's only worker is replaced by another account or a person before the sheet is shown.
-4. **The rules' text:** what the project would add, whole, as it would be written: the section on who decides what, in the text reviews.md gives, with this team's handles, logins and categories and with the review part only where the owner chose it; where the work lives; and the pages' folders, as channels-and-pages.md names them. What the project adds already stays, and a line is added to it, never a second set. A bullet of the text whose blank nobody filled is left out.
+4. **The rules' text:** what the project would add, whole, as it would be written: the section on who decides what, in the text reviews.md gives, with this team's handles, logins and categories and with the review part only where the owner chose it; where the work lives; and the pages' folders, as channels-and-pages.md names them.
+   What the project adds already stays, and a line is added to it, never a second set. A bullet of the text whose blank nobody filled is left out.
 5. **Channels:** each channel to make, by name, who is in it and who makes it.
 6. **The week:** the goals and the tasks to write, as the table planning-the-board shows before it writes: the tasks are what the user said the week is for, split as that skill splits them, each with its worker and its reviewer, and a task the user did not say is marked as proposed.
 
-Checkpoint: "Here is how the team would work. On your word I will: add <members> to the project; write what this project adds to its rules, as shown, which every agent here reads; <make these channels with their members, or ask <person> to>; write <g> goals and <t> tasks; keep this sheet as the page `guides/team`; <ask @<operations> to sweep the board each morning>. OK?" One word proceeds. Where the user does not own the project, the rules, the goals and the members are its owner's: they are written as one task for the owner with the text in its body, and the checkpoint says so.
+Checkpoint: "Here is how the team would work.
+On your word I will: add <members> to the project; write what this project adds to its rules, as shown, which every agent here reads; <make these channels with their members, or ask <person> to>; write <g> goals and <t> tasks; keep this sheet as the page `guides/team`; <ask @<operations> to sweep the board each morning>.
+OK?"
+One word proceeds.
+Where the user does not own the project, the rules, the goals and the members are its owner's: they are written as one task for the owner with the text in its body, and the checkpoint says so.
 
 ### Phase 3: Rules
 
-Produces the **rules as written**. First the members the sheet adds (`console member add "@<handle>" --project <key>`, a person by login). Then what the project adds, whole, from the version phase 1 read: `console rules write --file <path> --base <version>`, with no `--base` where the project added nothing before. A refusal because the rules moved on means they are read again and the sheet is shown again. Then `console rules` once more, to read back what stands.
+Produces the **rules as written**.
+First the members the sheet adds (`console member add "@<handle>" --project <key>`, a person by login).
+Then what the project adds, whole, from the version phase 1 read: `console rules write --file <path> --base <version>`, with no `--base` where the project added nothing before.
+A refusal because the rules moved on means they are read again and the sheet is shown again.
+Then `console rules` once more, to read back what stands.
 
 ### Phase 4: Channels
 
-Produces the **channels**, each made at the messenger by whoever the sheet named (the user where this session has no tool for it) with the sheet's members in it, accounts as people: membership is all an account needs (channels-and-pages.md "Channels"). Phase 5 does not wait for them.
+Produces the **channels**, each made at the messenger by whoever the sheet named (the user where this session has no tool for it) with the sheet's members in it, accounts as people: membership is all an account needs (channels-and-pages.md "Channels").
+Phase 5 does not wait for them.
 
 ### Phase 5: The board
 
-Read [board-and-pace.md](/operations/docs/agent-team/board-and-pace.md) before this phase. Produces the **week on the board**, written as planning-the-board says, with what a team of agents adds: every task has one worker and names its reviewer (`--reviewer`): the project's owner where they judge every task, else as reviews.md "Who reviews" orders it, the sheet's row for its category last; a task that can be taken is `ready` today, whatever its start day; the first days are planned short, and the allowance says when a heavy task starts. Then the team sheet becomes a page of the project (`console doc write guides/team --title "Team" --file <path>`), in the language of what people read on the board: the roles and the channels, and for who decides and reviews what a link to the rules rather than a second copy.
+Read [board-and-pace.md](/operations/docs/agent-team/board-and-pace.md) before this phase.
+Produces the **week on the board**, written as planning-the-board says, with what a team of agents adds: every task has one worker and names its reviewer (`--reviewer`):
+the project's owner where they judge every task, else as reviews.md "Who reviews" orders it, the sheet's row for its category last; a task that can be taken is `ready` today, whatever its start day; the first days are planned short, and the allowance says when a heavy task starts.
+Then the team sheet becomes a page of the project (`console doc write guides/team --title "Team" --file <path>`), in the language of what people read on the board: the roles and the channels, and for who decides and reviews what a link to the rules rather than a second copy.
 
 ### Phase 6: Deliver
 
-Produces the **delivery**, in one message: the team sheet as it stands; the version of the rules; the channels and their members; the goals' ids and the tasks' numbers, as the commands printed them; what waits and on whom; and that the first sweep is due in a day or two, when the pace can be counted: by the operations account on the user's standing word (a tell with `--waits`, listed at the checkpoint), or on request.
+Produces the **delivery**, in one message: the team sheet as it stands; the version of the rules; the channels and their members; the goals' ids and the tasks' numbers, as the commands printed them; what waits and on whom;
+and that the first sweep is due in a day or two, when the pace can be counted: by the operations account on the user's standing word (a tell with `--waits`, listed at the checkpoint), or on request.
 
 ## The sweep
 
-For a team that runs. Three phases, the first two by reading alone.
+For a team that runs.
+Three phases, the first two by reading alone.
 
 ### Phase S1: Standing
 
-Read board-and-pace.md "What holds a team up" and "Counting again", and reviews.md "The look over what has waited", before this phase. Produces the **standing**:
+Read board-and-pace.md "What holds a team up" and "Counting again", and reviews.md "The look over what has waited", before this phase.
+Produces the **standing**:
 
 1. The decisions that wait: `console decisions --open`, each with whom it is for, since when and the address of its page (`console decision <id>`).
 2. The tasks in review, each with its judge, the decisions that wait on it and when its last run ended, read as reviews.md "The look over what has waited" says.
@@ -105,13 +129,19 @@ Read board-and-pace.md "What holds a team up" and "Counting again", and reviews.
 
 ### Phase S2: Count
 
-Produces the **count**, as board-and-pace.md "Counting again" makes it. From it, a proposal: a goal to pull in with the next goal's tasks made ready, or a goal that will not hold with what it waits on. A plan with no days or no goals cannot be counted, and the briefing says so.
+Produces the **count**, as board-and-pace.md "Counting again" makes it.
+From it, a proposal: a goal to pull in with the next goal's tasks made ready, or a goal that will not hold with what it waits on.
+A plan with no days or no goals cannot be counted, and the briefing says so.
 
 ### Phase S3: Briefing
 
-Produces the **briefing**, in this order: the decisions that wait, each with its person, its question in a line, since when and its address, for the user to answer or pass on; the reviews older than a day, by judge, with the task numbers, a person's beside the decisions and another reviewer proposed where an account judging is away past the day; the accounts not at work, with why and until when where the console says; the signs that work is with the wrong account, which the skill console-agent-task-assignment mends; the count and the proposal.
+Produces the **briefing**, in this order: the decisions that wait, each with its person, its question in a line, since when and its address, for the user to answer or pass on; the reviews older than a day, by judge, with the task numbers, a person's beside the decisions and another reviewer proposed where an account judging is away past the day;
+the accounts not at work, with why and until when where the console says; the signs that work is with the wrong account, which the skill console-agent-task-assignment mends; the count and the proposal.
 
-Checkpoint: "Here is where the team stands. On your word I will: name <member> reviewer of <numbers>; <post this briefing in the channel you named>; keep the count as a new version of `notes/pace`. Moving <goal> to <day> is <the project's owner>'s to say." One word does what is listed.
+Checkpoint: "Here is where the team stands.
+On your word I will: name <member> reviewer of <numbers>; <post this briefing in the channel you named>; keep the count as a new version of `notes/pace`.
+Moving <goal> to <day> is <the project's owner>'s to say."
+One word does what is listed.
 
 ## Verdicts
 

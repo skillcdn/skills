@@ -7,9 +7,16 @@
   <a href="../LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a6dd4"></a>
 </p>
 
-> **Ask your AI:** "Build me an app for this and put it online." · "Make these documents searchable for our agents." · "Set up a new repository for this project." · "Make what we just did into a skill."
+> **Ask your AI:** "Build me an app for this and put it online."
+> · "Make these documents searchable for our agents."
+> · "Set up a new repository for this project."
+> · "Make what we just did into a skill."
 
-Skills for software development and for the tooling an agent works with: writing and changing code, keeping a codebase's documents true to it, building apps and taking them to live money (payments, ads, the operator's dashboard), testing, debugging, setting up the place work goes on in (a team's repository, a studio that keeps producing, a member's desk, one person's working folder), making skills from work done, turning a body of documents into a pack an agent searches and reads through SkillCDN, and answering from such a pack with every citation checked. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every engineering skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/engineering` and installs as the `engineering` plugin of the repository's Claude Code marketplace.
+Skills for software development and for the tooling an agent works with:
+writing and changing code, keeping a codebase's documents true to it, building apps and taking them to live money (payments, ads, the operator's dashboard), testing, debugging, setting up the place work goes on in (a team's repository,
+a studio that keeps producing, a member's desk, one person's working folder), making skills from work done, turning a body of documents into a pack an agent searches and reads through SkillCDN, and answering from such a pack with every citation checked.
+The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every engineering skill follows on top of the repository's.
+The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/engineering` and installs as the `engineering` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->
 | Skill | What it does |
@@ -33,6 +40,11 @@ Skills for software development and for the tooling an agent works with: writing
 15 skills.
 <!-- /skillcdn:catalog -->
 
-Documents for this area are in [`docs/`](docs/README.md) next to this file, where SkillCDN discovers them by default: [`docs/skillcdn/`](docs/skillcdn/README.md) holds what the SkillCDN skills share, [`docs/git/`](docs/git/README.md) the layout every repository of the pack shares, [`docs/cloudflare/`](docs/cloudflare/README.md) what the Cloudflare skills share, [`docs/stripe/`](docs/stripe/README.md) what the skills that take payments share, and [`docs/meta-marketing-api/`](docs/meta-marketing-api/README.md) what the skills that run Meta ads share. What every working folder shares is at the root, in [`docs/folder/`](../docs/folder/README.md), since the work kept in one belongs to no one area.
+Documents for this area are in [`docs/`](docs/README.md) next to this file, where SkillCDN discovers them by default:
+[`docs/skillcdn/`](docs/skillcdn/README.md) holds what the SkillCDN skills share, [`docs/git/`](docs/git/README.md) the layout every repository of the pack shares, [`docs/cloudflare/`](docs/cloudflare/README.md) what the Cloudflare skills share,
+[`docs/stripe/`](docs/stripe/README.md) what the skills that take payments share, and [`docs/meta-marketing-api/`](docs/meta-marketing-api/README.md) what the skills that run Meta ads share.
+What every working folder shares is at the root, in [`docs/folder/`](../docs/folder/README.md), since the work kept in one belongs to no one area.
 
-How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md). How to add one here: [guide/adding.md](../guide/adding.md), or the authoring skill above, which does those steps from the work already done; the verification skill tries a skill again from a fresh session after it changed. The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.
+How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md).
+How to add one here: [guide/adding.md](../guide/adding.md), or the authoring skill above, which does those steps from the work already done; the verification skill tries a skill again from a fresh session after it changed.
+The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.

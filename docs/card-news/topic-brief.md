@@ -1,6 +1,11 @@
 # The topic brief
 
-The topic brief is one story made ready to be built: who it is for, the angle as a published interpretation, every fact with the sentence it comes from, where sources disagree, what could not be verified, and the images and clips with their credits and sizes. The research skill writes it as a JSON file (`topic-brief.json`) in a brief folder that also holds `img/` (the downloaded images and clips kept), `img-unused/` (the downloads set aside, each with its reason in `credits.md`), `credits.md` (one line per kept image or clip, then the set-aside list), `facts.md` (the facts table) and `candidates.md` (the list the user picked from); the build skill reads the JSON and `credits.md` and writes nothing on a slide that is not in them. In an account's folder the brief folder is the post's folder and the candidate list stays under `topics/` ([account.md](account.md)). The example JSON the research skill ships is the shape; this page says what each field means. A fact the build needs and the brief lacks goes back to the research, never onto a slide from memory.
+The topic brief is one story made ready to be built: who it is for, the angle as a published interpretation, every fact with the sentence it comes from, where sources disagree, what could not be verified, and the images and clips with their credits and sizes.
+The research skill writes it as a JSON file (`topic-brief.json`) in a brief folder that also holds `img/` (the downloaded images and clips kept), `img-unused/` (the downloads set aside, each with its reason in `credits.md`), `credits.md` (one line per kept image or clip, then the set-aside list), `facts.md` (the facts table) and `candidates.md` (the list the user picked from);
+the build skill reads the JSON and `credits.md` and writes nothing on a slide that is not in them.
+In an account's folder the brief folder is the post's folder and the candidate list stays under `topics/` ([account.md](account.md)).
+The example JSON the research skill ships is the shape; this page says what each field means.
+A fact the build needs and the brief lacks goes back to the research, never onto a slide from memory.
 
 ## Fields
 
@@ -22,7 +27,13 @@ The topic brief is one story made ready to be built: who it is for, the angle as
 
 ## How the build reads it
 
-Every sentence the build writes names the fact ids it rests on; an element's lines name the image caption or the quoted source sentence they come from; the headline rests on `angle` or `headline`; the caption's first paragraph carries the facts with their dates and the outlets, and its credit line is `credits.md`, rewritten in the spec's pattern when the two differ. Mentions come only from a fact that carries a handle with its source; anything in `unverified` goes to the pre-publish checklist. A slide carries an image whose `shows` names what the slide's text names; an image marked `unreadable` goes on no slide that has to be read, a `soft` one is said so at the build's checkpoint, and a frame's own `caption` is what a slide of a type that keeps frames whole says, so such a slide takes only a frame whose caption states a fact of the table, named in the frame's `shows`; a frame whose caption no fact carries is material for what it shows, not for what it says. A slide that plays a clip takes the clip's file as its `video` and the clip's poster as its `image`, so that the slide still has a picture wherever the video is not played. `beats` is the starting order of the build's plan; where they outnumber the build's slides, the build merges or moves them and says so. With no spec, `canvas` is the slide size the build renders at.
+Every sentence the build writes names the fact ids it rests on; an element's lines name the image caption or the quoted source sentence they come from; the headline rests on `angle` or `headline`; the caption's first paragraph carries the facts with their dates and the outlets, and its credit line is `credits.md`, rewritten in the spec's pattern when the two differ.
+Mentions come only from a fact that carries a handle with its source; anything in `unverified` goes to the pre-publish checklist.
+A slide carries an image whose `shows` names what the slide's text names; an image marked `unreadable` goes on no slide that has to be read, a `soft` one is said so at the build's checkpoint, and a frame's own `caption` is what a slide of a type that keeps frames whole says, so such a slide takes only a frame whose caption states a fact of the table, named in the frame's `shows`;
+a frame whose caption no fact carries is material for what it shows, not for what it says.
+A slide that plays a clip takes the clip's file as its `video` and the clip's poster as its `image`, so that the slide still has a picture wherever the video is not played.
+`beats` is the starting order of the build's plan; where they outnumber the build's slides, the build merges or moves them and says so.
+With no spec, `canvas` is the slide size the build renders at.
 
 ## Example
 

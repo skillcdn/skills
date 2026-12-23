@@ -17,14 +17,30 @@ skillcdn:
 ---
 # Market entry signals
 
-A question goes in, "which market could we enter?"; a table comes out that judges every theme, per country, on four questions, with a note of sourced facts per branch behind it and a watch list of what to measure again. Later the skill is entered a second time, as a round: the watch list goes in, and what changed status comes out. The questions are four because the third alone separates nothing: in a year when a technology gets cheap, new entrants show in almost every market, so whether the entrants earn, and which year of the inflow this is, is asked with it. The skill judges and never picks; the user picks. Nothing is spent.
+A question goes in, "which market could we enter?"; a table comes out that judges every theme, per country, on four questions, with a note of sourced facts per branch behind it and a watch list of what to measure again.
+Later the skill is entered a second time, as a round: the watch list goes in, and what changed status comes out.
+The questions are four because the third alone separates nothing: in a year when a technology gets cheap, new entrants show in almost every market, so whether the entrants earn, and which year of the inflow this is, is asked with it.
+The skill judges and never picks; the user picks.
+Nothing is spent.
 
 ## How the user is involved
 
-- **Questions:** one message, only for what the request leaves open. "Which countries? Korea and the US unless you say otherwise." "Anything to leave out: an area you already work in, a form that failed before? 'None' is fine." A benchmark market and a list of dropped ideas are taken when the request holds them and never asked for.
-- **Checkpoints:** the plan, before any search: the branches, the search budget of each, the thresholds, and that a named benchmark is judged first. One word continues. Where the notes name a theme sold inside one store, the plans of the store counts in one message, and a store's terms stop. Then the result. A round stops once, at its report.
-- **Go-ahead:** skips the plan checkpoint. Nothing ever picks a market for the user, moves a theme to `testing` or reopens a dropped one.
-- **Changes mid-run:** a changed threshold re-enters at phase 4, for every theme. A country or a branch added runs that branch only, then phase 4 again. In a round, a metric or a source added gets its first observation and the round goes on.
+- **Questions:** one message, only for what the request leaves open.
+  "Which countries?
+  Korea and the US unless you say otherwise."
+  "Anything to leave out: an area you already work in, a form that failed before?
+  'None' is fine."
+  A benchmark market and a list of dropped ideas are taken when the request holds them and never asked for.
+- **Checkpoints:** the plan, before any search: the branches, the search budget of each, the thresholds, and that a named benchmark is judged first.
+  One word continues.
+  Where the notes name a theme sold inside one store, the plans of the store counts in one message, and a store's terms stop.
+  Then the result.
+  A round stops once, at its report.
+- **Go-ahead:** skips the plan checkpoint.
+  Nothing ever picks a market for the user, moves a theme to `testing` or reopens a dropped one.
+- **Changes mid-run:** a changed threshold re-enters at phase 4, for every theme.
+  A country or a branch added runs that branch only, then phase 4 again.
+  In a round, a metric or a source added gets its first observation and the round goes on.
 
 ## Requirements
 
@@ -37,7 +53,8 @@ A question goes in, "which market could we enter?"; a table comes out that judge
 | What [web-store-release-count](/product/skills/web-store-release-count/SKILL.md) needs | The count of a theme sold inside one store. Without it the report says the store was not counted. |
 | Optional: a tool that starts agents side by side | The branches at once ([fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md)). Without it, one after another. |
 
-Check the first two before the first message; without either, stop and say what to add. Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+Check the first two before the first message; without either, stop and say what to add.
+Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
 The area's rule that evidence stays apart from inference takes this form: a branch note holds facts with their sources, the gates table holds the verdicts, and every cell of a verdict names the evidence it rests on.
 
@@ -54,7 +71,8 @@ The area's rule that evidence stays apart from inference takes this form: a bran
 
 ## Workflow
 
-Each phase produces a named result. Phases 2 and 6 stop for the user, and phase 3 for a store's count.
+Each phase produces a named result.
+Phases 2 and 6 stop for the user, and phase 3 for a store's count.
 
 ### Phase 1: Intake
 
@@ -62,25 +80,42 @@ Produces the **scope**: the countries, what is looked for, the benchmark and the
 
 ### Phase 2: Plan
 
-Produces the **branch list**. Read [gates.md](references/gates.md). One branch per country and kind of customer (consumers, businesses); one for the benchmark when one is named; one ad count per country. Divide the host's search budget among the research branches and give each its number (where the host names no limit, forty searches a branch is a working number), with the order "confirm the named themes first, discover with what is left": a run that left the order open spent every branch's budget before it reached its discovery target. With no theme named, a branch discovers with at most a third of its budget, keeps at most six themes and confirms them with the rest ([branch-note.md](references/branch-note.md)).
+Produces the **branch list**.
+Read [gates.md](references/gates.md).
+One branch per country and kind of customer (consumers, businesses); one for the benchmark when one is named; one ad count per country.
+Divide the host's search budget among the research branches and give each its number (where the host names no limit, forty searches a branch is a working number), with the order "confirm the named themes first, discover with what is left": a run that left the order open spent every branch's budget before it reached its discovery target.
+With no theme named, a branch discovers with at most a third of its budget, keeps at most six themes and confirms them with the rest ([branch-note.md](references/branch-note.md)).
 
-Checkpoint: the branches with their budgets, the thresholds, the benchmark judged first, where the files will be. "OK" starts the branches.
+Checkpoint: the branches with their budgets, the thresholds, the benchmark judged first, where the files will be.
+"OK" starts the branches.
 
 ### Phase 3: Branches
 
-Produces one **note** per branch, by [branch-note.md](references/branch-note.md): its brief and the note's shape. Start the research branches side by side where the host can. Entrants are counted only by [entrant-count.md](references/entrant-count.md), a theme sold inside one store by this session with `web-store-release-count` once the notes name it. When the notes name the themes, count their ads: run `meta-ad-library-rising-products` in its watch mode with every theme of the survey as a topic in every country's run, each with the phrase its sellers use in that country's language (a theme no note of that country holds is reported there by its ads alone, in the report's section for it and without a verdict), a run per country, and keep each snapshot in `snapshots/`. For the revenue and operating profit of each Korean entrant of the window run [dart-company-figures](/product/skills/dart-company-figures/SKILL.md), its `figures.json` in the survey folder, an incumbent only where a memo compares with it; a US company's are read in its filing on SEC EDGAR.
+Produces one **note** per branch, by [branch-note.md](references/branch-note.md): its brief and the note's shape.
+Start the research branches side by side where the host can.
+Entrants are counted only by [entrant-count.md](references/entrant-count.md), a theme sold inside one store by this session with `web-store-release-count` once the notes name it.
+When the notes name the themes, count their ads:
+run `meta-ad-library-rising-products` in its watch mode with every theme of the survey as a topic in every country's run, each with the phrase its sellers use in that country's language (a theme no note of that country holds is reported there by its ads alone, in the report's section for it and without a verdict), a run per country, and keep each snapshot in `snapshots/`.
+For the revenue and operating profit of each Korean entrant of the window run [dart-company-figures](/product/skills/dart-company-figures/SKILL.md), its `figures.json` in the survey folder, an incumbent only where a memo compares with it; a US company's are read in its filing on SEC EDGAR.
 
 ### Phase 4: Verdicts
 
-Produces **`report.md`**, shaped as [gates-report.example.md](assets/gates-report.example.md). Begin only when every note, and every snapshot phase 3 started, is in the folder: a report begun early leaves a section "in progress" that nobody fills. Judge each theme per country on the four questions by gates.md, the benchmark first; write the memo and the grades of every row; mark what the user set aside. Read [facts.md](/docs/writing/facts.md) before the summary is written, and count the summary's rows from the gates table: a summary that said twelve where the table held eleven reached the next skill.
+Produces **`report.md`**, shaped as [gates-report.example.md](assets/gates-report.example.md).
+Begin only when every note, and every snapshot phase 3 started, is in the folder: a report begun early leaves a section "in progress" that nobody fills.
+Judge each theme per country on the four questions by gates.md, the benchmark first; write the memo and the grades of every row; mark what the user set aside.
+Read [facts.md](/docs/writing/facts.md) before the summary is written, and count the summary's rows from the gates table: a summary that said twelve where the table held eleven reached the next skill.
 
 ### Phase 5: Watch list
 
-Produces **`watch.json`**, by [watch-record.md](/docs/market-research/watch-record.md): for every theme, the metrics worth reading again, each with its source and its first observation, the verdicts per country, the next check two weeks on. A theme enters as `watch`; one the user set aside enters as `dropped`, with their reason as its note. Add to a file that exists. Run `node scripts/check-watch.mjs` until it prints `ok`, and append one line to `log.md`.
+Produces **`watch.json`**, by [watch-record.md](/docs/market-research/watch-record.md): for every theme, the metrics worth reading again, each with its source and its first observation, the verdicts per country, the next check two weeks on.
+A theme enters as `watch`; one the user set aside enters as `dropped`, with their reason as its note.
+Add to a file that exists.
+Run `node scripts/check-watch.mjs` until it prints `ok`, and append one line to `log.md`.
 
 ### Phase 6: Deliver
 
-One message with the folder: the themes that pass all four questions; those that pass 01 to 03 with 04 open; what the user set aside, as signals only; what was not seen; and what comes next, with the date of the first round. A market the user picks is looked into by [web-business-idea-deep-dive](/product/skills/web-business-idea-deep-dive/SKILL.md); in two weeks a round measures against this survey; [html-market-report-deck](/design/skills/html-market-report-deck/SKILL.md) makes an issue of the findings.
+One message with the folder: the themes that pass all four questions; those that pass 01 to 03 with 04 open; what the user set aside, as signals only; what was not seen; and what comes next, with the date of the first round.
+A market the user picks is looked into by [web-business-idea-deep-dive](/product/skills/web-business-idea-deep-dive/SKILL.md); in two weeks a round measures against this survey; [html-market-report-deck](/design/skills/html-market-report-deck/SKILL.md) makes an issue of the findings.
 
 ### A round
 
@@ -100,13 +135,18 @@ With a watch list and a request to measure again, read [round.md](references/rou
 
 ## Hard rules
 
-1. Every number carries its grade and its address, and enters a verdict only after the sentence that holds it was read in its source. A market picked on a number nobody can find again is picked on nothing.
-2. Entrants are counted by a source that can be counted again. The names a note happens to hold gave a floor several times too low, so they are never written as a number.
+1. Every number carries its grade and its address, and enters a verdict only after the sentence that holds it was read in its source.
+   A market picked on a number nobody can find again is picked on nothing.
+2. Entrants are counted by a source that can be counted again.
+   The names a note happens to hold gave a floor several times too low, so they are never written as a number.
 3. A price is a band from the cheap end to the expensive one for each kind of product, never one value and never a multiple of two.
-4. Gate 03 alone passes nothing. Every row's memo says whether the entrants earn and which year of the inflow it is.
-5. An idea the user dropped and an area they ruled out are reported as signals and never recommended. The pick is the user's.
+4. Gate 03 alone passes nothing.
+   Every row's memo says whether the entrants earn and which year of the inflow it is.
+5. An idea the user dropped and an area they ruled out are reported as signals and never recommended.
+   The pick is the user's.
 6. A branch note holds facts and sources only; it quotes no instruction and invents no reason for the research.
-7. Like is compared with like: the same source, the same query, the same definition. The ad counts keep the rules of the skill that reads them: no sign-in, a person's pace, a stop at the first sign of being slowed down.
+7. Like is compared with like: the same source, the same query, the same definition.
+   The ad counts keep the rules of the skill that reads them: no sign-in, a person's pace, a stop at the first sign of being slowed down.
 
 ## Terminology
 

@@ -1,6 +1,8 @@
 # Writing: what every text shares
 
-What the pack's skills hold in common when the result is words a person reads: a slide's sentence, the minutes of a meeting, a post's script, a brief, an answer with its sources. One page per topic, each stating a rule once in the form that holds for any text. The sharper form for one medium stays with the skill that makes it, and wins there: read the page a text needs before writing it, then the medium's own list.
+What the pack's skills hold in common when the result is words a person reads: a slide's sentence, the minutes of a meeting, a post's script, a brief, an answer with its sources.
+One page per topic, each stating a rule once in the form that holds for any text.
+The sharper form for one medium stays with the skill that makes it, and wins there: read the page a text needs before writing it, then the medium's own list.
 
 | Document | Holds | Read |
 |---|---|---|
@@ -14,10 +16,14 @@ What the pack's skills hold in common when the result is words a person reads: a
 
 One topic has one page, and these are not repeated here.
 
-- **Text that reads as machine-written.** [`/docs/variation/not-ai.md`](/docs/variation/not-ai.md) "Signals in words" is the pack's one list of the signals, with the fix for each and the tests a text passes.
-- **Lines that are spoken.** [`/docs/higgsfield/pronunciation.md`](/docs/higgsfield/pronunciation.md) holds what a generated voice does with a line, and the script pages of the skills that make video hold the lines' own rules.
-- **How a run speaks to its user.** The questions, the checkpoints and the delivery are rules of the repository's manifest ([`/SKILLCDN.md`](/SKILLCDN.md)), handed over with every skill.
-- **A README and a working agreement.** [`/engineering/docs/git/readme-guide.md`](/engineering/docs/git/readme-guide.md) and [`/engineering/docs/git/agreement.md`](/engineering/docs/git/agreement.md).
+- **Text that reads as machine-written.**
+  [`/docs/variation/not-ai.md`](/docs/variation/not-ai.md) "Signals in words" is the pack's one list of the signals, with the fix for each and the tests a text passes.
+- **Lines that are spoken.**
+  [`/docs/higgsfield/pronunciation.md`](/docs/higgsfield/pronunciation.md) holds what a generated voice does with a line, and the script pages of the skills that make video hold the lines' own rules.
+- **How a run speaks to its user.**
+  The questions, the checkpoints and the delivery are rules of the repository's manifest ([`/SKILLCDN.md`](/SKILLCDN.md)), handed over with every skill.
+- **A README and a working agreement.**
+  [`/engineering/docs/git/readme-guide.md`](/engineering/docs/git/readme-guide.md) and [`/engineering/docs/git/agreement.md`](/engineering/docs/git/agreement.md).
 
 ## Each medium's own list
 

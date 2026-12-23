@@ -1,6 +1,9 @@
 # Editing decisions: video model or code
 
-Every element of the reference gets a build route in the analysis brief: **generate** (the video model makes it), **edit** (code in the sandbox makes it), or **drop**. This page is the rule book, read before the routes are marked in phase 2 and again before the assembly. When a case is not covered, prefer code: it is free, exact and repeatable, and a take can always be re-edited without spending credits. The brief describes the reference in words, and the words drive the build.
+Every element of the reference gets a build route in the analysis brief: **generate** (the video model makes it), **edit** (code in the sandbox makes it), or **drop**.
+This page is the rule book, read before the routes are marked in phase 2 and again before the assembly.
+When a case is not covered, prefer code: it is free, exact and repeatable, and a take can always be re-edited without spending credits.
+The brief describes the reference in words, and the words drive the build.
 
 ## Always code
 
@@ -43,10 +46,13 @@ Every element of the reference gets a build route in the analysis brief: **gener
 
 ## Sandbox conventions
 
-How the sandbox behaves and what every assembly does the same way (one self-contained script as a background job that fetches everything itself, the output reserved first and confirmed after HTTP 200 with a new reservation per revision, the command limit, fonts, audio-less takes, the ffmpeg details, verification beyond `ffprobe`) is in [/docs/higgsfield/sandbox.md](/docs/higgsfield/sandbox.md). What the ad adds:
+How the sandbox behaves and what every assembly does the same way (one self-contained script as a background job that fetches everything itself, the output reserved first and confirmed after HTTP 200 with a new reservation per revision, the command limit, fonts, audio-less takes, the ffmpeg details, verification beyond `ffprobe`) is in [/docs/higgsfield/sandbox.md](/docs/higgsfield/sandbox.md).
+What the ad adds:
 
-- Prepare the assembly while the last take renders: rasterize the logo, synthesize the effects with sox, fetch the font, write and syntax-check the script. The assembly then starts within a minute of the last verdict.
+- Prepare the assembly while the last take renders: rasterize the logo, synthesize the effects with sox, fetch the font, write and syntax-check the script.
+  The assembly then starts within a minute of the last verdict.
 - Keep the caption burn as a separate step on the clean master ([captions](captions.md)), so a caption fix never touches the edit; keep synthetic accents (a chime, a thump, a whoosh) clear of the first word of a line, because the caption step finds speech onsets in the loudness curve and an effect on an onset reads as speech.
-- Work at the take's native resolution; do not upscale drafts. The exception is an edit that shows the product's screens or other small text for much of its length: compose that ad on a 1080x1920 canvas so the text reads, scale the takes into it, and say in the delivery that the footage is a draft enlarged.
+- Work at the take's native resolution; do not upscale drafts.
+  The exception is an edit that shows the product's screens or other small text for much of its length: compose that ad on a 1080x1920 canvas so the text reads, scale the takes into it, and say in the delivery that the footage is a draft enlarged.
 - The master passes the shared checks, with the duration tolerance tightened to half a second of the cut plan, and frames sampled across every text moment show no text over a face or the prop in hand and the end card whole for its planned time.
 - Fonts for text overlays are the brand's, chosen and fetched as [design.md](design.md) says and checked for the dialogue's script before rendering.

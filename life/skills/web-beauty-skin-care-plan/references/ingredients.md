@@ -1,6 +1,8 @@
 # Ingredients: what works for which concern, and how well it is supported
 
-The ingredients with real evidence for each concern of the face, each with its grade, its usual strength, the weeks it takes and its source; then retinoids, what is sold where, combinations, supplements, and how a product is named when the person asks for one. Read before phase 4. Checked 2026-12 against guidelines, systematic reviews and the trials they rest on; where a guideline newer than this date exists for the main concern, it wins.
+The ingredients with real evidence for each concern of the face, each with its grade, its usual strength, the weeks it takes and its source; then retinoids, what is sold where, combinations, supplements, and how a product is named when the person asks for one.
+Read before phase 4.
+Checked 2026-12 against guidelines, systematic reviews and the trials they rest on; where a guideline newer than this date exists for the main concern, it wins.
 
 ## The grades
 
@@ -10,13 +12,20 @@ The ingredients with real evidence for each concern of the face, each with its g
 | Moderate | Randomized trials exist, but they are few, small or mixed | Some support |
 | Limited | One small or short trial, often the maker's own, or a mechanism only | Little support so far |
 
-A grade belongs to an ingredient for a concern, at a strength: niacinamide has some trials for oil and little for lines. Never raise a grade above this page's, and say "limited" as plainly as "strong". Where a page gives two grades ("limited to moderate"), say the lower; "expert consensus" and "no grade verified" are said as that. A strength below the one graded carries no grade of its own: say which strength the grade is for, and that the lower one is less tested.
+A grade belongs to an ingredient for a concern, at a strength: niacinamide has some trials for oil and little for lines.
+Never raise a grade above this page's, and say "limited" as plainly as "strong".
+Where a page gives two grades ("limited to moderate"), say the lower; "expert consensus" and "no grade verified" are said as that.
+A strength below the one graded carries no grade of its own: say which strength the grade is for, and that the lower one is less tested.
 
 ## Sunscreen, in every plan
 
-- Daily sunscreen is the one product with a large randomized trial for aging: 903 adults under 55 over four and a half years, and those told to use it every day showed no detectable increase in skin aging, 24% less than those who used it when they chose to (Hughes et al., 2013). Strong.
-- SPF 30 or more, broad spectrum (which a label says in its country's way: those words in the United States, the letters UVA in a circle in the European Union and the United Kingdom, a PA grade in South Korea and Japan), water resistant; on 15 minutes before going out, again every two hours outdoors and after swimming or sweating (AAD). How much: the AAD says at least a teaspoon for the face, the British Skin Foundation half a teaspoon for face and neck; either is far more than a few dots.
-- Only tinted products, with iron oxides, block visible light, which darkens darker skin and melasma (Lyons et al., 2021). Added to treatment for melasma, a tinted sunscreen gave a better result at eight weeks and fewer relapses over six months (Castanedo-Cázares et al., 2014; Boukari et al., 2015). Moderate.
+- Daily sunscreen is the one product with a large randomized trial for aging: 903 adults under 55 over four and a half years, and those told to use it every day showed no detectable increase in skin aging, 24% less than those who used it when they chose to (Hughes et al., 2013).
+  Strong.
+- SPF 30 or more, broad spectrum (which a label says in its country's way: those words in the United States, the letters UVA in a circle in the European Union and the United Kingdom, a PA grade in South Korea and Japan), water resistant; on 15 minutes before going out, again every two hours outdoors and after swimming or sweating (AAD).
+  How much: the AAD says at least a teaspoon for the face, the British Skin Foundation half a teaspoon for face and neck; either is far more than a few dots.
+- Only tinted products, with iron oxides, block visible light, which darkens darker skin and melasma (Lyons et al., 2021).
+  Added to treatment for melasma, a tinted sunscreen gave a better result at eight weeks and fewer relapses over six months (Castanedo-Cázares et al., 2014; Boukari et al., 2015).
+  Moderate.
 
 ## Lines and sun damage (`lines`)
 
@@ -32,11 +41,15 @@ A grade belongs to an ingredient for a concern, at a strength: niacinamide has s
 | A peptide (palmitoyl pentapeptide) | Limited | 12 weeks | One maker's trial (Robinson et al., 2005) |
 | Bakuchiol 0.5% | Limited | 12 weeks | No difference from retinol 0.5% and less stinging, in one trial of 44; "as good as retinol" rests on that alone (Dhaliwal et al., 2019) |
 
-No trial of weight was found for collagen in a cream, for hyaluronic acid beyond moisture, or for growth-factor and stem-cell extracts. Lines of movement do not respond to a cream; that is a procedure's work ([procedures.md](procedures.md)).
+No trial of weight was found for collagen in a cream, for hyaluronic acid beyond moisture, or for growth-factor and stem-cell extracts.
+Lines of movement do not respond to a cream; that is a procedure's work ([procedures.md](procedures.md)).
 
 ## Sagging and folds (`sagging`)
 
-No ingredient lifts. The AAD's words for a firming cream are "subtle at best", since a cream cannot reach deep enough to tighten. What a routine does for this concern is hold the ground: sunscreen every day, and a retinoid for the skin's surface, graded as under `lines` and said as that, never as lifting. The plan for sagging is the three steps, one active at most, and one plain line that the outline itself answers to a procedure or to nothing: [procedures.md](procedures.md) "What responds to what" is read for this concern whatever the person chose.
+No ingredient lifts.
+The AAD's words for a firming cream are "subtle at best", since a cream cannot reach deep enough to tighten.
+What a routine does for this concern is hold the ground: sunscreen every day, and a retinoid for the skin's surface, graded as under `lines` and said as that, never as lifting.
+The plan for sagging is the three steps, one active at most, and one plain line that the outline itself answers to a procedure or to nothing: [procedures.md](procedures.md) "What responds to what" is read for this concern whatever the person chose.
 
 ## Dark spots, uneven tone, melasma (`spots`)
 
@@ -53,7 +66,9 @@ No ingredient lifts. The AAD's words for a firming cream are "subtle at best", s
 | Tranexamic acid on the skin | Limited | 8 to 12 weeks | Not significant in a pooled analysis; the tablets, a prescription, were (Panchal et al., 2024) |
 | Kojic acid, arbutin | Limited | | Reviews disagree: one grades kojic acid highly, a stricter one confirms only the first three rows (Sarkar et al., 2023; Pennitz et al., 2022) |
 
-No trial of weight was found for glutathione, licorice or "brightening" blends. Spots return with light, so sunscreen is the treatment's first half. One spot that is new or changing is not treated at all (reading.md "Red flags").
+No trial of weight was found for glutathione, licorice or "brightening" blends.
+Spots return with light, so sunscreen is the treatment's first half.
+One spot that is new or changing is not treated at all (reading.md "Red flags").
 
 ## Breakouts (`breakouts`)
 
@@ -65,39 +80,58 @@ By the American Academy of Dermatology's guideline (Reynolds et al., 2024), whos
 | Conditional | Salicylic acid; azelaic acid; clascoterone; minocycline and sarecycline; combined contraceptive pills; spironolactone |
 | No recommendation, the evidence being too weak | Peels, lasers and light, microneedling as treatments for active acne |
 
-- On a shelf in the United States: benzoyl peroxide 2.5% to 10%, salicylic acid 0.5% to 2%, adapalene 0.1%. Lower strengths of benzoyl peroxide are better tolerated (Nelson, 2025). The European guideline prefers adapalene among retinoids (Nast et al., 2026).
-- Time: improvement in four to six weeks, clearing in two to three months. A product is not swapped every few days; one that works another way is added when four to six weeks bring nothing (AAD, 2023).
-- Benzoyl peroxide and benzene: the FDA tested 95 acne products in 2025 and found raised benzene in six, which were recalled; the European guideline finds no raised cancer risk. When a product is named, the regulator's recall list is checked.
+- On a shelf in the United States: benzoyl peroxide 2.5% to 10%, salicylic acid 0.5% to 2%, adapalene 0.1%.
+  Lower strengths of benzoyl peroxide are better tolerated (Nelson, 2025).
+  The European guideline prefers adapalene among retinoids (Nast et al., 2026).
+- Time: improvement in four to six weeks, clearing in two to three months.
+  A product is not swapped every few days; one that works another way is added when four to six weeks bring nothing (AAD, 2023).
+- Benzoyl peroxide and benzene: the FDA tested 95 acne products in 2025 and found raised benzene in six, which were recalled; the European guideline finds no raised cancer risk.
+  When a product is named, the regulator's recall list is checked.
 - Niacinamide, tea tree oil and sulfur are not among the guideline's recommendations.
 
 ## Redness and skin that reacts (`redness`)
 
-- What has trial support is prescription: azelaic acid and ivermectin for the bumps of rosacea, brimonidine and oxymetazoline for its redness, metronidazole (van Zuuren et al., 2019). Where the pattern is rosacea's, the plan names them as what to ask a doctor about.
-- From a shelf, no ingredient has a randomized trial for "sensitive skin". A niacinamide moisturizer has one maker's trial of four weeks (Draelos et al., 2005). Limited.
-- The plan for redness is therefore mostly subtraction: a gentle cleanser, a plain fragrance-free moisturizer, sunscreen, and every scrub, acid and scent out for four weeks. This rests on expert consensus, not trials; say so.
+- What has trial support is prescription: azelaic acid and ivermectin for the bumps of rosacea, brimonidine and oxymetazoline for its redness, metronidazole (van Zuuren et al., 2019).
+  Where the pattern is rosacea's, the plan names them as what to ask a doctor about.
+- From a shelf, no ingredient has a randomized trial for "sensitive skin".
+  A niacinamide moisturizer has one maker's trial of four weeks (Draelos et al., 2005).
+  Limited.
+- The plan for redness is therefore mostly subtraction: a gentle cleanser, a plain fragrance-free moisturizer, sunscreen, and every scrub, acid and scent out for four weeks.
+  This rests on expert consensus, not trials; say so.
 
 ## Dryness and a damaged barrier (`dryness`)
 
-Most trials are in eczema (van Zuuren et al., 2017). A moisturizer against none: fewer flares. Urea: improved dryness, with more stinging. Moderate for moisturizers as a group, for urea and for glycerin; limited for ceramides, whose trials are makers' own, and for hyaluronic acid. An effect shows within two to four weeks. The first step is usually to take something away: a foaming or scented cleanser, an acid, hot water.
+Most trials are in eczema (van Zuuren et al., 2017).
+A moisturizer against none: fewer flares.
+Urea: improved dryness, with more stinging.
+Moderate for moisturizers as a group, for urea and for glycerin; limited for ceramides, whose trials are makers' own, and for hyaluronic acid.
+An effect shows within two to four weeks.
+The first step is usually to take something away: a foaming or scented cleanser, an acid, hot water.
 
 ## Pores and oil (`oil`)
 
-- Niacinamide 2% lowered oil at four to six weeks (Draelos et al., 2006). Limited.
+- Niacinamide 2% lowered oil at four to six weeks (Draelos et al., 2006).
+  Limited.
 - Retinoids and salicylic acid: limited; a review of 19 small trials found that combinations and procedures did best (Parvar et al., 2023).
-- Most "oil-control" products only soak oil up; a clay mask or a primer changes how skin looks for hours. A pore's size is mostly fixed: say that plainly.
+- Most "oil-control" products only soak oil up; a clay mask or a primer changes how skin looks for hours.
+  A pore's size is mostly fixed: say that plainly.
 
 ## Under the eyes (`eyes`)
 
-Everything is limited: the trials are short, small, makers' own and of blends (Prudkin et al., 2026). The cause decides: a hollow or a bag is structure and no cream changes it; a brownish colour is pigment and is treated as a spot; a bluish colour is the vessels showing through thin skin (Vrcek et al., 2016). A retinoid close to the eye raises the odds of pain, dryness and burning (Abbott et al., 2026).
+Everything is limited: the trials are short, small, makers' own and of blends (Prudkin et al., 2026).
+The cause decides: a hollow or a bag is structure and no cream changes it; a brownish colour is pigment and is treated as a spot; a bluish colour is the vessels showing through thin skin (Vrcek et al., 2016).
+A retinoid close to the eye raises the odds of pain, dryness and burning (Abbott et al., 2026).
 
 ## Retinoids
 
-- Order of evidence for aging: tretinoin; adapalene 0.3%, level with it in one trial; retinol; retinaldehyde, one maker's trial. No head-to-head trial of retinol against tretinoin was found, so no "times weaker" figure is quoted.
+- Order of evidence for aging: tretinoin; adapalene 0.3%, level with it in one trial; retinol; retinaldehyde, one maker's trial.
+  No head-to-head trial of retinol against tretinoin was found, so no "times weaker" figure is quoted.
 - Starting, by the AAD: the mildest form, every other night, built up slowly, at night only, with sunscreen every morning and a moisturizer to ease the irritation; not in pregnancy.
 
 ## What is sold where
 
-What needs a prescription differs by country and changes. These are examples with their date; for the person's country, search its medicines regulator or a pharmacists' body at the time.
+What needs a prescription differs by country and changes.
+These are examples with their date; for the person's country, search its medicines regulator or a pharmacists' body at the time.
 
 | | United States | European Union | South Korea |
 |---|---|---|---|
@@ -107,26 +141,33 @@ What needs a prescription differs by country and changes. These are examples wit
 
 ## Combinations
 
-- Benzoyl peroxide and tretinoin on the skin together: in light, half the tretinoin was gone in two hours and 95% in a day; adapalene stayed whole (Martin et al., 1998). One goes on in the morning and the other at night, or the retinoid is adapalene.
-- An exfoliating acid with a retinoid: nothing cancels, but the irritation adds up; that is experience, not a trial. They take alternate nights.
+- Benzoyl peroxide and tretinoin on the skin together: in light, half the tretinoin was gone in two hours and 95% in a day; adapalene stayed whole (Martin et al., 1998).
+  One goes on in the morning and the other at night, or the retinoid is adapalene.
+- An exfoliating acid with a retinoid: nothing cancels, but the irritation adds up; that is experience, not a trial.
+  They take alternate nights.
 - Niacinamide with vitamin C: no published evidence that they cancel or harm.
 
 ## Supplements
 
-Collagen to drink is the common question. The newest pooled analysis of 23 trials found that the benefit disappeared in trials not funded by makers and in the high-quality ones (Myung and Park, 2025); another of 35 found better hydration and elasticity after twelve weeks and no real effect on wrinkles (Batool et al., 2026). Said when asked; not put into a plan.
+Collagen to drink is the common question.
+The newest pooled analysis of 23 trials found that the benefit disappeared in trials not funded by makers and in the high-quality ones (Myung and Park, 2025); another of 35 found better hydration and elasticity after twelve weeks and no real effect on wrinkles (Batool et al., 2026).
+Said when asked; not put into a plan.
 
 ## Naming a product
 
-Only when the person asks for one, and then for one step at a time. Search at the time, for where they live:
+Only when the person asks for one, and then for one step at a time.
+Search at the time, for where they live:
 
 1. The active and its strength, stated on the label or on the maker's own page, in the range this page gives.
 2. A plain base: fragrance-free where the skin reacts.
 3. Sold in their country, at a price found on a shop's page that day.
 4. Two or three, at different prices, with how they were chosen in a line, and that the cheapest with the same active and strength is as good a choice.
 
-Read the ingredient list on the maker's page. A ranking, a "best of" list or a review site is not a source.
+Read the ingredient list on the maker's page.
+A ranking, a "best of" list or a review site is not a source.
 
-A prescription medicine for the skin is said by its generic name and strength; its brand stands only in the title of its label among the plan's sources. A procedure's drug follows [procedures.md](procedures.md).
+A prescription medicine for the skin is said by its generic name and strength; its brand stands only in the title of its label among the plan's sources.
+A procedure's drug follows [procedures.md](procedures.md).
 
 ## Sources
 

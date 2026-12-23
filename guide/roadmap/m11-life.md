@@ -2,7 +2,9 @@
 
 One stage of the [roadmap](../roadmap.md): what each status means is said there.
 
-A person's own everyday matters, in the AI app they already use: beauty and skin first, then health habits, cooking, travel and the household. The result is advice that fits one person, with how well it is supported, and what they do about it day by day. The `life` area was created before its first skill; a matter enters the table as a row when its job is known as a user would say it.
+A person's own everyday matters, in the AI app they already use: beauty and skin first, then health habits, cooking, travel and the household.
+The result is advice that fits one person, with how well it is supported, and what they do about it day by day.
+The `life` area was created before its first skill; a matter enters the table as a row when its job is known as a user would say it.
 
 | Job | Area | Tool family | Status |
 |---|---|---|---|

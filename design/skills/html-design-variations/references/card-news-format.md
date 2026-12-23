@@ -1,6 +1,8 @@
 # A card news format: what this skill's inputs and phases take
 
-Read before the first message when the unit is a card news format. The seam is written in the variation set's [handoff.md](/docs/variation/handoff.md) "A card news format" (the start, the crowd, the unit, the distance, the handoff) and in [format-spec.md](/docs/card-news/format-spec.md) (the routes to a spec, and what a designed spec holds): read both now. This page says only where they enter this skill's run.
+Read before the first message when the unit is a card news format.
+The seam is written in the variation set's [handoff.md](/docs/variation/handoff.md) "A card news format" (the start, the crowd, the unit, the distance, the handoff) and in [format-spec.md](/docs/card-news/format-spec.md) (the routes to a spec, and what a designed spec holds): read both now.
+This page says only where they enter this skill's run.
 
 ## Inputs
 
@@ -15,8 +17,19 @@ Read before the first message when the unit is a card news format. The seam is w
 
 ## By phase
 
-- **Phase 1.** The crowd is the genre's spec where the study read one, as handoff.md "The crowd" says.
-- **Phase 2.** A slide type the measured format never uses, where the request asks for a slight change, and an imagery the brief does not hold are not positions: the build places only the brief's images. The look names the font family, since the build only reads `fonts`: the start spec's web font where type is held, else a free web font of the class with its documented path.
-- **Phase 3.** Where the brief has fewer pictures than beats, the post will have slides of text alone: the look renders that slide type as a third file, so that the build does not meet it first. Two files per look, `look-<n>-<name>-1-cover.html` and `look-<n>-<name>-2-slide.html`, each one box at the canvas size with the spec's margins in place of the skeleton's page; the narrow-width rule gives way to the feed-width copy. Shoot them at the canvas with `--no-phone`, so that the sheet pairs them row by row. The family a look names is loaded from its documented path. The one beat is among the words the run writes itself.
-- **Phase 4.** Each look is judged on its feed-width copies, each copy opened, not the sheet's tiles.
-- **Phase 6.** Beside `handoff.md`, write the designed `format-spec.json` and `style-notes.md`, as handoff.md "The handoff" says. [html-card-news-from-brief](/design/skills/html-card-news-from-brief/SKILL.md) reads them next, in the run that offered the route; where the looks were asked for directly, the delivery names it as the next step, with [web-card-news-topic-brief](/product/skills/web-card-news-topic-brief/SKILL.md) before it where there is no brief.
+- **Phase 1.**
+  The crowd is the genre's spec where the study read one, as handoff.md "The crowd" says.
+- **Phase 2.**
+  A slide type the measured format never uses, where the request asks for a slight change, and an imagery the brief does not hold are not positions: the build places only the brief's images.
+  The look names the font family, since the build only reads `fonts`: the start spec's web font where type is held, else a free web font of the class with its documented path.
+- **Phase 3.**
+  Where the brief has fewer pictures than beats, the post will have slides of text alone: the look renders that slide type as a third file, so that the build does not meet it first.
+  Two files per look, `look-<n>-<name>-1-cover.html` and `look-<n>-<name>-2-slide.html`, each one box at the canvas size with the spec's margins in place of the skeleton's page; the narrow-width rule gives way to the feed-width copy.
+  Shoot them at the canvas with `--no-phone`, so that the sheet pairs them row by row.
+  The family a look names is loaded from its documented path.
+  The one beat is among the words the run writes itself.
+- **Phase 4.**
+  Each look is judged on its feed-width copies, each copy opened, not the sheet's tiles.
+- **Phase 6.**
+  Beside `handoff.md`, write the designed `format-spec.json` and `style-notes.md`, as handoff.md "The handoff" says.
+  [html-card-news-from-brief](/design/skills/html-card-news-from-brief/SKILL.md) reads them next, in the run that offered the route; where the looks were asked for directly, the delivery names it as the next step, with [web-card-news-topic-brief](/product/skills/web-card-news-topic-brief/SKILL.md) before it where there is no brief.

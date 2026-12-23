@@ -2,7 +2,12 @@
 
 One stage of the [roadmap](../roadmap.md): what each status means is said there.
 
-A small team's game, from its design on a page to the video and the words that show it. The rows stand in the order a team first meets each job; from the production on, the art, the core, the pictures and the balance go round together, week by week. A job that is a game's own has its row here. A job that is the same for any product keeps its row in its stage and is named here in its place, with that row's status: the name in [M2](m2-definition-and-validation.md), the team and its tasks in [M7](m7-operations-support-and-data.md). What comes before the first row, whether a kind of game sells and directions for the game itself, is [`web-store-release-count`](../../product/skills/web-store-release-count/) in [M1](m1-discovery.md) and [`web-concept-variations`](../../product/skills/web-concept-variations/) in [M6](m6-promotion.md), neither run on a game yet. The stage ends with the demo video and the store description: the store page itself, the store's account for developers, the upload of builds and the checks of rating and law are no rows here.
+A small team's game, from its design on a page to the video and the words that show it.
+The rows stand in the order a team first meets each job; from the production on, the art, the core, the pictures and the balance go round together, week by week.
+A job that is a game's own has its row here.
+A job that is the same for any product keeps its row in its stage and is named here in its place, with that row's status: the name in [M2](m2-definition-and-validation.md), the team and its tasks in [M7](m7-operations-support-and-data.md).
+What comes before the first row, whether a kind of game sells and directions for the game itself, is [`web-store-release-count`](../../product/skills/web-store-release-count/) in [M1](m1-discovery.md) and [`web-concept-variations`](../../product/skills/web-concept-variations/) in [M6](m6-promotion.md), neither run on a game yet.
+The stage ends with the demo video and the store description: the store page itself, the store's account for developers, the upload of builds and the checks of rating and law are no rows here.
 
 | Job | Area | Tool family | Status |
 |---|---|---|---|

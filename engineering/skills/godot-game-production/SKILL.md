@@ -15,15 +15,22 @@ skillcdn:
 ---
 # A small team's game, set up to be made in pieces
 
-A game in a Godot repository and the team that makes it go in: one or two people who decide (the direction, and how it looks), and members, people or agent accounts, who plan, draw, direct the art and build. A production sheet comes out and is put to work: who decides what, which folder each discipline owns, the contracts that let each change its own part of the game with no one else's code (content in data, art by its id, the screen layout in one file, the look values in one file), the checks and the clips every review stands on, and a week worked back from what the person will see at its end, cut into tasks by discipline with their reviews. A game is many small pieces from many hands: what keeps it moving is that each piece has one owner, reaches the game through data the code already reads, and is judged on the game's own screen. Agents cannot feel how a game plays, so a person plays every stage and judges the look; agents judge what can be measured.
+A game in a Godot repository and the team that makes it go in: one or two people who decide (the direction, and how it looks), and members, people or agent accounts, who plan, draw, direct the art and build.
+A production sheet comes out and is put to work:
+who decides what, which folder each discipline owns, the contracts that let each change its own part of the game with no one else's code (content in data, art by its id, the screen layout in one file, the look values in one file), the checks and the clips every review stands on, and a week worked back from what the person will see at its end, cut into tasks by discipline with their reviews.
+A game is many small pieces from many hands: what keeps it moving is that each piece has one owner, reaches the game through data the code already reads, and is judged on the game's own screen.
+Agents cannot feel how a game plays, so a person plays every stage and judges the look; agents judge what can be measured.
 
 ## How the user is involved
 
-- **Questions:** in one message, after phase 1 has read the repository, the board and the team, only what they leave open: "Who decides how the game looks, and who decides the direction, the scope and what it costs? Their logins, and which member plans, draws and builds, where the board does not say."; "Is the art pixel art made with PixelLab, or drawn another way?" where the repository does not show it; and, where the board has no goal for the week, "What should you be able to see at the end of this week, and on which day: a build to play, a clip, a short video?"
+- **Questions:** in one message, after phase 1 has read the repository, the board and the team, only what they leave open: "Who decides how the game looks, and who decides the direction, the scope and what it costs?
+  Their logins, and which member plans, draws and builds, where the board does not say."; "Is the art pixel art made with PixelLab, or drawn another way?" where the repository does not show it; and, where the board has no goal for the week, "What should you be able to see at the end of this week, and on which day: a build to play, a clip, a short video?"
 - **Checkpoints:** the production sheet, before a line of the agreement, the board's rules or a task is written; the week's tasks, before they are written; the delivery.
-- **Go-ahead:** "go ahead alone" writes the week's tasks without showing them first. The production sheet still waits for the project owner's yes, since every member works by what it says.
+- **Go-ahead:** "go ahead alone" writes the week's tasks without showing them first.
+  The production sheet still waits for the project owner's yes, since every member works by what it says.
 - **Changes mid-run:** a member moved to another role, or a folder given to another owner, re-enters at the production sheet and rewrites what it wrote; a change of what the week ends with re-enters at the week.
-- **Run by an agent account:** nobody is in chat. Each question and checkpoint is a decision for the project's owner on the board, raised from the task the work runs under.
+- **Run by an agent account:** nobody is in chat.
+  Each question and checkpoint is a decision for the project's owner on the board, raised from the task the work runs under.
 
 ## Requirements
 
@@ -35,9 +42,13 @@ A game in a Godot repository and the team that makes it go in: one or two people
 | [console-agent-team-operations](/operations/skills/console-agent-team-operations/SKILL.md), where the board is a console | The team's roles, who decides and reviews, and channels, in the project's rules: run first where the rules hold no team yet |
 | ffmpeg, where it is installed | A clip's frames made into a video; without it the frames are the clip |
 
-Before the first message: `git status` and the project's engine version (`project.godot`, or a version file the repository pins); `console whoami` where there is a console. Without a board, the week is written as a plan file in the repository's documents and the delivery says that nothing tracks it. Without Godot, the sheet and the week are written and the clip command is a task for development, said so. How Godot behaved (clips, pixel-exact display, checks, scripts) is [godot-notes.md](references/godot-notes.md), read before phase 2.
+Before the first message: `git status` and the project's engine version (`project.godot`, or a version file the repository pins); `console whoami` where there is a console.
+Without a board, the week is written as a plan file in the repository's documents and the delivery says that nothing tracks it.
+Without Godot, the sheet and the week are written and the clip command is a task for development, said so.
+How Godot behaved (clips, pixel-exact display, checks, scripts) is [godot-notes.md](references/godot-notes.md), read before phase 2.
 
-The project's owner is the person who owns the project on the board: the user, or whom the board names. Where it is not the user, the sheet and the week go to the owner as one decision with their text, and the checkpoint says so.
+The project's owner is the person who owns the project on the board: the user, or whom the board names.
+Where it is not the user, the sheet and the week go to the owner as one decision with their text, and the checkpoint says so.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -56,15 +67,19 @@ The area's rule on showing a change before it lands takes this form here: the pr
 
 ## Workflow
 
-Each phase produces a named artifact and ends with one line to the user. The sheet and the plan are scratch files outside the repository until they are written where the sheet says.
+Each phase produces a named artifact and ends with one line to the user.
+The sheet and the plan are scratch files outside the repository until they are written where the sheet says.
 
 ### Phase 1: Frame
 
-Produces the **frame**, by reading alone: the game on one page (what it is, its core loop, its screens, what stage it is at; written from the documents where the repository has no such page, and offered as the first of the team's pages); the folders and who has changed each lately (`git log` by path); what the code already reads from data and what it hard-codes (a content id or a picture file named in code, a position or a colour in a script); the checks and how a clip or a screenshot of a named moment is made today; the board's goals, open tasks, reviews waiting and decisions; the team and what each member has done; the project's rules on who decides and reviews. Where the board is a console and its rules hold no team yet, console-agent-team-operations sets it up now, at its own stops, its week left to phase 4 here.
+Produces the **frame**, by reading alone: the game on one page (what it is, its core loop, its screens, what stage it is at; written from the documents where the repository has no such page, and offered as the first of the team's pages); the folders and who has changed each lately (`git log` by path);
+what the code already reads from data and what it hard-codes (a content id or a picture file named in code, a position or a colour in a script); the checks and how a clip or a screenshot of a named moment is made today; the board's goals, open tasks, reviews waiting and decisions; the team and what each member has done; the project's rules on who decides and reviews.
+Where the board is a console and its rules hold no team yet, console-agent-team-operations sets it up now, at its own stops, its week left to phase 4 here.
 
 ### Phase 2: Production sheet
 
-Read [ownership-and-contracts.md](references/ownership-and-contracts.md) before this phase. Produces the **production sheet**, in one message:
+Read [ownership-and-contracts.md](references/ownership-and-contracts.md) before this phase.
+Produces the **production sheet**, in one message:
 
 1. **Who decides what**: a row a kind of question (the direction, the scope and cost; how it looks; the story's words; a technical choice), with its person, and that a disagreement goes to the person who decides the direction.
 2. **Roles and folders**: a row a role (planning, art, development; art direction where a member other than the art worker holds it; operations where an account coordinates), its member, the folders it owns and changes directly, and what it asks of others as tasks.
@@ -73,23 +88,37 @@ Read [ownership-and-contracts.md](references/ownership-and-contracts.md) before 
 5. **The review route**: who reviews each kind of task (the project's review rule, else ownership-and-contracts.md "Who reviews"), what goes to the person who decides the look and how it is recorded, and the handover rule.
 6. **The text** that will be written: the agreement's sections on the folder map, the owners, the contracts and the commands, whole; where the board is a console, the sheet as the project's page `guides/production`, linking the agreement, while who decides and reviews stays in the project's rules.
 
-Checkpoint: "Here is how the game would be made. On your word I will write <these sections> into `AGENTS.md` and the format pages <list>, committed to <branch> and <pushed or not, as the agreement says or you say>, <n> tasks for the contracts the game lacks, and the page `guides/production`. OK?"
+Checkpoint: "Here is how the game would be made.
+On your word I will write <these sections> into `AGENTS.md` and the format pages <list>, committed to <branch> and <pushed or not, as the agreement says or you say>, <n> tasks for the contracts the game lacks, and the page `guides/production`.
+OK?"
 
 ### Phase 3: Into the repository and the board
 
-Produces the **written sheet**: the agreement's sections and the format pages, committed as the checkpoint said, with the check green where there is one; the contract tasks on the board, each for its folder's owner; where the board is a console, the page (`console doc write guides/production --title "Production" --file <path>`), and a row of who decides or reviews that the project's rules lack put to console-agent-team-operations as a change, at its own stops; then the agreement read back.
+Produces the **written sheet**: the agreement's sections and the format pages, committed as the checkpoint said, with the check green where there is one; the contract tasks on the board, each for its folder's owner;
+where the board is a console, the page (`console doc write guides/production --title "Production" --file <path>`), and a row of who decides or reviews that the project's rules lack put to console-agent-team-operations as a change, at its own stops; then the agreement read back.
 
 ### Phase 4: The week
 
-Read [weeks-and-tasks.md](references/weeks-and-tasks.md) before this phase, and [elements.md](references/elements.md) for each kind of piece the week touches. Produces the **week**, to the day what it ends with is due: what the person will see at its end, as a list of the moments it shows (for a video, its cuts in order, each with what is seen, how long, from which game state, and whether the build has it yet); what is fixed before anything is produced for it (the look of what it shows, the one map or level it is shot on); and the tasks, each a chain by discipline (planning's layout or data, art's pieces, development's code), each the size of one screen region, one picture, one map or one effect, with its worker, its reviewer, the task it waits on, and "done when" as a named moment in the game.
+Read [weeks-and-tasks.md](references/weeks-and-tasks.md) before this phase, and [elements.md](references/elements.md) for each kind of piece the week touches.
+Produces the **week**, to the day what it ends with is due: what the person will see at its end, as a list of the moments it shows (for a video, its cuts in order, each with what is seen, how long, from which game state, and whether the build has it yet); what is fixed before anything is produced for it (the look of what it shows, the one map or level it is shot on);
+and the tasks, each a chain by discipline (planning's layout or data, art's pieces, development's code), each the size of one screen region, one picture, one map or one effect, with its worker, its reviewer, the task it waits on, and "done when" as a named moment in the game.
 
-Checkpoint, skipped on a go-ahead: "This week ends with <what is seen>. <n> tasks: <one line each, owner, reviewer, waits on>. Fixed first: <list>. Left for later: <list>. OK?" Then the tasks are written as the console's skill for planning says (`console whoami` names it), under the request's parent task, each naming its reviewer; on a console the week is a goal, whose day is the project owner's.
+Checkpoint, skipped on a go-ahead: "This week ends with <what is seen>. <n> tasks: <one line each, owner, reviewer, waits on>.
+Fixed first: <list>.
+Left for later: <list>.
+OK?"
+Then the tasks are written as the console's skill for planning says (`console whoami` names it), under the request's parent task, each naming its reviewer; on a console the week is a goal, whose day is the project owner's.
 
 ### Phase 5: Review and handover
 
-Entered on its own, on any day of the week: a task that is done or a member that must stop. A run that sets up goes from phase 4 to phase 6. Read [elements.md](references/elements.md) for the kind of piece. Produces the **review** or the **handover**:
+Entered on its own, on any day of the week: a task that is done or a member that must stop.
+A run that sets up goes from phase 4 to phase 6.
+Read [elements.md](references/elements.md) for the kind of piece.
+Produces the **review** or the **handover**:
 
-- **A review**, by another member than the worker, on the game's screen: the task's body read against the result, the check green on its commit, the element's checklist, the whole picture each round, not only the part fixed, a measurement before any "too big" or "too dark". What fixes how the game looks (a new reference, a new kind, the style, a screen's look) goes to the person who decides it as one decision with the picture and two answers ("good, put it in" or "something to fix"), and waits in review; a piece of a kind whose reference is fixed is judged by its reviewer in the game. The verdict names the commit and the decision it followed.
+- **A review**, by another member than the worker, on the game's screen: the task's body read against the result, the check green on its commit, the element's checklist, the whole picture each round, not only the part fixed, a measurement before any "too big" or "too dark".
+  What fixes how the game looks (a new reference, a new kind, the style, a screen's look) goes to the person who decides it as one decision with the picture and two answers ("good, put it in" or "something to fix"), and waits in review; a piece of a kind whose reference is fixed is judged by its reviewer in the game.
+  The verdict names the commit and the decision it followed.
 - **A handover**, when a member's allowance or time ends: a comment on the task with the state, the files (the branch pushed, the originals, the scripts, the run's notes with what was spent), exactly the next step, what must be kept and what was rejected and must not be used again; the next member says back what it understood before it starts.
 
 ### Phase 6: Deliver
@@ -112,9 +141,12 @@ Produces the **delivery**, in one message: who decides and owns what, as written
 
 ## Hard rules
 
-1. Each folder has one owner who changes it directly; what another's folder needs is asked as a task. Two members writing one file at once is how a team of agents loses work.
-2. Content, layout and look values are data the game reads: no code names a content id or a picture file, and a missing value or picture falls back to a placeholder or the current look. Owners then change the game without code, and art, data and code land in any order.
-3. Every stage is played by a person, and the look is decided by the person named for it, on the game's screen; agents review first, and nothing reaches that person unchecked. Their time is what the week is short of.
+1. Each folder has one owner who changes it directly; what another's folder needs is asked as a task.
+   Two members writing one file at once is how a team of agents loses work.
+2. Content, layout and look values are data the game reads: no code names a content id or a picture file, and a missing value or picture falls back to a placeholder or the current look.
+   Owners then change the game without code, and art, data and code land in any order.
+3. Every stage is played by a person, and the look is decided by the person named for it, on the game's screen; agents review first, and nothing reaches that person unchecked.
+   Their time is what the week is short of.
 4. A week is worked back from what the person will see at its end, and its look is fixed before anything is produced for it: a video shot from a build whose look then changes is shot again.
 5. Nothing the next member needs stays on one machine or in chat: branches are pushed, originals and scripts are on the task, decisions are recorded where the team keeps them, neutrally, with a link.
 

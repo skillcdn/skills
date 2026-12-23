@@ -1,6 +1,8 @@
 # The layout every repository of this pack has
 
-The files and folders a repository set up with this pack's skills carries from its first commit, who reads each, the language each is written in, and what the pack's other skills add later. The same layout in every repository means a person or an agent who has worked in one finds everything in the next, and nothing about how the work is done has to be explained twice. Read when a repository is set up, and before a skill adds a file to one.
+The files and folders a repository set up with this pack's skills carries from its first commit, who reads each, the language each is written in, and what the pack's other skills add later.
+The same layout in every repository means a person or an agent who has worked in one finds everything in the next, and nothing about how the work is done has to be explained twice.
+Read when a repository is set up, and before a skill adds a file to one.
 
 ## The tree
 
@@ -25,7 +27,8 @@ scripts/check-agent-files.<ext>    the size check of the agent files, by stack (
 .skillcdn-console.json the console binding (console.md says when it is committed)
 ```
 
-Everything in `docs/` is in English. `docs/assets/`, `e2e/` and `docs/guides/` appear when their first file does; git keeps no empty folder.
+Everything in `docs/` is in English.
+`docs/assets/`, `e2e/` and `docs/guides/` appear when their first file does; git keeps no empty folder.
 
 ## Who reads what
 
@@ -39,11 +42,13 @@ Everything in `docs/` is in English. `docs/assets/`, `e2e/` and `docs/guides/` a
 | `docs/decisions.md` | Whoever changes how something works | Before the change, by its headings | What holds today, an entry per decision: what was decided, why, what was turned down (below, "The map and the decisions") | What a decision was before (git's), debate |
 | `docs/guides/<topic>.md` | Whoever does that thing | When doing it | Steps that worked, in the imperative | Facts about the code that belong next to it |
 
-Work in progress, what is next and what is open, a question of scope too, live on the console project the repository is bound to (console.md): its tasks, goals, decisions and run reports. A repository with no console keeps them in `docs/status.md`, rewritten at the end of every session: a list each under Done (what the last session finished), Next (the first task first) and Open (a question and who decides it); it is the only file whose presence depends on the console.
+Work in progress, what is next and what is open, a question of scope too, live on the console project the repository is bound to (console.md): its tasks, goals, decisions and run reports.
+A repository with no console keeps them in `docs/status.md`, rewritten at the end of every session: a list each under Done (what the last session finished), Next (the first task first) and Open (a question and who decides it); it is the only file whose presence depends on the console.
 
 ## The map and the decisions
 
-`docs/README.md` is a table, a row per document, and under it how one is written, `README.md` at the root included. Whoever edits a document reads it there, so that no other session pays for it:
+`docs/README.md` is a table, a row per document, and under it how one is written, `README.md` at the root included.
+Whoever edits a document reads it there, so that no other session pays for it:
 
 ```markdown
 ## How a document is written
@@ -80,17 +85,21 @@ Past 16 KiB the entries move to a page per area, `docs/decisions/<area>.md`, and
 
 An entry has no date, which git keeps and an edit would make untrue, and no number until code must point at one.
 
-A repository set up earlier, whose file holds dated lines, keeps it until a change next touches a decision. That change makes the whole file over first, in a commit of its own, so that no file holds both shapes:
+A repository set up earlier, whose file holds dated lines, keeps it until a change next touches a decision.
+That change makes the whole file over first, in a commit of its own, so that no file holds both shapes:
 
 - The file gains the opening above, and its dated lines go.
-- Each decision that still holds, by the opening's own test, becomes one entry. What its lines say was superseded or refused goes under its "Turned down", where someone would propose it again.
+- Each decision that still holds, by the opening's own test, becomes one entry.
+  What its lines say was superseded or refused goes under its "Turned down", where someone would propose it again.
 - Something that was taken out again is turned down too: it stands in the entry it touches, or in one of its own that says the project does without it.
 - A line that only gives a value the code or a document states gets no entry.
 
 ## The languages
 
-- Every file of the repository an agent reads is in English: `AGENTS.md`, `CLAUDE.md`, everything in `docs/`, code, comments, identifiers, commit messages, test names; and the console project's rules, which agents read with every task. One language for agents keeps a rule from being read two ways and a search from missing half the documents.
-- `README.md` is in the language of its readers, the user's unless they name another. A second language is a second file (`README.en.md`), linked from the first line of each, and only when asked.
+- Every file of the repository an agent reads is in English: `AGENTS.md`, `CLAUDE.md`, everything in `docs/`, code, comments, identifiers, commit messages, test names; and the console project's rules, which agents read with every task.
+  One language for agents keeps a rule from being read two ways and a search from missing half the documents.
+- `README.md` is in the language of its readers, the user's unless they name another.
+  A second language is a second file (`README.en.md`), linked from the first line of each, and only when asked.
 - What the product says to its users is in their languages, in the product's own dictionaries.
 - What people read on the console (the project's name and description, the goal, tasks, reports, decisions, hand-in labels) is in the board's language: the one the rules' Reporting line names (`console rules` prints it), or the project's own where what the project adds names another.
 
@@ -116,4 +125,6 @@ Each document added gets a row in `docs/README.md` (the pages of `docs/agreement
 
 ## What stays out
 
-A personal note or an agent's memory (what the team needs is in the repository or on the board), and a second copy of anything that has a home here. A host's own settings file (`.claude/settings.json` and its kind) is not written either: what an agent may do in a folder without asking is each person's to grant in their host, which asks them before an agent writes such a file, or refuses the write. What keeps a secret out of an agent's context is the agreement's first rule, which every host reads.
+A personal note or an agent's memory (what the team needs is in the repository or on the board), and a second copy of anything that has a home here.
+A host's own settings file (`.claude/settings.json` and its kind) is not written either: what an agent may do in a folder without asking is each person's to grant in their host, which asks them before an agent writes such a file, or refuses the write.
+What keeps a secret out of an agent's context is the agreement's first rule, which every host reads.

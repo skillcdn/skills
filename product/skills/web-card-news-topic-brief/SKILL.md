@@ -15,14 +15,27 @@ skillcdn:
 ---
 # A sourced topic brief for a card-news post
 
-The categories an account covers go in, with who the post is for; a ranked list of candidates comes out, found in the outlets and where people are talking, the user picks, and the pick becomes a topic brief: the angle as a published interpretation with its outlet and its sentence, every fact with the article sentence it rests on, numbers cross-checked, disagreements and unverified items listed, and the story's video and images on disk with captions, credits, sizes and legibility. The brief is the whole of what the slides may say and show: a reader who has met a confident, invented thesis once checks every sentence, so the brief makes that check possible before anything is designed. The first message says that the facts, the angle, the images and the beats come from this skill, and the script and the caption next, from [html-card-news-from-brief](/design/skills/html-card-news-from-brief/SKILL.md), the build skill.
+The categories an account covers go in, with who the post is for; a ranked list of candidates comes out, found in the outlets and where people are talking, the user picks, and the pick becomes a topic brief:
+the angle as a published interpretation with its outlet and its sentence, every fact with the article sentence it rests on, numbers cross-checked, disagreements and unverified items listed, and the story's video and images on disk with captions, credits, sizes and legibility.
+The brief is the whole of what the slides may say and show: a reader who has met a confident, invented thesis once checks every sentence, so the brief makes that check possible before anything is designed.
+The first message says that the facts, the angle, the images and the beats come from this skill, and the script and the caption next, from [html-card-news-from-brief](/design/skills/html-card-news-from-brief/SKILL.md), the build skill.
 
 ## How the user is involved
 
-- **Questions:** one message, only for what neither the request, a starting skill nor an account's policy answers. The readers, always: "Who are the readers: what do they know of the subject, and what of theirs does the story touch?", with what the request implies offered as the default so that one word continues, because a post written for a reader nobody named reads as nobody's. With them the stance and the tone, the request's implication as the default: "A neutral report, commentary, or a case for one side? Calm or aggressive?" The market or the language where the request leaves one open: "Which country or market?", "In which language will the post be?" The categories, when neither the request nor a format spec gives them.
-- **Checkpoints:** the candidate list, where the user picks, with one card recommended. Then the brief, in plain words, before it is delivered. A story handed over in the request is the pick, and no list is shown.
-- **Go-ahead:** skips the brief checkpoint. The pick is never made by the skill: a request that hands the pick to the agent ("choose one yourself") is the pick given, and the list is still written with the choice and the user's words beside it.
-- **Changes mid-run:** "domestic, not global" re-ranks the candidates. A word on what the list should hold ("something hotter", "funnier", "nothing we already did") re-enters at the search as a rule for the list, and in an account's folder the skill asks whether it stands for the account. A fact the user doubts is re-read in its article; the chat points to its id while the quoted sentence lives in the brief.
+- **Questions:** one message, only for what neither the request, a starting skill nor an account's policy answers.
+  The readers, always: "Who are the readers: what do they know of the subject, and what of theirs does the story touch?", with what the request implies offered as the default so that one word continues, because a post written for a reader nobody named reads as nobody's.
+  With them the stance and the tone, the request's implication as the default: "A neutral report, commentary, or a case for one side?
+  Calm or aggressive?"
+  The market or the language where the request leaves one open: "Which country or market?", "In which language will the post be?"
+  The categories, when neither the request nor a format spec gives them.
+- **Checkpoints:** the candidate list, where the user picks, with one card recommended.
+  Then the brief, in plain words, before it is delivered.
+  A story handed over in the request is the pick, and no list is shown.
+- **Go-ahead:** skips the brief checkpoint.
+  The pick is never made by the skill: a request that hands the pick to the agent ("choose one yourself") is the pick given, and the list is still written with the choice and the user's words beside it.
+- **Changes mid-run:** "domestic, not global" re-ranks the candidates.
+  A word on what the list should hold ("something hotter", "funnier", "nothing we already did") re-enters at the search as a rule for the list, and in an account's folder the skill asks whether it stands for the account.
+  A fact the user doubts is re-read in its article; the chat points to its id while the quoted sentence lives in the brief.
 
 ## Requirements
 
@@ -35,9 +48,12 @@ The categories an account covers go in, with who the post is for; a ranked list 
 | Optional: a Chromium-family browser playwright-core can launch, or a driven browser that saves a screenshot to a file | Frames of a public clip the articles cite; images.md says where `playwright-core` comes from. Without either, the clip is listed as a source by its address. |
 | Optional: a tool that starts agents side by side | The search split by region or by category. Without it, one search after another. |
 
-Check the first three before the first message: without search, stop and say what to add; without a page reader, facts cannot be sourced and the run stops at the candidate list. The optional ones are checked after the pick, when a video makes them wanted, and a missing one is said in a line, the run going on with frames or photographs. Where the request or an account's policy asks for video, the clip tools are checked before the first message, by video-clips.md "What it takes", and it names what is missing and what adding it gives.
+Check the first three before the first message: without search, stop and say what to add; without a page reader, facts cannot be sourced and the run stops at the candidate list.
+The optional ones are checked after the pick, when a video makes them wanted, and a missing one is said in a line, the run going on with frames or photographs.
+Where the request or an account's policy asks for video, the clip tools are checked before the first message, by video-clips.md "What it takes", and it names what is missing and what adding it gives.
 
-[tool-notes.md](references/tool-notes.md), how the tools behaved in runs, is read before phase 1. Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+[tool-notes.md](references/tool-notes.md), how the tools behaved in runs, is read before phase 1.
+Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
 The area's rules that evidence stays apart from inference and that assumptions are written down take this form for a news post: a fact is an article's sentence, the angle is an outlet's published reading and never the agent's, and what no article confirmed is listed as unverified.
 
@@ -65,26 +81,34 @@ Produces the **candidate list**, by [candidates.md](references/candidates.md).
 
 1. List the seasons and dates ahead of the readers, then search each category in the window, in the outlets and where the market's readers talk.
 2. Open the one or two articles each story cites and write its card from the body, in the card's shape there.
-3. Leave out what the account has covered and what the user's words or the lane leave out, and keep the most talked about of those for the top of the list, each with the rule that caught it. Rank the rest, keep five to eight and never pad the list.
+3. Leave out what the account has covered and what the user's words or the lane leave out, and keep the most talked about of those for the top of the list, each with the rule that caught it.
+   Rank the rest, keep five to eight and never pad the list.
 
-Checkpoint: the stories a rule kept off the list, then the cards, numbered, with one recommended and why; "pick a number, or name a story of your own; the pick also lets me collect its video and images". The run waits.
+Checkpoint: the stories a rule kept off the list, then the cards, numbered, with one recommended and why; "pick a number, or name a story of your own; the pick also lets me collect its video and images".
+The run waits.
 
 ### Phase 2: Facts
 
-Produces the **facts table** (`facts.md`; it becomes the brief's `facts`) and the **articles read** list, by [sourcing.md](references/sourcing.md). Read with it [readers.md](/docs/writing/readers.md) and [facts.md](/docs/writing/facts.md) of the pack's writing set; sourcing.md is this brief's sharper form of them and wins where they differ.
+Produces the **facts table** (`facts.md`; it becomes the brief's `facts`) and the **articles read** list, by [sourcing.md](references/sourcing.md).
+Read with it [readers.md](/docs/writing/readers.md) and [facts.md](/docs/writing/facts.md) of the pack's writing set; sourcing.md is this brief's sharper form of them and wins where they differ.
 
 1. Read three or more articles on the pick in full, from different outlets, and record each.
 2. Extract every fact the post could use as its own sentence, with the article's sentence beside it; look for the facts that show the story in the readers' own case before general figures.
-3. Cross-check every number and date across the articles; where two differ, record both and choose with the reason. A fact in one article only is marked single-source.
-4. Find the angle: the interpretation the outlets share, quoted from the article that states it best, chosen among several readings for the brief's readers and, where the stance is a side's case, from that side (sourcing.md "The angle"). A statement an outlet printed with its speaker is not left out for its strength; what the agent leaves out of the brief it names at the checkpoint, where the user decides.
+3. Cross-check every number and date across the articles; where two differ, record both and choose with the reason.
+   A fact in one article only is marked single-source.
+4. Find the angle: the interpretation the outlets share, quoted from the article that states it best, chosen among several readings for the brief's readers and, where the stance is a side's case, from that side (sourcing.md "The angle").
+   A statement an outlet printed with its speaker is not left out for its strength; what the agent leaves out of the brief it names at the checkpoint, where the user decides.
 5. List as unverified what the post would want and no article gave: a handle for a mention, an official notice, a figure seen only in a summary.
 
 ### Phase 3: Images
 
-Produces the **image set** in `img/` and its entries, by [images.md](references/images.md). Left out for a brief that takes no images.
+Produces the **image set** in `img/` and its entries, by [images.md](references/images.md).
+Left out for a brief that takes no images.
 
-1. Draft the beats under the table in `facts.md`: five to eight, in story order, each naming its facts, one of them the readers' own case where the facts hold it. What each beat has to show is what the set is judged against.
-2. Look in the order images.md gives, the story's own video first, as a clip, and stop when every beat has what the set must hold. No clip worth taking is a normal result: photographs alone, said in a line.
+1. Draft the beats under the table in `facts.md`: five to eight, in story order, each naming its facts, one of them the readers' own case where the facts hold it.
+   What each beat has to show is what the set is judged against.
+2. Look in the order images.md gives, the story's own video first, as a clip, and stop when every beat has what the set must hold.
+   No clip worth taking is a normal result: photographs alone, said in a line.
 3. Download and measure each, judge it at phone size, and set aside what is not kept with its reason.
 4. Write the entries and `credits.md`.
 
@@ -93,13 +117,16 @@ Produces the **image set** in `img/` and its entries, by [images.md](references/
 Produces the **topic brief** (`topic-brief.json`, its fields by [topic-brief.md](/docs/card-news/topic-brief.md), its shape in [topic-brief.example.json](assets/topic-brief.example.json)) and the second checkpoint.
 
 1. Assemble the fields; every fact keeps its source sentence, every image and clip its credit.
-2. Finish the beats, each naming its fact ids and an image role, and write a working `headline` in the angle's words, or from the leading fact when the story has no angle. They are the build's starting point, not the script.
+2. Finish the beats, each naming its fact ids and an image role, and write a working `headline` in the angle's words, or from the leading fact when the story has no angle.
+   They are the build's starting point, not the script.
 
-Checkpoint, in plain words: the stance and the tone; the angle with its outlet; the facts in a short list with their outlets; the disagreements and how they were settled; the unverified items; the clips and the images with where each came from, what it shows, its size and its legibility, which beats needed a search, and where no clip was taken, why; the suggested beats. "OK" delivers.
+Checkpoint, in plain words: the stance and the tone; the angle with its outlet; the facts in a short list with their outlets; the disagreements and how they were settled; the unverified items; the clips and the images with where each came from, what it shows, its size and its legibility, which beats needed a search, and where no clip was taken, why; the suggested beats.
+"OK" delivers.
 
 ### Phase 5: Deliver
 
-One message: the brief folder and its files; the angle in a line with its outlet; the number of articles read and of facts; the disagreements; the unverified list, as what the user checks before publishing; the clips and the images with where each came from, the ones that will upscale at the canvas and the soft ones; for a story still moving (an investigation, a ruling awaited), that the newest reports are read again before it is published; and that the script and the caption come next, from the build skill, after the design variations where the build is making a format of the user's own.
+One message: the brief folder and its files; the angle in a line with its outlet; the number of articles read and of facts; the disagreements; the unverified list, as what the user checks before publishing; the clips and the images with where each came from, the ones that will upscale at the canvas and the soft ones;
+for a story still moving (an investigation, a ruling awaited), that the newest reports are read again before it is published; and that the script and the caption come next, from the build skill, after the design variations where the build is making a format of the user's own.
 
 ## Verdicts
 
@@ -117,13 +144,20 @@ One message: the brief folder and its files; the angle in a line with its outlet
 
 ## Hard rules
 
-1. Sources are article bodies read in full. A search summary, a headline, a community post or the agent's memory is never a source, for a fact or for a card's line: a draft built from summaries put an unsourced superlative and a foreign figure on a slide, and the user caught it.
-2. Every fact carries the sentence it rests on. A sentence that cannot be traced is not written.
-3. The angle is a published interpretation, quoted with its outlet, whichever side the user's stance takes; a story whose outlets share none has no angle yet, and the brief says so. The skill does not invent why a story matters, and a rumor is an unverified item, never a fact, whatever the tone.
+1. Sources are article bodies read in full.
+   A search summary, a headline, a community post or the agent's memory is never a source, for a fact or for a card's line: a draft built from summaries put an unsourced superlative and a foreign figure on a slide, and the user caught it.
+2. Every fact carries the sentence it rests on.
+   A sentence that cannot be traced is not written.
+3. The angle is a published interpretation, quoted with its outlet, whichever side the user's stance takes; a story whose outlets share none has no angle yet, and the brief says so.
+   The skill does not invent why a story matters, and a rumor is an unverified item, never a fact, whatever the tone.
 4. The pick is the user's, made at the candidate checkpoint or given in the request, and a rule that excludes a story is a reason to show it with the rule, not to hide it: the week's most talked-about story, kept off a list by three rules and noted in one line, was the next day's biggest news.
-5. Images show the story. They come from where the story's own video and the articles point, in the order images.md gives, and from an image search only for what those leave unshown; none is generated or taken from a stock library unless the user asks for that; all are collected only after the pick. A brief whose photos showed nothing of the story sent the build to the clip the articles cited, and that is where the images were.
-6. Every image is judged legible at phone size, at about a third of the canvas width, before it is kept for a slide that has to be read. Slides built on frames that were blur alone were sent back with "this cannot be seen".
-7. No paywall, no login: what cannot be read in full is not used. A site that refuses this host gives nothing from it: one source among several gives way to the next, and the run stops only where the pick's own articles cannot be read ([tool-notes.md](references/tool-notes.md) "A site this host cannot read").
+5. Images show the story.
+   They come from where the story's own video and the articles point, in the order images.md gives, and from an image search only for what those leave unshown; none is generated or taken from a stock library unless the user asks for that; all are collected only after the pick.
+   A brief whose photos showed nothing of the story sent the build to the clip the articles cited, and that is where the images were.
+6. Every image is judged legible at phone size, at about a third of the canvas width, before it is kept for a slide that has to be read.
+   Slides built on frames that were blur alone were sent back with "this cannot be seen".
+7. No paywall, no login: what cannot be read in full is not used.
+   A site that refuses this host gives nothing from it: one source among several gives way to the next, and the run stops only where the pick's own articles cannot be read ([tool-notes.md](references/tool-notes.md) "A site this host cannot read").
 8. Nothing is spent and nothing is posted.
 
 ## Terminology

@@ -9,7 +9,9 @@
 
 > **Ask your AI:** "Make episode one of a short drama from this premise."
 
-Skills for original video and audio content: scripted short dramas, series episodes and other story-driven shorts. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every media skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/media` and installs as the `media` plugin of the repository's Claude Code marketplace.
+Skills for original video and audio content: scripted short dramas, series episodes and other story-driven shorts.
+The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every media skill follows on top of the repository's.
+The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/media` and installs as the `media` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->
 | Skill | What it does |
@@ -21,4 +23,6 @@ Skills for original video and audio content: scripted short dramas, series episo
 
 Documents for this area go in `docs/` next to this file, where SkillCDN discovers them by default; there are none yet.
 
-How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md). How to add one here: [guide/adding.md](../guide/adding.md). The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.
+How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md).
+How to add one here: [guide/adding.md](../guide/adding.md).
+The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.

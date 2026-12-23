@@ -7,9 +7,14 @@
   <a href="../LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a6dd4"></a>
 </p>
 
-> **Ask your AI:** "Write up today's client meeting from my notes." · "Make the quote for this request." · "Assign these tasks among our agents."
+> **Ask your AI:** "Write up today's client meeting from my notes."
+> · "Make the quote for this request."
+> · "Assign these tasks among our agents."
 
-Skills for running the company's and its clients' work day to day: the minutes of a meeting sent the same day, a quotation for a customer's request, status reports, visit logs, handovers, the records an engagement keeps; and for the team of agent accounts a company works with at its SkillCDN Console: setting several accounts up at once, running a project with them, giving each task to the account whose lane it is, and keeping the machine the accounts share. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every operations skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/operations` and installs as the `operations` plugin of the repository's Claude Code marketplace.
+Skills for running the company's and its clients' work day to day: the minutes of a meeting sent the same day, a quotation for a customer's request, status reports, visit logs, handovers, the records an engagement keeps;
+and for the team of agent accounts a company works with at its SkillCDN Console: setting several accounts up at once, running a project with them, giving each task to the account whose lane it is, and keeping the machine the accounts share.
+The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every operations skill follows on top of the repository's.
+The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/operations` and installs as the `operations` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->
 | Skill | What it does |
@@ -24,6 +29,9 @@ Skills for running the company's and its clients' work day to day: the minutes o
 6 skills.
 <!-- /skillcdn:catalog -->
 
-Documents for this area are in [`docs/`](docs/README.md) next to this file, where SkillCDN discovers them by default: [`docs/agent-team/`](docs/agent-team/README.md) holds what the three agent team skills share; the skill that keeps the machine carries its own pages, which only its keeper reads, and one for each system. The minutes and the quotation skills read what every browser skill shares from the repository's [`docs/browser/`](../docs/browser/README.md), as the deck and card news skills in `design/` do.
+Documents for this area are in [`docs/`](docs/README.md) next to this file, where SkillCDN discovers them by default: [`docs/agent-team/`](docs/agent-team/README.md) holds what the three agent team skills share; the skill that keeps the machine carries its own pages, which only its keeper reads, and one for each system.
+The minutes and the quotation skills read what every browser skill shares from the repository's [`docs/browser/`](../docs/browser/README.md), as the deck and card news skills in `design/` do.
 
-How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md). How to add one here: [guide/adding.md](../guide/adding.md). The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.
+How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md).
+How to add one here: [guide/adding.md](../guide/adding.md).
+The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.

@@ -1,6 +1,9 @@
 # Document sets
 
-How an agent finds the skill for a job (`pack/`), what the skills of one tool family share (the browser, card news, a working folder, Higgsfield, Instagram, market research, the Meta Ad Library, variations), whichever areas they are in, and what every text a skill writes shares (`writing/`): the document sets that serve every area. Directories of Markdown with no `SKILL.md`: this directory is declared in the repository manifest (`SKILLCDN.md`, `documents: [docs]`), so SkillCDN lists and searches everything here with `browse_repo` and `search_repo` and serves it with `read_repo_file`, without any skill. A document set that serves one area lives in that area's `docs/` instead, discovered by default next to the area's manifest. What the skills of one tool family share, whichever areas they are in, lives here as `<family>/`.
+How an agent finds the skill for a job (`pack/`), what the skills of one tool family share (the browser, card news, a working folder, Higgsfield, Instagram, market research, the Meta Ad Library, variations), whichever areas they are in, and what every text a skill writes shares (`writing/`): the document sets that serve every area.
+Directories of Markdown with no `SKILL.md`: this directory is declared in the repository manifest (`SKILLCDN.md`, `documents: [docs]`), so SkillCDN lists and searches everything here with `browse_repo` and `search_repo` and serves it with `read_repo_file`, without any skill.
+A document set that serves one area lives in that area's `docs/` instead, discovered by default next to the area's manifest.
+What the skills of one tool family share, whichever areas they are in, lives here as `<family>/`.
 
 | Document set | What it is |
 |---|---|
@@ -17,4 +20,5 @@ How an agent finds the skill for a job (`pack/`), what the skills of one tool fa
 
 Handbooks and playbooks an area's people work from, written so that an agent finds and reads them without a skill, will join them.
 
-Every document carries a front-matter `title` and `description`, or starts with a level-one heading followed by one summary paragraph, because that is what search shows, and headings that name its parts, because a search result names the sections that matched and `browse_repo` outlines a file by them. Links stay within what an agent can reach through the mount: skills, manifests, document directories, and the README of a served folder.
+Every document carries a front-matter `title` and `description`, or starts with a level-one heading followed by one summary paragraph, because that is what search shows, and headings that name its parts, because a search result names the sections that matched and `browse_repo` outlines a file by them.
+Links stay within what an agent can reach through the mount: skills, manifests, document directories, and the README of a served folder.

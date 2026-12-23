@@ -1,6 +1,9 @@
 # Folder: what every working folder of this pack shares
 
-Some work does not end with one answer: a course of study, a research question, a book, a search. An AI app that can write files keeps such work going only if what one session knew is in a file the next one reads, laid out so that the next one reads little and finds the right line. The skills that set up or work in such a folder (`folder-ongoing-work-setup`, and any skill that runs the sessions of one kind of ongoing work) give every folder the same layout, the same way of finding a place for it and the same routine at the start and the end of a session. That shape lives here once, one file per topic; each skill reads a page before the phase that needs it, and carries its own method itself.
+Some work does not end with one answer: a course of study, a research question, a book, a search.
+An AI app that can write files keeps such work going only if what one session knew is in a file the next one reads, laid out so that the next one reads little and finds the right line.
+The skills that set up or work in such a folder (`folder-ongoing-work-setup`, and any skill that runs the sessions of one kind of ongoing work) give every folder the same layout, the same way of finding a place for it and the same routine at the start and the end of a session.
+That shape lives here once, one file per topic; each skill reads a page before the phase that needs it, and carries its own method itself.
 
 | Document | Holds | Read |
 |---|---|---|
@@ -10,19 +13,29 @@ Some work does not end with one answer: a course of study, a research question, 
 
 ## Who reads this
 
-[`folder-ongoing-work-setup`](/engineering/skills/folder-ongoing-work-setup/SKILL.md), which sets a folder up for any ongoing work, and a skill that runs one kind of such work, which runs that skill for its folder and then follows `sessions.md` at every session. A session with no skill reads none of this: the folder's own `AGENTS.md` carries the routine. The set sits at the root because the work it serves belongs to no one area.
+[`folder-ongoing-work-setup`](/engineering/skills/folder-ongoing-work-setup/SKILL.md), which sets a folder up for any ongoing work, and a skill that runs one kind of such work, which runs that skill for its folder and then follows `sessions.md` at every session.
+A session with no skill reads none of this: the folder's own `AGENTS.md` carries the routine.
+The set sits at the root because the work it serves belongs to no one area.
 
 ## What every skill of the family does the same way
 
-- **The folder is the person's.** A skill proposes the layout and follows what the person changes; the map in the start page is rewritten in the same session.
-- **The start page is enough to go on.** An agent handed only the folder reads `AGENTS.md` and continues, with no skill and no memory of an earlier chat.
-- **A session reads little.** The start page, the profile, the plan and the last lines of the log; a record by a question; a note when its step comes.
-- **Nothing stays only in the conversation.** A step's result is written when the step ends, and a session is over when what it wrote was read back from the place.
-- **Nothing about the person is invented.** The profile holds what they said or a session measured with them, a measurement with its day.
-- **One fact, one file.** A lesson changes the sentence it bears on; no page is a dated list.
+- **The folder is the person's.**
+  A skill proposes the layout and follows what the person changes; the map in the start page is rewritten in the same session.
+- **The start page is enough to go on.**
+  An agent handed only the folder reads `AGENTS.md` and continues, with no skill and no memory of an earlier chat.
+- **A session reads little.**
+  The start page, the profile, the plan and the last lines of the log; a record by a question; a note when its step comes.
+- **Nothing stays only in the conversation.**
+  A step's result is written when the step ends, and a session is over when what it wrote was read back from the place.
+- **Nothing about the person is invented.**
+  The profile holds what they said or a session measured with them, a measurement with its day.
+- **One fact, one file.**
+  A lesson changes the sentence it bears on; no page is a dated list.
 
 Each skill states these in its hard rules or writes them into the start page it makes, in the form its workflow gives them, so that they hold where these pages do not travel.
 
 ## How these pages are written
 
-By topic, saying what holds now. A fact about an app (what it can write, what its scheduled tasks reach) carries its source and the day it was checked, and beside it the way a session finds it out for itself; a rule of the layout carries no date and changes when a run shows it wrong. Examples carry placeholders (`<name>`, `<place>`, `<topic>`) and no person's goal, level or words.
+By topic, saying what holds now.
+A fact about an app (what it can write, what its scheduled tasks reach) carries its source and the day it was checked, and beside it the way a session finds it out for itself; a rule of the layout carries no date and changes when a run shows it wrong.
+Examples carry placeholders (`<name>`, `<place>`, `<topic>`) and no person's goal, level or words.

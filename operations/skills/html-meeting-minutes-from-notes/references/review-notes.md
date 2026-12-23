@@ -1,6 +1,10 @@
 # Review notes: what minutes are sent back for
 
-The composition rules in SKILL.md came out of review rounds on real minutes. This page keeps the notes a reviewer gives, in their general form, with the move that answers each, so that the next agent recognizes the note on its own draft and makes the move before the reviewer has to. Read it when a draft comes back with notes, and before writing minutes for a reviewer who has sent some back before. Nothing here names a client, a project or a person. The notes any text gets (a hedged decision, an answer firmer than what was said, a table note written as a sentence, a tool named by its product, the organization's own judgments, an unconfirmed attendee) are answered in the writing set that phase 1 of SKILL.md names; this page keeps the minutes' own.
+The composition rules in SKILL.md came out of review rounds on real minutes.
+This page keeps the notes a reviewer gives, in their general form, with the move that answers each, so that the next agent recognizes the note on its own draft and makes the move before the reviewer has to.
+Read it when a draft comes back with notes, and before writing minutes for a reviewer who has sent some back before.
+Nothing here names a client, a project or a person.
+The notes any text gets (a hedged decision, an answer firmer than what was said, a table note written as a sentence, a tool named by its product, the organization's own judgments, an unconfirmed attendee) are answered in the writing set that phase 1 of SKILL.md names; this page keeps the minutes' own.
 
 ## The top and the header
 

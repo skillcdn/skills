@@ -15,14 +15,25 @@ skillcdn:
 ---
 # A game's design in pictures you can point at
 
-A game that is being made goes in: its repository, with the data its build reads, its art, and whatever says what is planned. A set of pictures comes out, from a handful to a dozen: the flows (how one session goes, what lies between sessions, the player's whole way) and the systems (one for each kind of content and each set of rules, one for the premise and the principles). A box carries a label such as `D4` in its corner, so that a correction is one line that names it, and a mark that says where it stands: built, decided, open or proposed. A number that is in the game is read from the game's data each time a picture is drawn, and the art shown is the game's own, so when the data changes the pictures are drawn again and no page is edited. The pictures are small pages of boxes in a tool folder of the repository, drawn to PNG by one command, with a README on how to redraw and how to change a box. A design in prose is answered in paragraphs; a picture is read in a minute and corrected with a label.
+A game that is being made goes in: its repository, with the data its build reads, its art, and whatever says what is planned.
+A set of pictures comes out, from a handful to a dozen: the flows (how one session goes, what lies between sessions, the player's whole way) and the systems (one for each kind of content and each set of rules, one for the premise and the principles).
+A box carries a label such as `D4` in its corner, so that a correction is one line that names it, and a mark that says where it stands: built, decided, open or proposed.
+A number that is in the game is read from the game's data each time a picture is drawn, and the art shown is the game's own, so when the data changes the pictures are drawn again and no page is edited.
+The pictures are small pages of boxes in a tool folder of the repository, drawn to PNG by one command, with a README on how to redraw and how to change a box.
+A design in prose is answered in paragraphs; a picture is read in a minute and corrected with a label.
 
 ## How the user is involved
 
-- **Questions:** in one message at the end of phase 1, with the list of pictures, only what the reading leaves open. "Who decides the game's design: whose word makes a box decided?" "Where is what was decided and is not built yet written down: a design page, a task board, a channel?" "Which language are the pictures in?" where the documents do not settle it.
+- **Questions:** in one message at the end of phase 1, with the list of pictures, only what the reading leaves open.
+  "Who decides the game's design: whose word makes a box decided?"
+  "Where is what was decided and is not built yet written down: a design page, a task board, a channel?"
+  "Which language are the pictures in?" where the documents do not settle it.
 - **Checkpoints:** the list of pictures; the first picture, for the look, how much a box says and the labels; the delivery.
-- **Go-ahead:** "go ahead alone" asks nothing that has a default and shows the list and the first picture without waiting. No box becomes decided on the run's own reading: what no record of the person's word supports is open or proposed.
-- **Changes mid-run:** a correction by label is phase 6, at any time. A note on the look changes the stylesheet and every picture is drawn again. A system or a flow the list lacks re-enters at the list.
+- **Go-ahead:** "go ahead alone" asks nothing that has a default and shows the list and the first picture without waiting.
+  No box becomes decided on the run's own reading: what no record of the person's word supports is open or proposed.
+- **Changes mid-run:** a correction by label is phase 6, at any time.
+  A note on the look changes the stylesheet and every picture is drawn again.
+  A system or a flow the list lacks re-enters at the list.
 
 ## Requirements
 
@@ -52,35 +63,59 @@ The area's rules take this form here: the marks keep what the build holds apart 
 
 ## Workflow
 
-Each phase produces a named artifact. What is drawn is in [pictures.md](references/pictures.md), how it is drawn in [pages.md](references/pages.md).
+Each phase produces a named artifact.
+What is drawn is in [pictures.md](references/pictures.md), how it is drawn in [pages.md](references/pages.md).
 
 ### Phase 1: Read, and list the pictures
 
-Read [pictures.md](references/pictures.md) before this phase. Produces the **list of pictures**: each with its name, its kind (flow or system), the one question it answers, its label letter, the data files and documents it reads, and about how many boxes it has. The game's scales give the flow pictures, its kinds of content and sets of rules the system pictures. For every box-to-be, where its truth is settles its mark (pictures.md "The four marks"). The phase ends with one message, which is the first checkpoint.
+Read [pictures.md](references/pictures.md) before this phase.
+Produces the **list of pictures**: each with its name, its kind (flow or system), the one question it answers, its label letter, the data files and documents it reads, and about how many boxes it has.
+The game's scales give the flow pictures, its kinds of content and sets of rules the system pictures.
+For every box-to-be, where its truth is settles its mark (pictures.md "The four marks").
+The phase ends with one message, which is the first checkpoint.
 
-Checkpoint: "I would draw <the game> as <n> pictures. Flows: <name: its question, one line each>. Systems: <name: its question>. Built is read from <the data files>; decided from <the documents>. <What I found in no file and would mark open or proposed, in a line.> <The questions still open.> The tool goes in <folder>, the pictures in <folder>, which git ignores. OK, or change the list?"
+Checkpoint: "I would draw <the game> as <n> pictures.
+Flows: <name: its question, one line each>.
+Systems: <name: its question>.
+Built is read from <the data files>; decided from <the documents>. <What I found in no file and would mark open or proposed, in a line.> <The questions still open.> The tool goes in <folder>, the pictures in <folder>, which git ignores.
+OK, or change the list?"
 
 ### Phase 2: The tool, and the first picture
 
-Read [pages.md](references/pages.md) before this phase. Sets up the tool folder (the helper saved there as `pictures.py`, its `init`, then `pictures.json`: the title, the data files by name, the marks' words in the pictures' language) and writes the page of the flow inside one session, which is usually the densest picture. Draws it with `--small`, clears every finding the draw prints, then looks at the PNG at full size and at the small copy, which is the width a chat shows it at. Produces the **first picture**.
+Read [pages.md](references/pages.md) before this phase.
+Sets up the tool folder (the helper saved there as `pictures.py`, its `init`, then `pictures.json`: the title, the data files by name, the marks' words in the pictures' language) and writes the page of the flow inside one session, which is usually the densest picture.
+Draws it with `--small`, clears every finding the draw prints, then looks at the PNG at full size and at the small copy, which is the width a chat shows it at.
+Produces the **first picture**.
 
-Checkpoint: the picture itself, attached or by its path, with "This is the look of all <n>. Every box has a label: to change one, name it (\"<a label of this picture>: <an example>\"). <The counts by mark.> Can you read it at the size you see it, and does a box say about as much as you want? OK draws the rest."
+Checkpoint: the picture itself, attached or by its path, with "This is the look of all <n>.
+Every box has a label: to change one, name it (\"<a label of this picture>: <an example>\"). <The counts by mark.> Can you read it at the size you see it, and does a box say about as much as you want?
+OK draws the rest."
 
 ### Phase 3: The rest of the set
 
-Produces the **set**: a page for each picture of the list, in the list's order, each drawn, cleared of findings and looked at. A system's members are drawn by a loop over the data, so that a member added to the game appears at the next draw with a label of its own. A number of the build is an expression over the data, never a typed digit; a claim in words that the data could contradict is wrapped in `holds`; a member whose art the game lacks gets an empty frame that says so. A picture past about twenty-five boxes is split along a line the game itself draws, and the list says so. After the last page the whole set is drawn once more, so that every picture is of the same data.
+Produces the **set**: a page for each picture of the list, in the list's order, each drawn, cleared of findings and looked at.
+A system's members are drawn by a loop over the data, so that a member added to the game appears at the next draw with a label of its own.
+A number of the build is an expression over the data, never a typed digit; a claim in words that the data could contradict is wrapped in `holds`; a member whose art the game lacks gets an empty frame that says so.
+A picture past about twenty-five boxes is split along a line the game itself draws, and the list says so.
+After the last page the whole set is drawn once more, so that every picture is of the same data.
 
 ### Phase 4: The README, and the repository
 
-Produces the tool's **README** from [README.example.md](assets/README.example.md): the pictures and their questions, how to draw, how to change a box, the marks, what a draw does not refresh. Where the folder is a repository, the output folder goes into its ignore file, and where the repository has a check that runs before a commit or in its pipeline, the helper's `check` is proposed as a step of it: it needs no browser and fails on the day a change of data breaks a picture's sentence. The step is added, and the tool folder committed, on the person's word: the repository and its history are theirs.
+Produces the tool's **README** from [README.example.md](assets/README.example.md): the pictures and their questions, how to draw, how to change a box, the marks, what a draw does not refresh.
+Where the folder is a repository, the output folder goes into its ignore file, and where the repository has a check that runs before a commit or in its pipeline, the helper's `check` is proposed as a step of it: it needs no browser and fails on the day a change of data breaks a picture's sentence.
+The step is added, and the tool folder committed, on the person's word: the repository and its history are theirs.
 
 ### Phase 5: Deliver
 
-Produces the **delivery**, in one message: the pictures with their paths, attached where the host can; the counts by mark over the set, as the last draw printed them, with the marked lines inside boxes it counted apart; the open boxes by label, as the questions the person can now answer one by one; the proposals by label, each waiting for a yes; where the build and a recorded decision differ, by label; the facts a draw does not refresh; the command that draws again; what was not verified (a picture not looked at at reading size, art not exported, a document not found, no browser, or WebKit's draw).
+Produces the **delivery**, in one message: the pictures with their paths, attached where the host can; the counts by mark over the set, as the last draw printed them, with the marked lines inside boxes it counted apart; the open boxes by label, as the questions the person can now answer one by one;
+the proposals by label, each waiting for a yes; where the build and a recorded decision differ, by label; the facts a draw does not refresh; the command that draws again; what was not verified (a picture not looked at at reading size, art not exported, a document not found, no browser, or WebKit's draw).
 
 ### Phase 6: A correction, or a change
 
-Entered on its own, whenever someone names a label or the game moves. Reads the tool's README and `labels.tsv` first. Produces the changed pictures: the box found by its label, its words or its mark changed as pictures.md "Corrections" says, the picture drawn again, looked at and shown, with one line a label saying what it said and what it says now. A change of data or art alone is a draw and a look, and whatever the draw stops on or reports is fixed in its page.
+Entered on its own, whenever someone names a label or the game moves.
+Reads the tool's README and `labels.tsv` first.
+Produces the changed pictures: the box found by its label, its words or its mark changed as pictures.md "Corrections" says, the picture drawn again, looked at and shown, with one line a label saying what it said and what it says now.
+A change of data or art alone is a draw and a look, and whatever the draw stops on or reports is fixed in its page.
 
 ## Verdicts
 
@@ -103,12 +138,16 @@ Read before each checkpoint and before the delivery.
 ## Hard rules
 
 1. A fact of the build is read from the game's data and art when a picture is drawn, and is not written into a page by hand: a number written by hand is right on its day, and nobody can tell when that ended.
-2. Every box has a label and a mark, and a label means one box for good. People correct by label, in messages that are read weeks later; a label that moved makes every old message point at the wrong box.
-3. Decided is the word of the person who decides, with a record. The run marks nothing decided on its own reading, and built does not mean agreed.
+2. Every box has a label and a mark, and a label means one box for good.
+   People correct by label, in messages that are read weeks later; a label that moved makes every old message point at the wrong box.
+3. Decided is the word of the person who decides, with a record.
+   The run marks nothing decided on its own reading, and built does not mean agreed.
 4. No picture is shown that was not looked at as last drawn, at full size and at reading size.
-5. A picture is corrected in its page and drawn again. A PNG is never edited and never committed: it is output, drawn from the commit it names.
+5. A picture is corrected in its page and drawn again.
+   A PNG is never edited and never committed: it is output, drawn from the commit it names.
 6. The run shows the game's own art or an empty frame, and makes no art.
-7. The run changes the pictures and their tool. A box that is built changes when the game does: that is a task for whoever makes the game, and the picture follows at the next draw.
+7. The run changes the pictures and their tool.
+   A box that is built changes when the game does: that is a task for whoever makes the game, and the picture follows at the next draw.
 
 ## Terminology
 

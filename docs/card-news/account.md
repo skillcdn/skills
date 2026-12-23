@@ -1,10 +1,13 @@
 # The account record
 
-An account that posts card news day after day keeps three things beside the posts: its **policy** (what it covers and how it speaks, in the person's words), a **record of each post** (where it stands between an idea and the grid), and a **ledger** of what it has covered. The card-news skills read and write them where they exist, so that a run asks nothing the policy answers, proposes no story the account has told, and leaves each post where the next run finds it. A one-off post in a folder of its own has none of the three, and every skill runs as written without them.
+An account that posts card news day after day keeps three things beside the posts: its **policy** (what it covers and how it speaks, in the person's words), a **record of each post** (where it stands between an idea and the grid), and a **ledger** of what it has covered.
+The card-news skills read and write them where they exist, so that a run asks nothing the policy answers, proposes no story the account has told, and leaves each post where the next run finds it.
+A one-off post in a folder of its own has none of the three, and every skill runs as written without them.
 
 ## Where the record is
 
-A working folder is an account's when it holds `docs/policy.md` or `topics/covered.md`. [`git-studio-setup`](/engineering/skills/git-studio-setup/SKILL.md) sets one up as a repository a team shares, with the check that holds the three together; a plain folder with the same paths serves one person.
+A working folder is an account's when it holds `docs/policy.md` or `topics/covered.md`.
+[`git-studio-setup`](/engineering/skills/git-studio-setup/SKILL.md) sets one up as a repository a team shares, with the check that holds the three together; a plain folder with the same paths serves one person.
 
 | Path | Holds |
 |---|---|
@@ -18,7 +21,11 @@ A working folder is an account's when it holds `docs/policy.md` or `topics/cover
 
 ## The policy
 
-One page under headings, each line the person's standing answer. A skill takes a line as the answer to the question it would otherwise ask and as a rule for what it proposes; a value the page does not state is asked as the skill says, and where the person says the answer stands for the account, the skill writes it into the page in the same run. Only a standing answer is written: one the person gave for the account ("always", "from now on", or a yes when asked whether it stands), shown to them as the line it becomes. An answer for one run or one post ("this batch at nine", "no video today") is used there and written nowhere. A standing word that changes a line changes the line, never a note beside it.
+One page under headings, each line the person's standing answer.
+A skill takes a line as the answer to the question it would otherwise ask and as a rule for what it proposes; a value the page does not state is asked as the skill says, and where the person says the answer stands for the account, the skill writes it into the page in the same run.
+Only a standing answer is written: one the person gave for the account ("always", "from now on", or a yes when asked whether it stands), shown to them as the line it becomes.
+An answer for one run or one post ("this batch at nine", "no video today") is used there and written nowhere.
+A standing word that changes a line changes the line, never a note beside it.
 
 | Heading | Says | Read by |
 |---|---|---|
@@ -38,7 +45,9 @@ One page under headings, each line the person's standing answer. A skill takes a
 
 ## A post's record
 
-`post.json` in the post's folder. Written when the topic is picked: `slug`, `title`, `kind` (news, promo, update), `status`, `created_at`, `format` (the folder under `formats/` the account builds in, left empty where it has none yet), `owner` (who the post is assigned to, where someone is) and `task` (the board task, where the work has one). The build adds `slides`, a number; `notes` takes a line for anything a later reader must know; the later states add their own fields.
+`post.json` in the post's folder.
+Written when the topic is picked: `slug`, `title`, `kind` (news, promo, update), `status`, `created_at`, `format` (the folder under `formats/` the account builds in, left empty where it has none yet), `owner` (who the post is assigned to, where someone is) and `task` (the board task, where the work has one).
+The build adds `slides`, a number; `notes` takes a line for anything a later reader must know; the later states add their own fields.
 
 | `status` | Means | Written by |
 |---|---|---|
@@ -55,11 +64,15 @@ A post changed after `review` (a slide remade, a caption edited) is rendered aga
 
 ## The ledger
 
-`topics/covered.md` has one row per post from the moment its topic is picked, so a post that is booked or still being made counts as covered: the slug, the state and its day, what happened in one line, two to four **topic keys**, the protagonist, and a note, which holds the person's words where they allowed a repeat. A topic key is a specific name of the event (a person, an organization, a thing, an act), never a broad word such as the field the account covers.
+`topics/covered.md` has one row per post from the moment its topic is picked, so a post that is booked or still being made counts as covered: the slug, the state and its day, what happened in one line, two to four **topic keys**, the protagonist, and a note, which holds the person's words where they allowed a repeat.
+A topic key is a specific name of the event (a person, an organization, a thing, an act), never a broad word such as the field the account covers.
 
-A candidate overlaps a row when it is the same event, when it is a later turn of that event and the policy says follow-ups are not new stories, or when the same subject does the same thing somewhere else. A story that only works the same way as an earlier one (the same kind of mistake by another subject) does not overlap; two of them in one batch are placed apart.
+A candidate overlaps a row when it is the same event, when it is a later turn of that event and the policy says follow-ups are not new stories, or when the same subject does the same thing somewhere else.
+A story that only works the same way as an earlier one (the same kind of mistake by another subject) does not overlap; two of them in one batch are placed apart.
 
-A candidate the ledger or the lane rules out is not dropped silently: the candidate list shows the hottest of them first, each with the rule that caught it, and the person may tell the account to cover one, which the row then records in their words. The row is added by the skill that takes the pick, before the brief is written, and its state is rewritten by the skill that moves the post. In a studio both are the repository's own commands (`npm run new` adds the folder and the row and refuses a key another row holds; `npm run file`, run after every change of a post's `status`, rewrites the row's state from the record and files a published post): a skill runs them where they exist and writes by hand only where they do not.
+A candidate the ledger or the lane rules out is not dropped silently: the candidate list shows the hottest of them first, each with the rule that caught it, and the person may tell the account to cover one, which the row then records in their words.
+The row is added by the skill that takes the pick, before the brief is written, and its state is rewritten by the skill that moves the post.
+In a studio both are the repository's own commands (`npm run new` adds the folder and the row and refuses a key another row holds; `npm run file`, run after every change of a post's `status`, rewrites the row's state from the record and files a published post): a skill runs them where they exist and writes by hand only where they do not.
 
 ## Who reads and writes what
 

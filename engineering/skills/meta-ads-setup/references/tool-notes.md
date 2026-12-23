@@ -1,6 +1,8 @@
 # Tool notes: how the tools behaved in this skill's phases
 
-By topic, in the order a run meets them. A fact that can go stale names where it was seen and the month; a fact about how the API works carries no date and changes when a run finds it wrong. What every Meta skill shares is in the pack's Meta Marketing API pages; these are the edges of this skill's own phases.
+By topic, in the order a run meets them.
+A fact that can go stale names where it was seen and the month; a fact about how the API works carries no date and changes when a run finds it wrong.
+What every Meta skill shares is in the pack's Meta Marketing API pages; these are the edges of this skill's own phases.
 
 ## Token and access
 
@@ -11,7 +13,8 @@ By topic, in the order a run meets them. A fact that can go stale names where it
 
 ## Datasets and the domain
 
-- `POST /act_<id>/adspixels` on an account that has one answers error 6200; the existing one is read and renamed instead. Setting `enable_automatic_matching=false` and the first-party cookie on through `POST /<pixel id>` worked; `POST /<pixel id>/assigned_users` is undocumented and may fail, and the dashboard path is given then (seen 2026-09).
+- `POST /act_<id>/adspixels` on an account that has one answers error 6200; the existing one is read and renamed instead.
+  Setting `enable_automatic_matching=false` and the first-party cookie on through `POST /<pixel id>` worked; `POST /<pixel id>/assigned_users` is undocumented and may fail, and the dashboard path is given then (seen 2026-09).
 - A `workers.dev` address cannot be verified as the business's domain; the ads run with Meta's warning until a custom domain is attached and verified.
 - `POST /<pixel id>/shared_accounts` with `account_id` and `business` shares a dataset with another ad account of the same business, keeping the dataset id, the token and the event history; a mapping entry with an `@<day>` start counts that account's spend from that day only.
 - The domain verification tag is published in the head and the person clicks Verify; a deploy that goes out before the click is fine, since the tag is harmless until verified.

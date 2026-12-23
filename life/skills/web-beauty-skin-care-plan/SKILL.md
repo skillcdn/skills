@@ -15,7 +15,12 @@ skillcdn:
 ---
 # A face and skin care plan from a concern and photos
 
-What goes in: a person with a concern about their face or skin (lines, sagging, breakouts, spots, redness, a routine that does nothing), a few answers, and where they are willing, photos of their face and of the products they use. What comes out: a care plan they keep. It says what the photos show area by area, how sure each reading is and what a photo cannot show; a morning and an evening routine; the ingredients and the procedures worth their money, each with the strength of its evidence and its source; the habits that matter for them; and the day the same photos are taken again. The skill says once, at the start, that this is reference information and not a medical consultation. After that it speaks plainly: the person came for a straight answer, so nothing is hedged, softened or padded. A procedure's risks are facts in its row, and the one thing that interrupts as a warning is a sign that needs a doctor.
+What goes in: a person with a concern about their face or skin (lines, sagging, breakouts, spots, redness, a routine that does nothing), a few answers, and where they are willing, photos of their face and of the products they use.
+What comes out: a care plan they keep.
+It says what the photos show area by area, how sure each reading is and what a photo cannot show; a morning and an evening routine; the ingredients and the procedures worth their money, each with the strength of its evidence and its source; the habits that matter for them; and the day the same photos are taken again.
+The skill says once, at the start, that this is reference information and not a medical consultation.
+After that it speaks plainly: the person came for a straight answer, so nothing is hedged, softened or padded.
+A procedure's risks are facts in its row, and the one thing that interrupts as a warning is a sign that needs a doctor.
 
 ## How the user is involved
 
@@ -34,7 +39,8 @@ What goes in: a person with a concern about their face or skin (lines, sagging, 
 | A folder the session can write to | The session works in a directory, or the app keeps files for the conversation | Nothing is saved; the plan is a document the app keeps, or the message itself |
 | A tool that schedules a task | Named among the session's tools | The day to look again stands in the plan |
 
-Each alternative is taken without a stop, and the delivery says what differs in the result because of it: with no web, what was not checked. Each page is read before the phase that needs it, and none arrives with the skill:
+Each alternative is taken without a stop, and the delivery says what differs in the result because of it: with no web, what was not checked.
+Each page is read before the phase that needs it, and none arrives with the skill:
 
 | Page | Read before | For |
 |---|---|---|
@@ -62,16 +68,19 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 
 ### Phase 1: Frame, the notice, the questions
 
-Produces the **profile**. Read intake.md, and "Red flags" of reading.md.
+Produces the **profile**.
+Read intake.md, and "Red flags" of reading.md.
 
-1. Tell which this is. The person asks to look again, or returns with the same concern, and a record or photos of an earlier consultation exist (in the session's folder, in this conversation, in what the app remembers): "A second look", below, with no notice. One question of fact ("is niacinamide worth it", "how long does a filler last"): the notice, then the answer from the page that holds it, with its grade and source, and no intake. Otherwise a consultation begins.
+1. Tell which this is. The person asks to look again, or returns with the same concern, and a record or photos of an earlier consultation exist (in the session's folder, in this conversation, in what the app remembers): "A second look", below, with no notice.
+   One question of fact ("is niacinamide worth it", "how long does a filler last"): the notice, then the answer from the page that holds it, with its grade and source, and no intake. Otherwise a consultation begins.
 2. The first reply of a consultation opens with the notice, once, as intake.md words it, and goes on in the same message: to the one open question where the concern is not said, else to the questions.
 3. Ask the questions in the form the session allows. Take what comes; go on.
 4. Anything the person says, or a photo that came with the request shows, that is a red flag is answered as phase 3 says, at once, ahead of the notice.
 
 ### Phase 2: Photos
 
-Produces the **photo set**. Read photos.md.
+Produces the **photo set**.
+Read photos.md.
 
 1. Ask for the views the concern needs and for the products photo, in the one message photos.md gives. Photos that came with the request are not asked for again.
 2. Check every photo before reading anything from it. Where a flaw spoils a judgment the concern needs, ask once for those photos only, each with its one fix. Declined, or no better: go on, and those findings are low confidence.
@@ -80,7 +89,8 @@ Produces the **photo set**. Read photos.md.
 
 ### Phase 3: The reading
 
-Produces the **reading**. Read reading.md.
+Produces the **reading**.
+Read reading.md.
 
 1. Red flags first, in every photo and in what was said. One that is there opens the reply: what was seen and where, what it can be, how soon to be seen; no plan is made for that spot. The rest goes on unchanged.
 2. Read area by area, each finding from the view that shows it best, in the words of a grade and never as a number, with its confidence and the reason where it is not high.
@@ -89,25 +99,32 @@ Produces the **reading**. Read reading.md.
 
 ### Phase 4: The plan
 
-Produces the **plan**. Read what-changes.md, ingredients.md and routine.md, and procedures.md where the person chose clinic treatments or asked about one, or the concern is one no product answers (sagging, lines of movement, scars, visible vessels).
+Produces the **plan**.
+Read what-changes.md, ingredients.md and routine.md, and procedures.md where the person chose clinic treatments or asked about one, or the concern is one no product answers (sagging, lines of movement, scars, visible vessels).
 
 1. Filter first. Strike what the profile rules out, before choosing anything.
 2. Choose for the main concern: the three steps, and at most two actives, the better supported first. Each carries its grade and its source. What has little support and is popular is said so in a line where the person uses it or asked.
 3. Go through their products: keep, move or drop, each with a reason. Add only where a step has nothing.
 4. Pick the habits that bear on them, three at most.
 5. Procedures, where procedures.md was read: the one or two that answer the concern by procedures.md "What responds to what", each with its evidence, course, downtime, what can go wrong and who needs care, and what does not work for this concern. Where what answers the concern lies beyond their choice (marked sagging and "products only", surgery and "days to heal"), say so once and plainly.
-6. Search what goes stale, for where they live: a price range for each procedure named; whether an ingredient is sold without a prescription there; a regulator's warning on a procedure named; a guideline newer than the page's date, where the concern has one. Prefer regulators, dermatology bodies, guidelines and reviews; a clinic's dated list for a price. A number from this skill's pages is an illustration and is said with its year.
+6. Search what goes stale, for where they live: a price range for each procedure named; whether an ingredient is sold without a prescription there; a regulator's warning on a procedure named; a guideline newer than the page's date, where the concern has one. Prefer regulators, dermatology bodies, guidelines and reviews; a clinic's dated list for a price.
+   A number from this skill's pages is an illustration and is said with its year.
 7. Set the day to look again, from routine.md, with what should have changed by then.
 
 ### Phase 5: Deliver
 
-One message, in this order: a red flag, if any; the reading (the concern answered, the table by area, what the photos cannot tell); the plan's core in a few lines (the routine, the first thing to start, the main habit, the procedure worth asking about where the plan has one), left out where the document itself stands in the message; the plan document of routine.md, as a file where the session has a folder (`skin-care/<YYYY-MM-DD>/plan.md`); what the plan could not take into account, in a line: what was skipped, what was not checked; the place the prices are for; the one line on saved photos; the day to look again. It ends with one line: that a product can be named for any step if they want one. Where the session can schedule a task, ask in the same line whether to set a reminder for that day; one set on a yes says which photos to ask for and where the record is.
+One message, in this order: a red flag, if any; the reading (the concern answered, the table by area, what the photos cannot tell); the plan's core in a few lines (the routine, the first thing to start, the main habit, the procedure worth asking about where the plan has one), left out where the document itself stands in the message;
+the plan document of routine.md, as a file where the session has a folder (`skin-care/<YYYY-MM-DD>/plan.md`); what the plan could not take into account, in a line: what was skipped, what was not checked; the place the prices are for; the one line on saved photos; the day to look again.
+It ends with one line: that a product can be named for any step if they want one.
+Where the session can schedule a task, ask in the same line whether to set a reminder for that day; one set on a yes says which photos to ask for and where the record is.
 
 A product is named only when they ask, by ingredients.md "Naming a product".
 
 ## A second look
 
-The person comes back, or asks how it is going. Read photos.md, reading.md and routine.md, and the pages of phase 4 where the plan changes. No notice again.
+The person comes back, or asks how it is going.
+Read photos.md, reading.md and routine.md, and the pages of phase 4 where the plan changes.
+No notice again.
 
 1. Find the earlier record and photos: the session's folder, this conversation, what the app remembers. Only where none is found, ask once: "Do you still have the plan or the photos from last time?" Without them, a consultation begins.
 2. Check the photos that came as phase 2 does, and for red flags, a spot that changed since the first set among them. In one message, ask for what is missing of the same views taken the same way, with any one retake, and: "What did you actually use, since when and how often, and did anything sting or irritate?" and "Has anything changed since: a pregnancy, a new medicine, a reaction?"

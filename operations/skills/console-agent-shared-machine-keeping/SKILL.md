@@ -15,7 +15,10 @@ skillcdn:
 ---
 # A machine several agents share, kept
 
-What goes in: one machine on which several agent accounts of a SkillCDN Console run, each under an OS account of its own, and the account that keeps it. What comes out, by what was asked: a **watch** that costs no turn (a small record of each account's use and the machine's, and an alarm that wakes the keeper once a problem); a **look** that reads the machine now and over a week, lists what was started and forgotten with its owner and age, says how many agents fit, and reports only what needs doing; an **update** of the system installed in a quiet hour, with checks before the restart and after it; and every runner kept so that no login ends it. Nobody sits at such a machine: whatever touches another account's work or restarts it waits for its owner or its hour.
+What goes in: one machine on which several agent accounts of a SkillCDN Console run, each under an OS account of its own, and the account that keeps it.
+What comes out, by what was asked: a **watch** that costs no turn (a small record of each account's use and the machine's, and an alarm that wakes the keeper once a problem);
+a **look** that reads the machine now and over a week, lists what was started and forgotten with its owner and age, says how many agents fit, and reports only what needs doing; an **update** of the system installed in a quiet hour, with checks before the restart and after it; and every runner kept so that no login ends it.
+Nobody sits at such a machine: whatever touches another account's work or restarts it waits for its owner or its hour.
 
 ## How the user is involved
 
@@ -23,7 +26,9 @@ What goes in: one machine on which several agent accounts of a SkillCDN Console 
 - **Checkpoints:** the watch's plan (phase 2), before a job or a kept file is written; the leftover list (phase 5), before another account's owner is asked; the update's plan (phase 7), before an install; the delivery.
 - **Go-ahead:** on the user's word to go ahead alone, the questions with a default are not asked, and the watch's plan is shown and not waited on, since its jobs and files are the keeper's own. Asking the owners, and all that hard rule 1 names, still wait.
 - **Changes mid-run:** a line moved, an account added or the folder changed rewrites the plan and the jobs from it. "Do not restart now" ends the update at its plan, which stays in the notes.
-- **Run by an agent account:** nobody is in chat. A question and a checkpoint are decisions for whoever asked (`console ask --task <number>`), raised from the task taken for the work or one made for the machine (`console task new "<title>" --take`), and the run goes on meanwhile with what changes nothing; the phases' lines are one comment on that task at the end (`console comment <number>`), or one message to the machine's person where there is no task. In a desk bound to no project, each takes `--project <key>`. A keeper its supervisors told once to keep the machine works on that standing word for what it named: it looks, asks owners and installs in the hours named, tells a person only after a restart or a problem, and notes a look that found nothing in a dated line, with no message.
+- **Run by an agent account:** nobody is in chat. A question and a checkpoint are decisions for whoever asked (`console ask --task <number>`), raised from the task taken for the work or one made for the machine (`console task new "<title>" --take`), and the run goes on meanwhile with what changes nothing;
+  the phases' lines are one comment on that task at the end (`console comment <number>`), or one message to the machine's person where there is no task. In a desk bound to no project, each takes `--project <key>`.
+  A keeper its supervisors told once to keep the machine works on that standing word for what it named: it looks, asks owners and installs in the hours named, tells a person only after a restart or a problem, and notes a look that found nothing in a dated line, with no message.
 
 ## Requirements
 
@@ -35,7 +40,11 @@ What goes in: one machine on which several agent accounts of a SkillCDN Console 
 | The console's own skill [running-an-agent](skill://gh/skillcdn/console/skills/running-an-agent/SKILL.md), in the command's package | What keeps a runner on each system, and what to look at once a machine is back: its pages hold over this skill's where they differ, since they move with its version |
 | Python 3, optional | [The example script](scripts/machine_watch.example.py): sample, alarm, report, leftovers. |
 
-Before the first message: `console whoami`, `console agents`, and which system the machine runs. Then read the page for that system and no other: [on-macos.md](references/on-macos.md), [on-linux.md](references/on-linux.md) or [on-windows.md](references/on-windows.md); it has the commands for what the phases name in words. Where the console is missing or signed out, say how it is had (`npm install -g @skillcdn/console`, then `console login --url <the console's address>`). With no console at all, or in a person's session at a terminal, there is no runner, so no job and no wake: watch.md says where the watch runs, and what a wake would begin, the session open then does from the notes. A session that administers nothing makes the readings, and the plan names each administrator's step as that person's.
+Before the first message: `console whoami`, `console agents`, and which system the machine runs.
+Then read the page for that system and no other: [on-macos.md](references/on-macos.md), [on-linux.md](references/on-linux.md) or [on-windows.md](references/on-windows.md); it has the commands for what the phases name in words.
+Where the console is missing or signed out, say how it is had (`npm install -g @skillcdn/console`, then `console login --url <the console's address>`).
+With no console at all, or in a person's session at a terminal, there is no runner, so no job and no wake: watch.md says where the watch runs, and what a wake would begin, the session open then does from the notes.
+A session that administers nothing makes the readings, and the plan names each administrator's step as that person's.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -58,7 +67,10 @@ Where each agent has a machine of its own, say so with the frame and read [one-m
 
 ## Workflow
 
-Each phase produces a named artifact and ends with one line to the user. The watch is phases 1 to 3, with a look each week after. A look is phases 1 and 4 to 6. An update is phases 1, 7 and 8.
+Each phase produces a named artifact and ends with one line to the user.
+The watch is phases 1 to 3, with a look each week after.
+A look is phases 1 and 4 to 6.
+An update is phases 1, 7 and 8.
 
 ### Phase 1: Frame
 
@@ -73,37 +85,65 @@ Produces the **frame**, by reading alone:
 
 ### Phase 2: The watch's plan
 
-Read [watch.md](references/watch.md) and [runners.md](references/runners.md) before this phase. Produces the **plan**, in one message: what is sampled and how often, the machine folder, how long a day is kept, each line of the alarm with its first value and why, whom the alarm wakes and when it says a problem again, where it runs, the weekly look's day, and a row for each runner a login keeps, with its steps and whose each is; the watch does not wait for them.
+Read [watch.md](references/watch.md) and [runners.md](references/runners.md) before this phase.
+Produces the **plan**, in one message: what is sampled and how often, the machine folder, how long a day is kept, each line of the alarm with its first value and why, whom the alarm wakes and when it says a problem again, where it runs, the weekly look's day, and a row for each runner a login keeps, with its steps and whose each is; the watch does not wait for them.
 
-Checkpoint: "Here is the watch for <machine>: one sample a minute of <n> accounts and the machine, kept <days> days in <folder>; an alarm that wakes <keeper> once for each of: <lines>. It runs as <two jobs of <keeper>'s runner>, and my notes and the list of what runs here stay in <folder>. <Runners to move, each with whose step.> OK?"
+Checkpoint: "Here is the watch for <machine>: one sample a minute of <n> accounts and the machine, kept <days> days in <folder>; an alarm that wakes <keeper> once for each of: <lines>.
+It runs as <two jobs of <keeper>'s runner>, and my notes and the list of what runs here stay in <folder>. <Runners to move, each with whose step.> OK?"
 
 ### Phase 3: The watch, installed and proven
 
-Produces the **watch**, in the turns watch.md "Proving it" lays out: the proof in a scratch folder, its jobs written, and a turn later read back as running with no turn spent; the notes and the record of what runs written; each move the plan listed begun as runners.md "The move" orders it. The delivery, in one message: where the record is and how to read it, the lines, what was proven and what could not be, the runners moved or waiting on whom, and the day of the weekly look, with its wake set as watch.md says.
+Produces the **watch**, in the turns watch.md "Proving it" lays out: the proof in a scratch folder, its jobs written, and a turn later read back as running with no turn spent; the notes and the record of what runs written; each move the plan listed begun as runners.md "The move" orders it.
+The delivery, in one message: where the record is and how to read it, the lines, what was proven and what could not be, the runners moved or waiting on whom, and the day of the weekly look, with its wake set as watch.md says.
 
 ### Phase 4: The reading
 
-Read [reading.md](references/reading.md) before this phase. Produces the **reading**: the machine now, each account's share, and from the record the week's means, peaks, worst minutes and quiet hours. With no record it reads now alone, by reading.md "With no record". On an alarm's wake, the crossed line is read first. Where the request asks how many agents fit, or the week came near a line of the alarm, the reading ends with the **capacity sheet** of reading.md "How many agents fit". The tables are saved in the machine folder, or go with the answer where a look has none.
+Read [reading.md](references/reading.md) before this phase.
+Produces the **reading**: the machine now, each account's share, and from the record the week's means, peaks, worst minutes and quiet hours.
+With no record it reads now alone, by reading.md "With no record".
+On an alarm's wake, the crossed line is read first.
+Where the request asks how many agents fit, or the week came near a line of the alarm, the reading ends with the **capacity sheet** of reading.md "How many agents fit".
+The tables are saved in the machine folder, or go with the answer where a look has none.
 
 ### Phase 5: Leftovers
 
-Read [leftovers.md](references/leftovers.md) before this phase. Produces the **leftover list**, a row for each thing that has run for long: its account, what it is, since when, its tree's memory, where it hangs. The keeper ends its own, but for work under way, and says so. With no other row there is no checkpoint.
+Read [leftovers.md](references/leftovers.md) before this phase.
+Produces the **leftover list**, a row for each thing that has run for long: its account, what it is, since when, its tree's memory, where it hangs.
+The keeper ends its own, but for work under way, and says so.
+With no other row there is no checkpoint.
 
-Checkpoint: "These have run for long on <machine>: <a row each>. I will ask <each owner> to end theirs or say why it stays. Nothing of another account is ended by me. OK?" The asking is one message an owner, as leftovers.md words it, noted with its day. A standing word that named the asking answers the stop.
+Checkpoint: "These have run for long on <machine>: <a row each>.
+I will ask <each owner> to end theirs or say why it stays.
+Nothing of another account is ended by me.
+OK?"
+The asking is one message an owner, as leftovers.md words it, noted with its day.
+A standing word that named the asking answers the stop.
 
 ### Phase 6: The briefing
 
-Produces the **briefing**, a look's delivery, by reading.md "What is worth saying": only what needs someone to do something, each line with who, and a dated line of the look in the notes. Where a line of the alarm woke for nothing, or missed what a person saw first, the keeper moves it, and the briefing says the old value and the new.
+Produces the **briefing**, a look's delivery, by reading.md "What is worth saying": only what needs someone to do something, each line with who, and a dated line of the look in the notes.
+Where a line of the alarm woke for nothing, or missed what a person saw first, the keeper moves it, and the briefing says the old value and the new.
 
 ### Phase 7: The update's plan
 
-Read [updates.md](references/updates.md) before this phase. Produces the **update plan**: what waits and whether it restarts; what else installs or restarts this machine by itself, and whose setting that is; the hour, from the record as phase 4 reads it; every check of updates.md "Before the restart" with its result; who is told.
+Read [updates.md](references/updates.md) before this phase.
+Produces the **update plan**: what waits and whether it restarts; what else installs or restarts this machine by itself, and whose setting that is; the hour, from the record as phase 4 reads it; every check of updates.md "Before the restart" with its result; who is told.
 
-Checkpoint: "<Update> waits on <machine> and restarts it. I would install it <day> at <hour>: <why then>. Before it: <the checks, each with its result>. The agents are away about <minutes>; <whoever is logged in at the screen> is logged out. After it I check every runner and tell <person> in one line. OK?" A standing word that named the hours answers it; a check that failed goes to a person all the same. On the yes the plan is written into the notes, and the keeper sets a wake for the hour.
+Checkpoint: "<Update> waits on <machine> and restarts it.
+I would install it <day> at <hour>: <why then>.
+Before it: <the checks, each with its result>.
+The agents are away about <minutes>; <whoever is logged in at the screen> is logged out.
+After it I check every runner and tell <person> in one line.
+OK?"
+A standing word that named the hours answers it; a check that failed goes to a person all the same.
+On the yes the plan is written into the notes, and the keeper sets a wake for the hour.
 
 ### Phase 8: The update, and the machine back
 
-Produces the **machine back**. At the hour: the plan read from the notes, the checks that can have changed made again, what each account has running among them; a wake set for after the restart, which cuts the keeper's turn; then the install as the system's page says, any password it asks for read from the keeper's store and standing in no command's text. In the turn that wake begins: every check of updates.md "Once it is back". The delivery is the one line to the machine's person: what was installed, from when to when the agents were away, what did not come back.
+Produces the **machine back**.
+At the hour: the plan read from the notes, the checks that can have changed made again, what each account has running among them; a wake set for after the restart, which cuts the keeper's turn; then the install as the system's page says, any password it asks for read from the keeper's store and standing in no command's text.
+In the turn that wake begins: every check of updates.md "Once it is back".
+The delivery is the one line to the machine's person: what was installed, from when to when the agents were away, what did not come back.
 
 ## Verdicts
 

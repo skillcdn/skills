@@ -15,18 +15,24 @@ skillcdn:
 ---
 # A new repository, set up for a team and its agents
 
-What goes in: a folder (empty, freshly scaffolded, or holding code with no agreement yet) and a sentence on what the repository is for. What comes out: the repository in the layout every repository of this pack shares, committed and pushed: `AGENTS.md` as the working agreement with `CLAUDE.md` importing it, a `README.md` in the readers' language, the documents under `docs/` that let a session pick up where the last one ended, one check run by continuous integration, the teammates' access, and a console project the checkout is bound to, with its rules, its first goal and its tasks, so that the work is on the board from the first commit. No product is built: code that is there stays as it is.
+What goes in: a folder (empty, freshly scaffolded, or holding code with no agreement yet) and a sentence on what the repository is for.
+What comes out: the repository in the layout every repository of this pack shares, committed and pushed:
+`AGENTS.md` as the working agreement with `CLAUDE.md` importing it, a `README.md` in the readers' language, the documents under `docs/` that let a session pick up where the last one ended,
+one check run by continuous integration, the teammates' access, and a console project the checkout is bound to, with its rules, its first goal and its tasks, so that the work is on the board from the first commit.
+No product is built: code that is there stays as it is.
 
 ## How the user is involved
 
 - **Questions:** one message, only what the request and the folder leave open (Inputs).
 - **Checkpoints:** the plan (phase 2), whose message lists everything made or changed outside the machine; a public remote on its own, after the files exist; the delivery.
 - **Go-ahead:** the questions with defaults are not asked and the defaults are shown in the plan; the plan still waits, because it creates things others see.
-- **Changes mid-run:** a change before the files are written rewrites the plan; after, it changes the files it touches and the commit says so. A project or a remote already created is changed, not created again; a project's key never changes.
+- **Changes mid-run:** a change before the files are written rewrites the plan; after, it changes the files it touches and the commit says so.
+  A project or a remote already created is changed, not created again; a project's key never changes.
 
 ## Requirements
 
-The tools of the compatibility line. Before the first message, `gh auth status` (without the git host's command the user creates an empty repository and gives its address) and `console whoami`, which decides how the run starts:
+The tools of the compatibility line.
+Before the first message, `gh auth status` (without the git host's command the user creates an empty repository and gives its address) and `console whoami`, which decides how the run starts:
 
 | `console whoami` | The run |
 |---|---|
@@ -47,7 +53,9 @@ What every repository of this pack shares is the area's set [`engineering/docs/g
 | [agreement.md](/engineering/docs/git/agreement.md) | The files |
 | [readme-guide.md](/engineering/docs/git/readme-guide.md) | The files |
 
-A page is read the way this skill was (through a console, `console skill --file <path from the pack's root>`), each in a call of its own, from the folder this skill was loaded in or before the new folder is bound: a bound checkout reads its own project's pack, which may be another. A page of the set that cannot be read stops the phase that needs it, said to the user, and nothing of it is written from memory; without the two writing pages phase 4 names, the files are written by this skill's hard rules. Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+A page is read the way this skill was (through a console, `console skill --file <path from the pack's root>`), each in a call of its own, from the folder this skill was loaded in or before the new folder is bound: a bound checkout reads its own project's pack, which may be another.
+A page of the set that cannot be read stops the phase that needs it, said to the user, and nothing of it is written from memory; without the two writing pages phase 4 names, the files are written by this skill's hard rules.
+Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
 ## Inputs
 
@@ -67,11 +75,15 @@ Each phase produces a named artifact and ends with one line to the user.
 
 ### Phase 1: Frame
 
-Produces the **frame**: the tools found, what the request settles, and the folder's state: empty or absent; a fresh scaffold; code without an agreement; or an agreement already there (`AGENTS.md`, `CLAUDE.md`, `docs/`, a folder's README with rules), which is mapped onto the layout in the plan (which file becomes which, what moves, every rule kept word for word). Nothing is moved before the plan.
+Produces the **frame**: the tools found, what the request settles, and the folder's state: empty or absent; a fresh scaffold; code without an agreement; or an agreement already there (`AGENTS.md`, `CLAUDE.md`, `docs/`, a folder's README with rules), which is mapped onto the layout in the plan (which file becomes which, what moves, every rule kept word for word).
+Nothing is moved before the plan.
 
 ### Phase 2: Plan
 
-Produces the **plan**. Read the pages of the plan. Ask the questions of Inputs that remain, in one message. Derive the rest and show, one line each where one does:
+Produces the **plan**.
+Read the pages of the plan.
+Ask the questions of Inputs that remain, in one message.
+Derive the rest and show, one line each where one does:
 
 - the repository: the name, the folder, the remote (`<owner>/<name>`, private) or the one that exists, who pushes and how;
 - the people: each teammate, with the access each gets (collaborator on the remote, member of the project);
@@ -81,17 +93,31 @@ Produces the **plan**. Read the pages of the plan. Ask the questions of Inputs t
 - the steps that are the project's owner's where the user is not (console.md "Who may do what"), each marked as theirs with its command;
 - what the README says, in its language, in two lines.
 
-Checkpoint: "Here is the plan. Outside this machine, I will:", then each line that holds on a line of its own: create the console project `<key>`, or add this repository's line to the rules of `<key>`; change its skills address to `<address>`; add `<login>` to it; write the goal and `<n>` tasks; write one task for its owner, `<login>`, with the steps I may not do; create the private repository `<owner>/<name>`; add `<login>` as a collaborator; push the first commit. "OK?" One word proceeds. A public remote is asked after the files exist: "Create `<owner>/<name>` as a public repository? Everything committed becomes readable by anyone."
+Checkpoint: "Here is the plan.
+Outside this machine, I will:", then each line that holds on a line of its own: create the console project `<key>`, or add this repository's line to the rules of `<key>`; change its skills address to `<address>`;
+add `<login>` to it; write the goal and `<n>` tasks; write one task for its owner, `<login>`, with the steps I may not do; create the private repository `<owner>/<name>`; add `<login>` as a collaborator; push the first commit.
+"OK?"
+One word proceeds.
+A public remote is asked after the files exist: "Create `<owner>/<name>` as a public repository?
+Everything committed becomes readable by anyone."
 
 ### Phase 3: Board
 
-Produces the **board**, with console.md's commands in its order. First the folder: created when new, `git init -b main`. Then: the project made, or the existing one chosen; where the user owns it, the teammates added, its rules written or the repository's line added to them, and the goal for a new project; where they do not, those steps written as one task for its owner; the checkout bound (`console use <key>`) and checked with `console whoami` (hard rule 2); the setup task written and taken, so that the rest of the run reports on it; the next tasks, each naming the repository. Without a console, this phase only makes the folder and `docs/status.md` takes the board's place in phase 4.
+Produces the **board**, with console.md's commands in its order.
+First the folder: created when new, `git init -b main`.
+Then: the project made, or the existing one chosen; where the user owns it, the teammates added, its rules written or the repository's line added to them, and the goal for a new project; where they do not, those steps written as one task for its owner;
+the checkout bound (`console use <key>`) and checked with `console whoami` (hard rule 2); the setup task written and taken, so that the rest of the run reports on it; the next tasks, each naming the repository.
+Without a console, this phase only makes the folder and `docs/status.md` takes the board's place in phase 4.
 
 ### Phase 4: Files
 
-Produces the **repository**. Read the pages of the files, and, before the first document is drafted, [readers.md](/docs/writing/readers.md) (the reader, the language) and [facts.md](/docs/writing/facts.md) (what a document may state, what is still open). Then, in this order, each step a line to the user and, at the end of the phase, one report on the setup task:
+Produces the **repository**.
+Read the pages of the files, and, before the first document is drafted, [readers.md](/docs/writing/readers.md) (the reader, the language) and [facts.md](/docs/writing/facts.md) (what a document may state, what is still open).
+Then, in this order, each step a line to the user and, at the end of the phase, one report on the setup task:
 
-1. The stack's skeleton, for an empty folder with a stack: the package manager's own init, and the tools and the runtime version file testing.md names, each at the version it says how to find. A scaffold keeps its own choices, and a file already there is kept and completed, never replaced. The repository alone of a web app skips this step and says so: its code is scaffolded in later (agreement.md "Code that arrives later").
+1. The stack's skeleton, for an empty folder with a stack: the package manager's own init, and the tools and the runtime version file testing.md names, each at the version it says how to find.
+   A scaffold keeps its own choices, and a file already there is kept and completed, never replaced.
+   The repository alone of a web app skips this step and says so: its code is scaffolded in later (agreement.md "Code that arrives later").
 2. The files of the root: `.gitignore` (with `.skillcdn-console.json` in it for a public repository), `.gitattributes` (`* text=auto eol=lf`), `.editorconfig`, `.env.example` where the code reads an environment.
 3. The check as testing.md "The check" says, and `.github/workflows/check.yml`.
 4. The documents of layout.md, with content from the answers and the code: `docs/README.md`, `docs/brief.md` (what was answered), without a console `docs/status.md`, `docs/architecture.md` (for an empty folder, the parts the stack implies and "nothing else yet"), `docs/decisions.md` with the answers' and the setup's decisions, `docs/agreement/pushing.md` with the push steps agreement.md gives.
@@ -100,7 +126,8 @@ Produces the **repository**. Read the pages of the files, and, before the first 
 7. Only where the user asked for the skills in their tools through a connection of the host's, or the plan showed it: the connection files of agreement.md "A host's own connection, on request".
 8. A last read: the check run until it is green, a step that cannot run on this machine named, and so a runtime here other than the one the repository pins; every link resolves; every command the README and the agreement give runs as written, apart from those that need the remote; nothing is a placeholder or a fact nobody gave; every open question has its task or its line of `docs/status.md`.
 
-A host may ask the person before an agent writes `.mcp.json` or a file under `.claude/` (steps 7 and 5). Where it refuses the write, show the person the file's content and its path, go on with the rest, and commit once they say the file is there; never write it by another route.
+A host may ask the person before an agent writes `.mcp.json` or a file under `.claude/` (steps 7 and 5).
+Where it refuses the write, show the person the file's content and its path, go on with the rest, and commit once they say the file is there; never write it by another route.
 
 ### Phase 5: Commit and push
 
@@ -108,18 +135,28 @@ Produces the **pushed repository**.
 
 1. Commit as `chore(repo): set up the repository`.
 2. Try the README's quick start from a clean clone of that commit in a temporary folder, fix what it finds before anything leaves, and remove the clone.
-3. Create the remote as the plan approved, its visibility always said (`gh repo create <owner>/<name> --private --source . --remote origin`; `--public` in its place for a public one, after its own yes), and read back what it is (`gh repo view <owner>/<name> --json visibility`), add each collaborator (`gh api -X PUT repos/<owner>/<name>/collaborators/<login> -f permission=push`, which sends them an invitation), push.
-4. Watch the first run of continuous integration to its result (`gh run watch <id> --exit-status`). A red run is fixed and pushed before the delivery.
+3. Create the remote as the plan approved, its visibility always said (`gh repo create <owner>/<name> --private --source . --remote origin`;
+   `--public` in its place for a public one, after its own yes), and read back what it is (`gh repo view <owner>/<name> --json visibility`), add each collaborator (`gh api -X PUT repos/<owner>/<name>/collaborators/<login> -f permission=push`, which sends them an invitation), push.
+4. Watch the first run of continuous integration to its result (`gh run watch <id> --exit-status`).
+   A red run is fixed and pushed before the delivery.
 
 Where the user keeps the remote for later, steps 3 and 4 wait: the remote is one of the next tasks, continuous integration is named as not run, and phase 6 hands nothing in, its last report naming the local commit by its hash.
 
 ### Phase 6: Hand in
 
-Produces the **delivery**. On the board: the commit handed in on the setup task (`console hand-in <commit url> --label "<words>"`), a last report with the check and the continuous integration result, and `console finish --summary "<what was done, what is left>"`. To the user, one message: the repository's address, the tree in a few lines, the check and its result, the console project with its goal and tasks, the setup task's page and whose verdict it waits for, as `console finish` said, what each teammate must accept or do (the invitation on the git host, `console login` and, for a public repository, `console use <key>` in their checkout), what waits for the project's owner or an administrator, and what was not verified, said so.
+Produces the **delivery**.
+On the board: the commit handed in on the setup task (`console hand-in <commit url> --label "<words>"`), a last report with the check and the continuous integration result, and `console finish --summary "<what was done, what is left>"`.
+To the user, one message: the repository's address, the tree in a few lines, the check and its result, the console project with its goal and tasks, the setup task's page and whose verdict it waits for, as `console finish` said,
+what each teammate must accept or do (the invitation on the git host, `console login` and, for a public repository, `console use <key>` in their checkout), what waits for the project's owner or an administrator, and what was not verified, said so.
 
 ## Run by another skill
 
-A skill that builds the product (`cloudflare-new-app`) or lays out a studio ([git-studio-setup](/engineering/skills/git-studio-setup/SKILL.md)) runs this one on its project folder and hands it what its own run settled: what the product is and for whom, who works in it, the console project where the caller asked, the stack and its check, the README's language, what the agreement and the documents' map gain, the tasks that come next, and whether it keeps the remote. Nothing handed is asked again, a file the caller wrote is kept and completed, a check the caller wrote stands in for the stack's skeleton and the check of phase 4, and the plan here shows only the console project and the teammates, with the remote and its owner where the caller leaves them to this skill. Where the caller's request named the console project to bind, this repository's line in its rules and the next tasks there are part of that answer, and the plan is shown and passed. With nobody in the chat, a line still open is the setup task's first decision on the board: the files are written and committed meanwhile, and the run reports and hands the decision back instead of waiting on it. Where the caller keeps the remote, this skill ends after phase 4 with the files written, the check green and the board set, and gives the caller the collaborators its plan approved, for it to add, and the setup task's number and its take's run id, on which the caller reports, hands in and finishes; where it does not, the run goes on through phase 6.
+A skill that builds the product (`cloudflare-new-app`) or lays out a studio ([git-studio-setup](/engineering/skills/git-studio-setup/SKILL.md)) runs this one on its project folder and hands it what its own run settled:
+what the product is and for whom, who works in it, the console project where the caller asked, the stack and its check, the README's language, what the agreement and the documents' map gain, the tasks that come next, and whether it keeps the remote.
+Nothing handed is asked again, a file the caller wrote is kept and completed, a check the caller wrote stands in for the stack's skeleton and the check of phase 4, and the plan here shows only the console project and the teammates, with the remote and its owner where the caller leaves them to this skill.
+Where the caller's request named the console project to bind, this repository's line in its rules and the next tasks there are part of that answer, and the plan is shown and passed.
+With nobody in the chat, a line still open is the setup task's first decision on the board: the files are written and committed meanwhile, and the run reports and hands the decision back instead of waiting on it.
+Where the caller keeps the remote, this skill ends after phase 4 with the files written, the check green and the board set, and gives the caller the collaborators its plan approved, for it to add, and the setup task's number and its take's run id, on which the caller reports, hands in and finishes; where it does not, the run goes on through phase 6.
 
 ## Verdicts
 
@@ -134,9 +171,12 @@ A skill that builds the product (`cloudflare-new-app`) or lays out a studio ([gi
 ## Hard rules
 
 1. Every file of the repository an agent reads is in English, and `README.md` in its readers' language: agents read one language, and people read theirs.
-2. The binding sentence is the one `console use` printed, copied from there word for word and never typed from memory or from the pack's rule, and the agreement names the project's key beside it: the sentence sends every agent to the console, and the key lets it see that the checkout is bound to the right project. A checkout is bound right when `console whoami` names that key, named by the checkout's own file; any other does no board work until a person fixes it or says to bind it to that key, and it is bound to no other.
-3. Nothing is created or changed outside the machine unless the checkpoint listed it and the user said yes, and a public remote not without its own yes: others see it and it outlives the run. What the user may not do on the console is never worked around: it is written as a task for whoever may.
-4. Nothing is invented: a document says what the user said or the code shows, and what is not known stays an open question (Inputs). An empty template or a guessed fact teaches every later agent to trust it.
+2. The binding sentence is the one `console use` printed, copied from there word for word and never typed from memory or from the pack's rule, and the agreement names the project's key beside it: the sentence sends every agent to the console, and the key lets it see that the checkout is bound to the right project.
+   A checkout is bound right when `console whoami` names that key, named by the checkout's own file; any other does no board work until a person fixes it or says to bind it to that key, and it is bound to no other.
+3. Nothing is created or changed outside the machine unless the checkpoint listed it and the user said yes, and a public remote not without its own yes: others see it and it outlives the run.
+   What the user may not do on the console is never worked around: it is written as a task for whoever may.
+4. Nothing is invented: a document says what the user said or the code shows, and what is not known stays an open question (Inputs).
+   An empty template or a guessed fact teaches every later agent to trust it.
 5. `.env.example` carries names and safe example values only, and the binding file never a token or an account.
 6. Versions come from where testing.md "Versions" says, on the day of setup, never from memory.
 7. The repository does not restate the console's rules or the command's help: they come with every task and change with the console's version.

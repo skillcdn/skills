@@ -15,13 +15,17 @@ skillcdn:
 ---
 # A working folder for work that goes on
 
-What goes in: a sentence on work that will take many sessions (a course of study, a research question, a book, a search), in an app that can write files. What comes out: a folder in the layout every working folder of this pack shares, in a place a later session opens again: `AGENTS.md` as its start page, `profile.md` for the person as far as the work needs them, `plan.md` for the road ahead, `log.md` with a line a session, and the work's own records, each read back from where it was written. The folder is enough by itself: a later session that was handed nothing else reads the start page and goes on. Nothing of the work itself is done here, and nothing is written that nobody said.
+What goes in: a sentence on work that will take many sessions (a course of study, a research question, a book, a search), in an app that can write files.
+What comes out: a folder in the layout every working folder of this pack shares, in a place a later session opens again: `AGENTS.md` as its start page, `profile.md` for the person as far as the work needs them, `plan.md` for the road ahead, `log.md` with a line a session, and the work's own records, each read back from where it was written.
+The folder is enough by itself: a later session that was handed nothing else reads the start page and goes on.
+Nothing of the work itself is done here, and nothing is written that nobody said.
 
 ## How the user is involved
 
 - **Questions:** one message, only what the request leaves open (Inputs). Everything else is derived and shown in the plan.
 - **Checkpoints:** the plan (phase 2), whose message lists what is made outside the conversation; a scheduled task, asked on its own; the delivery.
-- **Go-ahead:** the questions are not asked: what the request does not say is written as not said yet and stands under the plan's "open". The plan is then shown and not waited for where the folder is one the app is open in or a carried file; it still waits where it makes a folder in a drive, a document in the person's account or a line in the app's memory or instructions, and a scheduled task always waits.
+- **Go-ahead:** the questions are not asked: what the request does not say is written as not said yet and stands under the plan's "open".
+  The plan is then shown and not waited for where the folder is one the app is open in or a carried file; it still waits where it makes a folder in a drive, a document in the person's account or a line in the app's memory or instructions, and a scheduled task always waits.
 - **Changes mid-run:** a change before the files are written rewrites the plan; after, it changes the files it touches and the map in the start page. Another place after the files exist is a move ([places.md](/docs/folder/places.md) "Moving a folder").
 
 ## Requirements
@@ -41,7 +45,8 @@ What every working folder shares is the set [`docs/folder/`](/docs/folder/README
 | [sessions.md](/docs/folder/sessions.md) | The files | The routine the start page carries, and where each thing learned goes |
 | [templates.md](references/templates.md) | The files | The files as text |
 
-A page of the set that cannot be read is said to the user; the files are then written from templates.md and the hard rules below, the place is chosen by hard rule 3, and the delivery names the page that was not read. Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+A page of the set that cannot be read is said to the user; the files are then written from templates.md and the hard rules below, the place is chosen by hard rule 3, and the delivery names the page that was not read.
+Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
 ## Inputs
 
@@ -66,12 +71,17 @@ Produces the **frame**: what the request settles, the kind of work, what this se
 - Work that one session finishes, or whose next session needs nothing of this one, gets no folder: say so in a line and do the work.
 - A folder for this work that already has an `AGENTS.md` is not set up again: read it and go on as it says, which is a session and not a setup.
 - Work that a team shares, or that is code, is a repository's: say so and name `git-repo-setup`.
-- What the app's memory or an earlier conversation says of this work is a pointer and not the folder. Where it shows a folder that this session does not reach, no second one is made and no session is run from what is remembered: say in a line where the work goes on, the conversation that holds it. Its latest file is asked for only where the person wants to go on here, and nothing is said of that conversation beyond what was shown.
+- What the app's memory or an earlier conversation says of this work is a pointer and not the folder. Where it shows a folder that this session does not reach, no second one is made and no session is run from what is remembered: say in a line where the work goes on, the conversation that holds it.
+  Its latest file is asked for only where the person wants to go on here, and nothing is said of that conversation beyond what was shown.
 - A course of English study is `folder-english-self-study`'s, in the learning area: it measures the level, plans the course and runs this skill for the folder. Say so in a line and load it, unless it is the skill that called this one.
 
 ### Phase 2: Plan
 
-Produces the **plan**. Read layout.md and places.md. Recognize the place as places.md "Finding out what this app has" says, writing nothing yet. Ask the questions of Inputs that remain, in one message, and wait for the answers. Then show, briefly, an item each:
+Produces the **plan**.
+Read layout.md and places.md.
+Recognize the place as places.md "Finding out what this app has" says, writing nothing yet.
+Ask the questions of Inputs that remain, in one message, and wait for the answers.
+Then show, briefly, an item each:
 
 - where the work is kept and how the next session starts, in the one line of places.md "Saying it to the person";
 - the tree: the files this run writes, each record with what its columns hold and the rule of its `due`, the folder of what will be made with how its files are named, and what appears later;
@@ -80,11 +90,16 @@ Produces the **plan**. Read layout.md and places.md. Recognize the place as plac
 - how a session starts next time: the words, and the pointer where the app needs one;
 - a schedule, named as a separate question to come, only where the session has a tool that makes one and the work has a rhythm: a task that prepares where the place is reached with nobody at the app (a folder on a computer needs it on with the app open), and one that only reminds where it is not, as with a carried file.
 
-Checkpoint: "Here is the folder. I will:", then each line that holds on a line of its own, the place named as the plan named it: write these files in `<place>`, or create the folder or the document `<name>` there for them; ask the app to remember where it is, or give you that line to paste. "OK?" One word proceeds.
+Checkpoint: "Here is the folder.
+I will:", then each line that holds on a line of its own, the place named as the plan named it: write these files in `<place>`, or create the folder or the document `<name>` there for them; ask the app to remember where it is, or give you that line to paste.
+"OK?"
+One word proceeds.
 
 ### Phase 3: Files
 
-Produces the **folder**. Read sessions.md and templates.md. Write in this order, each file from what was said or the plan approved, and nothing else:
+Produces the **folder**.
+Read sessions.md and templates.md.
+Write in this order, each file from what was said or the plan approved, and nothing else:
 
 1. `profile.md`, which is also the place's test: read it back from the place by its path or its address before anything else is written. Where that fails, stop, say so, and take the next place of places.md. A carried folder has no place to test before it is packed: its test is the archive opened again in phase 4. Then `plan.md`.
 2. A record's file only where its first row of data exists, and a folder of what is made with its first file; until then the map's line holds its columns or its naming.
@@ -100,20 +115,31 @@ Produces the **checked folder**.
 1. Read every file back from the place, not from the conversation. A carried folder is packed first, and what is read back is the archive opened again.
 2. The map and the folder agree: every file there is in the map, every file the work will use has its line, and `profile.md`, `plan.md` and `log.md`, which the routine reads, are there.
 3. Nothing of a template's angle brackets is left but a format the page states, no fact nobody gave, no secret, and each page is within its bound.
-4. The cold read: take `AGENTS.md` alone, as a session that knows nothing, and answer from it what the work is, which files are read at the start, where the next step is found, what each record's columns hold and how its `due` is set, where a thing made goes, and how a session closes. What it does not answer is added to it, as a line that says where the answer lives where that is the profile or the plan.
+4. The cold read: take `AGENTS.md` alone, as a session that knows nothing, and answer from it what the work is, which files are read at the start, where the next step is found, what each record's columns hold and how its `due` is set, where a thing made goes, and how a session closes.
+   What it does not answer is added to it, as a line that says where the answer lives where that is the profile or the plan.
 5. The pointer, as the plan approved it. A carried folder is handed over as its file.
 
 ### Phase 5: Schedule
 
-Only where the plan named one. Ask on its own: "Shall I set a task that <does what> every <when>? It reads <which files> and writes <what>, and it runs only while <what the place needs>." On a yes, make it with the app's tool from the prompt in templates.md, write what it does and when under "Where this folder lives", and read that line back. Where the place cannot be read unattended (sessions.md "A session on a schedule"), the task only reminds, in a line that reads nothing.
+Only where the plan named one.
+Ask on its own: "Shall I set a task that <does what> every <when>?
+It reads <which files> and writes <what>, and it runs only while <what the place needs>."
+On a yes, make it with the app's tool from the prompt in templates.md, write what it does and when under "Where this folder lives", and read that line back.
+Where the place cannot be read unattended (sessions.md "A session on a schedule"), the task only reminds, in a line that reads nothing.
 
 ### Phase 6: Hand over
 
-Produces the **delivery**, one message: where the folder is, the tree in a few lines, how the next session starts (the app opened in the folder, or this conversation opened again, then the words; for a carried folder, that its latest file is attached only in a new conversation), what is open, and what was not verified, said so: that the app reads the start page by itself shows only at the next session, so the message gives the line to say if it does not, "read AGENTS.md first", or for a carried folder "unpack the file and read AGENTS.md in it first"; and a place only the app sees is proven when the next session finds the folder, until when the carried file is the copy that counts. Then offer the plan's first step: on a yes the first session begins, by the start page's routine and with a log line of its own.
+Produces the **delivery**, one message: where the folder is, the tree in a few lines, how the next session starts (the app opened in the folder, or this conversation opened again, then the words; for a carried folder, that its latest file is attached only in a new conversation), what is open, and what was not verified, said so:
+that the app reads the start page by itself shows only at the next session, so the message gives the line to say if it does not, "read AGENTS.md first", or for a carried folder "unpack the file and read AGENTS.md in it first"; and a place only the app sees is proven when the next session finds the folder, until when the carried file is the copy that counts.
+Then offer the plan's first step: on a yes the first session begins, by the start page's routine and with a log line of its own.
 
 ## Run by another skill
 
-A skill that runs one kind of ongoing work runs this one for its folder and hands it what its own run settled: the work and its goal, the profile's facts as it heard or measured them, its records with their columns, the plan's stage and review day, the words that start a session, its own sentence for the start page's first section, the lines its sessions add under "Every session", and the notes it brings with their lines of the map. Nothing handed is asked again, and what is handed is written as handed. The plan here is the place and the pointer, shown in the caller's own plan message where it has one, in the one line of places.md "Saying it to the person", so that one word answers both; a schedule is the caller's to propose, and this skill ends after phase 4, whose cold read covers the caller's lines and notes, and gives the caller the folder's place. A carried folder's file is the caller's to hand over, once, at its own close.
+A skill that runs one kind of ongoing work runs this one for its folder and hands it what its own run settled:
+the work and its goal, the profile's facts as it heard or measured them, its records with their columns, the plan's stage and review day, the words that start a session, its own sentence for the start page's first section, the lines its sessions add under "Every session", and the notes it brings with their lines of the map.
+Nothing handed is asked again, and what is handed is written as handed.
+The plan here is the place and the pointer, shown in the caller's own plan message where it has one, in the one line of places.md "Saying it to the person", so that one word answers both; a schedule is the caller's to propose, and this skill ends after phase 4, whose cold read covers the caller's lines and notes, and gives the caller the folder's place.
+A carried folder's file is the caller's to hand over, once, at its own close.
 
 ## Verdicts
 

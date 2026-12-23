@@ -1,6 +1,8 @@
 # Study: what every course of self-study in this pack shares
 
-A person who learns something by themselves, a little on most days, needs three things that no single conversation gives: a road from where they stand to where they want to be, a sitting short and varied enough to come back to tomorrow, and the right things brought back on the right day. The skills of the learning area give every course the same shape for these, whatever the subject, and each carries only its subject's method: its kinds of sitting, its steps of difficulty, how its level is measured. That shape lives here once, one file per topic.
+A person who learns something by themselves, a little on most days, needs three things that no single conversation gives: a road from where they stand to where they want to be, a sitting short and varied enough to come back to tomorrow, and the right things brought back on the right day.
+The skills of the learning area give every course the same shape for these, whatever the subject, and each carries only its subject's method: its kinds of sitting, its steps of difficulty, how its level is measured.
+That shape lives here once, one file per topic.
 
 | Document | Holds | Read |
 |---|---|---|
@@ -11,7 +13,9 @@ A person who learns something by themselves, a little on most days, needs three 
 
 ## Who reads this
 
-A skill of the learning area, at the first session and on a review day. A daily sitting reads none of it: the course's folder carries the routine in its start page and its notes, written from these pages when the folder was set up, so that a session with no skill and no pack goes on. The folder itself, its files and where it lives, is the repository's set [`/docs/folder/`](/docs/folder/README.md).
+A skill of the learning area, at the first session and on a review day.
+A daily sitting reads none of it: the course's folder carries the routine in its start page and its notes, written from these pages when the folder was set up, so that a session with no skill and no pack goes on.
+The folder itself, its files and where it lives, is the repository's set [`/docs/folder/`](/docs/folder/README.md).
 
 ## What every course does the same way
 
@@ -25,4 +29,7 @@ A skill of the learning area, at the first session and on a review day. A daily 
 
 ## How these pages are written
 
-By topic, saying what holds now. A sentence here holds for every subject; what holds for one (how a text is graded, how a pronunciation is practised) stays in that subject's skill. A number that a course tunes for its learner (the cap of a recall, the days of a box) is given as the value a course starts from. Examples carry placeholders and no learner's goal, level or words.
+By topic, saying what holds now.
+A sentence here holds for every subject; what holds for one (how a text is graded, how a pronunciation is practised) stays in that subject's skill.
+A number that a course tunes for its learner (the cap of a recall, the days of a box) is given as the value a course starts from.
+Examples carry placeholders and no learner's goal, level or words.

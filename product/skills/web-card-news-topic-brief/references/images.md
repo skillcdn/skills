@@ -1,14 +1,20 @@
 # Images: where they come from, clips, frames, downloading, measuring, crediting
 
-How the post's image set is made: where images and video are looked for and in what order, how each is found, downloaded and measured, which show on a slide and which do not, how a role is assigned, and how the credit line is written. The set's job is to show the story: the person, the place, the scene or the thing each beat names, legibly at phone size, with a credit the caption can print. A picture that shows none of that is not an image of the story.
+How the post's image set is made: where images and video are looked for and in what order, how each is found, downloaded and measured, which show on a slide and which do not, how a role is assigned, and how the credit line is written.
+The set's job is to show the story: the person, the place, the scene or the thing each beat names, legibly at phone size, with a credit the caption can print.
+A picture that shows none of that is not an image of the story.
 
 ## What the set must hold
 
-One image per beat, and one spare per beat where photographs will be cropped: at least one legible image that works as a portrait cover (vertical, or horizontal with its subject central enough to crop; a clear frame where the spec's cover is itself a frame kept whole), the subject shots the facts need, and a mood shot. The spec's slide types say how the account treats its images. An account that keeps frames whole needs as many clear frames per beat as its type's `frames_per_slide`, each with a caption that states a fact of the table; a type that carries a page capture (a source card) needs the capture of each article a slide may cite. With no spec, photographs are taken as cropped full-bleed and frames one per beat, said at the brief checkpoint.
+One image per beat, and one spare per beat where photographs will be cropped: at least one legible image that works as a portrait cover (vertical, or horizontal with its subject central enough to crop; a clear frame where the spec's cover is itself a frame kept whole), the subject shots the facts need, and a mood shot.
+The spec's slide types say how the account treats its images.
+An account that keeps frames whole needs as many clear frames per beat as its type's `frames_per_slide`, each with a caption that states a fact of the table; a type that carries a page capture (a source card) needs the capture of each article a slide may cite.
+With no spec, photographs are taken as cropped full-bleed and frames one per beat, said at the brief checkpoint.
 
 ## Where images come from
 
-Start from what each beat has to show, read from the facts: the subject, the scene of the event, the thing a fact names, the document or the post the story is about. Then look in this order, and stop when every beat has what the set must hold:
+Start from what each beat has to show, read from the facts: the subject, the scene of the event, the thing a fact names, the document or the post the story is about.
+Then look in this order, and stop when every beat has what the set must hold:
 
 | Order | Source | Credit | When |
 |---|---|---|---|
@@ -19,40 +25,64 @@ Start from what each beat has to show, read from the facts: the subject, the sce
 | 5 | A capture of a page the story is about or the articles cite (an advisory, a notice, a release, a post), or of the subject's own public page, taken by the run's browser at a width that reads at phone size and kept whole | The page's owner, with the address and the day | When 1 to 4 give no picture of what a beat names, as for a story about software or a document, or the spec has a type that carries a capture |
 | 6 | An image search | The page the image was found on | Last, for a beat 1 to 5 left unshown; said at the brief checkpoint with what was looked for first |
 
-A source this host cannot read is one among several ([tool-notes.md](tool-notes.md) "A site this host cannot read"): it is named in the brief's `notes` as not reached and the next source in the order is read, without a stop, and the checkpoint and the delivery say so. A stock library or a generated image is used only when the user asks for it, and the credit says so. Which source each image came from goes in `source_kind` of its entry (`video-clip`, `article-figure`, `share-image`, `video-frame`, `subject-page`, `page-capture`, `image-search`, `user`).
+A source this host cannot read is one among several ([tool-notes.md](tool-notes.md) "A site this host cannot read"): it is named in the brief's `notes` as not reached and the next source in the order is read, without a stop, and the checkpoint and the delivery say so.
+A stock library or a generated image is used only when the user asks for it, and the credit says so.
+Which source each image came from goes in `source_kind` of its entry (`video-clip`, `article-figure`, `share-image`, `video-frame`, `subject-page`, `page-capture`, `image-search`, `user`).
 
 ## A clip of the story's video
 
-The story's own video is the one the articles and the boards where the story is talked about name; a re-upload, another outlet's edit with its captions and logo, or a video that is only about the same subject is not it. How a video is fetched, which range is worth cutting and how it is cut, with what that takes, is the pack's [video-clips.md](/docs/browser/video-clips.md), read before the first video is opened; the downloaded video goes into a cache beside the tools folder (`card-news/tools/cache/`), never into the brief folder. This skill adds two things. The range shows what a beat names, and shows it better than the photographs do. And the research does not know the slide the clip will sit in, so it cuts to no strip: the clip keeps the source's own ratio, less a band or a bar at an edge, scaled down to the canvas's height where the source is taller, and the build crops it to its slide.
+The story's own video is the one the articles and the boards where the story is talked about name; a re-upload, another outlet's edit with its captions and logo, or a video that is only about the same subject is not it.
+How a video is fetched, which range is worth cutting and how it is cut, with what that takes, is the pack's [video-clips.md](/docs/browser/video-clips.md), read before the first video is opened; the downloaded video goes into a cache beside the tools folder (`card-news/tools/cache/`), never into the brief folder.
+This skill adds two things.
+The range shows what a beat names, and shows it better than the photographs do.
+And the research does not know the slide the clip will sit in, so it cuts to no strip: the clip keeps the source's own ratio, less a band or a bar at an edge, scaled down to the canvas's height where the source is taller, and the build crops it to its slide.
 
-Each clip gives two entries: the clip itself (`source_kind` `video-clip`, the file `img/<name>.mp4`, the source's `url`, `from` and `to` in seconds of the source, `seconds`, `px`, `shows`, `credit`, `legibility`, `watermark`, `role`), and its first frame as a `video-frame` entry with `poster_of` naming the clip's file. Both carry the clip file's own size as `px`, read from the file. `legibility` is judged as an image's is, on the poster and on a frame from the middle of the range; `watermark` says which mark stays in view. `credits.md` says whose video it is and which seconds.
+Each clip gives two entries: the clip itself (`source_kind` `video-clip`, the file `img/<name>.mp4`, the source's `url`, `from` and `to` in seconds of the source, `seconds`, `px`, `shows`, `credit`, `legibility`, `watermark`, `role`), and its first frame as a `video-frame` entry with `poster_of` naming the clip's file.
+Both carry the clip file's own size as `px`, read from the file.
+`legibility` is judged as an image's is, on the poster and on a frame from the middle of the range; `watermark` says which mark stays in view.
+`credits.md` says whose video it is and which seconds.
 
-No video of the story, a video behind a login, or a clip that shows the thing worse than a photograph: the set is photographs alone. No tool on this host to cut one: the video's frames where they can be captured (below), else photographs. Each is a normal result, said in one line at the checkpoint with what was looked for and which tool was missing; a clip is never added to have one.
+No video of the story, a video behind a login, or a clip that shows the thing worse than a photograph: the set is photographs alone.
+No tool on this host to cut one: the video's frames where they can be captured (below), else photographs.
+Each is a normal result, said in one line at the checkpoint with what was looked for and which tool was missing; a clip is never added to have one.
 
 ## Finding the images in an article
 
-An article's photographs are found as [reading-pages.md](/docs/browser/reading-pages.md) "The images on a page" says: its figure elements, each with the caption and the credit printed beside it (the agency's byline, a photographer, a "provided by"), the largest copy where several outlets carry one photograph. This skill adds the credit: a photograph several outlets carry is credited to its agency, with the outlet noted as where it appeared; the share image in the page's metadata, taken only where the article has one photograph, is credited to the outlet, with `source_kind` `share-image`.
+An article's photographs are found as [reading-pages.md](/docs/browser/reading-pages.md) "The images on a page" says: its figure elements, each with the caption and the credit printed beside it (the agency's byline, a photographer, a "provided by"), the largest copy where several outlets carry one photograph.
+This skill adds the credit: a photograph several outlets carry is credited to its agency, with the outlet noted as where it appeared; the share image in the page's metadata, taken only where the article has one photograph, is credited to the outlet, with `source_kind` `share-image`.
 
 ## Frames from a clip the articles cite
 
-A report's clip on the broadcaster's public video channel, or the footage the story is about on the channel the articles name, is captured from its public watch page with [video-frames.example.mjs](../scripts/video-frames.example.mjs) (a shell with Node.js and a Chromium-family browser; `playwright-core` is borrowed from a neighbouring project's install through `PLAYWRIGHT_FROM`, else installed once into the tools folder `card-news/tools/` beside the brief folders and never into a brief folder, which is handed over, the install said in a line and a browser download asked first, as [headless.md](/docs/browser/headless.md) says); how the watch page behaves, and the other routes to a clip's frames, are in [video-frames.md](/docs/browser/video-frames.md). The script is written against the watch page of the largest video platform, where broadcasters publish their reports: a clip the articles link on the broadcaster's own player is looked for on the broadcaster's channel there first. Where the script cannot run and the driven browser can save a screenshot to a file, the clip is stepped by hand (play, pause, save, note the time); where the browser only shows screenshots to the agent, the clip is listed as a source by its address and the delivery says the frames were not taken. The script saves a frame every few seconds of video, named by its time code in tenths of a second (`t00120.jpg` is 12.0 seconds, so `&t=12s` in the entry's `url`), with `frames.tsv` beside them (seconds, served width by height, file), appended on every run, so a rerun gets an empty folder. A clip of several minutes runs for minutes; run it in the background.
+A report's clip on the broadcaster's public video channel, or the footage the story is about on the channel the articles name, is captured from its public watch page with [video-frames.example.mjs](../scripts/video-frames.example.mjs) (a shell with Node.js and a Chromium-family browser;
+`playwright-core` is borrowed from a neighbouring project's install through `PLAYWRIGHT_FROM`, else installed once into the tools folder `card-news/tools/` beside the brief folders and never into a brief folder, which is handed over, the install said in a line and a browser download asked first, as [headless.md](/docs/browser/headless.md) says);
+how the watch page behaves, and the other routes to a clip's frames, are in [video-frames.md](/docs/browser/video-frames.md).
+The script is written against the watch page of the largest video platform, where broadcasters publish their reports: a clip the articles link on the broadcaster's own player is looked for on the broadcaster's channel there first.
+Where the script cannot run and the driven browser can save a screenshot to a file, the clip is stepped by hand (play, pause, save, note the time); where the browser only shows screenshots to the agent, the clip is listed as a source by its address and the delivery says the frames were not taken.
+The script saves a frame every few seconds of video, named by its time code in tenths of a second (`t00120.jpg` is 12.0 seconds, so `&t=12s` in the entry's `url`), with `frames.tsv` beside them (seconds, served width by height, file), appended on every run, so a rerun gets an empty folder.
+A clip of several minutes runs for minutes; run it in the background.
 
-Capture the whole clip once into a capture folder of its own in the brief folder (`frames/<clip>/`, never `img/`), then choose: the frames whose own captions or graphics state a fact of the table (a subtitle, a name card, a graphic), the ones that show the subject clearly, and one frame per scene the beats name, or as many per beat as the spec's type stacks on one slide. A kept frame is copied into `img/` as `<clip>_<its time code name>.jpg`; the rest stay in the capture folder, with one line in `credits.md` for the clip. Each kept frame's `caption` is the text printed on it, as printed; its `url` is the clip's address with the time; its `credit` is the broadcaster and the program as the clip shows them, with the clip's publication date, and where the clip names the footage's origin (a viewer's camera, the subject's own channel, a public body), that origin goes in `notes` and in the delivery. Faces the broadcaster blurred stay blurred.
+Capture the whole clip once into a capture folder of its own in the brief folder (`frames/<clip>/`, never `img/`), then choose: the frames whose own captions or graphics state a fact of the table (a subtitle, a name card, a graphic), the ones that show the subject clearly, and one frame per scene the beats name, or as many per beat as the spec's type stacks on one slide.
+A kept frame is copied into `img/` as `<clip>_<its time code name>.jpg`; the rest stay in the capture folder, with one line in `credits.md` for the clip.
+Each kept frame's `caption` is the text printed on it, as printed; its `url` is the clip's address with the time; its `credit` is the broadcaster and the program as the clip shows them, with the clip's publication date, and where the clip names the footage's origin (a viewer's camera, the subject's own channel, a public body), that origin goes in `notes` and in the delivery.
+Faces the broadcaster blurred stay blurred.
 
 ## Finding by search
 
-For a beat the sources above left unshown, an image search of the subject's name with the event: open the page each result sits on and take the image from that page, never from the thumbnail, credited to that page with the credit it prints. Where the host's search tool returns text results only, an image search engine's results page opened in the browser at hand, driven or headless, lists the images with the page each sits on (checked 2026-10).
+For a beat the sources above left unshown, an image search of the subject's name with the event: open the page each result sits on and take the image from that page, never from the thumbnail, credited to that page with the credit it prints.
+Where the host's search tool returns text results only, an image search engine's results page opened in the browser at hand, driven or headless, lists the images with the page each sits on (checked 2026-10).
 
 ## Downloading and measuring
 
 - One file per image, named for its source and subject (`<outlet>_<subject>.jpg`; a frame as the script names it, by its time code), into `img/` of the brief folder, after the pick and never before.
-- Request each, and read its pixel size from the file, as [reading-pages.md](/docs/browser/reading-pages.md) "Downloading a file" says; [image-size.example.mjs](../scripts/image-size.example.mjs) reads JPEG, PNG and WebP. A frame's `px` is the resolution the clip was served at, read from the capture table, not the capture file's size, which is always the box's.
+- Request each, and read its pixel size from the file, as [reading-pages.md](/docs/browser/reading-pages.md) "Downloading a file" says; [image-size.example.mjs](../scripts/image-size.example.mjs) reads JPEG, PNG and WebP.
+  A frame's `px` is the resolution the clip was served at, read from the capture table, not the capture file's size, which is always the box's.
 - Note where a logo, a watermark or a credit mark sits (a corner, the lower edge), because the build crops around it where the account crops and keeps it where the account keeps it.
 - Downloads not kept go to `img-unused/` with one line each in `credits.md` on why (a duplicate, smaller, a large mark, unreadable), so that the user or the build can swap one in.
 
 ## Choosing
 
-The canvas is the brief's `canvas`, as the skill's Inputs derive it. An image rendered full-bleed at that size is judged by its own size; a frame the account keeps whole at the canvas width is judged against that width:
+The canvas is the brief's `canvas`, as the skill's Inputs derive it.
+An image rendered full-bleed at that size is judged by its own size; a frame the account keeps whole at the canvas width is judged against that width:
 
 | Image | At the canvas |
 |---|---|
@@ -66,7 +96,10 @@ Where no image of a beat reaches the canvas, look for the same photograph's larg
 
 ### Legibility and what an image is
 
-Every image is judged as a phone reader will see it, at about a third of the canvas width (the file shown in the driven browser or the host's browser pane at that width; or, with `playwright-core` at hand, a headless page that shows the file at that width, screenshotted, as the pack's [rendering-html.md](/docs/browser/rendering-html.md) "Looking at a render" says, since Node.js has no image resize of its own): the subject must be made out and any text on it read. `legibility` in the entry is `clear`, `soft` (usable, with the factor or the reason in `notes`) or `unreadable`. The judgement is made here, image by image, so that the build never has to make it.
+Every image is judged as a phone reader will see it, at about a third of the canvas width (the file shown in the driven browser or the host's browser pane at that width;
+or, with `playwright-core` at hand, a headless page that shows the file at that width, screenshotted, as the pack's [rendering-html.md](/docs/browser/rendering-html.md) "Looking at a render" says, since Node.js has no image resize of its own): the subject must be made out and any text on it read.
+`legibility` in the entry is `clear`, `soft` (usable, with the factor or the reason in `notes`) or `unreadable`.
+The judgement is made here, image by image, so that the build never has to make it.
 
 `shows` says in the post's language what the image shows (the person by name as the articles give it, the scene, the thing), so that the build matches each slide's text to an image that shows what it names; a frame's `shows` includes what its caption states.
 
@@ -79,7 +112,8 @@ Every image is judged as a phone reader will see it, at about a third of the can
 
 ## Roles
 
-`cover` for the image that reads at portrait with the subject central; `subject` for what the facts are about; `scene` for the event's place or moment; `mood` for a scene without a subject, which takes a note or a dim overlay; `detail` for a close view that illustrates one beat; `illustration` for a re-enactment, a drawing or a generated image inside the material, never shown as a photograph of the event.
+`cover` for the image that reads at portrait with the subject central; `subject` for what the facts are about; `scene` for the event's place or moment; `mood` for a scene without a subject, which takes a note or a dim overlay;
+`detail` for a close view that illustrates one beat; `illustration` for a re-enactment, a drawing or a generated image inside the material, never shown as a photograph of the event.
 
 ## The entry
 
@@ -103,4 +137,7 @@ A clip's two entries are in [topic-brief.example.json](../assets/topic-brief.exa
 
 ## credits.md and the credit line
 
-`credits.md` beside the brief has two parts. First, one line per kept image or clip, in the order of the entries: the file name, a separator (` | `), then the credit as the entry gives it (the agency or the broadcaster and program, the photographer where named, the outlet or channel, the date; for a clip, whose video and which seconds), written in the spec's `caption.credit_line_pattern` where a spec exists. Then, under a heading of its own, the set-aside list: one line per file in `img-unused/` with the reason, and one per capture folder. The caption's credit line is the build's to write from the first part, for the images it placed: in the spec's pattern, or, with no spec, the word for "photo" in the post's language, a separator, then the agencies, photographers, broadcasters and accounts in the order of the slides, each once, the outlet where it is the credit.
+`credits.md` beside the brief has two parts.
+First, one line per kept image or clip, in the order of the entries: the file name, a separator (` | `), then the credit as the entry gives it (the agency or the broadcaster and program, the photographer where named, the outlet or channel, the date; for a clip, whose video and which seconds), written in the spec's `caption.credit_line_pattern` where a spec exists.
+Then, under a heading of its own, the set-aside list: one line per file in `img-unused/` with the reason, and one per capture folder.
+The caption's credit line is the build's to write from the first part, for the images it placed: in the spec's pattern, or, with no spec, the word for "photo" in the post's language, a separator, then the agencies, photographers, broadcasters and accounts in the order of the slides, each once, the outlet where it is the credit.

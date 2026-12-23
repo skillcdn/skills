@@ -1,15 +1,24 @@
 # Small figures: the drawing beside a number
 
-The small figures that stand beside a number on the cover and the contents: what they may show, and a snippet for each shape. Read at the build, before the cover and the contents are written. A small figure makes a reader want the slide behind the number; it is a picture of what the number is about, not a chart to read values from.
+The small figures that stand beside a number on the cover and the contents: what they may show, and a snippet for each shape.
+Read at the build, before the cover and the contents are written.
+A small figure makes a reader want the slide behind the number; it is a picture of what the number is about, not a chart to read values from.
 
 ## What a small figure may show
 
-- **A different shape for every item.** On one slide no two small figures are of one kind: three little line charts in a row read as decoration.
-- **Real values or no values.** A series is drawn through the values measured, at least three, and bends where they bend. Two values are never joined by a straight line, and no value is invented to make a line bend: a figure of two values is an arrow, a pair of bars or a count. Beside a number that has values behind it (a series by year, a pair, a count), the figure is drawn from them: a pictogram below stands only beside an item with none, and two on a cover drawn with no values read as decoration and were sent back.
-- **Counts are exact.** A figure of units holds the number it says (six of ten is six filled and four faint) and carries `data-count` on the group.
-- **One colour.** A snippet draws in `currentColor`, with the part that is not the point at a lower opacity; the element around it sets the colour.
+- **A different shape for every item.**
+  On one slide no two small figures are of one kind: three little line charts in a row read as decoration.
+- **Real values or no values.**
+  A series is drawn through the values measured, at least three, and bends where they bend.
+  Two values are never joined by a straight line, and no value is invented to make a line bend: a figure of two values is an arrow, a pair of bars or a count.
+  Beside a number that has values behind it (a series by year, a pair, a count), the figure is drawn from them: a pictogram below stands only beside an item with none, and two on a cover drawn with no values read as decoration and were sent back.
+- **Counts are exact.**
+  A figure of units holds the number it says (six of ten is six filled and four faint) and carries `data-count` on the group.
+- **One colour.**
+  A snippet draws in `currentColor`, with the part that is not the point at a lower opacity; the element around it sets the colour.
 
-Each snippet is an `svg` on a `0 0 96 48` box, set to 96 by 48 pixels beside the number. Change the coordinates to the figure's own values; the shapes here are placeholders.
+Each snippet is an `svg` on a `0 0 96 48` box, set to 96 by 48 pixels beside the number.
+Change the coordinates to the figure's own values; the shapes here are placeholders.
 
 ## A measured series
 
@@ -33,7 +42,8 @@ For one thing that split into two courses: one made easy while the other stayed 
 <svg viewBox="0 0 96 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 42V8M16 20 28 8l12 12"/><path d="M68 6v34M56 28l12 12 12-12" opacity=".4"/></svg>
 ```
 
-For two values that moved against each other. The one the number speaks of is the full one.
+For two values that moved against each other.
+The one the number speaks of is the full one.
 
 ## Past a mark
 

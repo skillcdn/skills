@@ -1,6 +1,8 @@
 # The deck file
 
-One JSON file holds the deck: `meta` and `slides`. The helper `scripts/render.py` reads exactly this; an HTML written by hand follows the same structure so that the next run can edit it in the same place. Which blocks a slide takes is decided by the register ([registers.md](registers.md)); this page says what each block is.
+One JSON file holds the deck: `meta` and `slides`.
+The helper `scripts/render.py` reads exactly this; an HTML written by hand follows the same structure so that the next run can edit it in the same place.
+Which blocks a slide takes is decided by the register ([registers.md](registers.md)); this page says what each block is.
 
 ## meta
 
@@ -26,15 +28,22 @@ Keys whose values are paths, ids or icon names (`logo`, `logo_white`, `client_lo
 
 ## Marks, icons and photographs
 
-A named product is shown by its mark: an image path in `logo`, `symbol`, `logos` or `center_logos`, from its brand assets. A line icon (`icon`, one of the names in layout.md "Icons") is for the rare item whose meaning a word does not carry, never one per item and never a stand-in for a named product. A photograph (`photo` on a cover, `src` in a `photo` block) is a file the organization or the user supplied; nothing is generated.
+A named product is shown by its mark: an image path in `logo`, `symbol`, `logos` or `center_logos`, from its brand assets.
+A line icon (`icon`, one of the names in layout.md "Icons") is for the rare item whose meaning a word does not carry, never one per item and never a stand-in for a named product.
+A photograph (`photo` on a cover, `src` in a `photo` block) is a file the organization or the user supplied; nothing is generated.
 
 ## slides
 
-A slide is `{"type": ..., ...}`. Three types.
+A slide is `{"type": ..., ...}`.
+Three types.
 
-- **cover**: `title_lines` (one or two), `tagline` (one short line naming the substance of the work). Proposal: optional `footer` (`true` for the client, date and brand line, or a string for one line of the organization's own). Report: `kind` (the document's kind, as a label), `meta_rows` (`[label, value]` pairs: author, date, classification), optional `photo` (a path).
-- **closing**: `title` ("감사합니다", "Thank you") and `contact` (lines). Dark page, white logo, centered.
-- **content**: `title`, optional `section` (a report's section label, "01 Summary", the same on every slide of the section), optional `toc_sub` (the contents' one line for the section, on its first slide), optional `subtitle` (one sentence, only where the slide needs it), optional `logo` (at the header's right; rarely right), `tag` (a chip), `valign: "center"` (one or two short blocks centered), and `blocks`: one to three, three only when each is short.
+- **cover**: `title_lines` (one or two), `tagline` (one short line naming the substance of the work).
+  Proposal: optional `footer` (`true` for the client, date and brand line, or a string for one line of the organization's own).
+  Report: `kind` (the document's kind, as a label), `meta_rows` (`[label, value]` pairs: author, date, classification), optional `photo` (a path).
+- **closing**: `title` ("감사합니다", "Thank you") and `contact` (lines).
+  Dark page, white logo, centered.
+- **content**: `title`, optional `section` (a report's section label, "01 Summary", the same on every slide of the section), optional `toc_sub` (the contents' one line for the section, on its first slide), optional `subtitle` (one sentence, only where the slide needs it), optional `logo` (at the header's right;
+  rarely right), `tag` (a chip), `valign: "center"` (one or two short blocks centered), and `blocks`: one to three, three only when each is short.
 
 ## Blocks
 
@@ -64,4 +73,5 @@ A slide is `{"type": ..., ...}`. Three types.
 ## Writing the strings
 
 - A `title` names; a `subtitle` is the slide's one-sentence message; a `statement` is the message in full; `desc` is a full sentence; a fact value, a node's sub line, a table cell or a profile line is a phrase or a number; a `kpi` label is one sentence and its `tag` names the source or says "to be confirmed" in the deck's language.
-- One idea per row, step, node, cell or fact; where the outline has more, split the slide. A quality bar is a floor with the ceiling open, two sentences.
+- One idea per row, step, node, cell or fact; where the outline has more, split the slide.
+  A quality bar is a floor with the ceiling open, two sentences.

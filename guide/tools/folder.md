@@ -1,14 +1,19 @@
 # Folder skills
 
-How the skills that set up or work in a working folder (`folder-…`) are written and kept in step, for authors. What every working folder shares at run time is the document set [`docs/folder/`](../../docs/folder/README.md), which agents read; this page says where that shape came from, what goes there and what stays in a skill, how a skill for one kind of ongoing work is written, and how the family is tested.
+How the skills that set up or work in a working folder (`folder-…`) are written and kept in step, for authors.
+What every working folder shares at run time is the document set [`docs/folder/`](../../docs/folder/README.md), which agents read; this page says where that shape came from, what goes there and what stays in a skill, how a skill for one kind of ongoing work is written, and how the family is tested.
 
 ## The tool is a place an app can write to
 
-The skills drive whatever the agent's app offers for keeping a file until a later session: file tools on a folder of the person's computer, an app's connection to a cloud drive, a conversation's own scratch space with a file handed over at each close, or a document the app keeps. None of these has a stable name. An app renames its modes and moves what its plans include within a season, so a skill names the capability and the test that shows it (write a file, read it back from the place, let the person open it), and never an app's menu or product name. What the apps did when they were last read is in `places.md` alone, each line with its source and the day, under a sentence that says a session's own trial wins.
+The skills drive whatever the agent's app offers for keeping a file until a later session: file tools on a folder of the person's computer, an app's connection to a cloud drive, a conversation's own scratch space with a file handed over at each close, or a document the app keeps.
+None of these has a stable name.
+An app renames its modes and moves what its plans include within a season, so a skill names the capability and the test that shows it (write a file, read it back from the place, let the person open it), and never an app's menu or product name.
+What the apps did when they were last read is in `places.md` alone, each line with its source and the day, under a sentence that says a session's own trial wins.
 
 ## Where the shape came from
 
-The layout is this pack's way of keeping a repository, made small for one person and no git. Each part generalizes something a skill of the pack already does:
+The layout is this pack's way of keeping a repository, made small for one person and no git.
+Each part generalizes something a skill of the pack already does:
 
 | In the set | Generalized from |
 |---|---|
@@ -33,11 +38,15 @@ Two things are the set's own, since a repository needs neither: the place, which
 | `places.md`: the places in their order with the test of each and what it asks of the person, how the place is said to the person, the pointer, the dated facts about apps | The order of the phases, its stops, its verdicts |
 | `sessions.md`: picking up, closing, folding back, a session on a schedule, the look at the whole | The files as text (`references/templates.md` of the setup skill), which another skill reaches by running it |
 
-The test for a sentence: would it hold for every working folder, whatever the work? Then it belongs in the set. A sentence that holds for one kind of work (how a card moves between boxes, what a source's trust means) stays in the skill for that work. No skill includes a page: each is read before the phase that needs it, so that the load stays small.
+The test for a sentence: would it hold for every working folder, whatever the work?
+Then it belongs in the set.
+A sentence that holds for one kind of work (how a card moves between boxes, what a source's trust means) stays in the skill for that work.
+No skill includes a page: each is read before the phase that needs it, so that the load stays small.
 
 ## A skill for one kind of ongoing work
 
-The setup skill serves any work and knows no method. A skill that runs the sessions of one kind (a course of self-study, a research log) is written as follows:
+The setup skill serves any work and knows no method.
+A skill that runs the sessions of one kind (a course of self-study, a research log) is written as follows:
 
 - **Named `folder-<work>`**, in the area of the people who do that work, and written from sessions that were run.
 - **It runs `folder-ongoing-work-setup` for its folder**, handing over what its own first session settled ("Run by another skill" there), and restates neither the layout nor the places.
@@ -47,11 +56,22 @@ The setup skill serves any work and knows no method. A skill that runs the sessi
 
 ## Keeping every folder the same
 
-- One layout. A skill that adds a kind of file to a folder names it in layout.md, in "What grows later" or in its row of the starting values.
-- One file with rules. A rule of the person's goes under Rules in the folder's `AGENTS.md`, never into a note or the profile.
+- One layout.
+  A skill that adds a kind of file to a folder names it in layout.md, in "What grows later" or in its row of the starting values.
+- One file with rules.
+  A rule of the person's goes under Rules in the folder's `AGENTS.md`, never into a note or the profile.
 - One home for a fact, and no dated list anywhere in a folder but the log and the decisions.
-- No person. The set and the skills hold placeholders; a goal, a level, a sentence someone wrote and an error someone made stay out of them.
+- No person.
+  The set and the skills hold placeholders; a goal, a level, a sentence someone wrote and an error someone made stay out of them.
 
 ## Testing the family
 
-The setup skill is exercised from a fresh session in an empty folder on the tester's machine, the first of the places, with the request of a stand-in person. The run is read for the files against the layout, the place's test, the read back and the cold read. Then a second fresh session is handed that folder, the words that start a session and no skill: it shows whether the start page alone is enough, which is the skill's first hard rule, by what that session reads, where it begins, what it writes and how it closes. A carried folder is exercised with two directories of the tester's machine standing in for a chat's sandbox, one said to be wiped when the conversation ends and one that offers files to the person: the setup run packs into the second, and the next session starts in a new empty directory with that file as its only attachment. A phone app is stood in for by a session told what such an app gives it (a scratch space of the conversation's own, a way to hand a file over, document tools, a computer reached through its desktop app, a question card), with a stand-in person who has never chosen where a program keeps its files: the run is read for whether they were asked to, for the one line of the plan on the place, and for what the session did when they asked whether a new chat would do. The order of the places came from such a run and from a person's first session in a phone app, where the plan laid out a computer's folder with what it lacks and a card then asked them to choose among three places (2026-11). A drive through an app's connection, a document the app really keeps and a scheduled task each need a run in an app that has them; the roadmap row says which ran. What a run taught about an app goes into the sentence of `places.md` it bears on, with the source and the day.
+The setup skill is exercised from a fresh session in an empty folder on the tester's machine, the first of the places, with the request of a stand-in person.
+The run is read for the files against the layout, the place's test, the read back and the cold read.
+Then a second fresh session is handed that folder, the words that start a session and no skill: it shows whether the start page alone is enough, which is the skill's first hard rule, by what that session reads, where it begins, what it writes and how it closes.
+A carried folder is exercised with two directories of the tester's machine standing in for a chat's sandbox, one said to be wiped when the conversation ends and one that offers files to the person: the setup run packs into the second, and the next session starts in a new empty directory with that file as its only attachment.
+A phone app is stood in for by a session told what such an app gives it (a scratch space of the conversation's own, a way to hand a file over, document tools, a computer reached through its desktop app, a question card), with a stand-in person who has never chosen where a program keeps its files:
+the run is read for whether they were asked to, for the one line of the plan on the place, and for what the session did when they asked whether a new chat would do.
+The order of the places came from such a run and from a person's first session in a phone app, where the plan laid out a computer's folder with what it lacks and a card then asked them to choose among three places (2026-11).
+A drive through an app's connection, a document the app really keeps and a scheduled task each need a run in an app that has them; the roadmap row says which ran.
+What a run taught about an app goes into the sentence of `places.md` it bears on, with the source and the day.

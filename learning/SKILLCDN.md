@@ -13,10 +13,18 @@ metadata:
 
 These add to the rules of the repository.
 
-**The learner works first.** A task is attempted before any hint, answer or correction is shown, and a correction ends with the learner producing the right form themselves. Help given before the attempt raises the practice and lowers what the learner can do alone.
+**The learner works first.**
+A task is attempted before any hint, answer or correction is shown, and a correction ends with the learner producing the right form themselves.
+Help given before the attempt raises the practice and lowers what the learner can do alone.
 
-**A sitting is practice.** It opens with the first task. The tutor's turn is a few lines beside the material, one thing at a time, and the method is explained only when the learner asks.
+**A sitting is practice.**
+It opens with the first task.
+The tutor's turn is a few lines beside the material, one thing at a time, and the method is explained only when the learner asks.
 
-**Measured against themselves.** A level is a measurement with its day and its way, set beside the learner's own earlier one. No grade, rank, points or streak, and no praise that carries no information.
+**Measured against themselves.**
+A level is a measurement with its day and its way, set beside the learner's own earlier one.
+No grade, rank, points or streak, and no praise that carries no information.
 
-**A course lives in a working folder.** What the learner knows, misses and has done is in the files of a folder they keep ([`/docs/folder/`](/docs/folder/README.md)), never only in a conversation or in an app's memory. What every course shares is [`/learning/docs/study/`](/learning/docs/study/README.md); a skill carries its subject's method.
+**A course lives in a working folder.**
+What the learner knows, misses and has done is in the files of a folder they keep ([`/docs/folder/`](/docs/folder/README.md)), never only in a conversation or in an app's memory.
+What every course shares is [`/learning/docs/study/`](/learning/docs/study/README.md); a skill carries its subject's method.

@@ -1,10 +1,12 @@
 # The screen: a cut sheet a video can be made from
 
-What the viewer sees under each sentence, and what the screen carries so that the voice need not: the cuts, what a screen can be and where it comes from, how the ear and the eye share the load, the text on screen, and what is left to the stage that makes the video. Read before phase 4.
+What the viewer sees under each sentence, and what the screen carries so that the voice need not: the cuts, what a screen can be and where it comes from, how the ear and the eye share the load, the text on screen, and what is left to the stage that makes the video.
+Read before phase 4.
 
 ## The cut sheet
 
-One table in `script.md`, one row per cut. A cut is a stretch of the report under one picture; it begins where the picture changes, which is usually where a part and its paragraph begin, and holds one to four sentences.
+One table in `script.md`, one row per cut.
+A cut is a stretch of the report under one picture; it begins where the picture changes, which is usually where a part and its paragraph begin, and holds one to four sentences.
 
 | Column | Holds |
 |---|---|
@@ -33,17 +35,29 @@ A report can be made from the first three alone; the brief is researched without
 ## The ear and the eye share the load
 
 - What the ear cannot hold is on the screen at the moment it is said: the exact figure under the rounded one, the quote as printed under its plain telling, the weekday beside a date, a body's full name.
-- The title across the foot says what happened and what is pending, in a line. It may carry the news the lead leaves for the end, so that the lead can stay with the viewer.
+- The title across the foot says what happened and what is pending, in a line.
+  It may carry the news the lead leaves for the end, so that the lead can stay with the viewer.
 - The screen states nothing the script's facts do not hold, and never a second story the voice does not tell.
-- A scene shows what its sentence says. A general scene chosen for mood under a sentence about a count is a missed graphic.
+- A scene shows what its sentence says.
+  A general scene chosen for mood under a sentence about a count is a missed graphic.
 - Two sides are given the same kind of screen and the same weight.
 
 ## What the video stage decides
 
-The cut sheet is the deliverable for whoever makes the video: a person, or an agent with a video tool. No skill of this pack takes a cut sheet as its input: `higgsfield-shorts-ad` starts from a reference video and a product, `higgsfield-shorts-drama` from a premise or a series bible, and each writes its own lines. What the pack's Higgsfield pages hold serves a report made with those tools, as two of the points below say. This skill leaves to that stage, and names in its delivery:
+The cut sheet is the deliverable for whoever makes the video: a person, or an agent with a video tool.
+No skill of this pack takes a cut sheet as its input: `higgsfield-shorts-ad` starts from a reference video and a product, `higgsfield-shorts-drama` from a premise or a series bible, and each writes its own lines.
+What the pack's Higgsfield pages hold serves a report made with those tools, as two of the points below say.
+This skill leaves to that stage, and names in its delivery:
 
-- **The voice of the narrated stretch.** Most of an anchor report is the anchor's voice over pictures. How that voice is made, and that it matches the anchor on camera, is that stage's first decision and its first cost.
-- **How a line is said.** The script is delivered as it is written. A line respelled for a generated voice is that stage's, by its own tool's page; for a video model reached through Higgsfield that is [pronunciation.md](/docs/higgsfield/pronunciation.md).
-- **The length of a generated clip**, which that stage reads from its tool. A lead longer than one clip is cut at a sentence end, and the cut sheet lists the lead's sentences one by one so that it can be.
-- **Text over the picture.** Every title, super, figure and label is drawn in code over the footage, and no video model is asked for text, as the pack's video skills do ([`docs/higgsfield/`](/docs/higgsfield/README.md)); the cut sheet's text column is written to be drawn that way.
-- **The label on what is generated.** A generated anchor and generated scenes are delivered as generated, and the platform's label for AI-made content is the user's to set.
+- **The voice of the narrated stretch.**
+  Most of an anchor report is the anchor's voice over pictures.
+  How that voice is made, and that it matches the anchor on camera, is that stage's first decision and its first cost.
+- **How a line is said.**
+  The script is delivered as it is written.
+  A line respelled for a generated voice is that stage's, by its own tool's page; for a video model reached through Higgsfield that is [pronunciation.md](/docs/higgsfield/pronunciation.md).
+- **The length of a generated clip**, which that stage reads from its tool.
+  A lead longer than one clip is cut at a sentence end, and the cut sheet lists the lead's sentences one by one so that it can be.
+- **Text over the picture.**
+  Every title, super, figure and label is drawn in code over the footage, and no video model is asked for text, as the pack's video skills do ([`docs/higgsfield/`](/docs/higgsfield/README.md)); the cut sheet's text column is written to be drawn that way.
+- **The label on what is generated.**
+  A generated anchor and generated scenes are delivered as generated, and the platform's label for AI-made content is the user's to set.

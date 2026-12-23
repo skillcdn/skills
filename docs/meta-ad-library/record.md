@@ -1,6 +1,7 @@
 # The record
 
-What every route yields per creative group, read from the group's first ad: the same record whether [the page dump](page-dump.md) or [the driven browser](driven-browser.md) produced it, so that the rest of a skill does not care which. The field names are the skills' own; the JSON keys and the English labels are the site's, as checked on the live site on 2026-10-02.
+What every route yields per creative group, read from the group's first ad: the same record whether [the page dump](page-dump.md) or [the driven browser](driven-browser.md) produced it, so that the rest of a skill does not care which.
+The field names are the skills' own; the JSON keys and the English labels are the site's, as checked on the live site on 2026-10-02.
 
 | Record field | JSON in the page | On the card (English) | Notes |
 |---|---|---|---|
@@ -20,4 +21,6 @@ What every route yields per creative group, read from the group's first ad: the 
 
 ## Media addresses
 
-`video`, `video_hd`, `poster` and `image` are signed addresses set when the page loads: the `oe` value in each is a hexadecimal timestamp about four days ahead, and a page opened again by `id` carries addresses signed anew. Until then a plain request from any machine downloads the file, no cookie needed, which is how a sandbox on another network reads a video minutes after the page was read. Read media in the run that collected it, cite the Library ID, and keep no copy of the video.
+`video`, `video_hd`, `poster` and `image` are signed addresses set when the page loads: the `oe` value in each is a hexadecimal timestamp about four days ahead, and a page opened again by `id` carries addresses signed anew.
+Until then a plain request from any machine downloads the file, no cookie needed, which is how a sandbox on another network reads a video minutes after the page was read.
+Read media in the run that collected it, cite the Library ID, and keep no copy of the video.

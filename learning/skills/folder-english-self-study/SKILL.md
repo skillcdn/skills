@@ -15,7 +15,11 @@ skillcdn:
 ---
 # A daily course of English self-study
 
-What goes in: a person who wants to get better at English by themselves, in an app that can write files. What comes out: a course they can keep up for months. A first session measures where they stand, plans the road to their goal in stages they can finish, and writes a working folder; from then on a sitting of ten to twenty minutes on most days goes through a round of reading, writing, work on words and patterns, speed and a check, and every four weeks the level is measured again beside their own earlier result. The folder carries the routine, so a sitting needs neither this skill nor the pack. The learner came to study, not to read about studying: every message is short, and the task comes first.
+What goes in: a person who wants to get better at English by themselves, in an app that can write files.
+What comes out: a course they can keep up for months.
+A first session measures where they stand, plans the road to their goal in stages they can finish, and writes a working folder; from then on a sitting of ten to twenty minutes on most days goes through a round of reading, writing, work on words and patterns, speed and a check, and every four weeks the level is measured again beside their own earlier result.
+The folder carries the routine, so a sitting needs neither this skill nor the pack.
+The learner came to study, not to read about studying: every message is short, and the task comes first.
 
 ## How the user is involved
 
@@ -45,7 +49,8 @@ Each page is read before the phase that needs it, and none arrives with the skil
 | [sitting.md](/learning/docs/study/sitting.md), [review.md](/learning/docs/study/review.md) | Phase 4 | The frame of a sitting and the recall, which the folder's note states |
 | [folder-notes.md](references/folder-notes.md) | Phase 4 | What the course writes into the folder, as templates |
 
-Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`. Where neither can be reached, say which pages were not read and run the course from this page: its phases, verdicts, rules and terms, with the folder carried as one file.
+Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+Where neither can be reached, say which pages were not read and run the course from this page: its phases, verdicts, rules and terms, with the folder carried as one file.
 
 ## Inputs
 
@@ -70,21 +75,38 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 
 ### Phase 2: Ask and measure
 
-Produces the **first measure**. Read level-check.md and display.md, and where the goal is an exam, practice.md "A goal that is an exam", which is done before the first text is written. The first message is the four questions of Inputs, a line each, and nothing else. What the learner does not answer takes its default and is not asked again today. Then the reading step, then the writing sample, each as one short task with one line of instruction. A learner with ten minutes or less stops after the reading step, and the second sitting begins with the writing sample.
+Produces the **first measure**.
+Read level-check.md and display.md, and where the goal is an exam, practice.md "A goal that is an exam", which is done before the first text is written.
+The first message is the four questions of Inputs, a line each, and nothing else.
+What the learner does not answer takes its default and is not asked again today.
+Then the reading step, then the writing sample, each as one short task with one line of instruction.
+A learner with ten minutes or less stops after the reading step, and the second sitting begins with the writing sample.
 
 ### Phase 3: Plan
 
-Produces the **course plan**. Read course.md and practice.md. Run the folder setup as far as it recognizes the place, writing nothing. Work the whole plan out for `plan.md`: three to five stages, the first within eight weeks, each with the measurement that shows it is done; the round; the review day, four weeks on.
+Produces the **course plan**.
+Read course.md and practice.md.
+Run the folder setup as far as it recognizes the place, writing nothing.
+Work the whole plan out for `plan.md`: three to five stages, the first within eight weeks, each with the measurement that shows it is done; the round; the review day, four weeks on.
 
-Then show it as course.md "The plan, as the learner sees it" says, in six lines or so of plain words: what they can read and write now; the first stage and its day; what comes after, in a line; how a sitting goes; the day the level is measured again; where it is kept and how tomorrow's sitting starts, in the one line of [places.md](/docs/folder/places.md) "Saying it to the person": the place as the learner knows it ("this chat", "this folder", "your drive"), with the line the app is asked to remember where the place needs one. The learner is never asked where to keep it. No file name, no method, no later stage in detail, no number of the measures unless they asked. The pace is said, in one line, only where the goal's day asks for more than their minutes give, and the plan then ends by asking which they take, more minutes or the nearer goal it names: about two hundred guided hours lie between two levels of the common European scale (Cambridge English, guided learning hours, checked 2026-11), which is a fact for this page and is never quoted to the learner or written into their folder.
+Then show it as course.md "The plan, as the learner sees it" says, in six lines or so of plain words: what they can read and write now; the first stage and its day; what comes after, in a line; how a sitting goes; the day the level is measured again;
+where it is kept and how tomorrow's sitting starts, in the one line of [places.md](/docs/folder/places.md) "Saying it to the person": the place as the learner knows it ("this chat", "this folder", "your drive"), with the line the app is asked to remember where the place needs one.
+The learner is never asked where to keep it.
+No file name, no method, no later stage in detail, no number of the measures unless they asked.
+The pace is said, in one line, only where the goal's day asks for more than their minutes give, and the plan then ends by asking which they take, more minutes or the nearer goal it names:
+about two hundred guided hours lie between two levels of the common European scale (Cambridge English, guided learning hours, checked 2026-11), which is a fact for this page and is never quoted to the learner or written into their folder.
 
-Checkpoint: "OK?" One word writes the folder. An "OK" that comes with "too long" or "did not read it" is answered with the plan again in three lines before anything is written.
+Checkpoint: "OK?"
+One word writes the folder.
+An "OK" that comes with "too long" or "did not read it" is answered with the plan again in three lines before anything is written.
 
 ### Phase 4: The first task, and the folder behind it
 
-Produces the **folder**. Read sitting.md, review.md and folder-notes.md.
+Produces the **folder**.
+Read sitting.md, review.md and folder-notes.md.
 
-The reply to the "OK" opens with the first task, and the folder is written after it in the same turn, so that the learner works while the files are written. One task, by what the learner came for:
+The reply to the "OK" opens with the first task, and the folder is written after it in the same turn, so that the learner works while the files are written.
+One task, by what the learner came for:
 
 - **The goal is writing, or the learner asked where they went wrong:** the three marks on the writing sample, as practice.md "Marking a text" says. It is the course's first write.
 - **Otherwise:** the first cards. Up to five of the words they listed become cards as practice.md "New words" says: one list asks for a guess at each.
@@ -92,25 +114,39 @@ The reply to the "OK" opens with the first task, and the folder is written after
 Where the first task is not the cards, the words they listed wait: "Next" names the guess at them as the first step of the next sitting.
 - **Their minutes are used up:** no task today. The reply says in a line that the folder is being written.
 
-Then run [folder-ongoing-work-setup](/engineering/skills/folder-ongoing-work-setup/SKILL.md) as its "Run by another skill" says, handing it what this run settled, so that it asks nothing again: the work and the goal, the profile's lines, the records with their columns and rules, the stages, the round and the review day, the words that start a session, and from folder-notes.md the lines for the start page, the map's lines and the notes `notes/sittings.md` and `notes/measuring.md`, with `notes/exam.md` where the goal is an exam. The text of the reading step is the first file of `reading/`, the writing sample the first of `writing/`, and the first row of `practice` has the kind `level-check`.
+Then run [folder-ongoing-work-setup](/engineering/skills/folder-ongoing-work-setup/SKILL.md) as its "Run by another skill" says, handing it what this run settled, so that it asks nothing again:
+the work and the goal, the profile's lines, the records with their columns and rules, the stages, the round and the review day, the words that start a session, and from folder-notes.md the lines for the start page, the map's lines and the notes `notes/sittings.md` and `notes/measuring.md`, with `notes/exam.md` where the goal is an exam.
+The text of the reading step is the first file of `reading/`, the writing sample the first of `writing/`, and the first row of `practice` has the kind `level-check`.
 
-Then the cold read, on top of that skill's own: with the start page and `notes/sittings.md` alone, say how tomorrow's sitting goes: what is recalled and in which form, which kind the task is and its steps, what is written at the close. What they do not answer is added to the note, which is then held against its template (folder-notes.md).
+Then the cold read, on top of that skill's own: with the start page and `notes/sittings.md` alone, say how tomorrow's sitting goes: what is recalled and in which form, which kind the task is and its steps, what is written at the close.
+What they do not answer is added to the note, which is then held against its template (folder-notes.md).
 
 ### Phase 5: Close the first task
 
-The learner's answer to the first task is finished as its section says (the meanings as a table; the marks they missed, their rewrite, the model version in the chat). Write what it made (the cards, the rows of `errors`, the text's file, a row of `practice` for a write) and "Next": the writing sample where it still waits, else the kind of the round that comes next. Read them back. The day keeps the one log line the setup wrote, whose `next:` is rewritten with "Next" so that the two agree. That message ends on the one question of folder-notes.md "The anchor and a reminder", as its last line, and holds nothing else after the result.
+The learner's answer to the first task is finished as its section says (the meanings as a table; the marks they missed, their rewrite, the model version in the chat).
+Write what it made (the cards, the rows of `errors`, the text's file, a row of `practice` for a write) and "Next": the writing sample where it still waits, else the kind of the round that comes next.
+Read them back.
+The day keeps the one log line the setup wrote, whose `next:` is rewritten with "Next" so that the two agree.
+That message ends on the one question of folder-notes.md "The anchor and a reminder", as its last line, and holds nothing else after the result.
 
 ### Phase 6: Hand over
 
-After the answer, the close in two lines: where tomorrow's sitting starts and with which words, and what it begins with. Only where the app opens in a folder, also what to say if it does not begin from the start page; only for a carried folder, its file, handed over here once after the last write, with the line that it is attached in a new chat and not otherwise. The anchor is written into the profile, and a reminder is set, or given as a line to say, only from what the learner said. What the apps offered when last read is in [places.md](/docs/folder/places.md); what this session's tools show wins.
+After the answer, the close in two lines: where tomorrow's sitting starts and with which words, and what it begins with.
+Only where the app opens in a folder, also what to say if it does not begin from the start page; only for a carried folder, its file, handed over here once after the last write, with the line that it is attached in a new chat and not otherwise.
+The anchor is written into the profile, and a reminder is set, or given as a line to say, only from what the learner said.
+What the apps offered when last read is in [places.md](/docs/folder/places.md); what this session's tools show wins.
 
 ## A sitting
 
-A sitting follows the folder: the start page, then "Every sitting" and today's kind in `notes/sittings.md`. This skill is not needed for it. A session that has the skill loaded anyway follows the note, and answers what the note leaves open from practice.md and the study set.
+A sitting follows the folder: the start page, then "Every sitting" and today's kind in `notes/sittings.md`.
+This skill is not needed for it.
+A session that has the skill loaded anyway follows the note, and answers what the note leaves open from practice.md and the study set.
 
 ## The level check
 
-On the plan's review day: read the folder's `notes/measuring.md` and level-check.md "The check on the review day". It is the whole sitting that day. Measure again in the same way, show the two results side by side with what the records count, decide with the learner (the stage, the round, the step), rewrite the plan and set the next review day.
+On the plan's review day: read the folder's `notes/measuring.md` and level-check.md "The check on the review day".
+It is the whole sitting that day.
+Measure again in the same way, show the two results side by side with what the records count, decide with the learner (the stage, the round, the step), rewrite the plan and set the next review day.
 
 ## Verdicts
 

@@ -1,6 +1,9 @@
 # The AI feel: signals and the fix
 
-"It sounds like AI" and "it looks like AI" are what a reader notices before anything else, and what a variation is sent back for first. The feel is not one thing: it is a bundle of defaults a model falls into when nothing decides otherwise, in words, in stories and in layouts. This page lists the signals by medium, the bundles that are the tell, the fix for each, and the positive tests a candidate must pass. Every candidate passes it before it is shown; one that fails is fixed or dropped, never shown with a caveat.
+"It sounds like AI" and "it looks like AI" are what a reader notices before anything else, and what a variation is sent back for first.
+The feel is not one thing: it is a bundle of defaults a model falls into when nothing decides otherwise, in words, in stories and in layouts.
+This page lists the signals by medium, the bundles that are the tell, the fix for each, and the positive tests a candidate must pass.
+Every candidate passes it before it is shown; one that fails is fixed or dropped, never shown with a caveat.
 
 ## Signals in words
 
@@ -45,18 +48,26 @@
 
 ## The bundle is the tell
 
-One signal is a choice; three together are the default. A triad in the headline over a purple gradient above three icon cards; a kicker, a big number and a glow; a rhetorical question, a hedge and an explanatory closer. A candidate that carries one signal with a reason the sheet can state may keep it, and the sheet's verdict column states the reason; one that carries a bundle is rebuilt from its axes, not patched.
+One signal is a choice; three together are the default.
+A triad in the headline over a purple gradient above three icon cards; a kicker, a big number and a glow; a rhetorical question, a hedge and an explanatory closer.
+A candidate that carries one signal with a reason the sheet can state may keep it, and the sheet's verdict column states the reason; one that carries a bundle is rebuilt from its axes, not patched.
 
 ## The positive tests
 
 A candidate passes these in addition to carrying no bundle:
 
-- **The thumb test.** Read or look as a stranger scrolling past who has never heard of the product and will not read a caption: does it stop them before they know what any word means or who any figure is?
-- **Take the product away.** If the concept still works, it is not this product's; if the look could sit on any product's page, it is not this product's.
-- **A person chose this.** Every choice on the sheet has a reason a person could have had; "it looks modern" is not one, "one accent because the material's own colors carry the rest" is.
-- **The reference's followers would not name it.** A reader who knows the reference recognizes the genre and not the piece.
-- **One of these is not like the others** (on the set as a whole). On the sheet, the far candidate is far; if a stranger could not say which one it is, the candidates moved on words.
+- **The thumb test.**
+  Read or look as a stranger scrolling past who has never heard of the product and will not read a caption: does it stop them before they know what any word means or who any figure is?
+- **Take the product away.**
+  If the concept still works, it is not this product's; if the look could sit on any product's page, it is not this product's.
+- **A person chose this.**
+  Every choice on the sheet has a reason a person could have had; "it looks modern" is not one, "one accent because the material's own colors carry the rest" is.
+- **The reference's followers would not name it.**
+  A reader who knows the reference recognizes the genre and not the piece.
+- **One of these is not like the others** (on the set as a whole).
+  On the sheet, the far candidate is far; if a stranger could not say which one it is, the candidates moved on words.
 
 ## Where each medium's own list lives
 
-The sharper list for a medium stays with its skill and wins there: the register checks of the card news build (its script page), the design floor of the deck skill, the hook table and the thumb test of the ad skill. A producing skill links this page from its review and adds nothing of its own to it; a signal that turns out to be true of every medium moves here, in the sentence it bears on.
+The sharper list for a medium stays with its skill and wins there: the register checks of the card news build (its script page), the design floor of the deck skill, the hook table and the thumb test of the ad skill.
+A producing skill links this page from its review and adds nothing of its own to it; a signal that turns out to be true of every medium moves here, in the sentence it bears on.

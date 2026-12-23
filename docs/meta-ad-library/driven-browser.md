@@ -1,18 +1,28 @@
 # The driven browser
 
-The route of [ad-library.md](ad-library.md) "Routes" for a browser the agent operates, or a headless one a script of the run's own drives ([headless.md](/docs/browser/headless.md) "Driving a page from a script", where each reader below runs through `page.evaluate`): navigate to a URL, then read the embedded results with a script in the page, else the cards, else the page text or a screenshot. It reaches what the page dump cannot (more results, the ad details, the advertiser's About tab, video frames) and yields the record of [record.md](record.md). The code below ran on the live site on 2026-10-02; the readers hold on to the JSON keys in the page and to the visible English labels, which is why every URL carries `locale=en_US`, and never on a class name, which the site generates. When a label changes, read one card's text and adjust the pattern. What any driven browser does and does not do (a window in the background, zoom, script clicks against real clicks, dialogs, data embedded in a page) is in the repository's [driven-browser.md](/docs/browser/driven-browser.md); below is what it does on this site.
+The route of [ad-library.md](ad-library.md) "Routes" for a browser the agent operates, or a headless one a script of the run's own drives ([headless.md](/docs/browser/headless.md) "Driving a page from a script", where each reader below runs through `page.evaluate`): navigate to a URL, then read the embedded results with a script in the page, else the cards, else the page text or a screenshot.
+It reaches what the page dump cannot (more results, the ad details, the advertiser's About tab, video frames) and yields the record of [record.md](record.md).
+The code below ran on the live site on 2026-10-02; the readers hold on to the JSON keys in the page and to the visible English labels, which is why every URL carries `locale=en_US`, and never on a class name, which the site generates.
+When a label changes, read one card's text and adjust the pattern.
+What any driven browser does and does not do (a window in the background, zoom, script clicks against real clicks, dialogs, data embedded in a page) is in the repository's [driven-browser.md](/docs/browser/driven-browser.md); below is what it does on this site.
 
 ## What a driven browser does on the site
 
-- One navigation to a library page is one page load of the budget. Nothing carries a record from the page to a file except the agent itself: the short lines the embedded-results reader returns are the record of the pool (kept in a file where the agent has file tools), and full records with their media addresses are taken only for the ads that reach the shortlist, with `pick` on a page that still lists them (the advertiser view loaded for the shortlist, or the ad's own `id` page).
+- One navigation to a library page is one page load of the budget.
+  Nothing carries a record from the page to a file except the agent itself:
+  the short lines the embedded-results reader returns are the record of the pool (kept in a file where the agent has file tools), and full records with their media addresses are taken only for the ads that reach the shortlist, with `pick` on a page that still lists them (the advertiser view loaded for the shortlist, or the ad's own `id` page).
 - The filter dialog exposes no names or roles to the accessibility tree, and synthetic clicks from script do not open its menus: URL parameters do everything, as [ad-library.md](ad-library.md) "URLs" says.
 - The site's header is an element with the role of a dialog that contains `Log in` on every page: it is not a login wall.
 - In a headless browser a script drives, wait for the results by reading the page every second or two until the embedded results are there: Playwright's wait for a function in the page timed out on every load of the library in one run, while that polling read each page (checked 2026-10).
-- Reading reach costs no page load; six shortlisted ads' reach has been read from their advertiser views without one. Two screenshots per video read its frames (the frame script is the creative research skill's own).
+- Reading reach costs no page load; six shortlisted ads' reach has been read from their advertiser views without one.
+  Two screenshots per video read its frames (the frame script is the creative research skill's own).
 
 ## The embedded results
 
-After navigating to a URL, run this in the page with the tool that evaluates script (its script format where it takes a function; this reader and the next ran so in an agent account's headless browser, 2026-11). It returns the count and one short line per result: the rank, the Library ID, the creative group (`g…`), the Page ID (`p…`), the start date, the days run, the uses, the format, then the advertiser, the landing host and the first words. Set `pick` to a few Library IDs to get their full records. The same script reads a page opened by `id`.
+After navigating to a URL, run this in the page with the tool that evaluates script (its script format where it takes a function; this reader and the next ran so in an agent account's headless browser, 2026-11).
+It returns the count and one short line per result: the rank, the Library ID, the creative group (`g…`), the Page ID (`p…`), the start date, the days run, the uses, the format, then the advertiser, the landing host and the first words.
+Set `pick` to a few Library IDs to get their full records.
+The same script reads a page opened by `id`.
 
 ```js
 (() => {
@@ -62,7 +72,8 @@ After navigating to a URL, run this in the page with the tool that evaluates scr
 
 ## Cards on the page
 
-Results that arrived by scrolling are not in the embedded JSON. Read them from the cards; this needs the English labels, so the URL must carry `locale=en_US`.
+Results that arrived by scrolling are not in the embedded JSON.
+Read them from the cards; this needs the English labels, so the URL must carry `locale=en_US`.
 
 ```js
 (() => {
@@ -95,7 +106,9 @@ Results that arrived by scrolling are not in the embedded JSON. Read them from t
 
 ## Reach in the EU and the UK
 
-Reach belongs to one ad, not to its group, and it sits three clicks deep: the card's `See ad details` (on a grouped card `See summary details`, then `See ad details` of an ad inside the summary), then the collapsed section `Transparency by location`. This script does the clicks on a page that lists the ad, reads `Reach` and the breakdown under it, and closes the dialogs again. It costs no page load.
+Reach belongs to one ad, not to its group, and it sits three clicks deep: the card's `See ad details` (on a grouped card `See summary details`, then `See ad details` of an ad inside the summary), then the collapsed section `Transparency by location`.
+This script does the clicks on a page that lists the ad, reads `Reach` and the breakdown under it, and closes the dialogs again.
+It costs no page load.
 
 ```js
 (async () => {

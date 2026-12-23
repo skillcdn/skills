@@ -7,9 +7,15 @@
   <a href="../LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a6dd4"></a>
 </p>
 
-> **Ask your AI:** "Make the card news and show it here." · "Make a product deck that sells this to our customers." · "Draft the slides for this meeting from these notes." · "Show me four looks for this." · "Make the pixel art for our game."
+> **Ask your AI:** "Make the card news and show it here."
+> · "Make a product deck that sells this to our customers."
+> · "Draft the slides for this meeting from these notes."
+> · "Show me four looks for this."
+> · "Make the pixel art for our game."
 
-Skills for design work: slides and decks, card news posts and the formats they are built in, brand assets, icons and store graphics, made in the team's design tool, drafted as HTML and PDF before the tool, or varied as looks compared on a contact sheet. The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every design skill follows on top of the repository's. The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/design` and installs as the `design` plugin of the repository's Claude Code marketplace.
+Skills for design work: slides and decks, card news posts and the formats they are built in, brand assets, icons and store graphics, made in the team's design tool, drafted as HTML and PDF before the tool, or varied as looks compared on a contact sheet.
+The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every design skill follows on top of the repository's.
+The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/design` and installs as the `design` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->
 | Skill | What it does |
@@ -28,8 +34,15 @@ Skills for design work: slides and decks, card news posts and the formats they a
 10 skills.
 <!-- /skillcdn:catalog -->
 
-The card news skills chain. `html-card-news-from-brief` takes its format from `instagram-card-news-format-study`, as measured or as `html-design-variations` varied it at the user's pick, and its facts and images from the product area's `web-card-news-topic-brief`; with no spec it asks for the reference and offers the routes to one in their order, the reference varied first, with no brief the research, and runs what the user chooses before its plan; the study, the variations and the research stay general. `html-card-news-batch` runs the research and the build for several posts at once through worker agents, and is the orchestration alone.
+The card news skills chain.
+`html-card-news-from-brief` takes its format from `instagram-card-news-format-study`, as measured or as `html-design-variations` varied it at the user's pick, and its facts and images from the product area's `web-card-news-topic-brief`;
+with no spec it asks for the reference and offers the routes to one in their order, the reference varied first, with no brief the research, and runs what the user chooses before its plan; the study, the variations and the research stay general.
+`html-card-news-batch` runs the research and the build for several posts at once through worker agents, and is the orchestration alone.
 
-Documents for this area go in `docs/` next to this file, where SkillCDN discovers them by default; there are none yet, and the Figma skill keeps what it knows about its tool in its own `references/` until a second Figma skill shares it. The card news skills read the routes to a format spec and the shape of the spec and the brief they pass between them from the repository's [`docs/card-news/`](../docs/card-news/README.md), shared with the research skill in `product/`; the deck and the card news skills read what every browser skill shares from [`docs/browser/`](../docs/browser/README.md), the variations what every variation skill shares from [`docs/variation/`](../docs/variation/README.md), and the study how Instagram is read without signing in from [`docs/instagram/`](../docs/instagram/README.md).
+Documents for this area go in `docs/` next to this file, where SkillCDN discovers them by default; there are none yet, and the Figma skill keeps what it knows about its tool in its own `references/` until a second Figma skill shares it.
+The card news skills read the routes to a format spec and the shape of the spec and the brief they pass between them from the repository's [`docs/card-news/`](../docs/card-news/README.md), shared with the research skill in `product/`;
+the deck and the card news skills read what every browser skill shares from [`docs/browser/`](../docs/browser/README.md), the variations what every variation skill shares from [`docs/variation/`](../docs/variation/README.md), and the study how Instagram is read without signing in from [`docs/instagram/`](../docs/instagram/README.md).
 
-How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md). How to add one here: [guide/adding.md](../guide/adding.md). The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.
+How to write a skill: [guide/skill-authoring.md](../guide/skill-authoring.md).
+How to add one here: [guide/adding.md](../guide/adding.md).
+The table is written by `npx @skillcdn/cli@latest catalog --write`, from each skill's first sentence; `node scripts/check.mjs` fails when a skill is missing from it.

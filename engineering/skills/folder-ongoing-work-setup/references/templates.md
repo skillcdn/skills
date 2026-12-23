@@ -1,10 +1,15 @@
 # The folder's files, as templates
 
-The files phase 3 writes, each as a template to fill from the plan. What each file is for is [layout.md](/docs/folder/layout.md), and the routine the start page carries is [sessions.md](/docs/folder/sessions.md); this page is their text.
+The files phase 3 writes, each as a template to fill from the plan.
+What each file is for is [layout.md](/docs/folder/layout.md), and the routine the start page carries is [sessions.md](/docs/folder/sessions.md); this page is their text.
 
-- **Angle brackets** mark what is replaced or removed. Nothing in them stays in a file, except a format the page itself states for a line or a name still to be written: the log's line, a decision's line, a note's path, a file's naming by its day.
-- **The language** is the folder's, for every heading and sentence of a template, the pointer among them. Where the routine names a heading of another file (the plan's "Next"), it names it as that file writes it. File names, column names and the word `next:` of a log line stay as they are here.
-- **"The person"** is a plain word for them in the folder's language, or the name they gave. No name is asked.
+- **Angle brackets** mark what is replaced or removed.
+  Nothing in them stays in a file, except a format the page itself states for a line or a name still to be written: the log's line, a decision's line, a note's path, a file's naming by its day.
+- **The language** is the folder's, for every heading and sentence of a template, the pointer among them.
+  Where the routine names a heading of another file (the plan's "Next"), it names it as that file writes it.
+  File names, column names and the word `next:` of a log line stay as they are here.
+- **"The person"** is a plain word for them in the folder's language, or the name they gave.
+  No name is asked.
 
 ## AGENTS.md
 
@@ -72,7 +77,10 @@ None yet.
 - <Only for a carried folder: Carried: this folder lives in its conversation's own space and travels as one file, `<the folder's name>-<YYYY-MM-DD>.zip`. A session looks for the folder in that space first and reads this page again, not from what the conversation remembers; where the folder is not there, it asks for the latest file in one line, unpacks it and checks that the log's last line is the session the person remembers. It hands a new file at its end and after any step the person would not want to do again. A new file is the whole folder packed under its own name with what the session has (an archive command, or a few lines of code), named by the day, a letter after the day for a second of one day, and opened again to see that what was written is in it before it is handed over; where no archive can be made, one Markdown file with each file under `## file: <path>`.>
 ```
 
-Which lines the map holds: one for each file the work uses, there or not yet, since a line is where a session learns a record's columns, a file's naming and where a note or a decision goes; a file that is not there yet is made with its first content. `CLAUDE.md` has its line only where it was written. The table under "When something changes" keeps its rows, less one whose file this work will never have. A rule, when the first comes, replaces "None yet." with a line of its own and its reason.
+Which lines the map holds: one for each file the work uses, there or not yet, since a line is where a session learns a record's columns, a file's naming and where a note or a decision goes; a file that is not there yet is made with its first content.
+`CLAUDE.md` has its line only where it was written.
+The table under "When something changes" keeps its rows, less one whose file this work will never have.
+A rule, when the first comes, replaces "None yet." with a line of its own and its reason.
 
 ## CLAUDE.md
 
@@ -110,7 +118,8 @@ Write rules there, not here.
 <What they decided once for every session, a line each.>
 ```
 
-A heading the person was asked about and did not answer holds "Not said yet.", and its question stands under "Open" in the plan; a heading nobody asked about at the setup (the standing answers) holds "None yet.". What the kind of work adds to a profile (a learner's interests, a book's reader) goes under the heading it fits, or under one more heading named for it.
+A heading the person was asked about and did not answer holds "Not said yet.", and its question stands under "Open" in the plan; a heading nobody asked about at the setup (the standing answers) holds "None yet.".
+What the kind of work adds to a profile (a learner's interests, a book's reader) goes under the heading it fits, or under one more heading named for it.
 
 ## plan.md
 
@@ -158,7 +167,8 @@ A heading the person was asked about and did not answer holds "Not said yet.", a
 
 ## A record
 
-A CSV file in UTF-8 whose first row is the columns the map names, in snake case (`own_example`), one row per thing, a day as `YYYY-MM-DD` or the month alone (`YYYY-MM`) where the day is not known, a cell that holds a comma in double quotes, and a cell nobody can fill yet left empty. A table of things the work returns to on a day begins with the thing's name and ends with `due`; a table of things kept and looked up (sources, facts) begins with the name and has no `due`; a table of what was done begins with `day` and has none:
+A CSV file in UTF-8 whose first row is the columns the map names, in snake case (`own_example`), one row per thing, a day as `YYYY-MM-DD` or the month alone (`YYYY-MM`) where the day is not known, a cell that holds a comma in double quotes, and a cell nobody can fill yet left empty.
+A table of things the work returns to on a day begins with the thing's name and ends with `due`; a table of things kept and looked up (sources, facts) begins with the name and has no `due`; a table of what was done begins with `day` and has none:
 
 ```csv
 <name>,<column>,<column>,due

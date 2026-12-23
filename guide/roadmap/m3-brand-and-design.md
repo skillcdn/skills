@@ -2,7 +2,8 @@
 
 One stage of the [roadmap](../roadmap.md): what each status means is said there.
 
-The `design` area was created with its first skill. A game's pixel art is in [M12](m12-games.md).
+The `design` area was created with its first skill.
+A game's pixel art is in [M12](m12-games.md).
 
 | Job | Area | Tool family | Status |
 |---|---|---|---|

@@ -1,10 +1,14 @@
 # The admin Worker
 
-What the build phase writes under `admin/`, how it is run locally, tested and deployed, and the templates of `DEPLOY.md`'s section and `docs/admin.md`. The security design is [security.md](security.md), the screens are [panels.md](panels.md); this page is the code and the deploy.
+What the build phase writes under `admin/`, how it is run locally, tested and deployed, and the templates of `DEPLOY.md`'s section and `docs/admin.md`.
+The security design is [security.md](security.md), the screens are [panels.md](panels.md); this page is the code and the deploy.
 
 ## Stack
 
-A plain Worker, no framework adapter: Hono for routing and server-rendered pages with its JSX (`hono/jsx`) or its `html` template tag (`hono/html`, which escapes values the same way and needs no JSX build for the tests), `jose` for the Access token, D1 through the binding, Wrangler's bundler straight from TypeScript (no build step of its own). The packages are added to the project's root `package.json` (one lockfile, one install) at the version the registry resolves (`npm view hono version`), pinned; `tsx` as a dev dependency runs the tests. No client framework: a few hundred lines of the admin's own script for confirmations and tabs, one stylesheet, inline SVG charts. The reason: the admin is a dozen server-rendered screens that read a database; a framework would add a build, a client bundle and an update treadmill for nothing the operator sees.
+A plain Worker, no framework adapter: Hono for routing and server-rendered pages with its JSX (`hono/jsx`) or its `html` template tag (`hono/html`, which escapes values the same way and needs no JSX build for the tests), `jose` for the Access token, D1 through the binding, Wrangler's bundler straight from TypeScript (no build step of its own).
+The packages are added to the project's root `package.json` (one lockfile, one install) at the version the registry resolves (`npm view hono version`), pinned; `tsx` as a dev dependency runs the tests.
+No client framework: a few hundred lines of the admin's own script for confirmations and tabs, one stylesheet, inline SVG charts.
+The reason: the admin is a dozen server-rendered screens that read a database; a framework would add a build, a client bundle and an update treadmill for nothing the operator sees.
 
 ## Files
 
@@ -40,27 +44,42 @@ admin/
   tests/                guard, confirm, charts, queries against an in-memory D1 (getPlatformProxy), the rules, the log filter
 ```
 
-The project's root scripts gain `dev:admin` (`wrangler dev --config admin/wrangler.jsonc --port 8788`), `deploy:admin` (`wrangler deploy --config admin/wrangler.jsonc`), `db:migrate:admin:local` and `db:migrate:admin:remote` (`wrangler d1 migrations apply <db> --config admin/wrangler.jsonc ...`), `test:admin` (`node --import tsx --test admin/tests/*.test.ts`), and `check` runs the admin's typecheck (a `tsconfig.json` under `admin/` with `jsxImportSource` `hono/jsx`) and tests after the site's.
+The project's root scripts gain `dev:admin` (`wrangler dev --config admin/wrangler.jsonc --port 8788`), `deploy:admin` (`wrangler deploy --config admin/wrangler.jsonc`), `db:migrate:admin:local` and `db:migrate:admin:remote` (`wrangler d1 migrations apply <db> --config admin/wrangler.jsonc ...`),
+`test:admin` (`node --import tsx --test admin/tests/*.test.ts`), and `check` runs the admin's typecheck (a `tsconfig.json` under `admin/` with `jsxImportSource` `hono/jsx`) and tests after the site's.
 
 ## The guard
 
-`verifyAccess`: with `env.ENVIRONMENT !== 'production'`, `env.ADMIN_DEV_BYPASS === '1'` and the request URL's hostname `localhost` or `127.0.0.1`, the actor is the development actor; otherwise `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` or a non-empty `ADMIN_OPERATORS` missing means 503; the header `Cf-Access-Jwt-Assertion` missing means 403; `jwtVerify(token, createRemoteJWKSet(new URL(teamDomain + '/cdn-cgi/access/certs')), { issuer: teamDomain, audience: aud })` with the key set cached in the isolate; `payload.email` missing or not in the list means 403 with an audit row; the actor is the email. Every route goes through it, including the static stylesheet and the health route.
+`verifyAccess`: with `env.ENVIRONMENT !== 'production'`, `env.ADMIN_DEV_BYPASS === '1'` and the request URL's hostname `localhost` or `127.0.0.1`, the actor is the development actor; otherwise `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` or a non-empty `ADMIN_OPERATORS` missing means 503;
+the header `Cf-Access-Jwt-Assertion` missing means 403; `jwtVerify(token, createRemoteJWKSet(new URL(teamDomain + '/cdn-cgi/access/certs')), { issuer: teamDomain, audience: aud })` with the key set cached in the isolate; `payload.email` missing or not in the list means 403 with an audit row; the actor is the email.
+Every route goes through it, including the static stylesheet and the health route.
 
 ## The scheduled handler
 
-`scheduled(event, env, ctx)`: the scheduler matches `event.cron` to the jobs; each job writes `sync_state` with its start, result and detail, catches its own errors, and writes an audit row as `cron`. The digest job reads yesterday's figures in the business zone and sends them; its cron is the plan's hour (08:00 business time by default) converted to UTC. Jobs stay small per tick to fit the plan's CPU limit ([platform.md](/engineering/docs/cloudflare/platform.md) "Plans"): one account or one window per run, a backfill spread over ticks. Locally, `wrangler dev` does not fire crons; a request to `/cdn-cgi/local/scheduled?cron=<expression>` (spaces as `+`) runs the handler by hand (cron triggers page, checked 2026-10), which phase 5 uses before the live run.
+`scheduled(event, env, ctx)`: the scheduler matches `event.cron` to the jobs; each job writes `sync_state` with its start, result and detail, catches its own errors, and writes an audit row as `cron`.
+The digest job reads yesterday's figures in the business zone and sends them; its cron is the plan's hour (08:00 business time by default) converted to UTC.
+Jobs stay small per tick to fit the plan's CPU limit ([platform.md](/engineering/docs/cloudflare/platform.md) "Plans"): one account or one window per run, a backfill spread over ticks.
+Locally, `wrangler dev` does not fire crons; a request to `/cdn-cgi/local/scheduled?cron=<expression>` (spaces as `+`) runs the handler by hand (cron triggers page, checked 2026-10), which phase 5 uses before the live run.
 
 ## Local development
 
-`npm run dev:admin` with `admin/.dev.vars` holding `ENVIRONMENT=development`, `ADMIN_DEV_BYPASS=1` and only the keys the developer has (none is required: a panel whose key is missing says so; the Access secrets are not mirrored locally, the bypass stands in); the database is the project's local D1 (the same `--persist-to` as the site's dev server, so that the admin reads what the site wrote), with the admin's migrations applied locally. Before any key is saved in `admin/.dev.vars`, `git check-ignore -q admin/.dev.vars` passes, else the line is added to `.gitignore` as a shown change.
+`npm run dev:admin` with `admin/.dev.vars` holding `ENVIRONMENT=development`, `ADMIN_DEV_BYPASS=1` and only the keys the developer has (none is required: a panel whose key is missing says so;
+the Access secrets are not mirrored locally, the bypass stands in); the database is the project's local D1 (the same `--persist-to` as the site's dev server, so that the admin reads what the site wrote), with the admin's migrations applied locally.
+Before any key is saved in `admin/.dev.vars`, `git check-ignore -q admin/.dev.vars` passes, else the line is added to `.gitignore` as a shown change.
 
 ## Deploys on push
 
-Workers Builds deploys one Worker per connection: the admin gets its own on the same repository, root directory `/`, build command `npm ci`, deploy command `npx wrangler deploy --config admin/wrangler.jsonc`, production branch `main`, no preview trigger, `path_includes` `["admin/**", "package.json", "package-lock.json"]`, and the site's trigger gains `path_excludes` `["admin/**"]`, so that a push to one does not rebuild the other; made with the deploy skill's calls ([automation.md](/engineering/docs/cloudflare/automation.md) "Deploys on push") after the first manual deploy created the Worker, with the build token the project already has. When the Builds API refuses, the dashboard path is given, and until then `npm run deploy:admin` is the deploy, recorded in `DEPLOY.md`. The admin's migrations reach the remote database before the deploy that reads them, as the deploy skill's rule says.
+Workers Builds deploys one Worker per connection:
+the admin gets its own on the same repository, root directory `/`, build command `npm ci`, deploy command `npx wrangler deploy --config admin/wrangler.jsonc`, production branch `main`, no preview trigger, `path_includes` `["admin/**", "package.json", "package-lock.json"]`, and the site's trigger gains `path_excludes` `["admin/**"]`, so that a push to one does not rebuild the other;
+made with the deploy skill's calls ([automation.md](/engineering/docs/cloudflare/automation.md) "Deploys on push") after the first manual deploy created the Worker, with the build token the project already has.
+When the Builds API refuses, the dashboard path is given, and until then `npm run deploy:admin` is the deploy, recorded in `DEPLOY.md`.
+The admin's migrations reach the remote database before the deploy that reads them, as the deploy skill's rule says.
 
 ## Tests
 
-`admin/tests/*.test.ts`: the guard answers 503 with the secrets unset in a production configuration even for a loopback request, 403 for a missing or bad token and for an email outside the list, and admits a token signed by a test key whose JWKS the test serves; the bypass admits only with the three development conditions; the confirmation token is single use, bound to its parameters and expires, and two concurrent posts pass once; the origin check refuses a foreign origin and a request with neither header; the chart fills empty days and cuts by date; each panel's queries run against an in-memory database seeded with a few rows and exclude zero-amount orders, and the plan of each (`EXPLAIN QUERY PLAN`, the statements being named constants the test imports) shows no `SCAN` of a heavy table (tool-notes.md "Workers and D1"); the rules fire on the thresholds and not below; no log line and no rendered page contains a key's prefix; every view escapes a value that contains markup.
+`admin/tests/*.test.ts`: the guard answers 503 with the secrets unset in a production configuration even for a loopback request, 403 for a missing or bad token and for an email outside the list, and admits a token signed by a test key whose JWKS the test serves; the bypass admits only with the three development conditions;
+the confirmation token is single use, bound to its parameters and expires, and two concurrent posts pass once; the origin check refuses a foreign origin and a request with neither header; the chart fills empty days and cuts by date;
+each panel's queries run against an in-memory database seeded with a few rows and exclude zero-amount orders, and the plan of each (`EXPLAIN QUERY PLAN`, the statements being named constants the test imports) shows no `SCAN` of a heavy table (tool-notes.md "Workers and D1");
+the rules fire on the thresholds and not below; no log line and no rendered page contains a key's prefix; every view escapes a value that contains markup.
 
 ## `DEPLOY.md` section template
 

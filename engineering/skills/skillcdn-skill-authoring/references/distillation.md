@@ -1,14 +1,25 @@
 # From the sheet to the design
 
-How the evidence becomes a skill a fresh agent can run alone: what to ask, what to derive, where to stop, what to accept, what to forbid, what to include, and what to leave out. The conventions of the layout (the skeleton, the style, the knowledge pages, the steps for an area or a family) are the checkout's `guide/`; this page is the method.
+How the evidence becomes a skill a fresh agent can run alone: what to ask, what to derive, where to stop, what to accept, what to forbid, what to include, and what to leave out.
+The conventions of the layout (the skeleton, the style, the knowledge pages, the steps for an area or a family) are the checkout's `guide/`; this page is the method.
 
 ## The description
 
-Search ranks the description first, a search by meaning compares it with the name as one text (`name: description`), and it is the whole of what a client sees of a skill before it loads it: the connection's instructions quote none of it (only the pack's and each area's), a folder listing shows its first 240 characters and a search result its first 160 (SkillCDN 0.6.4, checked 2026-12), and its first sentence is the skill's row in a README table the `skillcdn catalog` command writes. A host may list a session's skills by their names alone, so the name says the job too. Write it in this order, as the newest skills of the pack do: what comes out from what, in the nouns the user said (the job, the input, the result, with their common synonyms), the tool named but the job first ("Makes a vertical ad from a reference video and a product link" before "on Higgsfield"), in one sentence of at most 200 characters with the job inside its first 160, how it is done left for later; then "Use when a user says ..." with three to five of the phrases the user actually used, formal and casual, quoted in the pack's language, a phrase said in another language in translation; then the seam, which skill of the pack its input comes from and which takes its result, and when a neighbouring skill is the better choice, so that two skills with a shared word do not compete; then how, in a clause or two; then what it costs where that is nothing ("Nothing is spent."). The `translations` description says the same in the user's language, in the same order, with the phrases as a user of that language says them, and changes in the same edit: a query written in another script than the pack's finds the skill by its translations, and a phrase of that script left in the `description` can put the skill before others for a query that shares a fragment with it (SkillCDN 0.6.5, checked 2026-12). Before the draft is shown, write five sentences a user would say that must reach this skill and three that sound alike and must not, and read the description against each.
+Search ranks the description first, a search by meaning compares it with the name as one text (`name: description`), and it is the whole of what a client sees of a skill before it loads it:
+the connection's instructions quote none of it (only the pack's and each area's), a folder listing shows its first 240 characters and a search result its first 160 (SkillCDN 0.6.4, checked 2026-12), and its first sentence is the skill's row in a README table the `skillcdn catalog` command writes.
+A host may list a session's skills by their names alone, so the name says the job too.
+Write it in this order, as the newest skills of the pack do:
+what comes out from what, in the nouns the user said (the job, the input, the result, with their common synonyms), the tool named but the job first ("Makes a vertical ad from a reference video and a product link" before "on Higgsfield"), in one sentence of at most 200 characters with the job inside its first 160, how it is done left for later;
+then "Use when a user says ..." with three to five of the phrases the user actually used, formal and casual, quoted in the pack's language, a phrase said in another language in translation;
+then the seam, which skill of the pack its input comes from and which takes its result, and when a neighbouring skill is the better choice, so that two skills with a shared word do not compete; then how, in a clause or two; then what it costs where that is nothing ("Nothing is spent.").
+The `translations` description says the same in the user's language, in the same order, with the phrases as a user of that language says them, and changes in the same edit:
+a query written in another script than the pack's finds the skill by its translations, and a phrase of that script left in the `description` can put the skill before others for a query that shares a fragment with it (SkillCDN 0.6.5, checked 2026-12).
+Before the draft is shown, write five sentences a user would say that must reach this skill and three that sound alike and must not, and read the description against each.
 
 ## Asked or derived
 
-A skill asks for what the run could not have known, in one message, and derives the rest. For each input the run used, decide:
+A skill asks for what the run could not have known, in one message, and derives the rest.
+For each input the run used, decide:
 
 | The run | The skill |
 |---|---|
@@ -17,11 +28,16 @@ A skill asks for what the run could not have known, in one message, and derives 
 | The agent asked, and nothing at hand could have answered | Asked, as the written question |
 | The user volunteered a preference the agent had not asked for | Derived, with that preference as the default |
 
-Write the intake question as it will be asked. Ask once; an answer stands for the run.
+Write the intake question as it will be asked.
+Ask once; an answer stands for the run.
 
 ## Phases
 
-A phase consumes an artifact and produces a named one, in the order the run met them. Fold a step the user never saw into the phase it served; split a phase at a checkpoint. Name every artifact the next phase reads, because the name is the handle the checkpoint uses. The phase that reads a reference links it. Two phases the run did in parallel are written in order, with a note that the second may start first.
+A phase consumes an artifact and produces a named one, in the order the run met them.
+Fold a step the user never saw into the phase it served; split a phase at a checkpoint.
+Name every artifact the next phase reads, because the name is the handle the checkpoint uses.
+The phase that reads a reference links it.
+Two phases the run did in parallel are written in order, with a note that the second may start first.
 
 ## Where the user is consulted
 
@@ -33,13 +49,19 @@ A phase consumes an artifact and produces a named one, in the order the run met 
 | The step derives a setting | Report at the next stop | Changeable on request; no stop needed |
 | Anything else | Report in a line and go on | A stop that teaches nothing costs the user a turn |
 
-A go-ahead ends the stops of taste and of reporting, never the stops of spend or of irreversible acts. "Takes are reported, not approved one by one" is the pattern: the unit the user judges is the plan and the result, not every intermediate.
+A go-ahead ends the stops of taste and of reporting, never the stops of spend or of irreversible acts.
+"Takes are reported, not approved one by one" is the pattern: the unit the user judges is the plan and the result, not every intermediate.
 
-What this table decides is written as the skill's "How the user is involved" section, four bullets in a fixed order: *Questions* (each question in the words it is asked, and the condition under which it is asked at all), *Checkpoints* (each stop with what its message holds), *Go-ahead* (what "go ahead alone" skips and what it never skips: a spend, what leaves, a pick that is the user's), *Changes mid-run* (which phase a correction re-enters at, written from the corrections of the run: "too much text" re-enters at the plan and applies to every slide, not the one named). A fresh agent reads this section before the workflow, so a stop the workflow names and this section does not is a finding.
+What this table decides is written as the skill's "How the user is involved" section, four bullets in a fixed order: *Questions* (each question in the words it is asked, and the condition under which it is asked at all), *Checkpoints* (each stop with what its message holds), *Go-ahead* (what "go ahead alone" skips and what it never skips:
+a spend, what leaves, a pick that is the user's), *Changes mid-run* (which phase a correction re-enters at, written from the corrections of the run: "too much text" re-enters at the plan and applies to every slide, not the one named).
+A fresh agent reads this section before the workflow, so a stop the workflow names and this section does not is a finding.
 
 ## Verdicts
 
-From every draft the run set aside and every retry: the condition that made it fail, the condition that would have passed it, and how many tries the run allowed. Write them as a table (accept, accept with a change, redo) in a "Verdicts" section of their own between the workflow and the hard rules, which the agent reads before the costly step or the review, with the retry budget and who pays for a second retry. Name what is close enough: a verdict that redoes everything imperfect spends without end, and one that accepts everything teaches nothing. A result the user sent back is a row whose "redo" names what the run changed to pass.
+From every draft the run set aside and every retry: the condition that made it fail, the condition that would have passed it, and how many tries the run allowed.
+Write them as a table (accept, accept with a change, redo) in a "Verdicts" section of their own between the workflow and the hard rules, which the agent reads before the costly step or the review, with the retry budget and who pays for a second retry.
+Name what is close enough: a verdict that redoes everything imperfect spends without end, and one that accepts everything teaches nothing.
+A result the user sent back is a row whose "redo" names what the run changed to pass.
 
 ## Hard rules
 
@@ -56,7 +78,8 @@ A rule is read before every costly step, so there are few and each is short.
 | A value, a limit, a model | No; a discovery instruction in the phase |
 | What the repository's or the area's manifest already says | No; it arrives with the skill |
 
-Say why where the why is not obvious: a fresh agent keeps a rule it understands and works around one it does not. Capitals and "never" carry no more weight than the reason next to them.
+Say why where the why is not obvious: a fresh agent keeps a rule it understands and works around one it does not.
+Capitals and "never" carry no more weight than the reason next to them.
 
 ## Discovery in place of values
 
@@ -91,11 +114,20 @@ Everything the skill cannot work without lives in its directory, because it may 
 | An example of a data file the skill reads or writes | `assets/<name>.example.json`, placeholder values | Small JSON is indexed and read; outputs are not committed |
 | A helper an agent may run locally | `scripts/<name>.example.<ext>`, optional | Served as text, never run by the service; the skill works without it |
 
-Budget: the instructions and the included files within 16,384 bytes, read on the skill's `context:` line in `npx @skillcdn/cli@latest check`; a production with many phases that cannot fit says what it weighs in its roadmap row, and a later change leaves it no larger unless the change is a phase. The repository's rules and the area's arrive with the skill; restating them costs every run and drifts. A table or a code block an agent must read in one piece stays under 4,096 bytes (some 1,300 characters of Korean), since a page of a skill keeps a block whole only within that reach; a longer table is split by topic under headings of its own.
+Budget: the instructions and the included files within 16,384 bytes, read on the skill's `context:` line in `npx @skillcdn/cli@latest check`; a production with many phases that cannot fit says what it weighs in its roadmap row, and a later change leaves it no larger unless the change is a phase.
+The repository's rules and the area's arrive with the skill; restating them costs every run and drifts.
+A table or a code block an agent must read in one piece stays under 4,096 bytes (some 1,300 characters of Korean), since a page of a skill keeps a block whole only within that reach; a longer table is split by topic under headings of its own.
 
 ## Folding a run in
 
-A finding changes the sentence it bears on; nothing is appended as a log. A step the fresh agent guessed: the phase gains the sentence it lacked. A tool that behaved differently: the sentence in `tool-notes.md` or the family page changes, with the source and month where the fact can go stale. A word the agent did not understand: the term joins the terminology. A correction the user made for the second time: a rule. The run's product, persona, lines and references stay out; the behavior goes in. With the change: the minor version raised when a run would go differently (a step, a stop, a verdict, a rule, a value) and left for wording; the `translations` changed where the description changed; the README tables written again with `catalog --write` where the description's first sentence changed, and the jobs section only where its summary changed; the skill no larger on its `context:` line unless the change is a phase; the roadmap row's coverage notes saying what this run reached and what stays untried.
+A finding changes the sentence it bears on; nothing is appended as a log.
+A step the fresh agent guessed: the phase gains the sentence it lacked.
+A tool that behaved differently: the sentence in `tool-notes.md` or the family page changes, with the source and month where the fact can go stale.
+A word the agent did not understand: the term joins the terminology.
+A correction the user made for the second time: a rule.
+The run's product, persona, lines and references stay out; the behavior goes in.
+With the change: the minor version raised when a run would go differently (a step, a stop, a verdict, a rule, a value) and left for wording; the `translations` changed where the description changed;
+the README tables written again with `catalog --write` where the description's first sentence changed, and the jobs section only where its summary changed; the skill no larger on its `context:` line unless the change is a phase; the roadmap row's coverage notes saying what this run reached and what stays untried.
 
 ## Before the draft is shown
 

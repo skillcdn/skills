@@ -17,12 +17,17 @@ skillcdn:
 ---
 # A Korean company's figures from its filings on DART
 
-A company goes in, by its name, its website or its business registration number, or a list of them; one line per company comes out: revenue and operating profit as the filing states them, the basis they are on, how what the company announced compares with them, how the website and the filing were shown to be the same company, and what the filing shows besides. An announcement says "profitable" or a round figure; the audit report says an amount, on a stated basis, signed by an auditor, and the two do not always agree. So the amount is read where it was filed, and the announcement is graded against it. DART holds companies that file in Korea; a company that files in the United States is read from its own filing on SEC EDGAR, and this skill has no method for that.
+A company goes in, by its name, its website or its business registration number, or a list of them; one line per company comes out: revenue and operating profit as the filing states them, the basis they are on, how what the company announced compares with them, how the website and the filing were shown to be the same company, and what the filing shows besides.
+An announcement says "profitable" or a round figure; the audit report says an amount, on a stated basis, signed by an auditor, and the two do not always agree.
+So the amount is read where it was filed, and the announcement is graded against it.
+DART holds companies that file in Korea; a company that files in the United States is read from its own filing on SEC EDGAR, and this skill has no method for that.
 
 ## How the user is involved
 
-- **Questions:** none, unless a name matches several companies: "Two companies carry this name: <A (representative, address)>, <B>. Which one?", asked once.
-- **Checkpoints:** none before the result. The result shows every announced figure with its check beside it.
+- **Questions:** none, unless a name matches several companies: "Two companies carry this name: <A (representative, address)>, <B>.
+  Which one?", asked once.
+- **Checkpoints:** none before the result.
+  The result shows every announced figure with its check beside it.
 - **Go-ahead:** there is no stop to skip; the question about a shared name is still asked.
 - **Changes mid-run:** another fiscal year or another basis re-enters at phase 3; another company is a new row from phase 1.
 
@@ -33,7 +38,10 @@ A company goes in, by its name, its website or its business registration number,
 | Read DART | A shell with Node.js 22 or newer that reaches `dart.fss.or.kr`, which runs [dart.example.mjs](scripts/dart.example.mjs); else a browser the agent drives or a web-reading tool that opens the same pages, by the routes of [dart-web.md](references/dart-web.md) | Stop and say what to add. A press article or a search result is not a filing, and a figure read from one is graded `press`, never `filing`. |
 | Write the result | A file tool | Put the table and the rows in the reply. |
 
-Save the script as it is served into the working folder and run it there; it writes no file. Before the first message, prove the route on the first company: `node dart.example.mjs corp "<name>"` prints at least one line with a corp code. `NOT READ` is a stop: say what the script printed and offer the next route of the table. With `DART_API_KEY` set in the environment, a key of OpenDART the user holds, phase 3 takes its figures from the API where the company files a business report ([opendart.md](references/opendart.md)); the key is never asked for.
+Save the script as it is served into the working folder and run it there; it writes no file.
+Before the first message, prove the route on the first company: `node dart.example.mjs corp "<name>"` prints at least one line with a corp code.
+`NOT READ` is a stop: say what the script printed and offer the next route of the table.
+With `DART_API_KEY` set in the environment, a key of OpenDART the user holds, phase 3 takes its figures from the API where the company files a business report ([opendart.md](references/opendart.md)); the key is never asked for.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -48,11 +56,18 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 
 ## Workflow
 
-Each phase produces a named result. The commands are the script's; without a shell the same pages are opened by hand as [dart-web.md](references/dart-web.md) says, and [tool-notes.md](references/tool-notes.md) holds what the site and the filings do that nobody would guess. Read tool-notes.md before phase 3.
+Each phase produces a named result.
+The commands are the script's; without a shell the same pages are opened by hand as [dart-web.md](references/dart-web.md) says, and [tool-notes.md](references/tool-notes.md) holds what the site and the filings do that nobody would guess.
+Read tool-notes.md before phase 3.
 
 ### Phase 1: Identify
 
-Produces the **company**: its corp code and its overview. `corp "<name>"` lists the companies a name matches with corp code, market, representative, business registration number and industry; `info <corp code>` adds the address, the homepage the company filed, the founding day and the month its fiscal year ends. A website or a registration number in the request is matched against those fields. Several matches that the request does not settle: the question. No match for a brand or a site: read the operator's name and business registration number in the site's footer or terms ([identity.md](references/identity.md)) and look that name up, which settles phase 5 as well. Still no match: try a shorter part of the legal name and the stock code once each, then say that DART has no filer of that name and grade whatever the company announced `announced-only`.
+Produces the **company**: its corp code and its overview.
+`corp "<name>"` lists the companies a name matches with corp code, market, representative, business registration number and industry; `info <corp code>` adds the address, the homepage the company filed, the founding day and the month its fiscal year ends.
+A website or a registration number in the request is matched against those fields.
+Several matches that the request does not settle: the question.
+No match for a brand or a site: read the operator's name and business registration number in the site's footer or terms ([identity.md](references/identity.md)) and look that name up, which settles phase 5 as well.
+Still no match: try a shorter part of the legal name and the stock code once each, then say that DART has no filer of that name and grade whatever the company announced `announced-only`.
 
 ### Phase 2: Find the filings
 
@@ -64,27 +79,48 @@ Produces the **documents**: `search <corp code> <from> <to>` over the fifteen mo
 | Is audited and files no business report | The audit report its auditor filed, and the consolidated audit report where there is one | `separate`, or `consolidated` |
 | Has no filing of either kind | Nowhere on DART | `announced`, with the check `announced-only` |
 
-A report filed again as a correction replaces the one it corrects. A provisional result (type `I002`) is read only to compare: where the confirmed filing differs from it, the row takes the confirmed figure and the difference is an observation.
+A report filed again as a correction replaces the one it corrects.
+A provisional result (type `I002`) is read only to compare: where the confirmed filing differs from it, the row takes the confirmed figure and the difference is an observation.
 
 ### Phase 3: Read the figures
 
-Produces the **figures**. `toc <rcpNo> "손익계산서"` names the income statement's section, and `sect … "매출,영업수익,영업이익"` prints its rows with the unit line; read that section and no more of the filing. Take revenue and operating profit for the fiscal year and the year before from the statement's two columns, as written, and convert by the unit line to won. A figure in parentheses is a loss and is written negative. A segment's figure comes from the segment note, with the basis `segment`. With the OpenDART key set and a business report filed, read opendart.md and take the two figures from the API; the sections of phases 4 to 6 are still read on the site.
+Produces the **figures**.
+`toc <rcpNo> "손익계산서"` names the income statement's section, and `sect … "매출,영업수익,영업이익"` prints its rows with the unit line; read that section and no more of the filing.
+Take revenue and operating profit for the fiscal year and the year before from the statement's two columns, as written, and convert by the unit line to won.
+A figure in parentheses is a loss and is written negative.
+A segment's figure comes from the segment note, with the basis `segment`.
+With the OpenDART key set and a business report filed, read opendart.md and take the two figures from the API; the sections of phases 4 to 6 are still read on the site.
 
 ### Phase 4: Check the announcement
 
-Produces the **check**, one value of the company-figure vocabulary in the grades page that comes with this skill. Compare like with like: the same fiscal year, the same basis. An announced figure that rounds to the filed one `matches`. An adjective with no amount ("profitable", "record sales") is compared by its sign and its direction and is never copied: the row carries the filed amount. Where the announcement is consolidated and the company files only separate statements, read [consolidation.md](references/consolidation.md) before grading: it says when the parts add up (`sums-up`), when the filings only bound the figure (`scale-fits`) and when nothing can be said (`unverifiable`). A row with no announcement to compare, whose figures are the filing's own, carries `matches`. An announcement on both bases is checked on each: the row's basis in the row, the other basis with its check in an observation. A growth rate it states is checked against the statement's two columns and written as computed.
+Produces the **check**, one value of the company-figure vocabulary in the grades page that comes with this skill.
+Compare like with like: the same fiscal year, the same basis.
+An announced figure that rounds to the filed one `matches`.
+An adjective with no amount ("profitable", "record sales") is compared by its sign and its direction and is never copied: the row carries the filed amount.
+Where the announcement is consolidated and the company files only separate statements, read [consolidation.md](references/consolidation.md) before grading: it says when the parts add up (`sums-up`), when the filings only bound the figure (`scale-fits`) and when nothing can be said (`unverifiable`).
+A row with no announcement to compare, whose figures are the filing's own, carries `matches`.
+An announcement on both bases is checked on each: the row's basis in the row, the other basis with its check in an observation.
+A growth rate it states is checked against the statement's two columns and written as computed.
 
 ### Phase 5: Show it is the same company
 
-Produces the **identity**: the one fact that ties the website, or the brand the user named, to the filer, by the order of [identity.md](references/identity.md), which is read before this phase whenever the request named a website or a brand and not the legal name. A row asked for by its legal name, with one match on DART, says that and no more. A name alone ties no website to a filer.
+Produces the **identity**: the one fact that ties the website, or the brand the user named, to the filer, by the order of [identity.md](references/identity.md), which is read before this phase whenever the request named a website or a brand and not the legal name.
+A row asked for by its legal name, with one match on DART, says that and no more.
+A name alone ties no website to a filer.
 
 ### Phase 6: Note what else the filing shows
 
-Produces the **observations**, as plain facts from the sections already open and the auditor's opinion (`toc <rcpNo> "감사인"` names its section in either kind of filing): an audit opinion that is not unqualified, a doubt about the going concern, revenue that comes mostly from one customer or from related parties, the parent and its stake, a provisional figure the audit changed, a change of auditor between the two years, an operating profit far apart on the two bases (the gap computed; its cause is in the notes, read only when the user asks). An unqualified opinion is not an observation. Each is a sentence with its address.
+Produces the **observations**, as plain facts from the sections already open and the auditor's opinion (`toc <rcpNo> "감사인"` names its section in either kind of filing):
+an audit opinion that is not unqualified, a doubt about the going concern, revenue that comes mostly from one customer or from related parties, the parent and its stake, a provisional figure the audit changed, a change of auditor between the two years, an operating profit far apart on the two bases (the gap computed; its cause is in the notes, read only when the user asks).
+An unqualified opinion is not an observation.
+Each is a sentence with its address.
 
 ### Phase 7: Deliver
 
-`figures.json` in the folder, shaped like [figures.example.json](assets/figures.example.json), one row per company (a file already there gains the rows, and a row of the same company and fiscal year is replaced; amounts are whole won, `basis` and `check` take their fixed words, `listed` is `KOSPI`, `KOSDAQ`, `KONEX` or `no`), and a table in the user's language (a line per basis where one company was announced on both): company (founded, listed or not), revenue and operating profit of the year and the year before in units of 100 million won beside the won figure, the basis, the announced figure with its check, the identity, the observations, the filing's address. One message: the table, which rows a card or a text may show (`matches` and `sums-up`), which wait on the user (`announced-only`, `scale-fits`, `unverifiable`, `differs`) and why, and what could not be read.
+`figures.json` in the folder, shaped like [figures.example.json](assets/figures.example.json), one row per company (a file already there gains the rows, and a row of the same company and fiscal year is replaced;
+amounts are whole won, `basis` and `check` take their fixed words, `listed` is `KOSPI`, `KOSDAQ`, `KONEX` or `no`), and a table in the user's language (a line per basis where one company was announced on both):
+company (founded, listed or not), revenue and operating profit of the year and the year before in units of 100 million won beside the won figure, the basis, the announced figure with its check, the identity, the observations, the filing's address.
+One message: the table, which rows a card or a text may show (`matches` and `sums-up`), which wait on the user (`announced-only`, `scale-fits`, `unverifiable`, `differs`) and why, and what could not be read.
 
 ## Verdicts
 
@@ -96,11 +132,14 @@ Produces the **observations**, as plain facts from the sections already open and
 
 ## Hard rules
 
-1. Profit is an amount. An adjective from an announcement is replaced by the filed figure or left out, never passed on: announcements have said "profitable" where the audit report showed an operating loss.
+1. Profit is an amount.
+   An adjective from an announcement is replaced by the filed figure or left out, never passed on: announcements have said "profitable" where the audit report showed an operating loss.
 2. Every figure carries its basis and the address of its filing, and figures on different bases never stand in one column without the basis beside them.
 3. Observations are stated as the filing states them and are never dropped; no sentence judges the company.
-4. DART is read one page at a time, two seconds apart, and only the sections the figures are in. Collecting many companies' filings in bulk is outside this skill; OpenDART exists for that.
-5. The OpenDART key is read from the environment. It is never asked for in chat, written to a file or printed.
+4. DART is read one page at a time, two seconds apart, and only the sections the figures are in.
+   Collecting many companies' filings in bulk is outside this skill; OpenDART exists for that.
+5. The OpenDART key is read from the environment.
+   It is never asked for in chat, written to a file or printed.
 
 ## Terminology
 

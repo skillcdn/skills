@@ -17,14 +17,24 @@ skillcdn:
 ---
 # One issue of a market report, as a deck in HTML and PDF
 
-Research already done goes in (verdicts on markets, the numbers behind them, the companies in them) with the brand the report goes out under; out comes one issue: `deck.html` with one hand-written scene a slide, one self-contained HTML file and a PDF, the ledger of its numbers (`facts.md`), a library of logos, icons and screens the next issue uses again, and a note that hands the issue to a designer. Its readers did not ask for it, so an issue wins on data shown well and never on explanation: every slide is one sentence with its figure and one drawing composed for it. The series carries its corrections forward: the next issue starts from this one's folder.
+Research already done goes in (verdicts on markets, the numbers behind them, the companies in them) with the brand the report goes out under; out comes one issue:
+`deck.html` with one hand-written scene a slide, one self-contained HTML file and a PDF, the ledger of its numbers (`facts.md`), a library of logos, icons and screens the next issue uses again, and a note that hands the issue to a designer.
+Its readers did not ask for it, so an issue wins on data shown well and never on explanation: every slide is one sentence with its figure and one drawing composed for it.
+The series carries its corrections forward: the next issue starts from this one's folder.
 
 ## How the user is involved
 
-- **Questions:** one first message, only for what the request and the series folder leave open: "Which brand does it go out under, and where is its site? I take the look from the site."; "What is the contact on the back cover?"; for a first issue, "What is the report called?"; "Which names and subjects stay out: your own companies and people, ideas you are still weighing, partners?"; and house-style.md's question, unless the last issue's `deck-meta` holds the answer. The readers and the questions the series answers are stated with their defaults (people and teams who want to start a business; which market to enter now, and how AI is put to work in it) and changed on the user's word.
-- **Checkpoints:** the plan, before any slide: one line a slide (its sentence, its scene, its figures with their grades), how the closing view answers the series' questions, the companies proposed for cards with each figure's check, a recommended order and one alternative. Then the cover and the busiest slide, rendered in the brand's tokens. Then the whole issue: the sheet, no finding, and what the user confirms before it goes out (a figure that rests on one source, the companies named and their marks). Then the hand-off note, before anything is put on a designer's board.
-- **Go-ahead:** the plan and the cover are stated and not waited on. The companies on cards are still the user's pick, the issue is still shown, and nothing goes to a designer or to readers without the user's word.
-- **Changes mid-run:** a note on a wording fixes that slide, then every slide with a sentence of the same form, and the wording joins the `banned` list; a note on the order or the conclusion re-enters at the plan and runs phase 6 again; a note on the look ("off-brand", "too much emphasis") re-enters at phase 1's tokens, for every slide. Every round renders the whole deck and looks again.
+- **Questions:** one first message, only for what the request and the series folder leave open: "Which brand does it go out under, and where is its site?
+  I take the look from the site."; "What is the contact on the back cover?"; for a first issue, "What is the report called?"; "Which names and subjects stay out: your own companies and people, ideas you are still weighing, partners?"; and house-style.md's question, unless the last issue's `deck-meta` holds the answer.
+  The readers and the questions the series answers are stated with their defaults (people and teams who want to start a business; which market to enter now, and how AI is put to work in it) and changed on the user's word.
+- **Checkpoints:** the plan, before any slide: one line a slide (its sentence, its scene, its figures with their grades), how the closing view answers the series' questions, the companies proposed for cards with each figure's check, a recommended order and one alternative.
+  Then the cover and the busiest slide, rendered in the brand's tokens.
+  Then the whole issue: the sheet, no finding, and what the user confirms before it goes out (a figure that rests on one source, the companies named and their marks).
+  Then the hand-off note, before anything is put on a designer's board.
+- **Go-ahead:** the plan and the cover are stated and not waited on.
+  The companies on cards are still the user's pick, the issue is still shown, and nothing goes to a designer or to readers without the user's word.
+- **Changes mid-run:** a note on a wording fixes that slide, then every slide with a sentence of the same form, and the wording joins the `banned` list; a note on the order or the conclusion re-enters at the plan and runs phase 6 again; a note on the look ("off-brand", "too much emphasis") re-enters at phase 1's tokens, for every slide.
+  Every round renders the whole deck and looks again.
 
 ## Requirements
 
@@ -56,20 +66,29 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 
 ### Phase 1: The brand
 
-Produces `brand.md`, by [design-system.md](references/design-system.md) "Reading the brand's site". A later issue reads `brand.md` and looks at the site again only for what changed. The look is offered on the root rule's routes with the site as it is recommended, since the issue goes out as the brand's; four looks from [html-design-variations](/design/skills/html-design-variations/SKILL.md) vary the cover and one body slide inside the site's tokens, at that skill's own stops. A magazine the user wants the issue to resemble is taken for its page composition only, where the user names one.
+Produces `brand.md`, by [design-system.md](references/design-system.md) "Reading the brand's site".
+A later issue reads `brand.md` and looks at the site again only for what changed.
+The look is offered on the root rule's routes with the site as it is recommended, since the issue goes out as the brand's; four looks from [html-design-variations](/design/skills/html-design-variations/SKILL.md) vary the cover and one body slide inside the site's tokens, at that skill's own stops.
+A magazine the user wants the issue to resemble is taken for its page composition only, where the user names one.
 
 ### Phase 2: The numbers
 
-Produces `facts.md`, shaped as [`facts.example.md`](assets/facts.example.md): one row for every number the issue may show, with the sentence of its source, the address, its grade, its check and, where the watch list holds it, its metric id; its slide is filled in at the plan. Open every source again and find the number in the sentence: a number its source does not state, states of something narrower, or states of another period is corrected or dropped, and the row says which. A price is a band from the cheapest to the dearest of one billing period; a comparison sets side by side two values of the same year, definition and method (two countries' counts of themes named apart are not one); a profit is an amount.
+Produces `facts.md`, shaped as [`facts.example.md`](assets/facts.example.md): one row for every number the issue may show, with the sentence of its source, the address, its grade, its check and, where the watch list holds it, its metric id; its slide is filled in at the plan.
+Open every source again and find the number in the sentence: a number its source does not state, states of something narrower, or states of another period is corrected or dropped, and the row says which.
+A price is a band from the cheapest to the dearest of one billing period; a comparison sets side by side two values of the same year, definition and method (two countries' counts of themes named apart are not one); a profit is an amount.
 
 ### Phase 3: The plan
 
-Produces `plan.md`. Read first [sentences.md](/docs/writing/sentences.md), [outside-readers.md](/docs/writing/outside-readers.md) and [house-style.md](/docs/writing/house-style.md); this skill's forms win. One row a slide: its sentence, its scene from [scenes.md](references/scenes.md), its rows of `facts.md`.
+Produces `plan.md`.
+Read first [sentences.md](/docs/writing/sentences.md), [outside-readers.md](/docs/writing/outside-readers.md) and [house-style.md](/docs/writing/house-style.md); this skill's forms win.
+One row a slide: its sentence, its scene from [scenes.md](references/scenes.md), its rows of `facts.md`.
 
 - The contents slide's title is the issue's one sentence, and the slides right after it are the ones that carry it.
 - A slide's title is one sentence that holds its figure, the figure first: "<figure> came in within two years", not "Entry trends".
-- No scene twice in a row, and several scenes an issue that the last issue did not use. A numbered list of three lines is a document page, not a scene.
-- Under the question whether entrants earn, a card holds only a company that entered within the survey's window; an older one stands under its own head with the year it entered (a reader took an incumbent's profit there for the entrants'), as does an older company whose product entered in the window, its card saying the figures are the whole company's. A later period's filed figures that turn the year's (a profit after a loss) stand in a line under them.- The closing view answers the series' questions in their order and ends on a question the reader would put to the brand; each of its sentences names in `plan.md` the slides it rests on.
+- No scene twice in a row, and several scenes an issue that the last issue did not use.
+  A numbered list of three lines is a document page, not a scene.
+- Under the question whether entrants earn, a card holds only a company that entered within the survey's window; an older one stands under its own head with the year it entered (a reader took an incumbent's profit there for the entrants'), as does an older company whose product entered in the window, its card saying the figures are the whole company's.
+  A later period's filed figures that turn the year's (a profit after a loss) stand in a line under them.- The closing view answers the series' questions in their order and ends on a question the reader would put to the brand; each of its sentences names in `plan.md` the slides it rests on.
 
 Checkpoint: the rows as a short list, the closing view's sentences, the look's routes, the companies proposed for cards (the name, what it sells, its founding year, whether it is listed, both figures with their `check`) for the user to pick, and "OK builds it, a number changes that slide".
 
@@ -79,13 +98,17 @@ Produces `library/` and its `index.md`, by [library.md](references/library.md): 
 
 ### Phase 5: Build
 
-Produces `deck.html`: the skeleton with the brand's tokens, then one `section.slide` a row of the plan, each started from its file under [`assets/scenes/`](assets/scenes/contents.html) and composed for its message, by design-system.md "The deck file" and scenes.md. The small figure beside a number on the cover and the contents is drawn by [sparks.md](references/sparks.md). Render the cover and the busiest slide first: the company cards where the plan has them, else the slide with the most drawn units.
+Produces `deck.html`: the skeleton with the brand's tokens, then one `section.slide` a row of the plan, each started from its file under [`assets/scenes/`](assets/scenes/contents.html) and composed for its message, by design-system.md "The deck file" and scenes.md.
+The small figure beside a number on the cover and the contents is drawn by [sparks.md](references/sparks.md).
+Render the cover and the busiest slide first: the company cards where the plan has them, else the slide with the most drawn units.
 
 Checkpoint: those two slides, by path or attached, and what was taken from the site.
 
 ### Phase 6: The closing view, checked
 
-Take the closing view's sentences one by one against the slides they rest on. A sentence fails where its slide's verdict is `unknown`, where the slide tells a later turn the sentence leaves out (a leader overtaken, a loss), or where it says more than the slide shows ("new companies earn" over companies that are ten years old). A failed sentence is rewritten to what the slides show, or dropped, and `plan.md` records the pass.
+Take the closing view's sentences one by one against the slides they rest on.
+A sentence fails where its slide's verdict is `unknown`, where the slide tells a later turn the sentence leaves out (a leader overtaken, a loss), or where it says more than the slide shows ("new companies earn" over companies that are ten years old).
+A failed sentence is rewritten to what the slides show, or dropped, and `plan.md` records the pass.
 
 ### Phase 7: Render, check and look
 
@@ -93,13 +116,18 @@ Take the closing view's sentences one by one against the slides they rest on. A 
 node <scratch>/render.mjs <YYYY-MM>/deck.html <YYYY-MM>/out --name <report>-<YYYY-MM>
 ```
 
-The helper writes the one-file HTML, the PDF, `pages/NN.png`, `sheet.png` and `report.json`, and exits 1 while it has a finding; design-system.md "The helper's findings" has each fix, and [tool-notes.md](references/tool-notes.md) what grows a PDF. Fix `deck.html` and run again until there is none. Then look: the sheet for the issue as a whole, then every page at full size, as [rendering-html.md](/docs/browser/rendering-html.md) "Looking at a render" says, for what no check sees: things that overlap or touch, a label off its tick, a drawing that says something other than its figure.
+The helper writes the one-file HTML, the PDF, `pages/NN.png`, `sheet.png` and `report.json`, and exits 1 while it has a finding; design-system.md "The helper's findings" has each fix, and [tool-notes.md](references/tool-notes.md) what grows a PDF.
+Fix `deck.html` and run again until there is none.
+Then look: the sheet for the issue as a whole, then every page at full size, as [rendering-html.md](/docs/browser/rendering-html.md) "Looking at a render" says, for what no check sees: things that overlap or touch, a label off its tick, a drawing that says something other than its figure.
 
 Checkpoint: the sheet, the count of findings, the PDF's size, and the list the user confirms before the issue goes out.
 
 ### Phase 8: Deliver and hand off
 
-Deliver the HTML and the PDF by path with the slide count. Say which figures rest on one source, which scenes are new, and what was left out. A figure the series will show again and `watch.json` does not hold yet is added there as a metric, this reading its first observation (the filed figures of the companies on cards under gate 04, a new period of a count the issue drew; never a price band), with one line in `log.md`, in the shape [watch-record.md](/docs/market-research/watch-record.md) gives, and `facts.md` takes its id. Write `handoff.md` as [`handoff.example.md`](assets/handoff.example.md) at every delivery and show it; whether a designer takes the issue on, and putting the note and the files on a board, are the user's steps, confirmed each time.
+Deliver the HTML and the PDF by path with the slide count.
+Say which figures rest on one source, which scenes are new, and what was left out.
+A figure the series will show again and `watch.json` does not hold yet is added there as a metric, this reading its first observation (the filed figures of the companies on cards under gate 04, a new period of a count the issue drew; never a price band), with one line in `log.md`, in the shape [watch-record.md](/docs/market-research/watch-record.md) gives, and `facts.md` takes its id.
+Write `handoff.md` as [`handoff.example.md`](assets/handoff.example.md) at every delivery and show it; whether a designer takes the issue on, and putting the note and the files on a board, are the user's steps, confirmed each time.
 
 ## Verdicts
 
@@ -115,13 +143,19 @@ Read before the build and at the look.
 
 ## Hard rules
 
-- **The look stays the brand's.** One ground with its light, the site's cards as the surfaces, one accent and about one accented figure a slide, the point colour for a dot, a fall drawn faint and never in a warning colour; the serif stands in the masthead and the foot mark alone. The series' own frame, in a magazine's manner, shows in the cover, the contents and the foot mark, nowhere else: an edition that left the site's look was sent back.
-- **Sources and methods stay in `facts.md`.** No source line, no counting method and no note on how a chart was made stands on a slide: the sources are the brand's record and the method its know-how.
+- **The look stays the brand's.**
+  One ground with its light, the site's cards as the surfaces, one accent and about one accented figure a slide, the point colour for a dot, a fall drawn faint and never in a warning colour; the serif stands in the masthead and the foot mark alone.
+  The series' own frame, in a magazine's manner, shows in the cover, the contents and the foot mark, nowhere else: an edition that left the site's look was sent back.
+- **Sources and methods stay in `facts.md`.**
+  No source line, no counting method and no note on how a chart was made stands on a slide: the sources are the brand's record and the method its know-how.
 - **Every number is checked against its source's sentence before it is drawn**, and recorded: an issue whose numbers were all read again found several wrong or wider than their source.
 - **A small figure is a different shape for every item**, drawn from real values: a straight line reads as made up.
-- **Nothing that is not the message:** no intro that explains the method, no page pointer, no filler title, no promise of a next issue or its date, no credit to a tool, no headcount or target of the brand's. A corrected wording joins `banned` before the next render.
-- **What the user keeps out stays out:** their companies and people, ideas under review and what was decided about them, partners and their products. All of it is in `banned`.
-- **Logos, icons and screens come from the company's own pages or its store listing, at their own proportions,** to name the company. A mark a reader would not know by sight has the name beside it.
+- **Nothing that is not the message:** no intro that explains the method, no page pointer, no filler title, no promise of a next issue or its date, no credit to a tool, no headcount or target of the brand's.
+  A corrected wording joins `banned` before the next render.
+- **What the user keeps out stays out:** their companies and people, ideas under review and what was decided about them, partners and their products.
+  All of it is in `banned`.
+- **Logos, icons and screens come from the company's own pages or its store listing, at their own proportions,** to name the company.
+  A mark a reader would not know by sight has the name beside it.
 - **The closing view says no more than the slides before it** (phase 6).
 - **An issue with a finding, or a slide not looked at at full size, is not shown.**
 

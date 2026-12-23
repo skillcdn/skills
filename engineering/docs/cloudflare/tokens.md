@@ -1,6 +1,7 @@
 # Access: the API token
 
-How an agent gets to act on a Cloudflare account: which kind of token to ask for, where the user creates it, the permissions a full setup needs and what each one is for, how to verify it, where it is kept, and what to do when there is none yet. Dashboard paths and permission names change; every one here carries the month it was checked, and the permissions reference at `developers.cloudflare.com/fundamentals/api/reference/permissions/` is the source of the current names.
+How an agent gets to act on a Cloudflare account: which kind of token to ask for, where the user creates it, the permissions a full setup needs and what each one is for, how to verify it, where it is kept, and what to do when there is none yet.
+Dashboard paths and permission names change; every one here carries the month it was checked, and the permissions reference at `developers.cloudflare.com/fundamentals/api/reference/permissions/` is the source of the current names.
 
 ## Which token
 
@@ -9,15 +10,22 @@ How an agent gets to act on a Cloudflare account: which kind of token to ask for
 | User API token | `cfut_` | My Profile > API Tokens (`dash.cloudflare.com/profile/api-tokens`) | One person's machine or agent. It can do everything below. Default. |
 | Account API token | `cfat_` | Manage Account > Account API Tokens | A team's CI or an integration that must outlive its creator. It cannot buy domains (Registrar), create Turnstile widgets or call the Workers Builds API; the compatibility matrix on the account-tokens page says what else (checked 2026-10). Needs Super Administrator or token-provisioning rights to create. |
 
-Convenience is the priority for a developer's own account: one user token with the "always" rows below, for all accounts and all zones, no IP filter, no expiry or a year. Say why to the user in one line: the token can change DNS and code on every zone and Worker of the account, so it lives in one gitignored file on one machine and is rotated when that machine is lost.
+Convenience is the priority for a developer's own account: one user token with the "always" rows below, for all accounts and all zones, no IP filter, no expiry or a year.
+Say why to the user in one line: the token can change DNS and code on every zone and Worker of the account, so it lives in one gitignored file on one machine and is rotated when that machine is lost.
 
 ## The steps the user takes
 
 1. Open the token page for the kind chosen above and select **Create Token**.
-2. Start from the **Edit Cloudflare Workers** template (Workers Routes, Workers Scripts, Workers KV Storage, Workers Tail, Workers R2 Storage, Workers Builds Configuration, Account Settings, User Details, Memberships; checked 2026-10 in the dashboard), then add the rows below that the template lacks (D1, DNS, Zone, and the ones the plan needs) with **+ Add more**, and raise Account Settings to Edit. Each row is scope, resource, level.
-3. Account Resources: **Include > All accounts** (or the one account). Zone Resources: **Include > All zones**: a new domain gets a new zone, and "all zones" covers it without editing the token.
-4. Client IP filtering: none. TTL: none, or one year.
-5. Continue to summary, create, copy the secret once. Save it in a file named `.cf-token` in the project's root folder (the folder that holds the configuration file, `cloudflare.config.ts` or Wrangler's; for a project not created yet, the folder it will be created in, from where the agent moves it) and tell the agent; this keeps it out of any chat log. A token pasted into the chat instead is moved into that file by the agent at once and never repeated.
+2. Start from the **Edit Cloudflare Workers** template (Workers Routes, Workers Scripts, Workers KV Storage, Workers Tail, Workers R2 Storage, Workers Builds Configuration, Account Settings, User Details, Memberships;
+   checked 2026-10 in the dashboard), then add the rows below that the template lacks (D1, DNS, Zone, and the ones the plan needs) with **+ Add more**, and raise Account Settings to Edit.
+   Each row is scope, resource, level.
+3. Account Resources: **Include > All accounts** (or the one account).
+   Zone Resources: **Include > All zones**: a new domain gets a new zone, and "all zones" covers it without editing the token.
+4. Client IP filtering: none.
+   TTL: none, or one year.
+5. Continue to summary, create, copy the secret once.
+   Save it in a file named `.cf-token` in the project's root folder (the folder that holds the configuration file, `cloudflare.config.ts` or Wrangler's; for a project not created yet, the folder it will be created in, from where the agent moves it) and tell the agent; this keeps it out of any chat log.
+   A token pasted into the chat instead is moved into that file by the agent at once and never repeated.
 
 ## Permissions
 
@@ -65,10 +73,22 @@ npx wrangler whoami      # a project with a Wrangler configuration file
 npx cf auth whoami       # a project with cloudflare.config.ts, where cf is a dev dependency
 ```
 
-The verify call answers `"status": "active"`; the accounts call lists the account ids and names the token can see; the project's own CLI prints the same ([platform.md](platform.md) "The configuration file" says which CLI a project has): `wrangler whoami`, or `cf auth whoami`, whose JSON says `authenticated`, `tokenValid` and the accounts. Both read `CLOUDFLARE_API_TOKEN` from the environment, `cf` before any login it saved (checked 2026-11). When the token sees several accounts, both ask which one: set `CLOUDFLARE_ACCOUNT_ID` in the environment, or `account_id` in the Wrangler configuration, or `accountId` in `cloudflare.config.ts`. An account token is verified at `/accounts/<account id>/tokens/verify` instead: the user-level verify call answers `Invalid API Token` for it, while `cf auth whoami` accepts it (checked 2026-11). The file carries a carriage return on Windows; the `tr` strips it.
+The verify call answers `"status": "active"`; the accounts call lists the account ids and names the token can see; the project's own CLI prints the same ([platform.md](platform.md) "The configuration file" says which CLI a project has): `wrangler whoami`, or `cf auth whoami`, whose JSON says `authenticated`, `tokenValid` and the accounts.
+Both read `CLOUDFLARE_API_TOKEN` from the environment, `cf` before any login it saved (checked 2026-11).
+When the token sees several accounts, both ask which one: set `CLOUDFLARE_ACCOUNT_ID` in the environment, or `account_id` in the Wrangler configuration, or `accountId` in `cloudflare.config.ts`.
+An account token is verified at `/accounts/<account id>/tokens/verify` instead: the user-level verify call answers `Invalid API Token` for it, while `cf auth whoami` accepts it (checked 2026-11).
+The file carries a carriage return on Windows; the `tr` strips it.
 
-The token lives in `.cf-token` in the project root, listed in `.gitignore`, and reaches the CLIs as an environment variable: exported once in a shell that keeps exports, or read inline on each command (`CLOUDFLARE_API_TOKEN=$(tr -d '\r\n ' < .cf-token) npx wrangler ...`) in a shell that does not. It reaches curl, for every REST call, as a header on curl's standard input, as above: `-H @-` reads the line that `printf` writes, and `printf` is the shell's own (bash and zsh, checked 2026-12) and starts no program, so no process's arguments hold the token. `-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"` would put it on curl's command line, which any account of the machine lists with its processes (`ps`) while the call runs. In a shell that keeps no exports the `printf` reads the file itself, `"$(tr -d '\r\n ' < .cf-token)"` in place of the variable; a call's body goes as `-d '<json>'` or `--data-binary @<file>`, standard input being the header's. Never on a command line, as a literal or expanded into one, never in the configuration file (Wrangler's or `cloudflare.config.ts`), never in `.dev.vars` (that file holds the app's own secrets), never in a commit, a log or a message the agent writes.
+The token lives in `.cf-token` in the project root, listed in `.gitignore`, and reaches the CLIs as an environment variable: exported once in a shell that keeps exports, or read inline on each command (`CLOUDFLARE_API_TOKEN=$(tr -d '\r\n ' < .cf-token) npx wrangler ...`) in a shell that does not.
+It reaches curl, for every REST call, as a header on curl's standard input, as above: `-H @-` reads the line that `printf` writes, and `printf` is the shell's own (bash and zsh, checked 2026-12) and starts no program, so no process's arguments hold the token.
+`-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"` would put it on curl's command line, which any account of the machine lists with its processes (`ps`) while the call runs.
+In a shell that keeps no exports the `printf` reads the file itself, `"$(tr -d '\r\n ' < .cf-token)"` in place of the variable; a call's body goes as `-d '<json>'` or `--data-binary @<file>`, standard input being the header's.
+Never on a command line, as a literal or expanded into one, never in the configuration file (Wrangler's or `cloudflare.config.ts`), never in `.dev.vars` (that file holds the app's own secrets), never in a commit, a log or a message the agent writes.
 
 ## When there is no token yet
 
-`npx wrangler login` signs Wrangler in with OAuth, all scopes by default, through the browser of the machine the shell runs on; `--device` prints a code and a URL the user opens on any device when the shell has no browser (checked 2026-10). On a Wrangler project every Wrangler command then works without a token, which covers resources, secrets, deploys and custom domains. For the REST calls (zones, DNS, the subdomain, Builds, Registrar, Web Analytics), `npx wrangler auth token` prints the OAuth bearer token for scripts, limited to the scopes granted at login; whether the Builds API accepts it was not checked (2026-10), and the dashboard steps replace it when it does not. On a project with `cloudflare.config.ts`, `npx cf auth login` signs `cf` in the same way with credentials of its own (`--no-browser` prints the link to open on another device); the two CLIs do not share a login, and whether `cf` prints its bearer token for scripts was not checked (2026-11). Prefer the token: it does not expire mid-run, it carries exactly the permissions above, and both CLIs read it from the same variable.
+`npx wrangler login` signs Wrangler in with OAuth, all scopes by default, through the browser of the machine the shell runs on; `--device` prints a code and a URL the user opens on any device when the shell has no browser (checked 2026-10).
+On a Wrangler project every Wrangler command then works without a token, which covers resources, secrets, deploys and custom domains.
+For the REST calls (zones, DNS, the subdomain, Builds, Registrar, Web Analytics), `npx wrangler auth token` prints the OAuth bearer token for scripts, limited to the scopes granted at login; whether the Builds API accepts it was not checked (2026-10), and the dashboard steps replace it when it does not.
+On a project with `cloudflare.config.ts`, `npx cf auth login` signs `cf` in the same way with credentials of its own (`--no-browser` prints the link to open on another device); the two CLIs do not share a login, and whether `cf` prints its bearer token for scripts was not checked (2026-11).
+Prefer the token: it does not expire mid-run, it carries exactly the permissions above, and both CLIs read it from the same variable.

@@ -17,14 +17,21 @@ skillcdn:
 ---
 # Put a project live on Cloudflare
 
-What goes in: a project in a checkout, with a Cloudflare configuration of either generation (the typed `cloudflare.config.ts`, or a Wrangler file) or a framework the platform page knows, a Cloudflare account the user can create a token for, the values of the secrets only they hold, and a decision about the domain. What comes out: the project serving at its address on Workers, its database, bucket and namespace created and bound, its schema applied, its secrets set, its domain attached with a certificate, its repository connected so that a push to `main` deploys and a branch gets a preview, logs and analytics on, and a `DEPLOY.md` in the project that says what exists and how to run it.
+What goes in: a project in a checkout, with a Cloudflare configuration of either generation (the typed `cloudflare.config.ts`, or a Wrangler file) or a framework the platform page knows, a Cloudflare account the user can create a token for, the values of the secrets only they hold, and a decision about the domain.
+What comes out: the project serving at its address on Workers, its database, bucket and namespace created and bound, its schema applied, its secrets set, its domain attached with a certificate, its repository connected so that a push to `main` deploys and a branch gets a preview, logs and analytics on, and a `DEPLOY.md` in the project that says what exists and how to run it.
 
 ## How the user is involved
 
-- **Questions:** one message at the start, written under "Inputs": the token, the domain, the repository. Provider keys are asked at the plan checkpoint, when the live address is known. Everything else is derived and shown.
-- **Checkpoints:** the deploy plan before anything is created; each purchase with its price (a domain, the Paid plan, the R2 subscription); the first production deploy, because the address becomes public, whose confirmation names the deploys that follow it in this launch (the domain's); every push, which after the connection is also a deploy. One short message each, and one word continues. The edits the plan lists land after the plan's word, each shown as a diff; an edit the plan did not list waits for a word.
-- **Go-ahead:** when the user says to go ahead alone, the reports between phases need no answer. Purchases, the first deploy and pushes are confirmed in every mode; a word that names the pushes ("push as you see fit") is consent for this run's pushes and is said back in one line, a go-ahead that does not name them is not.
-- **Changes mid-run:** applied from that point. A resource already created is kept and recorded, never silently deleted.
+- **Questions:** one message at the start, written under "Inputs": the token, the domain, the repository.
+  Provider keys are asked at the plan checkpoint, when the live address is known.
+  Everything else is derived and shown.
+- **Checkpoints:** the deploy plan before anything is created; each purchase with its price (a domain, the Paid plan, the R2 subscription); the first production deploy, because the address becomes public, whose confirmation names the deploys that follow it in this launch (the domain's); every push, which after the connection is also a deploy.
+  One short message each, and one word continues.
+  The edits the plan lists land after the plan's word, each shown as a diff; an edit the plan did not list waits for a word.
+- **Go-ahead:** when the user says to go ahead alone, the reports between phases need no answer.
+  Purchases, the first deploy and pushes are confirmed in every mode; a word that names the pushes ("push as you see fit") is consent for this run's pushes and is said back in one line, a go-ahead that does not name them is not.
+- **Changes mid-run:** applied from that point.
+  A resource already created is kept and recorded, never silently deleted.
 
 ## Requirements
 
@@ -36,9 +43,14 @@ What goes in: a project in a checkout, with a Cloudflare configuration of either
 | Optional: the `gh` CLI signed in | Creating the repository and pushing without the user's hands |
 | The user, with a browser on any device | The few dashboard steps of automation.md "What a person does once in the dashboard" |
 
-Check these before the first message. Without the token, read [tokens.md](/engineering/docs/cloudflare/tokens.md) and give its steps; when the user cannot create one, the project's CLI signs in as its "When there is no token yet" says, which covers that CLI's own commands in phases 3 to 6; the REST calls then take the bearer that section names on a Wrangler project and fall to the dashboard steps on a typed one, and the Wrangler-only commands of a typed project (`tail`, a single secret) are skipped or need a `wrangler login` as well. Below the Node.js floor, stop and give the upgrade as the user's step (resources.md "Access"). Without network, stop and say so; without `gh`, the user creates the repository and gives its address.
+Check these before the first message.
+Without the token, read [tokens.md](/engineering/docs/cloudflare/tokens.md) and give its steps; when the user cannot create one, the project's CLI signs in as its "When there is no token yet" says, which covers that CLI's own commands in phases 3 to 6;
+the REST calls then take the bearer that section names on a Wrangler project and fall to the dashboard steps on a typed one, and the Wrangler-only commands of a typed project (`tail`, a single secret) are skipped or need a `wrangler login` as well.
+Below the Node.js floor, stop and give the upgrade as the user's step (resources.md "Access").
+Without network, stop and say so; without `gh`, the user creates the repository and gives its address.
 
-Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`. What the tools did in runs is [tool-notes.md](references/tool-notes.md).
+Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
+What the tools did in runs is [tool-notes.md](references/tool-notes.md).
 
 ## Inputs
 
@@ -53,47 +65,85 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 
 The questions, in one message at the start, each only when the answer is not already in the request, the project, or the handover from [cloudflare-new-app](/engineering/skills/cloudflare-new-app/SKILL.md):
 
-- "To work on your Cloudflare account I need an API token. It takes a minute: [the steps of tokens.md, as the dashboard shows them today, with the rows of its "When the plan needs it" table that the configuration's bindings and the request need]. Save it in a file named `.cf-token` in the project folder and tell me; that keeps it out of this chat. If you paste it here instead, I move it into that file and never repeat it."
+- "To work on your Cloudflare account I need an API token.
+  It takes a minute: [the steps of tokens.md, as the dashboard shows them today, with the rows of its "When the plan needs it" table that the configuration's bindings and the request need].
+  Save it in a file named `.cf-token` in the project folder and tell me; that keeps it out of this chat.
+  If you paste it here instead, I move it into that file and never repeat it."
 - "Do you already have a domain for this, should I find and buy one (I show the price before buying), or do we start on a free address (`<name>.<subdomain>.workers.dev`) and add a domain later?"
-- "Where does the code live on GitHub? If nowhere yet, I can create a private repository for it, under your account or an organization you name."
+- "Where does the code live on GitHub?
+  If nowhere yet, I can create a private repository for it, under your account or an organization you name."
 
-At the plan checkpoint, for each value the user holds: "`<NAME>`: [the steps of automation.md "What a person does once in the dashboard" for that provider, with the exact callback URLs of this project]. Paste it, save it in `.dev.vars`, or say 'later' and the feature stays off until it is set."
+At the plan checkpoint, for each value the user holds: "`<NAME>`: [the steps of automation.md "What a person does once in the dashboard" for that provider, with the exact callback URLs of this project].
+Paste it, save it in `.dev.vars`, or say 'later' and the feature stays off until it is set."
 
 ## Workflow
 
-Each phase produces a named artifact and ends with one line to the user; the records are scratch notes that feed `DEPLOY.md` and are not committed as such. The procedure, the checks and the failures of each phase are in [resources.md](references/resources.md) under the phase's name.
+Each phase produces a named artifact and ends with one line to the user; the records are scratch notes that feed `DEPLOY.md` and are not committed as such.
+The procedure, the checks and the failures of each phase are in [resources.md](references/resources.md) under the phase's name.
 
 ### Phase 1: Access
 
-Produces the **access record**: the project's configuration file and CLI, the token's kind, the account id and name, the `workers.dev` subdomain, what the token can do. First the project itself (resources.md "Access"): which configuration file it has, its dependencies installed so that the CLI called next is the project's own copy, and `node -v` against the project's floor. Export the token from its file (never print it), run the accounts call, then the verify call that fits the token's kind, and the subdomain call, then the CLI's own check (`npx wrangler whoami`, or `npx cf auth whoami` on a typed project); when the token sees several accounts, take the one that holds the zone of the domain the user named, else the one they name, else ask, and set `CLOUDFLARE_ACCOUNT_ID`. Probe each permission the project's bindings and the request will need with the harmless reads resources.md lists, and report a missing one now, with the row of tokens.md "Permissions" to add (read the page now where the first message did not need it), not at the step that fails.
+Produces the **access record**: the project's configuration file and CLI, the token's kind, the account id and name, the `workers.dev` subdomain, what the token can do.
+First the project itself (resources.md "Access"): which configuration file it has, its dependencies installed so that the CLI called next is the project's own copy, and `node -v` against the project's floor.
+Export the token from its file (never print it), run the accounts call, then the verify call that fits the token's kind, and the subdomain call, then the CLI's own check (`npx wrangler whoami`, or `npx cf auth whoami` on a typed project);
+when the token sees several accounts, take the one that holds the zone of the domain the user named, else the one they name, else ask, and set `CLOUDFLARE_ACCOUNT_ID`.
+Probe each permission the project's bindings and the request will need with the harmless reads resources.md lists, and report a missing one now, with the row of tokens.md "Permissions" to add (read the page now where the first message did not need it), not at the step that fails.
 
 ### Phase 2: Inventory and plan
 
-Produces the **deploy plan**, shown at the checkpoint. Read the project: the configuration's bindings and their ids, the declared secrets (`secrets.required`, or the `bindings.secret()` entries of a typed configuration) and the example file, the migrations, the framework and its scripts ([platform.md](/engineering/docs/cloudflare/platform.md) for what each key means in either generation), the `NEXT_PUBLIC_*` names, the Node.js version. Derive the address, what will be created, what will be set, which code edits the launch needs (the analytics beacon when the address is a `workers.dev` one or a hostname in a zone shared with other sites, a redirect for `www`, the launch switch when the site opens later or nobody has paid yet: [launch.md](references/launch.md), which holds the opening), which dashboard steps the user owes and when, and what it costs: the plan's included usage from platform.md's table with its month, and the live price of a domain from the check call. Then stop: "I will create <resources>, apply <n> migrations <and load the sample data>, set <n> secrets (<generated>; <asked>: here is where each comes from), deploy to <address>, <attach domain / buy domain at price / stay on workers.dev>, connect <repository> so that pushes deploy, and <edits>. On the Free plan this costs nothing; <the domain costs X per year>. You do once: <dashboard steps>. OK?"
+Produces the **deploy plan**, shown at the checkpoint.
+Read the project: the configuration's bindings and their ids, the declared secrets (`secrets.required`, or the `bindings.secret()` entries of a typed configuration) and the example file, the migrations, the framework and its scripts ([platform.md](/engineering/docs/cloudflare/platform.md) for what each key means in either generation), the `NEXT_PUBLIC_*` names, the Node.js version.
+Derive the address, what will be created, what will be set, which code edits the launch needs (the analytics beacon when the address is a `workers.dev` one or a hostname in a zone shared with other sites, a redirect for `www`, the launch switch when the site opens later or nobody has paid yet:
+[launch.md](references/launch.md), which holds the opening), which dashboard steps the user owes and when, and what it costs: the plan's included usage from platform.md's table with its month, and the live price of a domain from the check call.
+Then stop: "I will create <resources>, apply <n> migrations <and load the sample data>, set <n> secrets (<generated>; <asked>: here is where each comes from), deploy to <address>, <attach domain / buy domain at price / stay on workers.dev>, connect <repository> so that pushes deploy, and <edits>.
+On the Free plan this costs nothing; <the domain costs X per year>.
+You do once: <dashboard steps>.
+OK?"
 
 ### Phase 3: Resources
 
-Produces the **resource record**: each database, bucket and namespace with its name and id, created under the configuration's names and written into it (resources.md "Resources" says which name wins when an entry exists), and the migrations applied to the remote database before any code that needs them is deployed, then the seed file the project or the handover names, once. Regenerate the types. Verify with the list commands.
+Produces the **resource record**: each database, bucket and namespace with its name and id, created under the configuration's names and written into it (resources.md "Resources" says which name wins when an entry exists), and the migrations applied to the remote database before any code that needs them is deployed, then the seed file the project or the handover names, once.
+Regenerate the types.
+Verify with the list commands.
 
 ### Phase 4: Secrets
 
-Produces the **secrets file**: fresh generated values for production (the local `.dev.vars` keeps its own, from the new-app skill or the developer) and the values the user gave, in one bulk file outside the repository, in the shape of [secrets.example.json](assets/secrets.example.json); a placeholder value found locally is never sent and counts as "later"; a generated value the user must know (an admin password) goes to a file in the folder above the project, outside the checkout, named in the delivery and never written in a message. Nothing is sent yet: a Worker that was never deployed cannot take secrets before its first version. A value the user said "later" to is handled as resources.md "Secrets" says and named in the delivery.
+Produces the **secrets file**: fresh generated values for production (the local `.dev.vars` keeps its own, from the new-app skill or the developer) and the values the user gave, in one bulk file outside the repository, in the shape of [secrets.example.json](assets/secrets.example.json);
+a placeholder value found locally is never sent and counts as "later"; a generated value the user must know (an admin password) goes to a file in the folder above the project, outside the checkout, named in the delivery and never written in a message.
+Nothing is sent yet: a Worker that was never deployed cannot take secrets before its first version.
+A value the user said "later" to is handled as resources.md "Secrets" says and named in the delivery.
 
 ### Phase 5: First deploy
 
-Produces the **live address**. Build with the project's script (resources.md "Inventory" says which pair of commands), confirm ("Deploying makes `<address>` public. OK?", or launch.md's words behind a launch switch), deploy with the secrets file (`--secrets-file`: on a first deploy, and on any `cf` deploy that carries secrets) or after a bulk call on a Wrangler Worker that exists, delete the file, then verify: the secrets list names every declared secret but the "later" ones; the public pages answer 200 (following a redirect) with the app's title; a minute of `wrangler tail` while they are fetched; the deployments list shows the new version live. Report the address.
+Produces the **live address**.
+Build with the project's script (resources.md "Inventory" says which pair of commands), confirm ("Deploying makes `<address>` public.
+OK?", or launch.md's words behind a launch switch), deploy with the secrets file (`--secrets-file`: on a first deploy, and on any `cf` deploy that carries secrets) or after a bulk call on a Wrangler Worker that exists, delete the file, then verify:
+the secrets list names every declared secret but the "later" ones; the public pages answer 200 (following a redirect) with the app's title; a minute of `wrangler tail` while they are fetched; the deployments list shows the new version live.
+Report the address.
 
 ### Phase 6: Domain
 
-Produces the **domain record**. None yet: the `workers.dev` address stays, the delivery says how to add a domain later, and the phase ends here. An owned domain: the zone exists or is created, the nameservers go to the user, the run continues with everything that does not wait on them, and the custom domains are attached once the zone is active. A new domain: search, check, show the price and the renewal, confirm, register, poll. For a domain: the apex and `www` as custom domains in the configuration, a deploy, and a check of DNS, certificate and the `www` redirect. A hostname under a zone the account already has (`app.example.com`): no new zone and no nameservers, that one custom domain alone, no `www`.
+Produces the **domain record**.
+None yet: the `workers.dev` address stays, the delivery says how to add a domain later, and the phase ends here.
+An owned domain: the zone exists or is created, the nameservers go to the user, the run continues with everything that does not wait on them, and the custom domains are attached once the zone is active.
+A new domain: search, check, show the price and the renewal, confirm, register, poll.
+For a domain: the apex and `www` as custom domains in the configuration, a deploy, and a check of DNS, certificate and the `www` redirect.
+A hostname under a zone the account already has (`app.example.com`): no new zone and no nameservers, that one custom domain alone, no `www`.
 
 ### Phase 7: Deploys on push
 
-Produces the **build connection**. First the commit of everything the launch changed (the configuration with its ids, the migrations, and the types on a Wrangler project), with the ignore list checked; then the repository on the git host (created empty with `gh` after the user's word, or the address the user gave). The user installs the GitHub App once; the agent makes the connection, the production and preview triggers, the build variables and the Node.js version through the API; then the push, after the user's word, which triggers the first build; it reads the log and verifies that the active deployment is that build and that build is `HEAD`. When the API refuses, the dashboard steps replace it, as resources.md gives them. From here on, a push to `main` is a deploy and a push to a branch is a preview; say so.
+Produces the **build connection**.
+First the commit of everything the launch changed (the configuration with its ids, the migrations, and the types on a Wrangler project), with the ignore list checked; then the repository on the git host (created empty with `gh` after the user's word, or the address the user gave).
+The user installs the GitHub App once; the agent makes the connection, the production and preview triggers, the build variables and the Node.js version through the API; then the push, after the user's word, which triggers the first build; it reads the log and verifies that the active deployment is that build and that build is `HEAD`.
+When the API refuses, the dashboard steps replace it, as resources.md gives them.
+From here on, a push to `main` is a deploy and a push to a branch is a preview; say so.
 
 ### Phase 8: Observe and record
 
-Produces **`DEPLOY.md`** in the project (the template in resources.md) and the delivery. Create the Web Analytics site (injected at the edge for a zone that is this site's alone; a beacon token set as a build variable, or a shown edit of the root layout, for a `workers.dev` address or a hostname under a zone shared with other sites); confirm logs are on. Commit `DEPLOY.md` and push on the user's word. Deliver in one message: the addresses, what was created and set, what the user still owes (a nameserver change, a "later" secret), what was verified and how, and how the next deploy happens.
+Produces **`DEPLOY.md`** in the project (the template in resources.md) and the delivery.
+Create the Web Analytics site (injected at the edge for a zone that is this site's alone; a beacon token set as a build variable, or a shown edit of the root layout, for a `workers.dev` address or a hostname under a zone shared with other sites); confirm logs are on.
+Commit `DEPLOY.md` and push on the user's word.
+Deliver in one message: the addresses, what was created and set, what the user still owes (a nameserver change, a "later" secret), what was verified and how, and how the next deploy happens.
 
 ### Verdicts
 
@@ -105,13 +155,18 @@ Produces **`DEPLOY.md`** in the project (the template in resources.md) and the d
 
 ## Hard rules
 
-1. The token and every secret stay out of the repository, the logs and the agent's own words: a value is read from its file into the environment, written to the Worker and to the local secrets file, never echoed, never put as a literal on a command line, and the bulk file is deleted. A leak means a rotation, which the user is told at once.
-2. Nothing is bought or upgraded without the price in front of the user and their word: a domain (non-refundable), the Paid plan, the R2 subscription. A go-ahead never covers these.
-3. The first production deploy and every push are confirmed, unless the user's own words covered this run's pushes. After the repository is connected, a push is a deploy, which the user chose at the plan checkpoint; a change they want kept off production goes to a branch, which previews.
+1. The token and every secret stay out of the repository, the logs and the agent's own words: a value is read from its file into the environment, written to the Worker and to the local secrets file, never echoed, never put as a literal on a command line, and the bulk file is deleted.
+   A leak means a rotation, which the user is told at once.
+2. Nothing is bought or upgraded without the price in front of the user and their word: a domain (non-refundable), the Paid plan, the R2 subscription.
+   A go-ahead never covers these.
+3. The first production deploy and every push are confirmed, unless the user's own words covered this run's pushes.
+   After the repository is connected, a push is a deploy, which the user chose at the plan checkpoint; a change they want kept off production goes to a branch, which previews.
 4. The agent never asks the user to do what the token can do, and gives every dashboard step as the exact clicks of the day in one message, so that the user can do them while the run goes on.
 5. A schema change reaches the remote database before the code that needs it is deployed, because a connected repository deploys on push and a page that meets a missing table answers 500.
-6. After a secret is changed from the CLI on a Worker that builds deploy, the active deployment is checked against the latest build and the build is rerun when they differ, since that change can put older code live. On a typed project a later secret change is `cf workers secrets bulk`, never a local `cf deploy`, which would put the machine's build live past Builds.
-7. Names and ids go into the configuration and `DEPLOY.md`; a value a secret scanner would flag (a key, a token) never does. Every edit to the project's files is shown as a diff before it lands, including the ignore list and the declared secrets.
+6. After a secret is changed from the CLI on a Worker that builds deploy, the active deployment is checked against the latest build and the build is rerun when they differ, since that change can put older code live.
+   On a typed project a later secret change is `cf workers secrets bulk`, never a local `cf deploy`, which would put the machine's build live past Builds.
+7. Names and ids go into the configuration and `DEPLOY.md`; a value a secret scanner would flag (a key, a token) never does.
+   Every edit to the project's files is shown as a diff before it lands, including the ignore list and the declared secrets.
 8. The CLI follows the configuration file: `cf dev`, `cf build` and `cf deploy` never run on a project that has only a Wrangler file (they write a configuration that ignores it), and a Wrangler command on a typed project is only one `cf` lacks, with the Worker's name passed to it.
 
 ## Terminology
