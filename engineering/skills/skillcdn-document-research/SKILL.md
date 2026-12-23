@@ -38,7 +38,7 @@ The tools are SkillCDN's and are not restated here ([the tools](skill://gh/skill
 |---|---|
 | The SkillCDN connection to the pack, or the `skillcdn` command (`skillcdn browse`, `skillcdn find`, `skillcdn file` with the pack's address, or its directory written as a path, `./<name>`) | Reading the maps, searching, reading sections, outlining a document. The connection's instructions name the pack and its language. |
 | Optional: a shell with git in a checkout of the pack's repository | Keeping the note ([notes.md](references/notes.md)). Without it, the note is text in the delivery. |
-| A pack token, where a deployment reads its own directory with a token only | The operator's token, presented as `Authorization: Bearer <token>`; without it the pack answers as absent. |
+| A pack token, where a deployment reads its own directory with a token only | A token for the pack, which its operator or the person's account page gives, presented as `Authorization: Bearer <token>`; without it the connection asks for one (`401`) and the REST route answers as if the pack were absent. |
 
 Check these before the first message.
 Without a connection or the command, stop and say what to connect: the pack's address at a deployment, or the command on a directory.
@@ -73,7 +73,7 @@ Produces the **map reading**: the document sets the question concerns, and the d
 
 1. Read the connection's instructions, then the page they tell an agent to start at, where they name one (`Start here, before a task: read_repo_file <path>.`), then the map of each document set the question may concern: the `README.md` of the folder, named as the folder's overview by `browse_repo`.
    A pack of thousands of pages has many sets; the maps say which to search.
-   A question about the pack itself (what it was made from, when, for whom) is answered from its manifest, which the instructions name (`SKILLCDN.md`), read with `read_repo_file`.
+   A question about the pack itself (what it was made from, when, for whom) is answered from its manifest (`SKILLCDN.md` at the root of what the connection mounts), read with `read_repo_file`.
 2. Where a document is long and the question is about one part of it, outline it: `browse_repo` with the file's path lists its headings with the offset and limit that read each section; its first page also names the original the document was made from, with where its bytes are, and its pictures with their words ([searching.md](/engineering/docs/skillcdn/searching.md), "Reading what was found").
 
 ### Phase 3: Search

@@ -24,7 +24,7 @@ When a fold-in changes a verdict table, a fresh agent given only the changed rul
 ## The run
 
 - The brief: the facts of the environment, then the request for the run, verbatim and last.
-  The facts: the skills come from the SkillCDN connection, its tools by name, `load_skill` followed through every `nextCursor` until a page says the skill context is complete, never the local files of a checkout or a worktree; which tools are connected, each one the skill under test's Requirements name said to be present or missing; the outputs folder;
+  The facts: the skills come from the SkillCDN connection, its tools by name, `load_skill` continued as each page says until one says the skill context is complete, never the local files of a checkout or a worktree; which tools are connected, each one the skill under test's Requirements name said to be present or missing; the outputs folder;
   that it uses nothing it remembers, and no memory index or working agreement its host handed it, and reads nothing of how a board is worked (its skill, its rules, a project) unless the skill under test asks for it, in a folder no console project is bound to;
   that at every checkpoint the skill names it ends its turn with the checkpoint message as its report, and that this session answers each checkpoint in the user's place with the answers the user approved, which it takes as the user's; and that it never answers a checkpoint itself, never spends what was not accepted, and never pushes.
 - Each stop comes back as the agent's report.

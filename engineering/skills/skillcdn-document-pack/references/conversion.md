@@ -57,7 +57,7 @@ More on a row, by its first cell:
 - Cross-references become links to the file that holds them, root-relative (`/docs/billing.md`) when it is in another set, with the section as the fragment: the words its heading begins with, in lower case, joined by hyphens (`040-4.2.7-to-4.2.8-carrier-loss.md#4.2.7`).
   A reference to a section of the same file names the file too; one to a document the pack does not hold stays text.
   The check reports a fragment that names no section (`fragment_not_found`).
-- Invisible characters a text layer carries (a Hangul filler, a zero-width space) are taken out: the check refuses a file that holds them.
+- Invisible characters a text layer carries (a Hangul filler, a zero-width space) are taken out, from the body as from the front-matter: a document's title or description that holds one is dropped, a heading that holds one loses its name in the outline, and the check says nothing of any of them.
 - Page numbers, running headers and footers, and the source's own table of contents are dropped, the table of contents once it has served as the outline where the headings need restoring ("What each format keeps"): the maps and the headings replace them.
 - Equations, forms and diagrams that do not survive are marked with one line where they were, in words, since the hosts send an original as a download and a link into a page of it does nothing: "A diagram of the payment flow is on page 12 of the original."
 

@@ -42,7 +42,7 @@ Start it as [fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md) says f
 
 - A subagent with a directory of its own, a copy of the checkout that the brief tells it not to read skills from; or a separate session the user starts in another directory, with the same brief.
   The strongest model the host offers for real work, at a high effort setting, never a pinned name.
-  Its brief: the user's request in the user's words, on the stand-in subject the test plan names, verbatim and last; that the skills come from the SkillCDN connection at the repository root, `load_skill` followed through every `nextCursor` until a page says the skill context is complete, never from local files;
+  Its brief: the user's request in the user's words, on the stand-in subject the test plan names, verbatim and last; that the skills come from the SkillCDN connection at the repository root, `load_skill` continued as each page says until one says the skill context is complete, never from local files;
   the folder outside the repository where outputs go; that it uses nothing it remembers, and no memory index or working agreement its host handed it; that it stops and ends its turn at every checkpoint with the checkpoint message as its report, never answers a checkpoint itself, never spends what was not accepted, and never pushes.
   Each stop comes back as its report, and the user's one-line answer sent to the same agent resumes it with its context intact.
 - The first run of a new skill goes to the end: the skill is done only when a fresh agent reached the result.

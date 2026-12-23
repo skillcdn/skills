@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git and Node.js in a checkout of the target repository, and whatever converts the user's formats on this machine, found at run time; for PDFs, Python 3.9 or newer with pdfplumber (and pypdfium2 for pictures) runs the skill's scripts; figures and scanned pages want a model that takes pictures, and one that takes none leaves them marked for a later run. Works in any agent that can read files and run a shell.
 metadata:
   author: skillcdn
-  version: "1.12"
+  version: "1.13"
   tools: skillcdn
 skillcdn:
   include:
@@ -48,7 +48,7 @@ Check these before the first message.
 Without a checkout or, for a deployment's own directory, a working folder, stop: say that the pack is written into a checkout of a repository the user owns, and offer to make one (`git init` in a new directory, or a clone of theirs).
 Without a converter for a format, convert what can be converted, list the files that could not, and say what would convert them.
 A private repository is served only to the people the git host shows it to, by a deployment configured for signing in with its app installed on the repository:
-the address's page says how, a person's AI app connects with an access token the deployment issues them once signed in, and an agent with nobody to sign in uses a repository token the owner makes ([permissions](skill://gh/skillcdn/skillcdn/docs/specs/permissions.md)).
+the address's page says how, a person's AI app connects with an access token the deployment issues them once signed in, and an agent with nobody to sign in uses a repository token that a signed-in person who can open the repository makes ([permissions](skill://gh/skillcdn/skillcdn/docs/specs/permissions.md)).
 A pack in a deployment's own directory (`local/<owner>/<name>`) is private only where its operator made it so, then read with the token that publishes or one the operator, the person's account page or `skillcdn login --url <origin> <address>` gives; it takes no Git LFS, and a file only up to the size the deployment sets.
 Say so in the first message for a private repository or such a directory, so that the user knows how their agents will reach the pack.
 
@@ -144,7 +144,7 @@ Produces the **check report**.
    each should name the document and the section that answers, and `skillcdn file <directory> <path> --offset <n> --limit <n>` with the numbers the result gave should read that section.
    A question that finds nothing is a title, a description or a heading that does not say what the text says: fix the words.
    Where neither the command nor a connection is at hand, write the three questions into the delivery for the user to try once connected, and report the step as not run.
-   With an embeddings server named (`EMBEDDINGS_URL`), `skillcdn embed <directory>` lets the questions rank by meaning as a deployment would, and `skillcdn rows <directory> <path>` prints the tables as CSV, to count a long one against the original.
+   With an embeddings server named (`EMBEDDINGS_URL` and `EMBEDDINGS_MODEL`), `skillcdn embed <directory>` lets the questions rank by meaning as a deployment would, and `skillcdn rows <directory> <path>` prints the tables as CSV, to count a long one against the original.
 
 Checkpoint, skipped on a go-ahead: the tree of the pack, the counts, the check's last line, the three questions and what each found, or that they wait for a connection.
 

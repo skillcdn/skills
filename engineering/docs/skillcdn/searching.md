@@ -22,7 +22,8 @@ How words are matched and results are ranked is SkillCDN's specification, not re
   Scope first where a map puts the question in one set; a search over the whole pack ranks every set against every other.
 - A result that is the `README.md` of its folder is marked as the folder's overview: it is the map, and the document it names is the one to read.
 - A result marked `(made from other documents: quote what it points to)` is a note or a glossary made from the pack: what is quoted is the section its block quote links to, read there, never the note.
-- The connection's instructions name the pack's manifest (`Manifest: read_repo_file SKILLCDN.md ...`) and, where the pack names one, the page to read first (`Start here, before a task: read_repo_file <path>.`).
+- The connection's instructions name the page to read first, where the pack names one (`Start here, before a task: read_repo_file <path>.`), and the pack's manifest (`Manifest: read_repo_file SKILLCDN.md ...`) where the mount is told by rows, as a pack of documents alone is.
+  A pack whose folders of skills describe themselves is told its kinds of work and no manifest (SkillCDN 0.8.0, read 2026-12).
   Read that page before the first search, and the manifest when the question is about the pack itself: its front-matter says what the pack is and what it was made from, its body the rules for reading it.
 
 ## Words
@@ -32,7 +33,7 @@ How words are matched and results are ranked is SkillCDN's specification, not re
 - English words are matched by their stems: `invoices` finds `invoice`.
   Korean, Japanese and Chinese words are matched by pairs of characters, so a particle written onto a word does not hide it; still, search for the stem (`연차`, `법인카드`) and not the sentence.
 - A number, a code, a path or a version is matched as written: `429`, `SKILL.md`, `2026.2`.
-  A token joined by hyphens, slashes, dots or underscores (`open/closed/held`, `TIDE_RATE_C2`) is found whole and by each of its parts, except a part of digits alone; a name joined by capitals (`TideRateTable`) is found by its words where it names something, a title, a path or a heading, and as written elsewhere.
+  A token joined by hyphens, slashes, dots or underscores (`open/closed/held`, `TIDE_RATE_C2`) is found whole and by each of its parts, except a part of digits alone behind a dot or a hyphen (`4.2.6` names one thing, and `120` does not find `PV-120`); a name joined by capitals (`TideRateTable`) is found by its words where it names something, a title, a path or a heading, and as written elsewhere.
   Ask for a clause or a table by its number or name as the pack writes it: a query of at most four such names and numbers is ranked by its words alone, and the document whose heading begins with them stands first.
 - Use the pack's own words: the heading a map promised, the term the documents define.
   By words, a synonym the pack does not use finds nothing.

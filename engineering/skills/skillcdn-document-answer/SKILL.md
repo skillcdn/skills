@@ -36,7 +36,7 @@ Nothing is written into the pack and nothing is spent: the answer is the deliver
 | What | Used for |
 |---|---|
 | The SkillCDN connection to the pack, or the `skillcdn` command (`skillcdn browse`, `skillcdn find`, `skillcdn file` with the pack's address, or its directory written as a path, `./<name>`) | Reading the maps, searching, reading sections by offset and limit, re-reading a cited section. The connection's instructions name the pack and its language. |
-| A pack token, where a deployment reads its own directory with a token only | The operator's token, presented as `Authorization: Bearer <token>`; without it the pack answers as absent. |
+| A pack token, where a deployment reads its own directory with a token only | A token for the pack, which its operator or the person's account page gives, presented as `Authorization: Bearer <token>`; without it the connection asks for one (`401`) and the REST route answers as if the pack were absent. |
 
 Check it before the first message.
 Without a connection or the command, stop and say what to connect: the pack's address at a deployment, or the command on a directory.
@@ -64,7 +64,7 @@ the terms the maps use are added in phase 2, before the first search.
 
 Produces the **map reading**: the page the connection's instructions tell an agent to start at, where they name one (`Start here, before a task: read_repo_file <path>.`), read first; the document sets the instructions name, or `browse_repo` on the root lists; and the `README.md` of each set the question could concern, read whole (the folder's overview that `browse_repo` names;
 a set without one is listed with `browse_repo`, and the pack's root `README.md`, where the connection names one, is read as its map);
-a document of many sections that the question is about is outlined with `browse_repo` on its path, whose first page also names the original the document was made from and its pictures with their words; a question about the pack itself is answered from its manifest, which the connection's instructions name.
+a document of many sections that the question is about is outlined with `browse_repo` on its path, whose first page also names the original the document was made from and its pictures with their words; a question about the pack itself is answered from its manifest, `SKILLCDN.md` at the root of what the connection mounts.
 The frame's words are revised with the terms the maps use (the heading a map promised, the term a description defines).
 The first search takes one set, with `path`, when the maps put the question in one set, and the whole pack when they do not; a scoped search that finds nothing is run again over the whole pack with the same words before anything else, and that run is not one of the three searches.
 

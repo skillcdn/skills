@@ -14,7 +14,7 @@ The commands were read at console 0.7.0 (2026-12); `console help <command>` is t
   Only a console the list lacks takes a sign-in (`console login --url <origin>`), which the person approves on the console's own pages ("Without a console").
 - A command and its console go together within one minor line of versions, from the floor a release of it names (console 0.7.0, checked 2026-12).
   A command refused as too old or too new ends with exit `4` and prints the command that updates whichever is behind: update the command and go on; where the console is the one behind, stop and tell the person.
-  `console whoami` prints both versions, and [the command's contract](skill://gh/skillcdn/console/docs/specs/cli.md) (`docs/specs/cli.md` of `github.com/skillcdn/console`) says the rest.
+  `console whoami` prints both versions, and [the console's page on versions](skill://gh/skillcdn/console/docs/specs/versions.md) (`docs/specs/versions.md` of `github.com/skillcdn/console`) says the rest.
 
 ## Which project
 
@@ -100,7 +100,7 @@ So a project set up by this pack and one set up by hand read alike.
 
 Before the plan, `console rules --project <key>`: its first line, `Rules <mark>:`, says whether the project adds anything and in how many characters, and what it adds stands first, under `What this project adds`, with its version.
 A project that adds something gains a line there, never a new set.
-For a new project, its owner writes what it adds from the bound checkout, `console rules write --file <path>`, because the user asked for the setup and the checkpoint listed it; every agent at work in the project reads it with each task it takes.
+For a new project, its owner writes what it adds from the bound checkout, `console rules write --file <path> --base 0`, which is refused where rules are already there, because the user asked for the setup and the checkpoint listed it; every agent at work in the project reads it with each task it takes.
 It is in English, like everything agents read, and holds nothing secret.
 Never `--workspace`: that writes what the whole organization adds.
 What an existing project adds is its owner's: the repository's line under "Where the work lives" is added to what is there, shown in the plan, and written only on that owner's word, the user's own where they are the owner, from the version `console rules` printed and with `--base <version>`, so that nothing else changes.

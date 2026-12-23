@@ -130,7 +130,8 @@ A path that names no Markdown document of the pack fails the check (`start_missi
 The `description` is quoted to every client on connect and cut after some 240 characters, so what the pack is and who it is for stands within them (skillcdn 0.7.1, checked 2026-12).
 
 A folder in another language carries a manifest with `language` and a description of its own.
-`language` chooses how the words are matched, by stems for English and by pairs of characters for Korean, Japanese and Chinese, and tells an agent what language to search in; a Korean folder without it is matched as English text would be.
+`language` tells an agent what language to search in, decides which queries count as written in another language, and names the stemmer, which is English's for every language today.
+Korean, Japanese and Chinese are matched by pairs of characters whatever it says (SkillCDN 0.8.0, read 2026-12).
 
 The `license` decides what a deployment may pass on: a permissive license serves the documents in full; without one the pack is served in full with a provenance notice, to whoever the host lets see the repository;
 a restrictive one has the documents of a public repository described only, with a link to the source; a private repository is served in full whatever its license says, since its readers have it at the host already ([the format](skill://gh/skillcdn/skillcdn/docs/specs/skill-repo.md), "Licenses").
