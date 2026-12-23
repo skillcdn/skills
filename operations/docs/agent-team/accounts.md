@@ -58,6 +58,7 @@ Several go through them side by side, a step for every account before the next s
 4. **The OS account and the runtime.**
    One OS account an agent (on a Mac, `sysadminctl -addUser <name>` as an administrator), with Node.js unpacked in that account's own home, first on its `PATH`, and the `console` command installed with it, where the account keeps them current itself; the product's own command is installed for the account too, as its documentation says.
    The OS account's password is made on the machine and goes to whoever keeps the machine, the way they choose: under the machine's own service nobody logs in as the agent, unless a step needs a person at the window ("A person's part").
+   On a Mac the new home is closed to its owner at once, `sudo chmod 700 /Users/<name>`: macOS leaves it readable to the group `staff`, which every account is in, so the repositories and notes an agent keeps right under its home are open to every other account there (seen 2026-12, macOS 27.3).
 5. **The product.**
    A seat for the account, then its sign-in in the OS account.
    Where the runner is to run with nobody logged in, the sign-in is a token the account's store keeps ("An agent product signed in with nobody logged in").
