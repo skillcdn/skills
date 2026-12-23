@@ -130,7 +130,7 @@ An account that never logged in at the screen has never answered the system's pr
   With one open, `-i -R` prints `Restarting...` and does not restart: `/var/log/install.log` shows the update queued for a "post-logout install".
   So the plan reads who is at the screen and whether automatic login is on, and takes one of two ways.
   Either the login is ended beforehand, by its person logging out at the screen, and the install is the hour's one restart.
-  Or the hour has two: `sudo shutdown -r now` first, which ends every login and, with automatic login off, leaves nobody logged in, then the install in the turn the first wake begins.
+  Or the hour has two: `sudo shutdown -r now` first, which ends every login and, with automatic login off, leaves nobody logged in, then the install in the keeper's turn after it.
   With automatic login on, the first restart logs the same account in again: it is turned off first, by the machine's person.
   The manual names a third, `--restart --force`, for a restart that is always forced.
   It was not tried: whether it carries the install past an open login is not known, and a forced restart ends what is open in that login unsaved, which is for its person to accept.

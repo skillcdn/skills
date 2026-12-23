@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell on the machine the agents share; an administrator's rights there for the services, the update and other accounts' ports and schedules, and none for the other readings. The console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as the account that keeps the machine; with no console, the system's own scheduler. Python 3 for the example script, which is optional. Written from a Mac; its Linux and Windows pages were not run.
 metadata:
   author: skillcdn
-  version: "1.3"
+  version: "1.4"
   tools: console
 skillcdn:
   translations:
@@ -141,8 +141,8 @@ On the yes the plan is written into the notes, and the keeper sets a wake for th
 ### Phase 8: The update, and the machine back
 
 Produces the **machine back**.
-At the hour: the plan read from the notes, the checks that can have changed made again, what each account has running among them; a wake set for after the restart, which cuts the keeper's turn; then the install as the system's page says, any password it asks for read from the keeper's store and standing in no command's text.
-In the turn that wake begins: every check of updates.md "Once it is back".
+At the hour: the plan read from the notes, the checks that can have changed made again, what each account has running among them; the keeper's way back set as updates.md "Installing" says, since the restart cuts its turn; then the install as the system's page says, any password it asks for read from the keeper's store and standing in no command's text.
+In its first turn after the restart: every check of updates.md "Once it is back".
 The delivery is the one line to the machine's person: what was installed, from when to when the agents were away, what did not come back.
 
 ## Verdicts
