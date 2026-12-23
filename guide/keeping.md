@@ -96,6 +96,6 @@ The commit that mends the last of its points closes it.
 
 ## Not seen
 
-Written from what the console's rounds cost under the earlier rules, as its decision records ([its ADR-0262](https://github.com/skillcdn/console/blob/main/docs/adr/0262-a-keeper-keeps-the-skills-as-a-memory-is-kept-within-a-few-floors-and-its-round-goes-on-and-comes-again-for-what-it-left.md)).
+Written from what the console's rounds cost under the earlier rules, as its decision records ([its ADR-0262](https://github.com/skillcdn/console/blob/main/docs/adr/skills.md)).
 Not seen yet: a skill added, taken out or renamed by a keeper alone; the agreement, a manifest's rule or the check changed by one; a fork that keeps the private row; a merge from the parent reported.
 What the first of each shows goes into this page and the round's (2026-12).
