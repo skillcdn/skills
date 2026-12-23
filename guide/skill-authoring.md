@@ -43,7 +43,7 @@ This page adds what this repository asks on top of the spec, and how to write th
   Quote a `version` so it stays text, and keep `metadata` flat.
   Quote a `description` that holds a colon followed by a space, or a space followed by a hash: unquoted, either leaves the whole `SKILL.md` unreadable and the skill unserved, which the check fails.
 - What SkillCDN adds to the front-matter lives under `skillcdn`: `include` lists the files every run needs, the skill's own relative to its directory and a shared page under `docs/` by its root-relative path, so that `load_skill` and the MCP skills extension return them with the skill (the rest stay linked from the phase that needs them and are read when it comes);
-  `translations` carries a `title` and a `description` per language tag for people who read the page in that language, and for a query written in it in another script than the pack's, which finds the skill by them (SkillCDN 0.6.5, checked 2026-12).
+  `translations` carries a `title` and a `description` per language tag for people who read the page in that language, and for a query written in it in another script than the pack's, which finds the skill by them.
   The `name` and the `description` stay in English, the language the root manifest declares; agents read those.
   The `skillcdn` key stays in the source: the `SKILL.md` a host receives is re-serialized without it, with the rules and the included files inside, so what arrives is a plain Agent Skills document.
 - Size: an agent reads a skill whole before it acts, so every page is paid on every run, and a skill in one page is read to its end by every agent, one in seven by fewer.
@@ -127,6 +127,9 @@ A page that holds what skills know about a tool (a skill's `references/tool-note
   No chronological sections, no run narratives ("second run", "first production"), no changelog.
 - A fact that can go stale (a price, a model's roles or quirks, a render time, a limit read from a tool's description) names the model or the source it was seen on and the month it was checked, at the end of the sentence: "(Seedance 2.5, checked 2026-10)"; a website that changes without notice gets the day, and next to it the way to find the value again.
   A fact about how the tool works carries no date; when a run finds it wrong, the sentence changes.
+  What SkillCDN or the console does is of that kind, a limit of theirs among it, and names no release and no month: each release is read against the whole pack, and the one record of the versions read is the release review's ([tools/skillcdn.md](tools/skillcdn.md#a-release-review)).
+  Such a sentence adds a note only where it holds, "(read, not run)" or the one system it was seen on; a timing measured on the hosted service keeps its month.
+  A version is written only where an agent acts on it (the oldest command a step works with, a thing an older one made that is still met), never to say which release brought a fact.
   A date marks only when a fact about something outside the repository was last seen true:
   a fact about the pack's own files (what a helper does, how long a page is) is versioned with them and carries none, the pack's history (what a file said or did before, "since", "now") stays out of served text, and a run's record leaves its date to the roadmap and to this guide, where the model and the version it ran under are named.
 - The evidence that makes a fact credible (a number, an error text, what the decoders wrote) goes into the sentence it supports, as a clause.

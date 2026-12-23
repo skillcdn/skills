@@ -167,7 +167,7 @@ The table's row on documents connected beside the pack was last met under a root
 ## Not seen
 
 - The whole table in one round; the hosted service, which ranks by meaning as well, since the connection stopped naming a first page; a host with a shell or skills of its own; another model or product.
-- A host that lists the pack's skills itself, which chooses from its own listing by the names before any page of the pack is read ([serving.md](../engineering/docs/skillcdn/serving.md) "What each way of receiving a skill brings").
+- A host that lists the pack's skills itself, which chooses from its own listing by the names before any page of the pack is read ([the tools](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md#what-one-host-does-with-it)).
 - A session that finds its skill by a query in Korean: each asked in English and found it, so that route rests on the search examples.
 - Codex with another request for a small game; a host that shows fewer than 250 characters.
 - Through a console: an account's own long conversation, where the kinds were read hours before the job; a setup run with the agreement's paragraph as it stands; a model other than Sonnet.

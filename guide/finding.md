@@ -23,7 +23,7 @@ It searches only where it expects a skill, and a search never says that there is
 What works is one read of the pack's kinds of work (`console skills --kinds`), once in a conversation: a job of one of the kinds goes on to a search kept to the kind's folder and the load, and a job of none costs no read ([the round](finding-rounds.md#the-round-through-a-console), [its result](finding-rounds.md#latest-results)).
 
 - The kinds are the areas' descriptions, each by its first sentence ([its bound](#what-bounds-it-as-the-pack-grows)).
-- When the read is made is the console's to say: a take names it first of what to do next, its rules say that a job of a kind the pack has skills for begins with its skill, and a desk names it for a job that comes with no task (console 0.6.4, [its ADR-0176](https://github.com/skillcdn/console/blob/main/docs/adr/skills.md)).
+- When the read is made is the console's to say: a take names it first of what to do next, its rules say that a job of a kind the pack has skills for begins with its skill, and a desk names it for a job that comes with no task ([its ADR-0176](https://github.com/skillcdn/console/blob/main/docs/adr/skills.md)).
   A repository's agreement says the same as an act, and sends no session to a page of the pack ([`agreement.md`](../engineering/docs/git/agreement.md) "The skills section").
 - A take is read later and nearer the job than the agreement, and a session followed the take where the two differed: the pack's pages quote none of a take's words, which change with the console's version.
 - `finding-a-skill.md` gives the commands in a few lines; sessions found their skill from the kinds without reading it.
@@ -32,7 +32,7 @@ What works is one read of the pack's kinds of work (`console skills --kinds`), o
 Weighed and left aside, each for what it costs:
 
 - A search before every job: some 4,000 characters for every job that has no skill, by an agent that learns that the search finds nothing.
-- A search in place of the kinds: it answers with what is nearest (the title of a fix in a parser brought three skills), and is one read a job where the kinds are one read a conversation, even since it says `No close match` where nothing is close (SkillCDN 0.6.4).
+- A search in place of the kinds: it answers with what is nearest (the title of a fix in a parser brought three skills), and is one read a job where the kinds are one read a conversation, even though it says `No close match` where nothing is close.
 - The sentence among what a desk says of repositories, and not where the work arrives: no session read the pack for it.
 - The pack's skills or areas listed in an agreement or a desk: a list that grows with the pack and is read by every session.
 - The kinds in a session's first words: every session pays for them, and a long conversation has lost them by the time the job comes.
@@ -42,7 +42,7 @@ Weighed and left aside, each for what it costs:
 ## What bounds it as the pack grows
 
 - **The connection instructions: 2,000 characters, and this pack fills them.**
-  The areas' lines are cut first, the longest to one length ([Connection and prompt](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md#connection-and-prompt), SkillCDN 0.8.0): with eleven areas at 104 characters, which takes the end of `engineering/` and `product/` alone, and at 64 for the minutes in which a new commit is indexed, when the first line says so (2026-12).
+  The areas' lines are cut first, the longest to one length ([Connection and prompt](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md#connection-and-prompt)): with eleven areas at 104 characters, which takes the end of `engineering/` and `product/` alone, and at 64 for the minutes in which a new commit is indexed, when the first line says so (2026-12).
   Every area added, and every word added to a line, moves the cut down for all.
   `npx @skillcdn/cli@latest check` prints the length and the lines much as a client gets them: it names the pack by the checkout's folder and says that the search matches words alone, where the service's line is longer, so the live cut is tighter than the one it prints (118 characters against 104, 2026-12).
   Say in the change that adds an area what it then prints, and read the live instructions once the commit is served.
@@ -51,9 +51,9 @@ Weighed and left aside, each for what it costs:
   Once they do not all fit, every line is cut to one length, which hides what a long sentence names past the cut; the eleven stood whole at 864 once their sentences were cut to nouns (2026-12).
   A skill that no described area holds is a line of its own, so an area with neither a manifest nor a README that describes it costs a line a skill.
 - **What one host shows its model: 250 characters.**
-  Codex 0.179 shows the first 250 of the connection's first line and nothing more until the model looks for the tools; from SkillCDN 0.8.0 that line begins with the pack's name and its description.
+  Codex 0.179 shows the first 250 of the connection's first line and nothing more until the model looks for the tools; that line begins with the pack's name and its description.
   Claude Code gives its model the whole instructions.
-- **What a host lists of a mount itself: 4,000 characters of names and descriptions**, every skill or none (SkillCDN 0.8.0; [serving.md](../engineering/docs/skillcdn/serving.md) "What each way of receiving a skill brings").
+- **What a host lists of a mount itself: 4,000 characters of names and descriptions**, every skill or none ([serving.md](../engineering/docs/skillcdn/serving.md) "What each way of receiving a skill brings").
   This pack comes to some 49,000, so connected at its root it stands in no host's list and every session finds a skill through the tools, as every round of [finding-rounds.md](finding-rounds.md) does.
   The larger areas stay over the bound on purpose: a description short enough to fit gives up words the search needs.
   Six of the eleven areas hold one skill and `marketing/` three, 2,815 characters: connected by its own address such an area is named whole, and Claude Code (2.1.354) loaded a listed skill with its own skill tool in the first request of the task ([tools.md](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md), "What one host does with it").
@@ -107,7 +107,7 @@ A job that two areas' borders fit equally is a finding about those sentences.
 ### A skill's description
 
 It is what search ranks first, with the name the one text a search by meaning compares for the skill as a whole (`name: description`), and the whole of what a client sees of a skill before it loads it:
-the connection's instructions quote none of it, a `browse_repo` listing shows its first 240 characters and a search result its first 160 (SkillCDN 0.6.4, checked 2026-12).
+the connection's instructions quote none of it, a `browse_repo` listing shows its first 240 characters and a search result its first 160.
 It is not cut short to fit a host's list, since the search reads it.
 A host that lists the skills of a session itself may keep the names and drop the descriptions, so the name says the job as well: with this pack connected none of its descriptions reached Claude Code's model, which chose by the name (2026-12).
 

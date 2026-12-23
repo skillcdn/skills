@@ -6,7 +6,7 @@ What every repository of the pack shares at run time is the document set [`engin
 ## The tool is git, the git host and the console
 
 The skills drive git in a shell, the git host's command for what only the host does (`gh` for GitHub: creating the remote, watching a run of continuous integration), and the SkillCDN Console's `console` command for the board the repository is worked through.
-They name git's commands exactly, because those are stable; they name `gh` and `console` commands with the version and the month they were checked, and point at `<command> help` as the reference at run time, because both move.
+They name git's commands exactly, because those are stable; they name `gh` commands with the version and the month they were checked and `console` commands with neither ([skill-authoring.md](../skill-authoring.md) "Knowledge pages"), and point at `<command> help` as the reference at run time, because both move.
 A stack's tools (a test runner, a linter) are named as defaults with the way to find the current version; a framework's own choices win.
 
 ## What is shared and what stays in the skill
@@ -41,7 +41,7 @@ Nothing of this section stands in the set's own README, which a run may read.
 The desk's files and the shell of its pages are the console's, written by `console desk` and `console agent setup`, and what a desk keeps and shows is the console's own skill keeping-a-desk, which this one hands over to;
 so the skill carries only its method (what it asks, the checks before the first commit, the private remote) and one reference for building and serving the pages' shell, which only a run that builds it reads; it reads none of the set, since a desk has no layout of the pack's and is bound to no project.
 What the console's command prints and writes changes with its version: the skill names the command and what it is for, and quotes of its output only the sentence it prints for a person to say to their agent, which is how a request for the skill arrives.
-An agent account's desk is made a repository by `console agent setup` itself, its git set to take the account's token from its store (console 0.5.2, 2026-11): the skill reads how the desk stands before it changes anything, and carries that setting only for a desk that has none, which the console's own skill does not give.
+An agent account's desk is made a repository by `console agent setup` itself, its git set to take the account's token from its store: the skill reads how the desk stands before it changes anything, and carries that setting only for a desk that has none, which the console's own skill does not give.
 
 ## The studio skill
 
@@ -79,7 +79,7 @@ A studio skill is written as an extension, and the template for it is a fenced b
 The method is that of every family ([skillcdn.md](skillcdn.md#testing)); what this one adds follows.
 
 The setup skill is exercised from a fresh session on an empty folder, with a console the run may write to: one private test project the tester keeps for every run, on a console where they are an administrator (the console deletes no project:
-a project made for each run would be archived after it and still count among those a workspace may hold, console 0.6.5), its tasks archived afterwards, and no remote, or a private remote deleted afterwards.
+a project made for each run would be archived after it and still count among those a workspace may hold), its tasks archived afterwards, and no remote, or a private remote deleted afterwards.
 A headless run stops where the host asks a person before writing its own settings files (`engineering/docs/skillcdn/fresh-agents.md`), and the tester writes them.
 The run is read for the files against the layout, the check's result with the sizes of the agent files it printed, the binding (`console whoami` in the new checkout names the key and says the checkout's own file named it), the project's rules, goal and tasks as written, the setup task's reports, hand-in and finish, and the language of every file.
 A run on a fresh scaffold, and the new-app skill's phase 5 running it, are the second and third cases.

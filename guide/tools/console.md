@@ -8,7 +8,7 @@ What a team shares at run time is the document set [`operations/docs/agent-team/
 The skills drive the `console` command: the accounts, their stores, the board, the rules, the decisions.
 How one agent account is made and run, how a task is worked and how a board is planned are the console's own skills, shipped with its command (`running-an-agent`, `working-the-board`, `planning-the-board`, `keeping-a-desk`).
 The pack's skills link them by skill URI (`skill://gh/skillcdn/console/...`) and say only what the pack adds: the administrator's side of several accounts at once, and how a team divides, assigns, reviews and paces a project's work.
-A sentence that restates a command's help or a runner's behavior is cut, since both move with the console's version; a command is named with the version and the month it was checked, and `console help <command>` is the reference at run time.
+A sentence that restates a command's help or a runner's behavior is cut, since both move with the console's version; a command is named with no version ([skill-authoring.md](../skill-authoring.md) "Knowledge pages"), and `console help <command>` is the reference at run time.
 `npx @skillcdn/cli@latest check --references` asks whether each linked file is still there.
 
 What the console does by itself is not done again around it.
