@@ -24,14 +24,13 @@ A browser the agent cannot drive at all is not replaced by a fetch tool where th
 
 ## An agent account's browser
 
-An agent account of a SkillCDN Console is started with the browser its desk's `runner.json` names as `browser`, a headless one where it names none: under Claude Code, under Codex and under a product behind the Agent Client Protocol alike (console 0.8.0, its specification, read 2026-12).
-A runner older than that starts only Claude Code with one.
+An agent account of a SkillCDN Console is started with the browser its desk's `runner.json` names as `browser`, a headless one where it names none: under Claude Code, under Codex and under a product behind the Agent Client Protocol alike.
 Which name it uses is the account's own to choose, as the job needs it, and the runner takes the change between two turns; nobody may tell it to but someone whose word instructs the account, as its session's first words say who that is.
 
 | `browser` | What the account drives |
 |---|---|
 | `headless` | A Chrome with no window and a profile of its own, through the tools of a server called `chrome-devtools` |
-| `window` | The same browser and profile with its window, on the desktop the account's OS account is logged in at. Under a runner the machine starts in no login (`launchd-daemon` on a Mac) the window opens and the agent works in it, but nobody can see it or act in it (console 0.8.0, its specification and its skill running-an-agent, read 2026-12) |
+| `window` | The same browser and profile with its window, on the desktop the account's OS account is logged in at. Under a runner the machine starts in no login (`launchd-daemon` on a Mac) the window opens and the agent works in it, but nobody can see it or act in it |
 | `chrome` | The product's own browser tool in the Chrome of the account's machine, another profile: Claude Code's alone, and `none` under a product that has no such tool |
 | `none` | No browser tool: a skill that names the scripted route takes it ([headless.md](headless.md) "Driving a page from a script"), and any other stops as it does where a browser is missing |
 
@@ -47,9 +46,9 @@ Which name it uses is the account's own to choose, as the job needs it, and the 
     The emulation tool sets the viewport with the ratio, to any width, each call replacing the last; the resize tool stops at 500 pixels wide.
     The viewport a session begins with is the machine's own (1889 by 2045 on one): set it before the first page.
   - The script tool takes a function: a block of these pages that calls itself runs with its script format, and fails as "not a function" without it.
-    A long answer goes to a file, but not once a secret went through the console's relay: until the session ends a call that names a file's path is refused, a screenshot and a file handed to an input excepted (console 0.6.7, its ADR-0223), and a long answer is read in parts.
+    A long answer goes to a file, but not once a secret went through the console's relay: until the session ends a call that names a file's path is refused, a screenshot and a file handed to an input excepted (its ADR-0223), and a long answer is read in parts.
   - A file it writes, or hands to a file input, lies in the session's folder, in one added to it, or in the system's temporary folder, which on a Mac is the one `TMPDIR` names and not `/tmp` (2026-12); any other path is refused ("Access denied"): copy with the shell.
-    A download the page starts lands, on a Mac, in the desk's `work/downloads`, which the browser server's instructions name in every session (`Files this browser downloads are saved in <path>.`; console 0.7.3, read 2026-12); on another system it lands in the OS account's downloads folder, and no tool says so.
+    A download the page starts lands, on a Mac, in the desk's `work/downloads`, which the browser server's instructions name in every session (`Files this browser downloads are saved in <path>.`); on another system it lands in the OS account's downloads folder, and no tool says so.
 - **A text into a field.**
   The type tool types it into the focused field, a character a US keyboard has as its key and any other whole, as an input method does.
   The fill tool, given the field's id, types a text under 100 characters so after a script emptied the field, and sets a longer one by a script, with no key typed, which an editor that keeps its own state may not take (Puppeteer's `Locator.fill`, which it calls, in `chrome-devtools-mcp` 1.15.0, read 2026-12).
@@ -62,7 +61,8 @@ Which name it uses is the account's own to choose, as the job needs it, and the 
 - **A person's sign-in** stays in the profile it was made in from one session to the next, `headless` and `window` sharing theirs; one that the site keeps only until the browser closes is gone with the session.
   The scripted route has none.
   Where a skill needs an account the agent account holds no sign-in of, or a step only a person can take (an approval on another device), it asks as a decision of whoever can sign in there, its manager where it knows of nobody else:
-  the service, the account there, the machine, and which name the browser takes meanwhile, `chrome` or `window` (neither where the runner starts in no login: the table above says what that takes).
+  the service, the account there, the machine, and which name the browser takes meanwhile, `chrome` or `window`
+  (neither where the runner starts in no login: a person at the window then takes an administrator and the account logged in at the screen, as running-an-agent's [on-a-mac.md](skill://gh/skillcdn/console/skills/running-an-agent/references/on-a-mac.md) says under "A Mac nobody is logged in at").
   On their word it changes the name and ends its turn, the person signs in there themselves, and when the job that needed the sign-in is done they sign out where it was for that job alone, and the name goes back.
   A session a person signed in for one job is used for that job alone.
   Which of the two a site's skills may use, the pack's pages on that site say.
@@ -72,6 +72,7 @@ Which name it uses is the account's own to choose, as the job needs it, and the 
   such a skill opens that site in an isolated context of the same tools (the tool that opens a page takes a name for one, and a page in it was signed out while the profile was signed in, run 2026-11) or by the scripted route, and where it has neither it says so instead of reading signed in.
 - **One at a time.**
   One browser opens the profile at once, so one agent of a session drives it: a second is told that the browser is already running, and the first goes on.
+  Told so with no other agent at it, the account most likely meets a browser an earlier session left behind: it ends the Chrome processes of its own OS account that hold the profile, nobody else's, and uses the tool again (the command on a Mac: on-a-mac.md, linked above, "A browser tool that does not answer").
 
 ## The window and the viewport
 

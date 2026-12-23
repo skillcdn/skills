@@ -8,7 +8,7 @@ On macOS, every route below gives the browser process, and it alone, `CFFIXED_US
 Playwright's launch option `env`, which replaces the browser's whole environment, so the script's own goes in beside the variable (`{ ...process.env, CFFIXED_USER_HOME }` in Node.js, `{**os.environ, "CFFIXED_USER_HOME": home}` in Python);
 a subprocess's own environment; in a shell, before the browser's name in that one command (`mkdir -p -m 700 ~/.cache/chrome-devtools-mcp/home`, then `CFFIXED_USER_HOME="$HOME/.cache/chrome-devtools-mcp/home" "<browser>" ...`).
 Chrome makes a folder for its data as an app in the account's home whatever profile it is given, and in an OS account with no screen session the system allows that only once a person at a screen approves it, so Chrome waits without a word until the launch times out; with the variable it keeps that data under the folder and starts (Chrome 159 on macOS 27, checked 2026-12).
-The folder is the one a SkillCDN Console's runner gives its own browser tool (console 0.7.1).
+The folder is the one a SkillCDN Console's runner gives its own browser tool.
 Never export the variable to the shell or set it for the whole script: every other tool there would look for its own files and keychain in that folder.
 
 ## playwright-core from Node.js
