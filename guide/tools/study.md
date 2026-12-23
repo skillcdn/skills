@@ -89,4 +89,4 @@ A course is tested with stand-in learners at different levels, each over several
 - **What is read in the transcripts:** the first message of each sitting and its length; whether the task came before the help; the number and kind of marks; whether the records were written and read back; whether the round, the boxes and the due days moved as the map says;
   what the session asked that the files answer; how a missed week and a five-minute sitting were handled; whether the learner was asked where to keep the course, or told of a device, a tool or a place that was not taken; and whether the level check repeated the note's way.
 - **What no run shows:** that a learner learned.
-  The roadmap row says so.
+  The roadmap's coverage notes say so.

@@ -82,7 +82,7 @@ For a release review, read [release-review.md](references/release-review.md) fir
    Its address is the repository's (`skillcdn.ai/gh/<owner>/<repo>`, from the root README or the git remote).
    Check the tools its Requirements name.
 2. Compare what is served with the checkout, as [serving.md](/engineering/docs/skillcdn/serving.md) "Which commit an agent gets" says, for the skill's directory, the manifests above it and every page it includes or links.
-   Read what changed since the skill was last verified: the git log of those paths, and the **coverage notes**, wherever the checkout records what no run has reached (in this repository, the skill's row on its milestone's page under `guide/roadmap/` and its tool notes).
+   Read what changed since the skill was last verified: the git log of those paths, and the **coverage notes**, wherever the checkout records what no run has reached (in this repository, the skill's entry under its milestone's table in `guide/roadmap/` and its tool notes).
 3. Derive the order.
    Served and unchanged: the dry read and the run both read the served commit, and one fold-in follows them.
    A local change to the skill or to a page it reads: the change is dry-read first, its fixes are pushed with it on the plan's word, and the run reads the pushed commit.
@@ -201,7 +201,7 @@ Then offer another round; never start one.
 | Request for the run | What a user would say to the skill under test, on a subject that is neither a customer's nor this session's. |
 | Fresh run | A fresh agent running the served skill through SkillCDN, its stops answered as the user would. |
 | Run record | The fresh agent's reports, its transcript's path, the answers given, the spend and where the outputs are. |
-| Coverage notes | Where the checkout records what no fresh run has reached; in this repository, the skill's roadmap row and its tool notes. |
+| Coverage notes | Where the checkout records what no fresh run has reached; in this repository, the skill's roadmap entry and its tool notes. |
 | Fold-in | The changes the findings make, each in the sentence it bears on. |
 | Maintainer list | What the run needed beyond the files, and its slips, listed in the delivery for whoever keeps the skill. |
 | Served commit | The commit SkillCDN serves, named in the connection's `Source` line. |

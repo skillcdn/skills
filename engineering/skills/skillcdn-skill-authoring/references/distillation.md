@@ -109,12 +109,12 @@ Everything the skill cannot work without lives in its directory, because it may 
 | The specific form a rule of the area takes in this skill (what "match what exists" or "evidence apart from inference" means here) | One sentence after the Requirements | The area's rule arrives with the skill; its form here does not |
 | What the tools did in this skill's own phases, read before phase 1 | `references/tool-notes.md`, linked from the Requirements | A run meets the tool's edges before it meets them again |
 | The sentence a user says, what comes back, the other phrasings, the look-alike skill | A section of `docs/pack/jobs.md` | The index that says which of two skills that look alike a job is; the check fails without it |
-| What a run reached and what stays untried, at which version | The skill's row on its milestone's page under `guide/roadmap/` | The next maintainer's coverage notes |
+| What a run reached and what stays untried, at which version | The skill's entry under its milestone's table, on the page under `guide/roadmap/` | The next maintainer's coverage notes |
 | The title and the description in the user's language | `skillcdn.translations` in the front-matter | For people reading the page in that language, and for a query written in its script, which finds the skill by them (SkillCDN 0.6.5, checked 2026-12) |
 | An example of a data file the skill reads or writes | `assets/<name>.example.json`, placeholder values | Small JSON is indexed and read; outputs are not committed |
 | A helper an agent may run locally | `scripts/<name>.example.<ext>`, optional | Served as text, never run by the service; the skill works without it |
 
-Budget: the instructions and the included files within 16,384 bytes, read on the skill's `context:` line in `npx @skillcdn/cli@latest check`; a production with many phases that cannot fit says what it weighs in its roadmap row, and a later change leaves it no larger unless the change is a phase.
+Budget: the instructions and the included files within 16,384 bytes, read on the skill's `context:` line in `npx @skillcdn/cli@latest check`; a production with many phases that cannot fit is named by that line of the check, and a later change leaves it no larger unless the change is a phase.
 The repository's rules and the area's arrive with the skill; restating them costs every run and drifts.
 A table or a code block an agent must read in one piece stays under 4,096 bytes (some 1,300 characters of Korean), since a page of a skill keeps a block whole only within that reach; a longer table is split by topic under headings of its own.
 

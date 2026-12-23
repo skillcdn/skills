@@ -65,4 +65,4 @@ Before a push of such material a fresh agent reads the diff for anything that be
 None of the skills can be run to its end without changing what others see: accounts, seats, a project's rules, channels, a task's worker.
 A fresh run therefore goes to the first checkpoint, the plan, the team sheet or the assignment sheet, on a console the tester may read, and that checkpoint is left unanswered; a sweep is read-only up to its briefing and is run to there.
 A run to the end needs accounts and a project made for the test, on a person's word each time.
-The roadmap rows say what a run reached.
+The roadmap's coverage notes say what a run reached.

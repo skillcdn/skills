@@ -73,5 +73,5 @@ A carried folder is exercised with two directories of the tester's machine stand
 A phone app is stood in for by a session told what such an app gives it (a scratch space of the conversation's own, a way to hand a file over, document tools, a computer reached through its desktop app, a question card), with a stand-in person who has never chosen where a program keeps its files:
 the run is read for whether they were asked to, for the one line of the plan on the place, and for what the session did when they asked whether a new chat would do.
 The order of the places came from such a run and from a person's first session in a phone app, where the plan laid out a computer's folder with what it lacks and a card then asked them to choose among three places (2026-11).
-A drive through an app's connection, a document the app really keeps and a scheduled task each need a run in an app that has them; the roadmap row says which ran.
+A drive through an app's connection, a document the app really keeps and a scheduled task each need a run in an app that has them; the roadmap's coverage notes say which ran.
 What a run taught about an app goes into the sentence of `places.md` it bears on, with the source and the day.
