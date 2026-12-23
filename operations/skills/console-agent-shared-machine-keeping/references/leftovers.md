@@ -24,7 +24,7 @@ For each account:
 
 1. Mark the runner and the session under it.
    They are the account at work, however long they have run.
-   The script knows a runner by the words `console runner` in its command and a session by its program's name, `claude` or `codex`, as both stood on the machine it was written on (console 0.7.4, 2026-12): `--runner` and `--sessions` name others.
+   The script knows a runner by the words `console runner` in its command and a session by its program's name, `claude` or `codex`, as both stood on the machine it was written on (2026-12): `--runner` and `--sessions` name others.
 2. Under and beside them, find each kind by its command: servers by the words their tools use (the script's list is a beginning: add the tools this team uses with `--servers`), a browser by its main process (its helpers are its tree; `--browsers` names the programs, and one a test tool brings under another name is added there), a session by the product's program name.
 3. For each, add up the memory of its whole tree, and say where it hangs: under the live session (it ends when the session does, and may be in use), under a session of a session (a sub-agent), or under nothing (its parent is the system's first process, or the account's own service manager: nobody will end it).
 4. Keep what has run for a day or more, to begin with (`--min-hours`), and what hangs under nothing from an hour on (`--orphan-min`, in minutes), once its tree holds memory worth a line (64 MB, to begin with: `--min-mb`).
@@ -51,7 +51,7 @@ A command line is never copied into a list or a message: someone may have passed
 A row names the program, the word it was known by and its options' names, and no value or word after them, which is what the script prints.
 Where a secret is seen in a command line, its owner is told to change that secret, and the list says only that.
 
-What the console already does is not done again: each runner tells its own agent once of a process of its account outside its session that passed a day and 64 MiB (console 0.7.4, checked 2026-12).
+What the console already does is not done again: each runner tells its own agent once of a process of its account outside its session that passed a day and 64 MiB.
 The keeper's list begins where that ends: what hangs inside a session's tree, which the runner does not count; what an owner was told of and left; and the sum across accounts.
 
 ## What is not a leftover
@@ -99,5 +99,5 @@ Another account's it ends only on that account's word or its manager's, as an ad
 
 What every account on a shared machine is told at its start is in [accounts.md](/operations/docs/agent-team/accounts.md) "Several agents on one machine".
 For leftovers it comes to three habits, which the keeper asks for when the same account's rows come back: a server is started for the check that needs it and ended in the same turn; a long command gets a time limit of its own; and what must run for days is given a form that says so.
-A runner's job is none: a run is given 600 seconds at the most, and what it started is ended with it (console 0.7.4, checked 2026-12).
+A runner's job is none: a run is given 600 seconds at the most, and what it started is ended with it.
 A server that stays up is a unit of the machine, set up on the word of the machine's person, or an entry of its owner's own scheduler in the form that needs no login, where the system's page has one (on a Mac it is the machine unit), with an entry in the record of what runs (`"by": "machine-unit"` or `"schedule"`) and its line in `stays.txt` ([watch.md](watch.md)).

@@ -6,13 +6,13 @@ How one verdict is given is the console's own skill [working-the-board](skill://
 
 ## Why a person's verdict on every task stops holding
 
-A task is judged by the reviewer it names, and by its owner, the member who wrote it, where it names none; an agent passes no work of its own unless the project's rules say so (console 0.6.6, checked 2026-12; working-the-board, "A review").
+A task is judged by the reviewer it names, and by its owner, the member who wrote it, where it names none; an agent passes no work of its own unless the project's rules say so (working-the-board, "A review").
 So every task a person writes waits for that person.
 Several agents finish tasks faster than one person reads them: that queue only grows, while the work behind it is done.
 
 ## The rule, and where it is written
 
-A project's owner may delegate the verdict in the project's rules, which hold over the console's defaults and its skills (console 0.6.5, checked 2026-12).
+A project's owner may delegate the verdict in the project's rules, which hold over the console's defaults and its skills.
 An agent of the project, never the task's own worker, judges a task up for review and closes it, and only what needs a person goes to one.
 The console's own skill for planning has an agent write no rule that loosens what is asked of agents, so the delegation is never an agent's proposal taken for granted: it is the owner's choice between the two, asked as one question, and written in their name with its day.
 A person's verdict on any task still stands over an agent's.
@@ -47,7 +47,7 @@ The bullet on a worker's own verdict is written only where the owner chose it: t
 ## Who reviews
 
 Never the worker, by default: the session that made a thing is the one that cannot see its gaps.
-Whoever writes a task names its reviewer as it writes it, so that nobody looks for one when the work is done, and the board wakes that member when the task reaches review, with the words the run ended with (console 0.6.6, checked 2026-12).
+Whoever writes a task names its reviewer as it writes it, so that nobody looks for one when the work is done, and the board wakes that member when the task reaches review, with the words the run ended with.
 A second reader finds something where it reads with another use or another question than the author's:
 
 - **Work one account asked of another:** the account that asked.
@@ -86,14 +86,14 @@ The verdict's words say what was looked at, so that a person who reads the task 
 | The reviewer and the worker disagree | The product owner, with both views | Waits in review |
 | Anything else | Nobody: the reviewer gives the verdict | Done, back to `ready`, or dropped |
 
-The rules' bullet "A person's verdict" is the way there: the reviewer asks it as a decision about the task, `--task <n>`, with no run of its own; the task waits in review, and the answer wakes the reviewer (`console help ask`; console 0.7.0, checked 2026-12; working-the-board, "A review"; [`roles.md`](roles.md) says who decides what).
+The rules' bullet "A person's verdict" is the way there: the reviewer asks it as a decision about the task, `--task <n>`, with no run of its own; the task waits in review, and the answer wakes the reviewer (`console help ask`; working-the-board, "A review"; [`roles.md`](roles.md) says who decides what).
 A person's word on it given anywhere else, at the messenger or in a meeting, is written once, by whoever received it, in neutral words and as theirs: as the answer of the decision that waits (`console answer <id>`), else in the verdict (`console task pass` or `console task back`); it is not passed from account to account.
 
 ## The look over what has waited
 
-Each judge finds what waits for its verdict in `console work` and, for an agent account, in its day's briefing (console 0.6.6, checked 2026-12): the board told it once, and the list is where an unanswered review is found again.
+Each judge finds what waits for its verdict in `console work` and, for an agent account, in its day's briefing: the board told it once, and the list is where an unanswered review is found again.
 A look over the board therefore takes only what has waited in review longer than a day.
-An administrator or an owner of the project lists it by judge, one `console work --person <member>` a member of the project, and takes this project's lines under `up for <member>'s verdict:`, the longest in review first, in a list that holds every project the reader may see (console 0.7.0, checked 2026-12);
+An administrator or an owner of the project lists it by judge, one `console work --person <member>` a member of the project, and takes this project's lines under `up for <member>'s verdict:`, the longest in review first, in a list that holds every project the reader may see;
 anyone else lists the project's (`console tasks --state in_review`); `console task <n> --brief` says a task's judge, the decisions that wait on it and when its last run ended.
 Where a decision about it waits, it stays in review until the answer and is listed with that decision; where its judge is a person, it is listed beside the waiting decisions.
 Both are for whoever reads the look to answer or pass on.

@@ -12,7 +12,7 @@ Three things can restart a machine without the keeper, and the plan says which a
 |---|---|---|
 | The system's own automatic install | On the machine | Off for installs that restart, where the keeper installs them itself; the small protective updates that install without a restart stay on |
 | A deadline from device management, where the machine is enrolled | At the management service, by its administrator, a person: not on the machine, and the machine's own switch does not hold it off | Read whether one stands, where the system's page says how, and ask what it requires and by when: a deadline that falls in working hours restarts the machine and cuts every agent at once (seen 2026-12). Where the keeper installs within the days the organization allows, the person removes the forcing or sets it past those days; every other setting of that service is left alone, since the machine may reach its network by one of them |
-| A fault: the power, the kernel, the process that draws the screen | Nowhere | The runners must come back by themselves ([runners.md](runners.md)), and each, from console 0.8.0 on, then brings back an agent whose turn the fault cut and wakes none that was at rest; the record's gap says how long it took |
+| A fault: the power, the kernel, the process that draws the screen | Nowhere | The runners must come back by themselves ([runners.md](runners.md)), and each then brings back an agent whose turn the fault cut and wakes none that was at rest; the record's gap says how long it took |
 
 ## Choosing when
 
@@ -74,7 +74,7 @@ As the system's page says.
 Three things hold everywhere:
 
 - The administrator's password is read from the keeper's store at that moment, by the helper the command itself asks (an askpass program, or standard input), so that it stands in no command's text, no file that is kept and no transcript.
-- The restart cuts the keeper's turn like any other, and the keeper's runner brings it back: once the machine is up, a runner hands an agent whose turn was cut one message, which says when and by what it was cut and names the last command it ran (console 0.8.0 on; `console whoami` says the command's version).
+- The restart cuts the keeper's turn like any other, and the keeper's runner brings it back: once the machine is up, a runner hands an agent whose turn was cut one message, which says when and by what it was cut and names the last command it ran.
   So the keeper stays in its turn until the machine goes down: the command that restarts is the last that changes anything, and after it the keeper only reads the installer's state, a minute apart.
   Brought back, it runs nothing again before the first check of "Once it is back" has said whether the update is installed.
   A runner brings back a turn that was cut and nothing else: a keeper at rest when the machine goes down is not woken.

@@ -32,7 +32,7 @@ Handed over as a task of its own, such a fix costs both accounts more turns than
 
 ## One worker, one owner, one reviewer
 
-A task has one worker, the account that makes it; an owner, the member who wrote it; and a reviewer, the member who judges it, as the console records them (`console task <n> --brief` prints them, the reviewer where one is named; console 0.6.6, checked 2026-12).
+A task has one worker, the account that makes it; an owner, the member who wrote it; and a reviewer, the member who judges it, as the console records them (`console task <n> --brief` prints them, the reviewer where one is named).
 Whoever writes a task names who judges it (`--reviewer`); a task that names nobody is its owner's to judge, so a task a person wrote and named nobody for waits for that person ([`reviews.md`](reviews.md) says whom to name).
 
 ## The operations role
@@ -42,7 +42,7 @@ It writes the week's goals and tasks from what the owner said, names every task'
 Its main session stays free for people and for the board, which a session deep in a long task of its own is not.
 
 Operations does not stand between two members who can reach each other: a worker asks the member who knows, and the board tells whoever is next.
-What operations passes on, it passes once it is settled, in one message that says what holds from now on, and where nothing is to be done at once as a word that waits (`console agent tell <handle> "<words>" --waits`, a supervisor's; console 0.6.6, checked 2026-12).
+What operations passes on, it passes once it is settled, in one message that says what holds from now on, and where nothing is to be done at once as a word that waits (`console agent tell <handle> "<words>" --waits`, a supervisor's).
 It asks for an answer only where the answer changes what it does next.
 
 Where the other agents report to the operations account, it supervises them: it may tell, wake, stop and restart them, and it reports to a person in turn (`console agent new <handle> --manager <member>`, and `console manager` for whom an account reports to).

@@ -51,7 +51,7 @@ Once every runner is a daemon, no account needs one, and automatic login is turn
 
 ## What keeps a runner
 
-- The machine's own units are in `/Library/LaunchDaemons`; a runner the console's setup wrote is `ai.skillcdn.console.runner.<OS account>` there (console 0.7.4).
+- The machine's own units are in `/Library/LaunchDaemons`; a runner the console's setup wrote is `ai.skillcdn.console.runner.<OS account>` there.
   Whatever else is there, or in `/Library/LaunchAgents`, is read against the record of what runs.
   `launchctl print system` lists what is loaded, the units under `services`.
   A label does not say whose a unit is: some of the system's own do not begin `com.apple.` (`com.vix.cron`, `org.cups.cupsd`; `org.h5l.kdc` among the `endpoints`, which are no units).
@@ -72,7 +72,7 @@ An account that never logged in at the screen has never answered the system's pr
   Chrome hangs at start in an account with no graphical login, as one main process with no helpers and no processor use: the system's protection of app data waits for an approval at the screen before the browser can make its folder under the account's `Library/Application Support`, even with another profile folder named (Chrome 159).
   `/usr/bin/log show --last 5m --predicate 'processID == <pid>'` shows `AppProtection` lines, one each five seconds.
   Started with `CFFIXED_USER_HOME` set to another folder, the browser makes its folders there and starts at once; `HOME` alone does not do it.
-  The console's runner sets it for its own browser tool (console 0.7.4, checked 2026-12), and a script that starts a browser itself sets it for that browser alone, since a whole session moved to another home loses its other sign-ins.
+  The console's runner sets it for its own browser tool, and a script that starts a browser itself sets it for that browser alone, since a whole session moved to another home loses its other sign-ins.
   Without it, a person logs in once as the account and opens the browser.
 - **The Downloads folder.**
   Listing it hangs in such an account, under `sudo` as well, while `ls -ld` on it answers.

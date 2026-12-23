@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as an administrator of the console, and a shell with an administrator's rights on the machine the agents run on. The standing to make users at the identity provider, give seats of the agent product and invite at the git host and the messenger, or a person who holds each. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.4"
+  version: "1.5"
   tools: console
 skillcdn:
   translations:
@@ -128,7 +128,7 @@ Produces the **runners**: steps 4 to 6 of the order.
 Produces the **accounts at work**.
 From its first session each account sets itself up from the console's first message to it.
 This session does none of that for it.
-As soon as `console agent <handle>` says an account runs, before it comes to its own sign-ins, this session seeds its identity's first password from the file into its store (`console agent secret <handle> <provider>.password --file <path>`, never an argument) and removes the file;
+As soon as `console agent <handle>` says an account runs, before it comes to its own sign-ins, this session seeds its identity's first password from the file into its store (`console agent secret <handle> <name> --file <path>`, never an argument, under the name accounts.md "The order" step 3 gives) and removes the file;
 it tells each account what the plan listed (`console agent tell <handle> "<words>" --waits`), answers what the account asks (on its page at the console where it is in no project, `console decisions --mine` otherwise), hands a person their part where the account needs one, and gives each membership once the account exists where it is to be a member (accounts.md "Memberships").
 An account that has not asked and is not heard from is looked at as running-an-agent's page for the manager says.
 

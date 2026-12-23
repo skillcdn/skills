@@ -8,7 +8,7 @@ The example script does not run on Windows: the keeper writes its sampler and al
 
 ## What is different here
 
-- **A runner lives in a logon,** as the console's page says: no service of its command outlives one on Windows (console 0.7.4, checked 2026-12).
+- **A runner lives in a logon,** as the console's page says: no service of its command outlives one on Windows.
   Each agent account is therefore logged on for as long as it works: a session at the screen, or one reached from another machine and left disconnected, which runs on.
   The move of [runners.md](runners.md) has no counterpart, and "kept by the machine's own service" in the skill's checks reads here as "its account is logged on".
 - **A restart logs everyone off,** and Windows logs on one account by itself at the most.

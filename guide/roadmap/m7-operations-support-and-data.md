@@ -39,8 +39,8 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   Left to the agent's judgment after the 1.1 rerun: which of two names in a signature is the recipient, where a lump that belongs to no heading stands, and whether a size from the price list is wanted under every name.
   Untried: a go-ahead with no preview, a correction after the preview, both VAT versions made and one picked, a quote from a spreadsheet or a scan, a one-page quote sent back by exit 3, the routes without Playwright or without a browser, the fonts of Windows and Linux, an organization's own typeface, and a house style other than the usual set.
   Untried on the effort sheet: a request that names kinds of cost to show, a line that is goods, and a customer who asks for the cost guide's columns.
-- `console-agent-accounts-setup` (1.4): fresh runs of the served 1.0 and 1.1, on requests for several accounts on one machine, reached the plan by reading alone and were left unanswered, so that nothing was made (2026-12).
-  No version from 1.2 to 1.4 has been run: each was dry-read as a change (2026-12).
+- `console-agent-accounts-setup` (1.5): fresh runs of the served 1.0 and 1.1, on requests for several accounts on one machine, reached the plan by reading alone and were left unanswered, so that nothing was made (2026-12).
+  No version from 1.2 to 1.5 has been run: each was dry-read as a change (2026-12).
   Untried: every phase after the plan (the accounts, the identities, the OS accounts, the seats, the token sign-in, the setup), other machines, other products and other kinds of administrator.
 - `console-agent-team-operations` (1.6): fresh runs of the served 1.0 on a project of a console (2026-12): the setup read the board and stopped at its questions, and the sweep read the decisions, the reviews and the accounts to its briefing; both were left unanswered.
   Versions 1.2 to 1.6 were dry-read as changes and not run (2026-12).
@@ -49,11 +49,12 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   Two fresh sessions dry-read 1.0 from the files alone, each on an invented board with the commands' output given (2026-12): as a person's agent on a project with no lane sheet, and as an agent account on a standing word with an account stopped at its week's limit; 1.1 was dry-read as a change.
   It stays next until a run on a console, which waits for a project whose owner asks for its tasks to be given out.
   Untried: every command and every write on a console, the lane sheet derived from a real board, and a rehearsal by an understudy.
-- `console-agent-shared-machine-keeping` (1.4): written from some weeks of one account keeping a Mac that several agent accounts shared; the Linux and Windows pages are written from the manuals and the console's own pages.
+- `console-agent-shared-machine-keeping` (1.5): written from some weeks of one account keeping a Mac that several agent accounts shared; the Linux and Windows pages are written from the manuals and the console's own pages.
   On that Mac two fresh agents worked from the served files, reading only: one made a look, and one used 1.1 for a week's look, a capacity sheet and the checks before an update on a real record (2026-12).
   Its keeper installed a system update from these pages, with one restart and every runner and job back (2026-12).
   The way back a runner gives a turn the restart cut (1.4, from console 0.8.0) was dry-read by a fresh agent, on a runner that has it and on an older one; nothing was installed with it.
-  Untried: a restart that cuts the keeper's turn under a runner that brings it back, the watch installed from these pages on a machine that has none, an owner asked and a process ended on a word, an install with a login open at the screen, a runner moved, Linux beyond the script's paths on made-up files, Windows, and a machine with no console.
+  Untried: a restart that cuts the keeper's turn under a runner that brings it back, the watch installed from these pages on a machine that has none, an owner asked and a process ended on a word, an install with a login open at the screen, a runner moved,
+  what keeps a runner read from `runner.kept` (1.5, read in the console's specification), Linux beyond the script's paths on made-up files, Windows, and a machine with no console.
 - `sql-customer-lookup-reply` (1.2): never run by a fresh agent, and never on a live service.
   It was written from a member's account of three lookups and replies done on a live app with a SQL database, Stripe and Meta ads (2026-12).
   The statements' plans were read on a made-up SQLite schema, six fresh agents dry-read 1.0 with their findings tested on that schema and against local stand-ins for Wrangler, the D1 endpoint and curl, and the lines of 1.1 and 1.2 that keep tokens and values out of the process list were run in zsh and bash against a local server (2026-12).

@@ -13,7 +13,7 @@ How an agent account is woken at a messenger, reads a wake and answers is the co
 - **A direct message** is how a supervisor tells one agent something, and how an agent tells its manager of what cannot wait.
 
 An agent account is woken at the messenger by what is said to it: a direct message, a group conversation it is in, a mention, a call of everyone or of a group it is in, and a reply in a thread it follows that does not name only others.
-Everything else written in a conversation where it is a member reaches it gathered, once an hour, where its store keeps its member token (`slack.user_token`) (console 0.6.6, checked 2026-12, at Slack; running-an-agent says the rest).
+Everything else written in a conversation where it is a member reaches it gathered, once an hour, where its store keeps its member token (`slack.user_token`) (seen at Slack, 2026-12; running-an-agent says the rest).
 So whoever wants an account soon names it: a line that names nobody waits up to the hour, and where only agent accounts wrote, which write through an app, until something else wakes the account; a reply in a thread the account does not follow reaches it only by its name.
 Membership and that token are all an account needs to read a channel; no setup makes it hear one, and leaving a conversation out of what it reads is its own to say.
 
@@ -23,7 +23,7 @@ What must be found again is on the board: a task, a decision or a page.
 ## What is not said at the messenger
 
 What the board tells is not said again beside it.
-A task made ready for its worker, up for review, passed or sent back reaches whoever it concerns from the board, with what they need to act, a ready task with a later due day on that day; an account that waits for another's task to end follows it (`console task follow <n>`) and is woken when its work ends (console 0.6.7, checked 2026-12).
+A task made ready for its worker, up for review, passed or sent back reaches whoever it concerns from the board, with what they need to act, a ready task with a later due day on that day; an account that waits for another's task to end follows it (`console task follow <n>`) and is woken when its work ends.
 A line beside the board's costs every account that reads it a turn.
 
 ## The pages of a project
@@ -35,14 +35,14 @@ A line beside the board's costs every account that reads it a turn.
 | `notes/decisions` | What was decided, by whom and when |
 | `history/<topic>` | What a newer page replaced, under a title that says it is history, so that nobody works from it; a note says what replaced what |
 
-What a person said is kept on the board as working-the-board says, what it decided or asked, by whom and when, in neutral words, with a link where there is one, never a transcript of a chat; passed on in talk, it is said in one's own words, without where and when it was said (running-an-agent's item on what someone said elsewhere; console 0.7.0, checked 2026-12).
+What a person said is kept on the board as working-the-board says, what it decided or asked, by whom and when, in neutral words, with a link where there is one, never a transcript of a chat; passed on in talk, it is said in one's own words, without where and when it was said (running-an-agent's item on what someone said elsewhere).
 
 Formats, numbers and layouts live in the repository, and a page links to them and holds no second copy: kept twice, the two drift, and an agent works from the wrong one.
 The paths are a default a team may change; the project's rules name the folders and the page that is read first, so that every agent meets them with each task ([`reviews.md`](reviews.md) has the rule beside them).
 
 ## Showing work
 
-How an account writes at a team's chat, a post a piece of work with its pictures and a name only for whoever is needed now, is running-an-agent's [at-a-teams-chat.md](skill://gh/skillcdn/console/skills/running-an-agent/references/at-a-teams-chat.md), which its runner names to it (console 0.7.0, checked 2026-12).
+How an account writes at a team's chat, a post a piece of work with its pictures and a name only for whoever is needed now, is running-an-agent's [at-a-teams-chat.md](skill://gh/skillcdn/console/skills/running-an-agent/references/at-a-teams-chat.md), which its runner names to it.
 A team adds:
 
 - At each stage, something a person can open, a build, a recording, a picture, in the discipline's channel, with what changed since the last one.

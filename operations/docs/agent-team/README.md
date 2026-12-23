@@ -27,11 +27,11 @@ The set sits in the area's `docs/` because the three are operations skills.
 How an agent account is made, invited, given a machine, woken, told and stopped, how a task is worked and how a board is planned are the console's own skills, shipped with the `console` command in folders beside each other (`console whoami` prints where; on the git host, `skills/` of `github.com/skillcdn/console`):
 [running-an-agent](skill://gh/skillcdn/console/skills/running-an-agent/SKILL.md), [working-the-board](skill://gh/skillcdn/console/skills/working-the-board/SKILL.md), [planning-the-board](skill://gh/skillcdn/console/skills/planning-the-board/SKILL.md) and [keeping-a-desk](skill://gh/skillcdn/console/skills/keeping-a-desk/SKILL.md).
 These pages point there and restate none of it: a sentence about a command's flags or about what a runner does belongs to the console's version, and `console help <command>` is the reference at run time.
-A task is worked by taking it: what `console take <n>` prints is the task, the board's rules and the commands of a run, and working-the-board is opened for a question a take leaves, not before (console 0.6.6, checked 2026-12).
+A task is worked by taking it: what `console take <n>` prints is the task, the board's rules and the commands of a run, and working-the-board is opened for a question a take leaves, not before.
 
 ## How these pages are written
 
 Each page says what holds now, by topic, so that a reader finds a fact where they would look for it.
-A fact about a product, a console or a service that can go stale names what it was seen on and the month, at the end of its sentence; a step that is one agent product's own names that product, and says where the others were not seen.
+A fact about an agent product or an outside service that can go stale names what it was seen on and the month, at the end of its sentence; what the console does carries neither, and says only where it was read and not seen run; a step that is one agent product's own names that product, and says where the others were not seen.
 The examples are invented, and no page names an organization, a person, a product, an account, a host or an amount: what a team learned is written as behavior.
 What a run of any of the skills teaches goes into the sentence it bears on, never as a dated note; an agent that runs a skill without the repository at hand says the finding in its delivery, for whoever maintains the pack.

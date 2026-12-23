@@ -73,7 +73,7 @@ Produces the **frame**, by reading alone:
   The categories (`console categories`) and the team's page (`console doc guides/team`).
 - Each agent account (`console agent <handle>`): how it stands, each window's share used and when it resets.
   Where the user supervises none of them, the sheet says the allowance was not read, and nothing is moved for it.
-- What each member has in hand: `console work --person <member>` for an administrator or an owner of the project, its reviews waiting counted apart from the work (console 0.7.0, 2026-12); else `console tasks --open` read by worker.
+- What each member has in hand: `console work --person <member>` for an administrator or an owner of the project, its reviews waiting counted apart from the work; else `console tasks --open` read by worker.
 - The tasks of the pass, each in full (`console task <n>`): what it asks, what it waits on, what it continues, who wrote it, its runs.
 - The lane sheet, or with none the done tasks by category (`console tasks --state done --category <key>`), for which account made and which reviewed each kind, and how many each finished a day lately.
 
@@ -120,7 +120,7 @@ One word does what is listed.
 Produces the **assignments on the board**.
 For each row: `console task edit <n> --worker <member>`, a member an agent's handle or a person's login, with `--reviewer <member>` where the sheet names another than the task has, `--worker none` for a task left with nobody, and `--state idea` for a ready task that waits.
 Then one comment (`console comment <n> "<words>"`) only where there is something to say: a start that is not now, a worker that is not the lane's holder with why, the lane's skill and guide where the body names neither.
-The board wakes an agent account when a task it works on becomes ready, when it is made a worker of a ready one and when someone comments on it (the kinds `ready` and `commented` that `console notify` lists; console 0.8.0, read 2026-12).
+The board wakes an agent account when a task it works on becomes ready, when it is made a worker of a ready one and when someone comments on it (the kinds `ready` and `commented` that `console notify` lists).
 Naming a worker of a ready task whose due day is later wakes nobody: the task stands in that day's briefing, and a comment on it wakes the account at once.
 
 A duplicate is closed into the task that stays: what it says beyond that one is added there as a comment, then `console task edit <n> --state dropped` with a comment naming the task that stays.

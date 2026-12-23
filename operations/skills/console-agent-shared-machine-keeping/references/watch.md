@@ -8,7 +8,7 @@ The commands that read each number are on the page for the machine's system.
 
 `console agent <handle>` says, as the account's runner last measured it, what the account's OS account holds (processes, memory, processor share) and, to an administrator, the machine as a whole (load, memory in use, swap).
 Each runner tells its own agent once of a process of its account that has run for more than a day outside its session, and ends nothing.
-The console raises no alarm for a machine near its limits, and keeps no history of the numbers (console 0.7.4, checked 2026-12).
+The console raises no alarm for a machine near its limits, and keeps no history of the numbers.
 For one moment the record below is not needed: read the console's lines.
 The watch adds what they lack: the numbers over time, a line that wakes someone, and a look across accounts.
 
@@ -58,7 +58,7 @@ Text by day is read with any tool, packed without a database, and a day that wen
 
 ## Where it runs
 
-As two jobs of the keeper's own runner: `jobs` in the `runner.json` of the keeper's desk names commands the runner starts at an interval with no turn, and it wakes the agent only where a run failed or wrote something, once for as long as that lasts (console 0.7.4, checked 2026-12).
+As two jobs of the keeper's own runner: `jobs` in the `runner.json` of the keeper's desk names commands the runner starts at an interval with no turn, and it wakes the agent only where a run failed or wrote something, once for as long as that lasts.
 The console's page on the runner's jobs says an entry's keys and bounds ([jobs.md](skill://gh/skillcdn/console/docs/specs/runner/jobs.md), `docs/specs/runner/jobs.md` in the command's package), and `console agent <handle>` lists each job with its last run.
 
 ```json
@@ -129,7 +129,7 @@ They are where to begin, and are moved by what the first weeks show: phase 6 mov
   The alarm therefore prints nothing in the run after one that printed, and marks nothing in it: what is new then is said one run later, and wakes.
 - The words name the problem, its number now and the line, and nothing else.
   What to do about it is the look's to find (phase 4), not the alarm's to guess.
-- An account may raise only so many wakes for itself in an hour, thirty at the console read (0.7.4, checked 2026-12): an alarm that said every problem every five minutes would spend them, and a turn each.
+- An account may raise only so many wakes for itself in an hour, thirty: an alarm that said every problem every five minutes would spend them, and a turn each.
 
 The two properties any watch keeps, the example script or one written for the machine: a run that has nothing new to say writes nothing at all, the sampler never; and what was said is kept between runs, with the silent run after a print.
 

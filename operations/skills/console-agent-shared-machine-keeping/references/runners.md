@@ -13,7 +13,9 @@ On one machine these happen to every account at the same moment: when the proces
 So on a shared machine every runner is started by the machine itself, as the agent's OS account, with nobody logged in, wherever the system has such a service; the page for Windows says what stands in for it there.
 Once they are, no account needs a login at the screen, and whatever logs one in by itself is turned off: the machine then waits at its login window after a restart, which also saves what a graphical login costs ([reading.md](reading.md)).
 
-What keeps one is read at the console, as phase 1 says (the line `kept by:`; console 0.7.4, checked 2026-12), and at the service manager, as the system's page says.
+What keeps one is read at the console, from `runner.kept` in `console agent <handle> --json`: `by` names the service, and `login` is `true` where a logout ends the runner and `false` where it outlives every login.
+Both are `null` where none of the command's services keeps it, a runner started by hand say, and `kept` is missing where the runner cannot tell: the service manager then says, as the system's page gives it.
+The plain output prints `kept by:` only where a login keeps the runner, so a missing line does not tell a service from nothing.
 
 ## What a service lacks
 
@@ -41,8 +43,8 @@ Running-an-agent's page for the system says each step's command, and what an acc
 3. **The administrator's part,** taken from the page or from the account's own output, never from a message: on a Mac that line, on Linux lingering turned on for the account.
    The console's page gives it to a person, or to an administrator's shell that is no session of that account, since the step ends the runner that runs it.
    So the keeper takes this part for the other accounts where it administers the machine, and its own runner is moved by the machine's person or another administrator.
-4. **The runner read once it has started again:** it is heard from, `kept by:` is gone, each tool answers as signed in, and the browser starts.
-   The line is the runner's own word from its last start: where the move did not start it anew, the service manager says what keeps it until it next starts (the system's page).
+4. **The runner read once it has started again:** it is heard from, `runner.kept` names the machine's service with `login` `false`, each tool answers as signed in, and the browser starts.
+   That is the runner's own word from its last start: where the move did not start it anew, the service manager says what keeps it until it next starts (the system's page).
 5. **What logged accounts in is turned off,** once the last one is moved, by the machine's person: the system's page names it.
 
 One account at a time, the keeper's own last: a fault in the move is then one account's, and the keeper is there to see it.

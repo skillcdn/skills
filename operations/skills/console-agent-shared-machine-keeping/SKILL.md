@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell on the machine the agents share; an administrator's rights there for the services, the update and other accounts' ports and schedules, and none for the other readings. The console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as the account that keeps the machine; with no console, the system's own scheduler. Python 3 for the example script, which is optional. Written from a Mac; its Linux and Windows pages were not run.
 metadata:
   author: skillcdn
-  version: "1.4"
+  version: "1.5"
   tools: console
 skillcdn:
   translations:
@@ -78,7 +78,7 @@ Produces the **frame**, by reading alone:
 
 1. The notes of the machine folder, where there is one ([watch.md](references/watch.md) "The machine folder"): its person, the hours, what the last look asked of whom, what stays until when.
 2. The machine: its system and version, processors, memory, free disk, when it last restarted, whether it sleeps, whether its disk is locked at a restart, whether something outside it can force an update, and who is logged in at its screen.
-3. Each account's runner: when it was last heard from, and what keeps it: a login, which can end, where `console agent <handle>` says `kept by:`, else a service that needs none.
+3. Each account's runner: when it was last heard from, and what keeps it, read as [runners.md](references/runners.md) says: a login, which can end, a service that needs none, or nothing.
 4. What runs on its own beside the runners: the record of it (watch.md "The record of what runs") against the machine's units and schedules and each account's runner jobs. A mismatch is a finding.
 5. The watch: when a sample was last written, if ever, and whether an alarm runs.
 6. Whether a system update waits, and whether it restarts the machine.
@@ -86,7 +86,7 @@ Produces the **frame**, by reading alone:
 ### Phase 2: The watch's plan
 
 Read [watch.md](references/watch.md) and [runners.md](references/runners.md) before this phase.
-Produces the **plan**, in one message: what is sampled and how often, the machine folder, how long a day is kept, each line of the alarm with its first value and why, whom the alarm wakes and when it says a problem again, where it runs, the weekly look's day, and a row for each runner a login keeps, with its steps and whose each is; the watch does not wait for them.
+Produces the **plan**, in one message: what is sampled and how often, the machine folder, how long a day is kept, each line of the alarm with its first value and why, whom the alarm wakes and when it says a problem again, where it runs, the weekly look's day, and a row for each runner a login or nothing keeps, with its steps and whose each is; the watch does not wait for them.
 
 Checkpoint: "Here is the watch for <machine>: one sample a minute of <n> accounts and the machine, kept <days> days in <folder>; an alarm that wakes <keeper> once for each of: <lines>.
 It runs as <two jobs of <keeper>'s runner>, and my notes and the list of what runs here stay in <folder>. <Runners to move, each with whose step.> OK?"
