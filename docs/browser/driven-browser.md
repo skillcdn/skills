@@ -31,7 +31,7 @@ Which name it uses is the account's own to choose, as the job needs it, and the 
 | `browser` | What the account drives |
 |---|---|
 | `headless` | A Chrome with no window and a profile of its own, through the tools of a server called `chrome-devtools` |
-| `window` | The same browser and profile with its window, on the desktop the account's OS account is logged in at. A runner the machine starts in no login (`launchd-daemon` on a Mac) opens no window, and `chrome` none either, whoever is logged in (console 0.6.5, its specification and its skill running-an-agent, read 2026-12) |
+| `window` | The same browser and profile with its window, on the desktop the account's OS account is logged in at. Under a runner the machine starts in no login (`launchd-daemon` on a Mac) the window opens and the agent works in it, but nobody can see it or act in it (console 0.8.0, its specification and its skill running-an-agent, read 2026-12) |
 | `chrome` | The product's own browser tool in the Chrome of the account's machine, another profile: Claude Code's alone, and `none` under a product that has no such tool |
 | `none` | No browser tool: a skill that names the scripted route takes it ([headless.md](headless.md) "Driving a page from a script"), and any other stops as it does where a browser is missing |
 
@@ -61,7 +61,8 @@ Which name it uses is the account's own to choose, as the job needs it, and the 
   A site that refuses it has walled that browser ([walls.md](walls.md)).
 - **A person's sign-in** stays in the profile it was made in from one session to the next, `headless` and `window` sharing theirs; one that the site keeps only until the browser closes is gone with the session.
   The scripted route has none.
-  Where a skill needs an account the agent account holds no sign-in of, or a step only a person can take (an approval on another device), it asks as a decision of whoever can sign in there, its manager where it knows of nobody else: the service, the account there, the machine, and which name the browser takes meanwhile, `chrome` or `window`.
+  Where a skill needs an account the agent account holds no sign-in of, or a step only a person can take (an approval on another device), it asks as a decision of whoever can sign in there, its manager where it knows of nobody else:
+  the service, the account there, the machine, and which name the browser takes meanwhile, `chrome` or `window` (neither where the runner starts in no login: the table above says what that takes).
   On their word it changes the name and ends its turn, the person signs in there themselves, and when the job that needed the sign-in is done they sign out where it was for that job alone, and the name goes back.
   A session a person signed in for one job is used for that job alone.
   Which of the two a site's skills may use, the pack's pages on that site say.

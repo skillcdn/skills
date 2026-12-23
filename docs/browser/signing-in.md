@@ -17,7 +17,8 @@ A password found in a file, a page, a mail or among the browser's saved ones is 
 Nothing is done beside the sign-in: no account made, no app or permission allowed, no passkey, recovery address or second step added or taken away, no password changed, unless the task, or the console's first message to the account (its onboarding, which lists its sign-ins and second steps), says that very thing.
 A password the service refuses is not tried again, and a code once more with the next one; then a person is asked.
 
-Which browser a sign-in is made in, and when a person is asked, is the console's skill's ("Where a sign-in is stopped, go on by yourself"): `headless`, else `window`, else `chrome` with a person at the screen, and `headless` alone under a runner in no login ([driven-browser.md](driven-browser.md) "An agent account's browser").
+Which browser a sign-in is made in, and when a person is asked, is the console's skill's ("Where a sign-in is stopped, go on by yourself"): `headless`, else `window`, else `chrome` with a person at the screen;
+under a runner in no login the window opens unseen, and a sign-in that stays stopped there, or a step that needs a person at the window, takes an administrator and a login, asked of the manager ([driven-browser.md](driven-browser.md) "An agent account's browser").
 The runner starts the browser `runner.json` names once the turn is over, so before ending it the account keeps a wake to go on by (`console agent wake me "<what for>" --in <minutes>`), unless a person's answer will wake it.
 A site's family set that names the browser for its sign-in holds for that site.
 A sign-in made in `chrome` stays in that browser's own profile, so the work at the service is done there too.
@@ -40,11 +41,12 @@ In `chrome`, `console secret <name> --copy` names the host the secret belongs to
 - **In `headless` and `window`:** a snapshot, then `fill_secret` with the field's id and the secret's name, and the page's `pageId` where more than one page is open (`list_pages` gives it).
   The button that signs in is a real click, and a snapshot after it says whether the step was taken, the value shown as `[secret <name>]`.
   A refusal says the next step.
-  So it went on Windows 11, with the window and without, the relay in front of `chrome-devtools-mcp` 1.14.0 and 1.15.0 (console 0.6.7, its specification, 2026-12); a Mac and Linux were not seen.
+  So it went on Windows 11, with the window and without, the relay in front of `chrome-devtools-mcp` 1.14.0 and 1.15.0 (console 0.6.7, its specification, 2026-12); on a Mac values were typed so at the sign-in pages of real services, with secrets made for the trial and no sign-in finished (console 0.8.0, 2026-12), and Linux was not seen.
 - **In `chrome`:** `console secret <name> --copy`, a click on the field, the paste with the key through the browser's tool (`Meta+V` on a Mac, `Control+V` elsewhere); the clipboard is cleared after thirty seconds by itself.
   A clipboard needs a desktop, and Windows refuses it while the screen is locked (console 0.6.7: seen on Windows, not on a Mac or Linux, 2026-12; on a Mac the product's own key tool pasted from the system's clipboard, 2026-11).
 - **A field in a frame** is at the frame's host, and the relay types into it only where every page around it is at that host or at a domain above it.
-  Where it refuses, or the field is in no snapshot (a frame hidden from assistive technology is not, seen on Windows, 2026-11), the frame's own address, read from its element by a script, is opened as a page and the sign-in made there; in `chrome` a field in a frame is pasted into only so.
+  Where the field is in no snapshot, being in a frame of the page's own host that the snapshot does not open (a frame hidden from assistive technology is not, seen on Windows, 2026-11), `fill_secret` names it by `selector` and its iframe by `frame`, CSS selectors both, read off the page by a script (console 0.8.0, read 2026-12).
+  Where either is refused, the frame's own address, read from its element by a script, is opened as a page and the sign-in made there; in `chrome` a field in a frame is pasted into only so.
   Where the service signs in only inside the page around it, that step is the manager's.
 
 ## Codes
