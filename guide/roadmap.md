@@ -1,7 +1,7 @@
 # Roadmap
 
 What this repository plans to add, stage by stage of a consumer product's life, from finding what to build to running it.
-Each row is one job an agent will do with a real tool: the job as the user would say it, the area that owns it, the tool family it is likely to drive, and its status.
+Each row is one job an agent will do with a real tool: the job as the user would say it, the skill once it is built, the area that owns it, the tool family it drives or is likely to, and its status.
 A row enters as a job with candidate tools; the skill's name is fixed when it is built, because a skill here is written from the job done once with the tool ([skill-authoring.md](skill-authoring.md)).
 The order is the product's order; what is built next is the stage the real work is in.
 
@@ -10,14 +10,29 @@ No product, no market and no plan of any business is named here: the repository 
 
 | Status | Meaning |
 |---|---|
-| done | Shipped, and exercised at least once from a fresh session that followed the files alone. What that run did not cover is in the row, or in the skill's notes. |
+| done | Shipped, and exercised at least once from a fresh session that followed the files alone. |
 | next | Being built, or the next to build. |
 | candidate | The job is known. The tool is chosen when the job is first done with it. |
 
-A row changes in the commit that ships, changes or retires its skill ([agreement/docs.md](agreement/docs.md)).
+## How a stage's page is kept
 
 Each milestone has a page of its own under `roadmap/`, so that whoever changes one row reads one stage.
-Below, each stage in a line, with how many of its rows stand at each status.
+
+- **A row is the job in the user's words**, then the skill, the area, the tool family and the status.
+  What the skill makes, how it works and what it reads are the skill's own to say, in its description and in its section of [`docs/pack/jobs.md`](../docs/pack/jobs.md): a row with a skill does not say them again.
+  A job with no skill yet keeps the sentence that says what is to come out, since no other page says it; where more is known of it, the rest stands under the table in a list keyed by the request.
+  A job that another stage's skill does is a row that names the skill and the stage its own row is in, with that row's status.
+- **Coverage notes stand under the table**, an entry a skill, keyed by the skill's name: what a fresh run reached and at which version, then after `Untried:` what no run has reached.
+  An entry says what holds today, in one to five sentences.
+- **An entry is rewritten where it stands** when a run or a version changes it, and never added to.
+  What a version changed, what a run found and what was folded in are the commits' to say (`git log -- <the skill's folder>`).
+- **No history.**
+  No order of events, no account of each version, no sizes in bytes (`skillcdn check` prints what a skill weighs); a month only on what was seen and can go stale.
+  Until 2026-12-23 a row carried the account of every version: `git show 8e50662:guide/roadmap/<page>` prints a page as it was.
+- **A row changes in the commit** that ships, changes or retires its skill ([agreement/docs.md](agreement/docs.md)).
+
+Below, each stage in a line, with how many of its rows stand at each status, a count `node scripts/check.mjs` holds to the page's table.
+What a stage takes in and leaves to another is said at the top of its page.
 
 ## M0: Making skills
 
@@ -50,14 +65,12 @@ Keeping a codebase one that an agent can keep working in: its documents true to 
 
 ## M6: Promotion
 
-[The stage's rows](roadmap/m6-promotion.md): 9 done, 3 candidate.
+[The stage's rows](roadmap/m6-promotion.md): 9 done, 4 candidate.
 
 ## M7: Operations, support and data
 
-The `operations`, `data` and `support` areas were each created with their first skill.
-After the minutes and the quotation, `operations` is to take status reports, visit logs and handovers, as its README names them; each enters the table as a row when its job is known as a user would say it.
-It also holds the skills for the team of agent accounts an organization runs at a console.
-[The stage's rows](roadmap/m7-operations-support-and-data.md): 5 done, 4 next, 6 candidate.
+Running what was launched: the admin, the documents an office sends, the team of agent accounts at a console, the numbers and the customers.
+[The stage's rows](roadmap/m7-operations-support-and-data.md): 6 done, 3 next, 6 candidate.
 
 ## M8: Content
 
@@ -66,29 +79,19 @@ It also holds the skills for the team of agent accounts an organization runs at 
 ## M9: Writing
 
 Text that is the result itself, read as it is.
-The `writing` area was created before its first skill, with the document set [`docs/writing/`](../docs/writing/README.md): what every text of the pack shares, generalized from the skills that already write ([writing.md](writing.md)).
-Every row below starts from that set and adds what its kind of text needs.
-A text that is one part of another stage's job stays in that stage (the opportunity brief in M1, the launch posts in M6, the support macros in M7) and reads the same set.
-The skills that draft text link the set and read it before they draft.
 [The stage's rows](roadmap/m9-writing.md): 1 done, 7 candidate.
 
 ## M10: Learning
 
 What a person learns themselves over weeks and months, a short sitting on most days, in the AI app they already use.
-The `learning` area was created with its first skill and the document set [`learning/docs/study/`](../learning/docs/study/README.md): what every course shares, whatever its subject ([tools/study.md](tools/study.md)).
-Every row below is a course in a working folder ([tools/folder.md](tools/folder.md)) and adds its subject's kinds of sitting, steps and measures.
 [The stage's rows](roadmap/m10-learning.md): 1 done, 3 candidate.
 
 ## M11: Life
 
 A person's own everyday matters, in the AI app they already use: beauty and skin first, then health habits, cooking, travel and the household.
-The result is advice that fits one person, with how well it is supported, and what they do about it day by day.
-The `life` area was created before its first skill; a matter enters the table as a row when its job is known as a user would say it.
 [The stage's rows](roadmap/m11-life.md): 1 done.
 
 ## M12: Games
 
 A small team's game, from its design on a page to its demo video and the words for its store page, the jobs in the order a team first meets them.
-A job that is a game's own has its row here; one that any product shares keeps its row in its stage and is named here in its place.
-The stage ends before the store page.
 [The stage's rows](roadmap/m12-games.md): 5 done, 2 next, 6 candidate, one of the done a skill whose own row is in M2 and one of the next a skill whose own row is in M7.

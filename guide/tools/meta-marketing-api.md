@@ -24,7 +24,7 @@ Then it belongs in the set.
 A sentence about one skill's phase stays in that skill; how the API behaved in that phase goes in its `references/tool-notes.md`.
 
 The set sits in the area's `docs/` because every skill of the family is an engineering skill today; when a marketing skill joins the family, the set moves to the root `docs/` as the Higgsfield set did, with the root-relative links unchanged in meaning.
-The ads skill includes `access.md` and `measurement.md`; the admin skill links `campaigns.md` and `monitoring.md`.
+The ads skill includes `access.md` and `measurement.md`, and its own `wiring.md`, because its plan names what they hold; the admin skill links `campaigns.md` and `monitoring.md`.
 A change to an included page changes the served digest of the ads skill: edit deliberately.
 
 ## The seams

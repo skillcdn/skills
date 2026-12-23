@@ -41,6 +41,7 @@ The split inside it is by who needs a page and when:
 |---|---|
 | What no system changes: the entries, the phases and their stops, the verdicts, the rules | A page a phase (the watch, the reading, leftovers, updates, runners), and a page a system (macOS, Linux, Windows), read on that system alone |
 
+The skill includes none of its references: each is read at its phase, and `SKILL.md` alone comes to the one page a skill aims at, so a sentence added there takes another out.
 A sentence that needs a command of the system belongs on that system's page; the main page and the phase pages name the reading in words, and carry only the console's commands and the example script's.
 A system's page says at its top what of it was run and on which version, and a page nobody ran says so in its first lines: the first run on that system corrects it.
 A number (a line of the alarm, an account's weight, what a login costs) is an illustration with what it was measured on and the month, and the skill's first values are where a keeper begins, not a setting.

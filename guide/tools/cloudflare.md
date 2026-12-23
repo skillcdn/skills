@@ -33,6 +33,9 @@ A change to an included page changes the served digest of the skill that include
 The new-app skill hands over at its launch phase with the project path, the token, the domain answer, the secrets by name (generated or held by the user, with the steps for each) and the repository answer; the deploy skill stays general and takes any project with a Wrangler configuration or a framework the platform page names.
 A change to what the deploy skill asks at intake is mirrored in the new-app skill's intake, so that the user is asked once; a change to the agreement's deploy section (`DEPLOY.md`) is made in the deploy skill, which writes it.
 
+The new-app skill's path for a tool only named people open does not put Cloudflare Access before the whole Worker, the admin's way: a Worker closed until a person enables Access fails the deploy skill's first-deploy checks, and nothing opens it meanwhile, so that waits for a change to both skills.
+What the path takes from the admin is its list: kept as a secret, checked on every request, and closed when unset.
+
 ## The daily report's seam
 
 `data/skills/cloudflare-d1-daily-numbers-report` reads the tables the engineering skills leave and builds nothing: it links `d1.md`, `tokens.md`, `automation.md` and `platform.md` from the phases that read them (another area's pages are never included) and names the columns and indexes `stripe-payments` and `meta-ads-setup` write in its own `references/reads.md`.

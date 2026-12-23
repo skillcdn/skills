@@ -39,6 +39,7 @@ From 0.6.5 they read a bare word as a login first and a handle after, and look a
 From 0.6.6 the agreement's Start line takes the task, which prints what a run needs, a task names who judges it only where the user said, the delivery passes on whose verdict `console finish` says the setup task waits for, and a person is told of a task given to them once they turn that kind on.
 A fact about a tool that can move (a command's flag, a host's file format) carries the month it was checked; a rule of the layout carries none, and changes when a run shows it wrong.
 The templates use placeholders (`<owner>`, `<key>`, `<check command>`), never a real repository, person or console.
+A formatter leaves one sentence per line as it is: Biome 2.6.11 and Prettier 3 did not join the lines of a paragraph (2026-12).
 What a run taught goes into the sentence it bears on: a layout rule that did not hold in a real repository, a command of the console or of the git host that behaved differently, with the version and the month.
 What only the setup skill's method learned goes in its own `references/tool-notes.md`.
 None of this is in the set's own README, which a run may read.

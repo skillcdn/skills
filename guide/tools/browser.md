@@ -27,6 +27,7 @@ The `metadata.tools` value is `browser` for a skill whose tool is the browser it
 The test for a sentence: would it hold for the next skill that opens a browser on another site or renders another page?
 Then it belongs in the set.
 A sentence about one site belongs with that site's readers; a sentence about one skill's artifact belongs in the skill.
+The quotation skill's instructions are over the size a skill aims at for that reason: its composition rules and the preview's list are read on every run, so they stay in its `SKILL.md`.
 A skill includes the page every run of it reads (`skillcdn.include`, root-relative) and links the rest from the phase that reads them; the included page is digested with the skill, so a change to it re-asks every host that verified those skills, as a manifest change does.
 The scripts stay in the skills that use them, and the set links them by root-relative path; a skill mounted alone or copied has no linked page of the set, and its Requirements end with the one sentence on where it reads one.
 

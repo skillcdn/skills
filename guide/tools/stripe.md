@@ -23,6 +23,7 @@ A sentence about one skill's phase stays in that skill's reference; how a tool b
 
 The set sits in the area's `docs/` because every skill of the family is an engineering skill.
 The payments skill includes `checkout.md`; the admin skill links `ledger.md` from its payments panel.
+Its own `build.md` stays included beside it, because the plan, the build and the live phase all read both; a split of `build.md` into what the plan needs and what the code needs wants a run behind it.
 A change to `checkout.md` changes the served digest of the payments skill: edit deliberately.
 
 ## The seams
