@@ -38,15 +38,15 @@ Each line is a job the pack does end to end.
 | You say | You get |
 |---|---|
 | **Marketing** | |
-| "Make an ad for this product." | A captioned vertical video ad built on a reference that is working now, approved shot by shot, with the credits estimated before anything is generated. |
+| "Make an ad for this product." | A captioned vertical video ad built on your reference or on an ad that is running now, a still of every shot approved before any video is paid for, with the credits estimated before anything is generated. |
 | "Research the ads running for this keyword." | The creatives that show proof of working in the Meta Ad Library, broken down into hook, angle, structure and offer, with directions for your own. |
 | "Make this week's batch of card news, and book the ones I approve." | Topics with sources, a post each made side by side and reviewed by an agent that made none of them, then each approved post booked on your Instagram and filed once it is live. |
 | **Design** | |
 | "Make a product deck that sells this to our customers." | A deck as one HTML file and a PDF, every slide one message, measured for overlaps and cut text before you see it. |
-| "Draft the slides for this meeting from these notes." | A report or a proposal deck in your organization's tokens, at 16:9, with a PDF. |
+| "Draft the slides for this meeting from these notes." | A report or a proposal deck in your own colors and font, at 16:9, as one HTML file and a PDF. |
 | "Show me four looks for this." | Four rendered directions on one contact sheet, each judged for the AI feel first, with a recommendation. |
 | "Put this PDF into this deck, as it is." | New slides inside your Figma deck, built in the deck's own type scale, colors and spacing. |
-| "Make the pixel art for our game." | A style the whole game shares, then sprites in eight directions with their animations, buildings, tiles and maps, effects and UI pieces, each finished by script and looked at in the game before you see it. |
+| "Make the pixel art for our game." | A style the whole game shares, then sprites in eight directions with their animations, buildings, tiles and maps, effects and UI pieces, each finished by script and looked at in the game before you see it, every price approved before it is spent. |
 | "Make our title screen move." | A loop from the pixel-art picture you approved, its motion shown in flat shapes before anything is drawn or paid for, the painting kept as painted, and the join and the exports checked. |
 | **Product and market research** | |
 | "Find a market we could enter." | Every theme judged per country on four questions, with the sources behind each verdict and a watch list that is measured again by the same yardstick. |
@@ -57,20 +57,20 @@ Each line is a job the pack does end to end.
 | "Draw our game's design as pictures." | Pictures of the game's flow and systems, every box labelled so that you correct it by pointing and marked built, decided, open or proposed, the built numbers and the art read from the game's own data at each draw. |
 | "Write a one-page game design document for our idea." | The game on one page, every line marked as your decision, a proposal or an open question, and what its prototype must show: the stages, the pass marks and the rule for going on or stopping, fixed before a build is seen. |
 | **Engineering** | |
-| "Build me an app for this and put it online." | A web app live on your own domain, then payments, ads and an admin to watch them, each a skill that takes over from the last. |
+| "Build me an app for this and put it online." | A web app live on your own domain or a free address; then, when you ask, payments, ads and an admin to watch them, each by a skill of its own that starts from the live app. |
 | "Make these documents searchable for our agents." | A handbook or a body of specifications as a pack an agent searches and answers from, with checked citations. |
 | "Set up a repository for this project." | A repository laid out the way every agent expects, with its agreement, its check and its board; or a studio that keeps producing, with its know-how kept where the next session reads it. |
 | "Set up a folder so we can keep working on this next time." | A working folder your AI app opens again, for a course of study, a research question or a book: a start page, your profile, a plan, a log and the work's records, so that the next session goes on where this one stopped with no memory of the chat. |
-| "Set up how our team makes this game." | Who decides and owns what, the data files the game reads instead of code, the checks and clips every review stands on, and a week planned back from the demo you will see. |
+| "Set up how our team makes this game." | For a small 2D game in Godot: who decides and owns what, the data files the game reads instead of code, the checks and clips every review stands on, and a week planned back from the demo you will see. |
 | "Make what we just did into a skill." | A skill written from the work already done, then run again by a fresh agent before it ships. |
 | **Media, operations, writing** | |
-| "Make episode one of a short drama from this premise." | A vertical episode, every line spoken by the video model and checked by two plain decodes. |
+| "Make episode one of a short drama from this premise." | A vertical episode, every line spoken by the video model and checked by speech-to-text, with the credits estimated before anything is generated. |
 | "Write up today's client meeting from my notes." | The minutes as a PDF to send the same day: what was decided, what is open, who does what by when. |
 | "Write an anchor report on this." | A news script from a sourced story, written to be heard once. |
 | **Learning** | |
 | "Help me study English on my own, at my level." | A course you keep up: a level check, a plan toward your goal, and a short daily sitting of reading, writing and vocabulary that the next chat goes on with. |
 | **Data** | |
-| "Send the team yesterday's numbers every morning." | A short message each morning from your app's own database: sessions, checkouts and paid orders by ad against the same weekday last week, with the purchases the ad platform reports beside the ones you recorded. |
+| "Send the team yesterday's numbers every morning." | A short message each morning from your app's own Cloudflare D1 database: sessions, checkouts and paid orders by ad against the same weekday last week, with the purchases the ad platform reports beside the ones you recorded. |
 | **Support** | |
 | "Look this customer up and draft the reply." | What the customer bought, entered and got and which ad brought them, read from your app's own database, then a reply in their language that concludes, sounds and leaves out what you chose, for you to send. |
 | **Life** | |
@@ -133,7 +133,7 @@ Each area's README has the table of its skills, a row a skill; [docs/pack/jobs.m
 | [`marketing/`](marketing/) | Ads, ad research, promotional video, posting to social accounts. |
 | [`design/`](design/) | Slides and decks, card news posts and the formats they are built in, looks on a contact sheet, a game's pixel art. |
 | [`product/`](product/) | What is worth building before anything is built: markets, signals, a sourced brief, concept directions, a name, a game's design on one page and in pictures. |
-| [`engineering/`](engineering/) | Apps put live with payments, ads and an admin; repositories, studios and working folders set up; documents made searchable; skills made from work done. |
+| [`engineering/`](engineering/) | Apps put live with payments, ads and an admin; repositories, studios and working folders set up; documents made searchable; skills made from work done; how a small team makes a game. |
 | [`media/`](media/) | Original video and audio content. |
 | [`operations/`](operations/) | The records a company and its clients' work keep day to day, and the team of agent accounts it works with. |
 | [`writing/`](writing/) | Text that is the result itself, read or heard as it is. |

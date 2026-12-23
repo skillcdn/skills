@@ -9,7 +9,8 @@ Every skill in the pack has a section here.
 
 ### "Make an ad for this product."
 
-- You get: a captioned vertical ad built on a reference that is working now, its story the product's own, its lines spoken by the video model, approved shot by shot with a credit estimate before anything is generated.
+- You get: a captioned vertical ad built on your reference or on an ad that is running now, its story the product's own, its lines spoken by the video model;
+  you accept a credit estimate before anything is generated, then approve the portraits and a still first frame of every shot before any video is paid for.
 - Skill: [`marketing/skills/higgsfield-shorts-ad/`](/marketing/skills/higgsfield-shorts-ad/SKILL.md)
 - Also asked as: "make a short video ad from this reference", "a promo or a commercial for TikTok, Reels or Shorts", "an ad like this one but for my product".
 - Not this one when: you want to see which ads others are running (the creative research below), or a story with no product in it (the short drama under Media).
@@ -32,7 +33,8 @@ Every skill in the pack has a section here.
 
 ### "Make episode one of a short drama from this premise."
 
-- You get: an episode of an original vertical short drama with every line spoken by the video model and verified, subtitles and name cards in code, and a series bible and a log the next episode starts from.
+- You get: an episode of an original vertical short drama with every line spoken by the video model and verified, subtitles and name cards in code, and a series bible and a log the next episode starts from;
+  you agree the script and the credits before anything is generated, then the portraits, the sets and a still first frame of every cut before any video.
 - Skill: [`media/skills/higgsfield-shorts-drama/`](/media/skills/higgsfield-shorts-drama/SKILL.md)
 - Also asked as: "a vertical drama episode from this series bible", "a scripted short with characters and dialogue", "the next episode".
 - Not this one when: the video sells a product (the ad under Marketing).
@@ -48,8 +50,9 @@ Every skill in the pack has a section here.
 
 ### "Draft the slides for this meeting from these notes."
 
-- You get: a deck as one HTML file and a PDF, in one of two registers, an external proposal or a corporate report:
-  every slide a type and its blocks from your notes, in your own colors and font, the register confirmed on the cover and one body slide before the rest renders, the layout measured for overlaps, cuts and empty pages, the wording checked against your house style, every page looked at before you see it; a proposal is a structure a designer polishes, a report is written to be sent as it is.
+- You get: a deck as one HTML file and a PDF, with no PowerPoint file, in one of two registers, an external proposal or a corporate report:
+  every slide a type and its blocks from your notes, in your own colors and font, the register confirmed on the cover and one body slide before the rest renders, the layout measured for overlaps, cuts and empty pages, the wording checked against your house style, every page looked at before you see it;
+  a proposal is a structure a designer polishes or you present as it is, a report is written to be sent as it is.
 - Skill: [`design/skills/html-deck-from-outline/`](/design/skills/html-deck-from-outline/SKILL.md)
 - Also asked as: "a presentation from this outline", "slides for the kickoff from the meeting plan", "a proposal deck as PDF", "a status report deck", "a business plan deck from this idea", "a plan for investors", "a company presentation", "a proper PPT from this".
 - Not this one when: the slides go into an existing Figma deck in its design (the Figma skill above), or the deck sells a product to its buyers (the product deck below).
@@ -80,7 +83,7 @@ Every skill in the pack has a section here.
 
 ### "Look at this account's posts and make ours the same way."
 
-- You get: a card news format measured into a spec, from a reference account, one reference post or a few accounts of a genre, read without signing in: the canvas, every slide type's anatomy, the text density as counts, the register as patterns, the caption's parts, what the account never does.
+- You get: a card news format measured into a spec, from a reference account, one reference post, or the account you pick among a genre's candidates (the genre's common form where you ask for it), read without signing in: the canvas, every slide type's anatomy, the text density as counts, the register as patterns, the caption's parts, what the account never does.
 - Skill: [`design/skills/instagram-card-news-format-study/`](/design/skills/instagram-card-news-format-study/SKILL.md)
 - Also asked as: "analyze this account's card news format", "make ours like this post", "what are this account's categories and format", "what do card news in this genre look like", "a reference for a card-news series", "study these carousel posts".
 - Not this one when: you want the post itself built (the build below), the story researched (the brief under Product), or the reference varied into a look of your own (the next section, which the build offers first); a request for the whole post starts with the build, which runs this study first.
@@ -133,7 +136,7 @@ Every skill in the pack has a section here.
 - You get: a ranked report of what advertisers are putting new money behind in a sector, item by item and theme by theme, with the ads, the sellers and the risks, and a snapshot the next run is compared with; given topics fixed earlier, the same counts again per country, set beside the last snapshot.
 - Skill: [`product/skills/meta-ad-library-rising-products/`](/product/skills/meta-ad-library-rising-products/SKILL.md)
 - Also asked as: "winning or trending products", "what is hot in this field right now", "new product ideas from what people are buying", "which AI tools are being pushed", "count these topics again the same way", "compare the ads for these topics in Korea and the US".
-- Not this one when: you want the creatives of one keyword or competitor studied (the creative research under Marketing), or a market judged on more than its ads, with statistics and filings (the entry signals below, which count the ads with this skill).
+- Not this one when: you want the creatives of one keyword or competitor studied (the creative research under Marketing), a market judged on more than its ads, with statistics and filings (the entry signals below, which count the ads with this skill), or the topics of a market scan's watch list counted again (the scan again, below, which does it with this skill).
 
 ### "Find a market we could enter."
 
@@ -166,6 +169,7 @@ Every skill in the pack has a section here.
 - You get: one data file of one store and storefront:
   for each category, the products released in each quarter or year (counted whole or by their positions in the listing, said which), the band of their list prices, the sign of sales each shows (reviews, ratings, users) with its spread and its sum, the best sellers, the products announced, and the whole store's releases beside them, every count graded measured with the store, the query and the day;
   the products themselves in a CSV beside it.
+  The store's terms and its `robots.txt` are read first; where they forbid reading the store by script, the run stops and asks you.
 - Skill: [`product/skills/web-store-release-count/`](/product/skills/web-store-release-count/SKILL.md)
 - Also asked as: "how many e-books came out in this genre on this store each year", "what do prices and reviews look like for new products here", "how crowded is this category in the store", "what is coming out in this category", "count the plugins released in this category by quarter".
 - Not this one when: you want the market judged or an idea reviewed (the entry signals and the deep dive above, which read this file), apps found by search terms in an app store for a theme (the entry signals count them themselves), what is taking off by its ads (the rising products above), or what buyers write in their reviews (this skill counts reviews and reads none).
@@ -175,7 +179,7 @@ Every skill in the pack has a section here.
 - You get: one line per Korean company with its revenue and operating profit as the audit report or the business report on DART states them, in won, with the basis, the check of what the company announced against the filing, how the website and the filer were shown to be one company, and what the filing shows besides (the audit opinion, one customer's share, the parent).
 - Skill: [`product/skills/dart-company-figures/`](/product/skills/dart-company-figures/SKILL.md)
 - Also asked as: "can we use the revenue they announced", "is this website really that company", "compare these companies on audited numbers", "they say they are profitable, are they".
-- Not this one when: the company files in the United States (its filing is on SEC EDGAR, which no skill of the pack reads), or you want its ads (the creative research under Marketing) or the market around it (the market entry signals).
+- Not this one when: the company files in the United States (its filing is on SEC EDGAR: the entry signals and the deep dive read such a filing as part of their own work, and no skill does it alone), or you want its ads (the creative research under Marketing) or the market around it (the market entry signals).
 
 ### "Show me five different ways to get this reference's effect."
 
@@ -255,7 +259,7 @@ Every skill in the pack has a section here.
 
 - You get: a question answered, a reference compiled or a claim checked from a large pack, quoted from the sections that say it with the path and the heading of each, what the pack does not say stated plainly, and a research note kept in the pack for the next time.
 - Skill: [`engineering/skills/skillcdn-document-research/`](/engineering/skills/skillcdn-document-research/SKILL.md)
-- Also asked as: "compile a reference from the archive", "check this claim against the manual and keep the result", "research this across our documents", "write up what the handbook says about this".
+- Also asked as: "compile a reference from the archive", "check this claim against the manual and keep the result", "research this across our documents", "write up what the handbook says about this and keep it".
 - Not this one when: you want the answer now and nothing kept (the question above); the documents are not in a pack yet (the document pack above).
 
 ### "Set up a new repository for this project."
@@ -295,6 +299,7 @@ Every skill in the pack has a section here.
 ### "Build me an app for this and put it online."
 
 - You get: a TypeScript web app in a repository set up for a team, with its console project: mobile-first, every language in from the first commit, ready for search and AI engines, with a share image and favicon set, sign-in, a database, analytics, tests and one check; then live on Cloudflare.
+  A domain or a paid plan is bought only on your word for its price; without a domain it is live on a free address.
 - Skill: [`engineering/skills/cloudflare-new-app/`](/engineering/skills/cloudflare-new-app/SKILL.md)
 - Also asked as: "make a website for this idea", "a new web app with sign-in and a database", "build and launch this service", "a rota only our team can open".
 - Not this one when: the project exists and only needs to go live (the deploy below).
@@ -302,6 +307,7 @@ Every skill in the pack has a section here.
 ### "Put this project live on Cloudflare."
 
 - You get: the project at its address on Workers with its database, storage, secrets and domain in place, deploying itself on every push, with a record in the project of what exists and how to run it.
+  A domain or a paid plan is bought only on your word for its price; without a domain it is live on a free address.
 - Skill: [`engineering/skills/cloudflare-deploy/`](/engineering/skills/cloudflare-deploy/SKILL.md)
 - Also asked as: "deploy this to Cloudflare Workers", "attach the domain and make every push deploy", "set up the database and the secrets for production", "keep the site closed until launch day, then open it".
 - Not this one when: there is no project yet (the new app above).
@@ -322,10 +328,12 @@ Every skill in the pack has a section here.
 
 ### "Give me an admin to watch sales and ads."
 
-- You get: a separate Worker only the operator can open, behind Cloudflare Access, with the funnel, the orders, the campaigns with their controls, the costs and the system's health, an audit log of every action and a daily digest in a chat.
+- You get: a separate Worker only the operator can open, behind Cloudflare Access, with the funnel and the system's health, the costs where the app logs its AI use or you enter them, the orders once payments are set up and the campaigns once ads are,
+  the controls you choose (refunds, pausing an ad, its budget), an audit log of every action and a daily digest in the chat you name.
 - Skill: [`engineering/skills/cloudflare-admin-dashboard/`](/engineering/skills/cloudflare-admin-dashboard/SKILL.md)
 - Also asked as: "an operator dashboard for orders and campaigns", "an admin panel behind a login", "a back office for the site".
-- Not this one when: payments or ads are not wired yet (the payments and the Meta ads above).
+- Not this one when: the site is not live on Cloudflare with a database yet (the deploy above); you want only yesterday's numbers in the team's chat (the daily report under Data).
+  Without payments or ads it is still built, and those panels wait.
 
 ### "Set up how our team makes this game."
 
@@ -333,7 +341,8 @@ Every skill in the pack has a section here.
   the review route and the handover rule) written into the repository's agreement and the board on the project owner's word, and a week worked back from what the person will see at its end, cut into tasks by discipline with their reviewers.
 - Skill: [`engineering/skills/godot-game-production/`](/engineering/skills/godot-game-production/SKILL.md)
 - Also asked as: "split the game work between the designer and our agents", "plan this week around a demo video", "who owns the screen layout", "how do we review the art", "hand this game over to another agent".
-- Not this one when: you want the art itself (the pixel art under Design), or a console team's roles and reviews for work that is not a game (the agent team under Operations), or a new repository laid out from nothing (the repository setup above), or the game on one page with what its prototype must show (the game design document under Product).
+- Not this one when: you want the art itself (the pixel art under Design), or a console team's roles and reviews for work that is not a game (the agent team under Operations), or a new repository laid out from nothing (the repository setup above), or the game on one page with what its prototype must show (the game design document under Product),
+  or a small game coded in one request (no skill does that).
 
 ## Operations
 
@@ -360,6 +369,7 @@ Every skill in the pack has a section here.
 ### "Set up these agent accounts."
 
 - You get: several agent accounts of your SkillCDN Console set up from the administrator's side: a plan with every person's part first; each account made, with its identity, its own user on the machine, its seat of the agent product and its runner; and a checklist an account, each line read from a command, with what still waits and on whom.
+  A seat of the agent product, or a login a service bills for, is bought only on your word for its price.
 - Skill: [`operations/skills/console-agent-accounts-setup/`](/operations/skills/console-agent-accounts-setup/SKILL.md)
 - Also asked as: "add agents to our team", "hire agents for marketing and support", "set the new agents up on our machine", "are the agents all set up?".
 - Not this one when: the accounts run and the question is who does what (the team below); an agent account sets up its own desk (the desk under Engineering); it is one account on a machine of its own, which the console's own skill running-an-agent, shipped with its command, says in full.
