@@ -37,7 +37,7 @@ In the checkout that is `console skill <path>`, or `npx @skillcdn/cli@latest ski
 The link is what the check of the studio looks up (below), so a base skill that was renamed fails the studio's check, not a task.
 
 A job that uses one phase of a pack skill (a round reads `meta-ads-setup` for its monitoring alone) loads less, and its skill says which parts: the pack's rules, which a whole load would have brought (`SKILLCDN.md` at the pack's root and the area's), then the pack skill's hard rules and that one phase, each read as a section.
-The file's outline gives the sections (`console skills <path>`, or `browse_repo` on the file through a connection), and one is read with `console skill --file <path> --offset <n> --limit <n>`, or with `read_repo_file` and the same two numbers (console 0.6, checked 2026-11).
+The file's outline gives the sections (`console skills <path>`, or `browse_repo` on the file through a connection), and one is read with `console skill --file <path> --offset <n> --limit <n>`, or with `read_repo_file` and the same two numbers.
 
 | Goes in the studio skill | Stays in the pack skill |
 |---|---|
@@ -86,7 +86,7 @@ The bounds are bytes and the check keeps them ([studio.md](studio.md) "studio.js
 | A question | Whether something was made or tried: the ledger, by a search for the name. Before reversing a choice: the entry of `docs/decisions.md`, the row of `docs/trials.md` | A line or an entry | The filed folders, the whole ledger |
 | Never | | | `gallery/`, rendered output, the history, a filed unit no skill names |
 
-In the checkout a studio skill is read as it would be served, from the files as they are: `npx @skillcdn/cli@latest skill . skills/<job>/SKILL.md` prints the manifest's rules, the skill and its included page, with no deployment involved (`skillcdn` command 0.6, checked 2026-11).
+In the checkout a studio skill is read as it would be served, from the files as they are: `npx @skillcdn/cli@latest skill . skills/<job>/SKILL.md` prints the manifest's rules, the skill and its included page, with no deployment involved.
 Where the command cannot run, the three are read as files: `SKILLCDN.md`, the skill, the pages its `skillcdn.include` names.
 The pack skill is read at its pack, never from a copy in the studio.
 
@@ -100,7 +100,7 @@ After a unit, a batch or a round, before the run finishes, each thing learned go
 | A correction of the person's that holds from now on | The policy's line, or the difference of the job's skill it changes, their words kept as the reason |
 | What had to be said in chat for the job to go right, what the agent had to guess, a stop that was answered the same way again | The studio skill: a standing answer or a difference. The pack's `skillcdn-skill-authoring` does this from the work done ("Improving a skill from a run"); in a studio the shapes are this page's |
 | A rule that runs broke more than once and a script can test | The kind's own check (`scripts/check-<unit>.mjs`), and its sentence shrinks to what the check asks: words a worker keeps missing are not said louder |
-| Something every user of the pack skill would gain (how a site behaves, what a tool does) | The studio's guide page as well, so that the studio has it now, and a word for whoever keeps the pack: through a console, a note on the pack skill or page it bears on (`console skill note <path> "<what the run showed>"`, console 0.6.4), which the console keeps for the pack's keeper; else a line of the run's report that names the pack page it belongs to |
+| Something every user of the pack skill would gain (how a site behaves, what a tool does) | The studio's guide page as well, so that the studio has it now, and a word for whoever keeps the pack: through a console, a note on the pack skill or page it bears on (`console skill note <path> "<what the run showed>"`), which the console keeps for the pack's keeper; else a line of the run's report that names the pack page it belongs to |
 | A slip of one run | The run's report, nowhere else |
 
 The fold is part of the job's end, in the same commit as the unit where the push goes straight to the main branch.
@@ -124,7 +124,7 @@ Anything else enters through a trial, never straight into the skill:
 
 ## Serving the pack, and the checks
 
-A studio is worked in its checkout, so serving it is optional: SkillCDN serves a private repository in full to the people who can see it on the git host, once the deployment's app is installed on it, which lets a session outside the checkout load a studio skill and search the pages by meaning (SkillCDN 0.6, checked 2026-11; its guide "Use skills from your AI", "Private repositories").
+A studio is worked in its checkout, so serving it is optional: SkillCDN serves a private repository in full to the people who can see it on the git host, once the deployment's app is installed on it, which lets a session outside the checkout load a studio skill and search the pages by meaning (its guide "Use skills from your AI", "Private repositories").
 The console project keeps reading the organization's pack, where the skills the studio extends live ([console.md](console.md) "The project's pack").
 What a push then serves, and when, is [serving.md](/engineering/docs/skillcdn/serving.md).
 

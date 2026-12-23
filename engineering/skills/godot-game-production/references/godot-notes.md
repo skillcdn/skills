@@ -15,7 +15,7 @@ Settings and flags are read again in the engine's documentation for the version 
   The agreement's line on the clip command says all three (windowed, silent, the scratch profile below), since the members who run it do not read this page.
 - A demo run that plays through the game saves progress as a player's run would, so on the real user profile the next demo starts further on.
   Demos and clips run on a scratch profile, as the tests do ("Data and checks"): a profile path the game's own argument or environment sets, since the engine keeps one user folder a project.
-- A clip for the board stays under what the board takes for a file (ten megabytes on a SkillCDN Console, `console help comment`, checked 2026-12): a short battle at twice the grid is a few megabytes, a whole match many times that; shoot at the grid's own size or in parts when it is long.
+- A clip for the board stays under what the board takes for a file (ten megabytes on a SkillCDN Console, `console help comment`): a short battle at twice the grid is a few megabytes, a whole match many times that; shoot at the grid's own size or in parts when it is long.
 - A frame sequence is encoded to a video by a small tool of the repository (ffmpeg where it is installed), and a clip that the game ended with an error fails and keeps its frames for a look.
 
 ## Pixel-exact display

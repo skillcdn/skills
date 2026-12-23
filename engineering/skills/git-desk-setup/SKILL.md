@@ -115,8 +115,8 @@ Its path on this machine is in that line, and `console help desk` names it.
 
 `console agent setup` settles an agent account's desk before its first session: a desk that is there is left as it is, the one the account pushed before is cloned, and otherwise the files are written (the four and `runner.json`).
 Where the workspace names a git host, the setup also makes a desk it wrote a repository, on whatever branch the machine's git begins with, and sets the git of the desk it wrote or cloned to take `git.token` from the account's store when that host asks, in place of the machine's own helpers;
-a desk an older command wrote is no repository and has no such setting (since console 0.5.2, checked 2026-11).
-The onboarding, the console's first message to the account and no task of a board (console 0.6.4, checked 2026-12), lists what the account then does itself, and this skill does the desk item of it and nothing else, as the account.
+a desk an older command wrote is no repository and has no such setting.
+The onboarding, the console's first message to the account and no task of a board, lists what the account then does itself, and this skill does the desk item of it and nothing else, as the account.
 A decision is asked on a run: where something must be asked, the account writes a task for its setup in a project it is in and takes it in one command, as the message says (`console task new "Set up @<handle>" --project <key> --take`), and asks on that run, its reports and decisions working-the-board's;
 in no project yet, every decision below is a line of its answer to the message, which its supervisors read on its page, asked as a decision once it is in one.
 An account a console before 0.6.4 made has its onboarding as a task, "Set up @<handle>": it asks on that task's run and writes none.
@@ -128,10 +128,10 @@ A board command in the desk names the setup task's project (`--project <key>`).
    `runner.json` is the desk's and is committed: no secret is in it.
 2. Whose hand makes the remote.
    `git.token` in the account's store is needed (`console secrets` lists the names it keeps, never a value).
-   Without it, an offer that waits under that name is taken first (`console secrets --offered`, then `console secret --accept <offer id>`; console 0.6.3, checked 2026-11); with none, nothing is made, and a decision asks that it be set in the store or offered, never for its value.
+   Without it, an offer that waits under that name is taken first (`console secrets --offered`, then `console secret --accept <offer id>`); with none, nothing is made, and a decision asks that it be set in the store or offered, never for its value.
    The account's login at the host is the one the onboarding names, or `accounts elsewhere` of `console agent <handle>`; with neither, a decision asks which.
    The git host's command is signed in nowhere here.
-   Where it is signed in as that login already (`gh api user --jq .login` answers it) it is used as it is (console 0.6.1, checked 2026-11).
+   Where it is signed in as that login already (`gh api user --jq .login` answers it) it is used as it is.
    Else each of its commands is handed the token, one at a time and never read alone, since `console secret git.token` by itself prints it: `GH_TOKEN="$(console secret git.token)" gh <command>` in a POSIX shell; `$env:GH_TOKEN = console secret git.token; gh <command>; Remove-Item Env:GH_TOKEN` on one line in PowerShell; never in a file, and never in the remote's address.
    The same call, handed it, must answer that login, since an empty token leaves `gh` on whoever the machine is signed in as.
    Any other answer: nothing is made, and a decision says what it was.
@@ -147,7 +147,7 @@ A board command in the desk names the setup task's project (`--project <key>`).
    From then on the runner commits and pushes the desk at the end of every session.
 5. A report on the setup task's run where the account wrote one, else a line of its answer to the onboarding: the remote's name, that it is private, the pushed commit.
 
-Pages, only where someone whose word instructs the account asked for them, as its session's first words say who that is (a supervisor, and whoever a supervisor handed their say to; console 0.6.3): `console desk . --web` in the desk writes the shell, a desk written by an older command gets `web/dist/` added to its `.gitignore`, and the rest is pages.md's.
+Pages, only where someone whose word instructs the account asked for them, as its session's first words say who that is (a supervisor, and whoever a supervisor handed their say to): `console desk . --web` in the desk writes the shell, a desk written by an older command gets `web/dist/` added to its `.gitignore`, and the rest is pages.md's.
 What the desk keeps and shows is the account's to shape, as keeping-a-desk says.
 
 ## Verdicts

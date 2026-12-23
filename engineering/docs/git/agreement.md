@@ -151,12 +151,12 @@ Then it names the skills that are this repository's:
 > A job here begins with its skill where this console project's pack has skills for its kind: `console skill <path>` loads the one the task names, else `console skills --kinds` says the kinds and how a skill is found.
 > Otherwise the work goes on by this file, which wins wherever a skill differs.
 
-Without a console, the paragraph names the pack the setup was read from (`gh/skillcdn/skills` for this pack; a fork writes its own) and reads it with SkillCDN's command, which needs no console (0.7.1, checked 2026-12):
+Without a console, the paragraph names the pack the setup was read from (`gh/skillcdn/skills` for this pack; a fork writes its own) and reads it with SkillCDN's command, which needs no console:
 
 > A job here begins with its skill where the pack `<pack>` has skills for its kind: `npx @skillcdn/cli@latest skills <pack> --kinds` says the kinds and how a skill is found, and `npx @skillcdn/cli@latest skill <pack> <path>` loads it.
 > Otherwise the work goes on by this file, which wins wherever a skill differs.
 
-`console skills --kinds` is the console's read of what a pack has skills for: a line a folder that holds skills, with the jobs its description begins with, then the search and the load a job of one of those kinds begins with (console 0.6.4, 2026-12).
+`console skills --kinds` is the console's read of what a pack has skills for: a line a folder that holds skills, with the jobs its description begins with, then the search and the load a job of one of those kinds begins with.
 An agent reads it once in a conversation.
 A job of none of those kinds costs no search, which would only say that nothing matches closely, and an agent that has not read the kinds searches only where it expects a skill.
 The paragraph names neither the search nor what a board wants noted where no skill fits: the read says the first, and the console's rules the second.
