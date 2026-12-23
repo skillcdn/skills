@@ -13,7 +13,8 @@
 > · "Show me four looks for this."
 > · "Make the pixel art for our game."
 
-Skills for design work: slides and decks, card news posts and the formats they are built in, brand assets, icons and store graphics, made in the team's design tool, drafted as HTML and PDF before the tool, or varied as looks compared on a contact sheet.
+Skills for design work: slides and decks, an issue of a market report, card news posts and the formats they are built in, brand assets, icons and store graphics, made in the team's design tool, drafted as HTML and PDF before the tool, or varied as looks compared on a contact sheet;
+and a game's pixel art, generated at a pixel art service and finished by script, with a title screen loop made from a finished picture.
 The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every design skill follows on top of the repository's.
 The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/design` and installs as the `design` plugin of the repository's Claude Code marketplace.
 

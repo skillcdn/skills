@@ -10,67 +10,67 @@
     {
       "name": "marketing",
       "source": "./marketing",
-      "description": "Marketing and growth: ads, ad research, promotional video, content, campaigns, posting to social accounts. A short-form AI ad from a reference video and a product link, research in the Meta Ad Library for ad creatives, and approved posts scheduled on an Instagram account in the browser the person signed in.",
+      "description": "Marketing and growth work: a short-form AI video ad from a reference and a product link, research of the ad creatives running in the Meta Ad Library, and approved posts scheduled on an Instagram account.",
       "license": "MIT"
     },
     {
       "name": "media",
       "source": "./media",
-      "description": "Original video and audio content: scripted short dramas, series episodes and story-driven shorts. One episode of a vertical short drama on Higgsfield from a premise or a series bible, with native dialogue, verified lines and coded subtitles.",
+      "description": "Original story-driven video: one episode of a vertical short drama from a premise or a series bible, with its spoken lines checked and its subtitles added by code.",
       "license": "MIT"
     },
     {
       "name": "engineering",
       "source": "./engineering",
-      "description": "Software development and the tooling an agent works with: code, a codebase's documents, apps, testing, debugging. A skill written from work already done with an agent and a skill verified again from a fresh session; documents turned into a pack an agent searches through SkillCDN, research in such a pack and an answer from it with every citation checked; a new repository set up for a team and its agents with a console project, a studio in which a team keeps producing one kind of thing with its know-how kept as a small pack of its own, a member's own desk made a private repository, and a working folder in which one person and an AI app keep a long piece of work going from session to session; a new web app built and put live on Cloudflare; payments with Stripe from a sandbox to live money; Meta ads from the pixel to running campaigns; the operator's dashboard as a separate Worker behind Cloudflare Access.",
+      "description": "Software development and the tooling an agent works with: a web app built and put live on Cloudflare, then payments with Stripe, Meta ads and the operator's dashboard; a team's repository, a studio that keeps producing, a member's desk or one person's working folder set up; documents turned into a pack an agent searches through SkillCDN, with research in it and answers from it; skills made from work done and verified from a fresh session; how a small team makes a game in Godot.",
       "license": "MIT"
     },
     {
       "name": "design",
       "source": "./design",
-      "description": "Design work in the team's design tool or drafted as rendered pages before it: slides and decks, card news, brand assets, icons and store graphics. A document moved into an existing Figma Slides deck as new slides in the deck's own measured design system, audited by numbers and zoomed renders; a first-draft deck as HTML and PDF from an outline, in the organization's own tokens; a product deck that sells a product to its buyers, one message a slide in a scene composed for it; one issue of a market report as a deck in the brand's own look, every number kept in a ledger and checked against its source; four looks for one design (a page, a deck, a post, a card news format), rendered as HTML and compared on a contact sheet, judged for the AI feel before they are shown; a reference account's card news format measured into a spec from the posts visible without signing in; a card news carousel built from a sourced brief in a spec's own slide types, as HTML rendered to PNG and to mp4 for a slide with a video clip; and several such posts at once, a worker agent per post and a reviewer that made none.",
+      "description": "Design work: a deck from notes, a product deck and an issue of a market report as HTML and PDF; a document moved into an existing Figma Slides deck; card news posts, one or a batch, and the formats they are built in; four looks for one design compared on a contact sheet; a game's pixel art and its title screen loop.",
       "license": "MIT"
     },
     {
       "name": "product",
       "source": "./product",
-      "description": "Product planning and research: discovery, research synthesis, a sourced brief of a story, concept directions and alternatives, requirements, specifications, roadmaps, prioritization. Which market to enter, every theme judged per country on four questions from official statistics, filings, app stores and the ads running, with a watch list measured again in later rounds; one business idea reviewed in depth before anything is built (the market, the competitors, the supply of what it needs, the legal risks, a pilot); a Korean company's revenue and operating profit found in its DART filings and checked against what it announced; four to six concept directions that get a reference's effect by other means, placed on the axes a concept can move on, judged for the AI feel and compared with a recommendation and a runner-up, then handed to the skill that produces; and this week's candidate stories in the categories an account covers, the user's pick turned into a topic brief with every fact traced to an article sentence and the story's video clips and images collected with their credits, by an account's policy and ledger where it has them; and what is taking off in a market, read from where advertisers put new money in the Meta Ad Library, ranked item by item with a snapshot the next run measures growth against.",
+      "description": "Product planning and research: which market to enter and how the watched ones moved, what is taking off by its ads, what a store released in a category, one business idea reviewed in depth, a Korean company's figures from its filings, a sourced brief of a story, concept directions, a name for a product screened on its store and on the web, and a game's design on one page and in pictures.",
       "license": "MIT"
     },
     {
       "name": "operations",
       "source": "./operations",
-      "description": "Running the company's and its clients' work day to day: the minutes of a meeting sent the same day, status reports, visit logs, handovers, the records an engagement keeps. The minutes of a client meeting as one HTML file and an A4 PDF from the notes a person brings back, split into decisions, questions and answers, items to confirm and actions with what stays internal kept out, rendered in grayscale with the client's logo first, checked against the house style and looked at before delivery. A Korean quotation as an A4 PDF from a customer's request, on one page or as a cover sheet with a detail sheet, every amount worked out again and the VAT basis said, with what to decide before it is sent.",
+      "description": "Running the company's and its clients' work day to day: the minutes of a client meeting and a Korean quotation as PDFs to send; and the team of agent accounts at a SkillCDN Console: accounts set up, a project run with them, tasks given out among them, and the machine they share kept.",
       "license": "MIT"
     },
     {
       "name": "writing",
       "source": "./writing",
-      "description": "Text that is the result itself, read or heard as it is: a news script, an article, a report, a briefing. The script of a news anchor report from a sourced topic brief, with the screen planned cut by cut for a video made later: the lead from the viewer's side, each sentence with one job and the form that says how its content is known, checked for its facts, its form and its spoken length, and heard once by a listener who has only the script.",
+      "description": "Text that is the result itself, read or heard as it is: the script of a news anchor report from a sourced story, written to be heard once.",
       "license": "MIT"
     },
     {
       "name": "learning",
       "source": "./learning",
-      "description": "Learning something yourself over weeks and months in the AI app you already use: a language, and later an exam or a subject. A daily course of English self-study: a level check, a plan toward the goal in stages, short sittings of reading, writing and vocabulary through a round that keeps the kinds of practice in balance, what was missed brought back on its day, and the level measured again every four weeks, all kept in a working folder that a later session opens again.",
+      "description": "Learning something yourself over weeks and months in the AI app you already use: a daily course of English self-study with a level check, a plan and short sittings of reading, writing and vocabulary.",
       "license": "MIT"
     },
     {
       "name": "life",
       "source": "./life",
-      "description": "A person's own everyday matters, with advice that says how well it is supported: beauty and skin first, then health habits, cooking, travel and the household. A care plan for the face and skin from a concern, a few answers and the person's own photos: what the photos show area by area with how sure the reading is, a morning and evening routine, ingredients and clinic procedures each with the strength of its evidence, the habits that matter, and the same photos compared some weeks later.",
+      "description": "A person's own everyday matters, with advice that says how well it is supported: a care plan for the face and skin from a concern and the person's own photos, looked at again some weeks later.",
       "license": "MIT"
     },
     {
       "name": "data",
       "source": "./data",
-      "description": "What a product's own records say, put before the people who decide on the numbers. A morning report from a live web app's own Cloudflare D1 database: sessions started, checkouts started and orders paid the day before by ad source, campaign and ad, against the same weekday a week earlier, with the purchases the ad platform reports beside the purchases the site recorded and their ratio, every statement proven on a local copy of the schema to stay on an index before it touches the live database, and sent to the team chat on the agent's own schedule.",
+      "description": "What a product's own records say, put before the people who decide on the numbers: a morning report from a live web app's Cloudflare D1 database, sent to the team chat.",
       "license": "MIT"
     },
     {
       "name": "support",
       "source": "./support",
-      "description": "A product's customers answered for the operator who speaks to them. A customer looked up from their email in a live web app's own database (what they bought, entered and got, and which ad brought them, its copy read from the ad platform), a short report to the operator, the conclusion, the tone and what not to say asked before a word is drafted, a reply ready to send in the customer's language, a deletion they asked for made as its own step under the operator's rule, and the customer's material removed when the case closes.",
+      "description": "A product's customers answered for the operator who speaks to them: a customer looked up in a live web app's database and a reply drafted for the operator to send.",
       "license": "MIT"
     },
     {

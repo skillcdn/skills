@@ -12,7 +12,7 @@
 Skills for a person's own everyday matters, in the AI app they already use: beauty and skin first, then health habits, cooking, travel and the household.
 The result is not a deliverable for work but advice that fits one person and what they do about it day by day, so these skills start from why the person came, ask only what changes the advice, say how well each piece of advice is supported, and look again later at how it went.
 The area manifest next to this file ([SKILLCDN.md](SKILLCDN.md)) says who these skills are for and adds the rules every life skill follows on top of the repository's.
-The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/life` and installs as the `life` plugin of the repository's Claude Code marketplace once it has a skill.
+The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/life` and installs as the `life` plugin of the repository's Claude Code marketplace.
 
 <!-- skillcdn:catalog -->
 | Skill | What it does |

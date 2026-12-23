@@ -29,7 +29,7 @@ By hand, the steps are:
 
 The first skill of an area also adds:
 
-- one entry in `.claude-plugin/marketplace.json`, with `name` equal to the area directory, `source` set to `./<area>` and a short `description`: Claude Code then installs the area's `skills/` as one plugin, and the check requires the entry once the area has a skill and rejects it before;
+- one entry in `.claude-plugin/marketplace.json`, with `name` equal to the area directory, `source` set to `./<area>` and a short `description` (what the area is for and its kinds of work in a sentence or two, no skill retold): Claude Code then installs the area's `skills/` as one plugin, and the check requires the entry once the area has a skill and rejects it before;
 - the area's heading in `docs/pack/jobs.md`, above the skill's section, and its heading in "What you can ask for" of the root `README.md`;
 - the first sentence of the area's `description`, turned from the scope to what the skill does.
 
