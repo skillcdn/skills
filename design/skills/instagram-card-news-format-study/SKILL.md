@@ -38,9 +38,16 @@ The account's own photos, words and name stay in the user's spec and never enter
 
 | What | Used for |
 |---|---|
-| A browser the agent drives: it can navigate to a URL, report the URL it is on, set the tab's viewport, take a screenshot, click and hover with real input (at coordinates, or on an element of the page's snapshot), zoom into a region (or take one element's screenshot at a higher pixel ratio), read the page's text and run a short script in the page. Or, where the host has a shell and no browser tool, a Chromium-family browser launched headless from the shell and driven by a script of the run's own that does those actions, one page per run | The profile and the post pages on Instagram (`instagram.com`), stepping through each carousel, reading each slide at zoom, taking a caption out of the page. Recognize the browser by those actions, whatever the host names the tools. Read [headless.md](/docs/browser/headless.md) "Driving a page from a script" before phase 1 when the headless form is the one at hand, and [driven-browser.md](/docs/browser/driven-browser.md) when a driven browser's tool misbehaves: a screenshot that times out, a zoom that returns no image or leaves small type unreadable, a viewport that cannot be set. |
+| A browser the agent drives | The profile and the post pages on Instagram (`instagram.com`), stepping through each carousel, reading each slide at zoom, taking a caption out of the page. |
 | Optional: a shell with Node.js | Counting characters, decoding HTML entities in a caption read from the page's text, writing the spec files; without a shell, captions are read as the page displays them and the spec is written with the host's file tools. The shell requests nothing from the site itself (no curl, no fetch): only the browser, driven or headless, loads it. For the headless route, `playwright-core` is borrowed through `PLAYWRIGHT_FROM`, else installed once into `card-news/tools/` beside the spec folders, as the research and the build do, said in a line; a browser download is asked first. |
 | Optional: a web search tool | Finding a genre's accounts; without it, the accounts are the ones the user names. |
+
+More on a row, by its first cell:
+
+- **A browser the agent drives**: it can navigate to a URL, report the URL it is on, set the tab's viewport, take a screenshot, click and hover with real input (at coordinates, or on an element of the page's snapshot), zoom into a region (or take one element's screenshot at a higher pixel ratio), read the page's text and run a short script in the page.
+  Or, where the host has a shell and no browser tool, a Chromium-family browser launched headless from the shell and driven by a script of the run's own that does those actions, one page per run.
+  Recognize the browser by those actions, whatever the host names the tools.
+  Read [headless.md](/docs/browser/headless.md) "Driving a page from a script" before phase 1 when the headless form is the one at hand, and [driven-browser.md](/docs/browser/driven-browser.md) when a driven browser's tool misbehaves: a screenshot that times out, a zoom that returns no image or leaves small type unreadable, a viewport that cannot be set.
 
 Before the first message, find the browser (by the actions above; with none, a shell that launches a headless one, headless.md "The check before the first message"), record the viewport it has, for the reset at the end, and open the site's first page in it, never by a plain request.
 With no browser of either kind, stop and say that the account's posts cannot be read.

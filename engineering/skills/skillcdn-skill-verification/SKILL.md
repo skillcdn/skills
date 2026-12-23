@@ -60,9 +60,13 @@ Read them before phase 5.
 | Input | Source |
 |---|---|
 | The skill | Required, except for a pack review, a release review and a round of notes, which find their own: a path (`<area>/skills/<name>`), a name, or "this skill" in a session that has just worked on one. Asked only when missing or ambiguous: "Which skill should I verify? A path like `<area>/skills/<name>`, or its name." |
-| The mode | Derived from the request: a dry read alone when only that is asked; a pack review when it is about the repository's skills together, or what changed in them ("review our skill pack", "is anything we changed this week unsafe?"), for which [pack-review.md](references/pack-review.md) is the run, and says what it takes from the phases below; a round of notes when it is about what the people and agents who used the skills reported of them ("work through the notes on our skills", a keeper woken for its round), for which [notes-round.md](references/notes-round.md) is the run up to the findings, and says how the phases below go on from them; otherwise a full verification (dry read, fresh run, fold-in). A full one is also a change review when the checkout holds an unpushed change to the skill or to a page it reads, or the user says a tool, a model or a shared page changed under it; and a release review when the user says SkillCDN, the console or another service the skills state facts about shipped a version. |
+| The mode | Derived from the request: a dry read alone when only that is asked; a pack review when it is about the repository's skills together, or what changed in them ("review our skill pack", "is anything we changed this week unsafe?"), for which [pack-review.md](references/pack-review.md) is the run, and says what it takes from the phases below; a round of notes when it is about what the people and agents who used the skills reported of them ("work through the notes on our skills", a keeper woken for its round), for which [notes-round.md](references/notes-round.md) is the run up to the findings, and says how the phases below go on from them; otherwise a full verification (dry read, fresh run, fold-in), which may also be a change or a release review, below. |
 | The request for the run | Optional: the user's own words for what the skill under test should be asked. Derived otherwise in phase 1. |
 | Everything else | Derived and shown at the plan checkpoint: the order, the answers, how far the run goes, the runner, the outputs folder, the time and the spend, any rerun. |
+
+More on a row, by its first cell:
+
+- **The mode**: a full verification is also a change review when the checkout holds an unpushed change to the skill or to a page it reads, or the user says a tool, a model or a shared page changed under it; and a release review when the user says SkillCDN, the console or another service the skills state facts about shipped a version.
 
 ## Workflow
 

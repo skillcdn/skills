@@ -129,6 +129,11 @@ Blocks for this register:
 
 | The note | Re-enters at |
 |---|---|
-| On the whole deck's look or register (plain, not professional enough, not the kind of document expected, too much like a poster) | The register, chosen again by "Which register" with the note's own words: a note that names a kind of document ("like a company presentation", "like a business plan", "like a proposal") takes the register that table gives it, which may be the one in use, and "presentation" or "PT" for a company's own deck is a company presentation, a `report`; a note that only calls the deck plain or not professional takes a proposal to the report and keeps a report a report, its rules re-read. The look sheet of both registers, the one now recommended first, is shown before the whole deck renders, even after a go-ahead, since the note is the user's word on the look; then every slide is rebuilt from the deck file. After two such rounds the choice goes back to the user with both look sheets |
+| On the whole deck's look or register (plain, not professional enough, not the kind of document expected, too much like a poster) | The register, chosen again by "Which register" with the note's own words: a note that names a kind of document ("like a company presentation", "like a business plan", "like a proposal") takes the register that table gives it, which may be the one in use, and "presentation" or "PT" for a company's own deck is a company presentation, a `report`; a note that only calls the deck plain or not professional takes a proposal to the report and keeps a report a report, its rules re-read |
 | On composition (predictable, too many icons, boxes everywhere) | The design floor, every slide |
 | On one slide's content | That slide's entry in the deck file |
+
+More on a row, by its first cell:
+
+- **On the whole deck's look or register (plain, not professional enough, not the kind of document expected, too much like a poster)**: the look sheet of both registers, the one now recommended first, is shown before the whole deck renders, even after a go-ahead, since the note is the user's word on the look; then every slide is rebuilt from the deck file.
+  After two such rounds the choice goes back to the user with both look sheets.

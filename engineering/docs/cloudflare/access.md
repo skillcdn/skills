@@ -26,8 +26,12 @@ Two forms; the first needs no domain.
 
 | Form | Where | Covers | Choose when |
 |---|---|---|---|
-| Per-Worker Access | Workers & Pages > the Worker > the **Access** tab > "Protect this Worker with Access". The dialog asks which traffic ("Preview only", the default, which leaves the production address public; "All traffic", which an operator's Worker needs), who may open it (a policy list; "Cloudflare account" members are allowed by default, "Add policy" adds emails) and the session duration. The tab then shows the Worker's policies, how policies match (hostname policies first, then Worker policies, then account policies) and the Application values, the AUD tag and the JWKS URL, each with a copy button (dashboard, seen 2026-10) | Every hostname the Worker serves: workers.dev, custom domains, routes, previews; the preview-only scope is the account-wide policy named "Cloudflare Workers Preview URLs" | The screens are a Worker of their own (the operator dashboard the skills build), which makes the whole Worker private without a domain |
+| Per-Worker Access | Workers & Pages > the Worker > the **Access** tab > "Protect this Worker with Access". The dialog asks which traffic ("Preview only", the default, which leaves the production address public; "All traffic", which an operator's Worker needs), who may open it (a policy list; "Cloudflare account" members are allowed by default, "Add policy" adds emails) and the session duration | Every hostname the Worker serves: workers.dev, custom domains, routes, previews; the preview-only scope is the account-wide policy named "Cloudflare Workers Preview URLs" | The screens are a Worker of their own (the operator dashboard the skills build), which makes the whole Worker private without a domain |
 | Self-hosted application | Zero Trust > Access controls > Applications > Create new application > Self-hosted and private > Add public hostname, with a path such as `/admin`; or `POST /accounts/<id>/access/apps` with `type` `self_hosted`, `domain` `<host>/admin`, `policies` | The hostname and path named, which must be in an active zone of the account | The screens live inside the public site on a custom domain |
+
+More on a row, by its first cell:
+
+- **Per-Worker Access**: the tab then shows the Worker's policies, how policies match (hostname policies first, then Worker policies, then account policies) and the Application values, the AUD tag and the JWKS URL, each with a copy button (dashboard, seen 2026-10).
 
 A protected Worker that is reached before Access is enabled is public: the Worker's own token check below is what closes that window, so the check ships before the first deploy and the protection is enabled right after it.
 
