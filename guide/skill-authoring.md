@@ -48,7 +48,7 @@ This page adds what this repository asks on top of the spec, and how to write th
   The `skillcdn` key stays in the source: the `SKILL.md` a host receives is re-serialized without it, with the rules and the included files inside, so what arrives is a plain Agent Skills document.
 - Size: an agent reads a skill whole before it acts, so every page is paid on every run.
   The measure is the indexer's own: `npx @skillcdn/cli@latest check` prints under each skill `context: N bytes, read in P pages (rules R, instructions I, included C)` and, where the instructions and the included files are over the 16,384 bytes a skill aims at, what each included file weighs, the largest first.
-  A skill stays within that aim where the work allows; a production with many phases that cannot says what it weighs in its roadmap row, and a change to a skill leaves it no larger than it was, unless the change is a phase.
+  A skill stays within that aim where the work allows; a production with many phases that cannot is named by that line of the check, and a change to a skill leaves it no larger than it was, unless the change is a phase.
   Cut first (Style, below), then move out of the includes what only one phase or one branch reads: it is linked from that phase with a sentence that says to read it before the phase, and costs no page of the load.
   A page is 16 KiB and ends between two blocks of Markdown where it can; a table or a fenced code block is kept whole only up to 4,096 bytes (some 1,300 characters of Korean), so one that must be read at once stays under that, and a longer table is split by topic under headings; the check lists the pages that end inside one.
   A pack read through a command (`skillcdn skill`, a console's `console skill`) comes in parts where it is over what a host's shell shows of one output, each part saying how many pages follow: a skill in one page is read to its end by every agent, and one in seven by fewer.
@@ -98,6 +98,7 @@ The spec recommends the order from a summary through requirements, inputs and th
 - Leave out what an agent knows as a matter of course.
   A skill says what is this pack's and this tool's own (the order of the work, where a thing is kept, what a command does that nobody could guess, a refusal and what to do about it) and does not teach git, a package manager, a shell, Markdown or care in general.
 - Imperative mood, short sentences, one idea each.
+- One sentence per line, in a skill, a page and this guide alike; a table cell holds a clause ([agreement/docs.md](agreement/docs.md), "Lines and tables").
 - Name a tool by its exact tool name in backticks the first time; describe it in words after that.
   Where the tool is a capability that every assistant provides under another name (a browser it can drive, a shell), name the capability and say how to recognize it: a product's tool names do not carry over to the next agent or outlast the next release.
 - Do not pin versions of models, products or APIs.
@@ -124,7 +125,7 @@ The spec recommends the order from a summary through requirements, inputs and th
   a query written in another script than the pack's finds a skill by its translations, while a phrase of that script in the `description` is indexed in fragments and ranks the skill for unrelated queries that share one (eight descriptions held Korean phrases, and one of them stood first for two of 38 Korean queries it does not answer; SkillCDN 0.6.5, checked 2026-12).
   Every skill also has a section in `docs/pack/jobs.md`, the index that says which of two skills that look alike a job is; `scripts/check.mjs` fails without it.
 - `metadata.version` is quoted text, "1.0" for a new skill; a change that alters what an agent does in a run (a step, a stop, a verdict, a rule, a value it uses) raises the minor number, and a change of wording alone leaves it.
-  The skill's row on its milestone's page under `guide/roadmap/` says what a fresh run reached at that version and what stays untried.
+  The skill's coverage notes on its milestone's page under `guide/roadmap/` say what a fresh run reached, at which version, and what stays untried; they are rewritten where they stand, never added to ([roadmap.md](roadmap.md)).
 
 ## Knowledge pages
 

@@ -31,6 +31,12 @@
 //      CLAUDE.md, at the root or in a folder) stays within 200 lines and 12 KiB, and is noted over 8 KiB;
 //      the AGENTS.md files from the root down to a folder stay within 32 KiB together, where Codex stops
 //      joining them. What does not fit moves to a page the file links, with when to read it.
+//   9. Prose is written one sentence per line (guide/agreement/docs.md, "Lines and tables"): a line of prose
+//      stays within 400 characters, and a row of a table, which cannot be broken, within 800. Front matter and
+//      fenced code are not measured, and neither are the files of item 8, whose lines are counted, the license,
+//      and a skill's assets, which are data.
+//  10. Where guide/roadmap.md says how many rows of a stage's page stand at each status, the page's own
+//      table says the same: the count is said twice, so it is held here.
 // Hidden entries (any path segment starting with a dot) are ignored, as the indexer ignores them; the
 // marketplace is the one hidden file this repository maintains by hand, so it is checked on its own.
 //
@@ -471,6 +477,47 @@ function listedIn(catalog, needle) {
   }
 }
 
+// 9. One sentence per line. A line break inside a paragraph is a space to every reader of Markdown, so a page
+// renders as it did; a search answers with the sentence, an edit quotes one sentence and a diff shows the one
+// that changed. The bounds are SkillCDN's own for its documents (its scripts/check-doc-lines.mjs, which also
+// breaks paragraphs that were written long, with a Markdown parser this script does not have).
+const PROSE_LINE_MAX = 400;
+const TABLE_ROW_MAX = 800;
+const LINES_LEFT_OUT_RE = /(^|\/)(AGENTS|AGENTS\.override|CLAUDE|LICENSE)\.md$|\/assets\//;
+// Without a parser: front matter is the block between the first line's `---` and the next, a fence opens and
+// closes on a run of one marker wherever it is indented, a row is a line that begins with a bar, and every
+// other line is prose, a heading and an item of a list among it.
+function checkLineLengths(file, text) {
+  const lines = text.split("\n");
+  let i = 0;
+  if (lines[0]?.trimEnd() === "---") {
+    i = 1;
+    while (i < lines.length && !/^(---|\.\.\.)\s*$/.test(lines[i])) i += 1;
+    i += 1;
+  }
+  let fence;
+  for (; i < lines.length; i += 1) {
+    const line = lines[i];
+    const opening = /^[ \t>]*(`{3,}|~{3,})/.exec(line);
+    if (fence) {
+      if (opening && opening[1][0] === fence[0] && opening[1].length >= fence.length && !line.slice(opening[0].length).trim()) fence = undefined;
+      continue;
+    }
+    if (opening) {
+      fence = opening[1];
+      continue;
+    }
+    const characters = [...line].length;
+    if (/^[ \t>]*\|/.test(line)) {
+      if (characters > TABLE_ROW_MAX) {
+        fail(file, `line ${i + 1}: a table row of ${characters} characters, over the ${TABLE_ROW_MAX} allowed; a cell keeps a clause, and the rest stands under the table in a list keyed by the row`);
+      }
+    } else if (characters > PROSE_LINE_MAX) {
+      fail(file, `line ${i + 1}: ${characters} characters of prose, over the ${PROSE_LINE_MAX} allowed; write one sentence per line, and break a longer sentence where a clause ends`);
+    }
+  }
+}
+
 // The layout: every manifest, every skill, and what an agent can reach through the mount.
 
 const rootManifest = join(root, MANIFEST_FILE);
@@ -573,6 +620,7 @@ for (const file of files) {
   const text = readFileSync(file, "utf8");
   checkText(file, text);
   if (MARKDOWN_RE.test(rel)) checkLinks(file, text);
+  if (MARKDOWN_RE.test(rel) && !LINES_LEFT_OUT_RE.test(`/${rel}`)) checkLineLengths(file, text);
   if (rel.endsWith("SKILL.md")) checkSkill(file, text);
   if (rel.endsWith(".json")) {
     try {
@@ -728,6 +776,26 @@ for (const file of agentFileSizes.keys()) {
     if (dir === root || !inside(dir, root)) break;
   }
   if (total > AGENT_CHAIN_MAX_BYTES) fail(file, `${total} bytes with the AGENTS.md of the folders above it, over the ${AGENT_CHAIN_MAX_BYTES} read together`);
+}
+
+const ROADMAP_STATUSES = ["done", "next", "candidate"];
+const roadmapIndex = join(root, "guide", "roadmap.md");
+if (exists(roadmapIndex)) {
+  for (const stage of readFileSync(roadmapIndex, "utf8").matchAll(/^\[[^\]]*\]\((roadmap\/[^)\s]+)\): (\d+ (?:done|next|candidate)[^.\n]*)/gm)) {
+    const page = join(root, "guide", stage[1]);
+    if (!exists(page)) continue;
+    const rows = {};
+    for (const line of readFileSync(page, "utf8").split("\n")) {
+      if (!line.startsWith("|")) continue;
+      const status = line.trim().replace(/\|$/, "").split("|").at(-1).trim();
+      if (ROADMAP_STATUSES.includes(status)) rows[status] = (rows[status] ?? 0) + 1;
+    }
+    const said = {};
+    for (const count of stage[2].matchAll(/(\d+) (done|next|candidate)/g)) said[count[2]] = Number(count[1]);
+    for (const status of ROADMAP_STATUSES) {
+      if ((said[status] ?? 0) !== (rows[status] ?? 0)) fail(roadmapIndex, `${stage[1]} has ${rows[status] ?? 0} row(s) ${status}, and this page says ${said[status] ?? 0}`);
+    }
+  }
 }
 
 if (errors.length) {
