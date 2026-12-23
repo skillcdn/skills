@@ -6,14 +6,14 @@ The conventions of the layout (the skeleton, the style, the knowledge pages, the
 ## The description
 
 Search ranks the description first, a search by meaning compares it with the name as one text (`name: description`), and it is the whole of what a client sees of a skill before it loads it:
-the connection's instructions quote none of it (only the pack's and each area's), a folder listing shows its first 240 characters and a search result its first 160 (SkillCDN 0.6.4, checked 2026-12), and its first sentence is the skill's row in a README table the `skillcdn catalog` command writes.
+the connection's instructions quote none of it (only the pack's and each area's), a folder listing shows its first 240 characters and a search result its first 160, and its first sentence is the skill's row in a README table the `skillcdn catalog` command writes.
 A host may list a session's skills by their names alone, so the name says the job too.
 Write it in this order, as the newest skills of the pack do:
 what comes out from what, in the nouns the user said (the job, the input, the result, with their common synonyms), the tool named but the job first ("Makes a vertical ad from a reference video and a product link" before "on Higgsfield"), in one sentence of at most 200 characters with the job inside its first 160, how it is done left for later;
 then "Use when a user says ..." with three to five of the phrases the user actually used, formal and casual, quoted in the pack's language, a phrase said in another language in translation;
 then the seam, which skill of the pack its input comes from and which takes its result, and when a neighbouring skill is the better choice, so that two skills with a shared word do not compete; then how, in a clause or two; then what it costs where that is nothing ("Nothing is spent.").
 The `translations` description says the same in the user's language, in the same order, with the phrases as a user of that language says them, and changes in the same edit:
-a query written in another script than the pack's finds the skill by its translations, and a phrase of that script left in the `description` can put the skill before others for a query that shares a fragment with it (SkillCDN 0.6.5, checked 2026-12).
+a query written in another script than the pack's finds the skill by its translations, and a phrase of that script left in the `description` can put the skill before others for a query that shares a fragment with it.
 Before the draft is shown, write five sentences a user would say that must reach this skill and three that sound alike and must not, and read the description against each.
 
 ## Asked or derived
@@ -110,7 +110,7 @@ Everything the skill cannot work without lives in its directory, because it may 
 | What the tools did in this skill's own phases, read before phase 1 | `references/tool-notes.md`, linked from the Requirements | A run meets the tool's edges before it meets them again |
 | The sentence a user says, what comes back, the other phrasings, the look-alike skill | A section of `docs/pack/jobs.md` | The index that says which of two skills that look alike a job is; the check fails without it |
 | What a run reached and what stays untried, at which version | The skill's entry under its milestone's table, on the page under `guide/roadmap/` | The next maintainer's coverage notes |
-| The title and the description in the user's language | `skillcdn.translations` in the front-matter | For people reading the page in that language, and for a query written in its script, which finds the skill by them (SkillCDN 0.6.5, checked 2026-12) |
+| The title and the description in the user's language | `skillcdn.translations` in the front-matter | For people reading the page in that language, and for a query written in its script, which finds the skill by them |
 | An example of a data file the skill reads or writes | `assets/<name>.example.json`, placeholder values | Small JSON is indexed and read; outputs are not committed |
 | A helper an agent may run locally | `scripts/<name>.example.<ext>`, optional | Served as text, never run by the service; the skill works without it |
 

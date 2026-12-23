@@ -132,7 +132,7 @@ Produces the **fold-in** and the **maintainer list**, by fresh-run.md "Reading t
    Update the coverage notes to say what no run reached.
    Then read the whole diff for anything of the run.
 3. `node scripts/check.mjs` until it reports no problem; `npx @skillcdn/cli@latest check` until it prints `ok: no index diagnostics`, or say why it did not run ([serving.md](/engineering/docs/skillcdn/serving.md) "The two checks" reads its lines);
-   then read the skill's `context:` line in that report against what it was before the fold-in (the aim is 16,384 bytes of instructions and included files, and a fold-in leaves a skill no larger unless it adds a phase) and any `page N ends inside` line under it, and cut, link what one phase reads or split the block before the push: the report notes a large skill and fails nothing.
+   then read the skill's `context:` line in that report against what it was before the fold-in (the aim is 16,384 bytes of instructions and included files, and a fold-in leaves a skill no larger unless it adds a phase) and any `page N ends` line under it, and cut, link what one phase reads or split the block before the push: the report notes a large skill and fails nothing.
    Where the fold-in touched a description, write the README tables again as the checkout's guide says (`catalog --write`, where they are catalog regions).
    Raise the skill's minor version when a change alters what an agent does in a run (a step, a stop, a verdict, a rule, a value it uses); leave it when the same agent would do the same with the new wording.
 
@@ -158,7 +158,7 @@ Then offer another round; never start one.
 | The files answer it on this agent's second read, and one reader alone missed it | No change | Listed as resolved |
 | The run improvised a step, or asked what the skill derives | Fix | The phase, or the derivation rule |
 | The tool or the service behaved differently from a sentence | Fix | The skill's `tool-notes.md`, or the family's page, with the source and the month |
-| A release changed what a sentence states of the service, or made a rule of the format the skill restates in its own form stale | Fix | The sentence, with the version and the month; a rule of the format changed in the skill's own form; a manifest's rule by its row below |
+| A release changed what a sentence states of the service, or made a rule of the format the skill restates in its own form stale | Fix | The sentence, in the shape the checkout's guide gives such a fact; a rule of the format changed in the skill's own form; a manifest's rule by its row below |
 | A one-time slip of the run, or an answer in another language | No change | The maintainer list |
 | A rule of the format or of a manifest | No change to the skill | Reported to the user, or a manifest's rule changed by the keeper where the checkout's agreement leaves manifests to it, as notes-round.md says |
 | A fix that fits only the run's subject, or tightens a near miss no user would notice | Not made (hard rule 6 has the one exception) | Generalized, or dropped |

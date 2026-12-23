@@ -8,16 +8,16 @@ How the service works is SkillCDN's own specification and is not restated here: 
 
 A push to the default branch is a release: to everyone for a public repository, to the people the git host shows it to for a private one.
 Nothing in a checkout, committed or not, reaches an agent until it is pushed and served.
-A fork is served at its own address the same way, and an address that pins a commit (`skillcdn.ai/gh/<owner>/<repo>@<commit>`) keeps answering from that commit whatever is pushed later ([the address](skill://gh/skillcdn/skillcdn/docs/specs/address.md)).
+A fork is served at its own address the same way ([the address](skill://gh/skillcdn/skillcdn/docs/specs/address.md)).
 
 ## Which commit an agent gets
 
 - Over HTTP: `https://skillcdn.ai/api/v1/mounts/<address>`, the address without the host (`gh/skillcdn/skills` for this pack).
   `commit` is the commit the mount answers from.
-  `newest` is `null` when that is the branch's newest commit, and otherwise names the newer one with its `status`, `indexing` or `failed`, and an `errorCode` when it failed.
+  `newest` is `null` when what is served is the branch's newest commit with its index up to date; otherwise it names the newest commit, which is the served one itself while its index is being rebuilt, with its `status`, `indexing` or `failed`, and an `errorCode` when it failed.
   `index.status` is `ready` when the skills can be loaded ([the REST API](skill://gh/skillcdn/skillcdn/docs/specs/rest.md), the `mounts` route).
-  A private repository's route answers only a request that carries a token the deployment issued, and `404` otherwise.
-  A request whose `User-Agent` names a crawler, with no token or session, starts no look-up or indexing: it gets what is indexed already, or `403` with `mount.not_read`, so the route is read by a client that names itself otherwise (SkillCDN 0.6.5).
+  A private repository's route answers a request that carries a token the deployment issued, or the session of someone signed in who can see it: `404` with neither, and `401` for a token that is no good there.
+  A request whose `User-Agent` names a crawler starts no look-up or indexing, so the route is read by a client that names itself otherwise.
 - On the connection: every result's `Source` line names the commit it was read from, with one clause more while another commit is the newest: `newest <commit> indexing`, `newest <commit> failed (<code>)`, `being reindexed`, or `reindexing failed (<code>)`.
   The mount then answers from the last indexed commit, so an agent that loads a skill meanwhile gets the previous text.
   The instructions an agent received when it connected name the commit of that moment and are not refreshed ([the tools](skill://gh/skillcdn/skillcdn/docs/specs/tools.md), "Indexing and trust").
@@ -35,13 +35,11 @@ What a fresh run waits for beside the served commit:
 
 - **Nothing**, where the run is told the skill, or finds it by its name or in words of its text.
   From the first search a served commit answers, the ranking line says `embedded so far` (the find route's `ranking.embedding`) and what is not embedded yet stands where its words place it ([the tools](skill://gh/skillcdn/skillcdn/docs/specs/tools.md), "Words and meaning"):
-  a skill added by a push stood first for its own name and for words of its description in the first search after its commit was served, sixty-nine seconds after the push, with 230 of 240 sections embedded (hosted service, SkillCDN 0.6.3, 2026-11).
-- **The embedding**, where the finding is what is tested, since what waits may stand higher than it will, and where the request shares no word with the new text (one left in another language than the pack's), which until then is answered only by the sections that kept theirs, and for a skill by the translation it carries in the request's script (SkillCDN 0.6.5).
-  It is over when a search in plain words is ranked `Ranked by words and meaning.` with no `embedded so far` behind it (the find route's `ranking` without `embedding`):
-  under twenty seconds for a page with one rewritten section, three and a half minutes for thirteen changed files, four for a skill added with a set of four pages, five for a renamed skill whose every section changed (hosted service, 2026-11).
+  a skill added by a push stood first for its own name and for words of its description in the first search after its commit was served, sixty-nine seconds after the push, with 230 of 240 documents embedded (hosted service, 2026-11).
+- **The embedding**, where the finding is what is tested, since what waits may stand higher than it will, and where the request shares no word with the new text (one left in another language than the pack's), which until then is answered only by the sections that kept theirs, and for a skill by the translation it carries in the request's script.
+  It is over when the mount route's `index.search.embedding.status` is `complete` (at `in_progress`, `embedded` of `total` counts the documents), and a search in plain words is then ranked `Ranked by words and meaning.` with no `embedded so far` behind it:
+  under twenty seconds for a page with one rewritten section, three and a half minutes for thirteen changed files, five for a renamed skill whose every section changed (hosted service, 2026-11), and more than an hour after pushes that changed most of the pack's files (2026-12).
   One that has not ended in ten minutes is said in the report, and the run goes on.
-- **Its own name**, on a deployment older than SkillCDN 0.6.3: one of 0.6.2 placed what waits only from its first search that said `embedded so far`, a few seconds after the commit was served, and an older one may leave it out, so the run waits until a search for the skill's name finds it first.
-  Which release a deployment was built as is the `version` of its MCP server info, from 0.6.4 on ([the tools](skill://gh/skillcdn/skillcdn/docs/specs/tools.md), "Connection and prompt"); the image of 0.6.3 itself says `0.0.0`.
 
 Push nothing while an agent is loading a skill: a long skill continues with a cursor into the served commit, and the cursor stops matching once another commit is served.
 
@@ -52,18 +50,18 @@ Push nothing while an agent is loading a skill: a long skill continues with a cu
 | The connection at the repository root | The rules of the manifests above the skill, the skill and the files its `skillcdn.include` lists, in `load_skill`; any other served file with `read_repo_file`, a linked page and another skill of the pack among them |
 | The connection at an area | The same, except that `read_repo_file` reads only inside the area: a page of the area's `docs/` is read, a page of the root `docs/` only where the skill includes it |
 | The connection at one skill | The rules, the skill and its included files; nothing it only links outside its directory |
-| The MCP skills extension, or the REST listing (`/api/v1/listing/<address>`) | Each `SKILL.md` as one document with the rules and the included files inside, and every file of the skill's directory, each with a digest; no page it only links outside its directory. `skills/list` names a mount's skills while their names and descriptions come to 4,000 characters together at most, and none over that (SkillCDN 0.8.0); each still answers by its address, and the REST listing names them all |
+| The MCP skills extension, or the REST listing (`/api/v1/listing/<address>`) | Each `SKILL.md` as one document with the rules and the included files inside, and every file of the skill's directory, each with a digest; no page it only links outside its directory. `skills/list` names a mount's skills while their names and descriptions come to 4,000 characters together at most, and none over that; each still answers by its address, and the REST listing names them all |
 | The area's Claude Code plugin | The area's `skills/` and `docs/` as files, without the rules of the manifests and without the root `docs/` |
 | A copy of the skill's directory | That directory alone |
 
 More on a row, by its first cell:
 
-- **The MCP skills extension, or the REST listing (`/api/v1/listing/<address>`)**: a host does with it what it does: Claude Code lists what a server names in an interactive session alone, takes the document whole up to 1,000,000 bytes, normalizes its text before the model reads it (NFKC, control characters out, `<` and `>` escaped),
-  and may list a skill by its name alone where the session's descriptions are over its budget (2.1.333, 2026-12; [the tools](skill://gh/skillcdn/skillcdn/docs/specs/tools.md), "What one host does with it").
+- **The MCP skills extension, or the REST listing (`/api/v1/listing/<address>`)**: what a host lists of it, how much of a long document its model gets and how it treats the text are the host's own, and what one host was seen to do is in the specification ([the tools](skill://gh/skillcdn/skillcdn/docs/specs/tools.md), "What one host does with it").
 
 A link that starts with `/` names a file of the pack by its path from the repository root; each skill's Requirements say in one sentence where a route that lacks such a file reads it.
 A skill is read in pages of 16 KiB, and a page that is not the last says how many follow: an agent reads every page before it acts on any ([the tools](skill://gh/skillcdn/skillcdn/docs/specs/tools.md), "Loading a skill").
-The digest of a served skill changes only when its `SKILL.md`, a file it includes or a manifest above it changes, so a push that touches none of them leaves the digest a host approved as it was ([the format](skill://gh/skillcdn/skillcdn/docs/specs/skill-repo.md), "What the skills extension serves"); when a host asks its user again is the host's to say.
+The digest of a served skill changes only with its `SKILL.md`, a file it includes, a manifest above it, or a file of its directory that is left out of what is served, so a push that touches none of them leaves the digest a host approved as it was ([the format](skill://gh/skillcdn/skillcdn/docs/specs/skill-repo.md), "What the skills extension serves").
+When a host asks its user again is the host's to say.
 
 ## The two checks
 
@@ -78,19 +76,19 @@ Read in the report:
 | Line | What it says, and what to do |
 |---|---|
 | `context: N bytes, read in P pages (rules R, instructions I, included C)`, under each skill | What an agent reads before it starts. Over 16,384 bytes of instructions and included files, one line more lists the included files with their sizes, the largest first: cut the body, or link from its phase a page not every run needs. |
-| `page N ends inside a table`, `a code block` or `a line`, with the file and the line the next page begins at | A block an agent must read in one piece is shortened or split under a heading of its own: a page keeps a table or a code block whole up to 4,096 bytes. |
+| `page N ends inside a table`, `a code block` or `a line longer than a page`, or `right after a heading or a line that opens what follows`, with the file and the line the next page begins at | A block an agent must read in one piece is shortened or split under a heading of its own: a page keeps a table or a code block whole up to 4,096 bytes. |
 | `extension: listed`, or `not listed (<reason>)` | Whether the skills extension answers the skill by its address, and why not. Whether a host shows it in its own list is the mount's to decide, by the 4,000 characters above: the line `Skills extension:` under the count of the skills says so for the root, and a folder within it is named when connected by its own address. Over it the skills are found through the tools; a description is not cut short for the list alone, since the search reads it. |
 | `shared pages returned with the skill, outside its directory:` | The pages of a `docs/` set the skill includes: a copy of its directory lacks them. |
 | `References to other packs:` | The files the pack links by skill URI. `check --references` asks the deployment whether each is there: one its pack does not have fails the check, and one that could not be asked about is `not known`. |
-| `The kinds of work it has skills for, ... (N of 1500 characters):` | A line a folder that holds skills, the first sentence of its description, as `skillcdn skills --kinds` and a console's `console skills --kinds` print them (0.6.4), which end with the two lines a job of one of the kinds goes on with, a search kept to the kind's folder and a load by the path of its `SKILL.md`, each to be typed with its placeholders filled (0.6.6): an agent reads them once to tell whether a job has a skill here. A folder's first sentence names what its skills do today, and nothing that is only planned; over 1,500 characters the lines are cut to one length. |
-| `What a client is told on connect (N of 2000 characters ...)` | The connection instructions much as a client gets them, a little shorter than the service's, which names the pack by its address and says more of the search: the root description, the page the manifest's `start` names in place of the README, a line per folder, and beside the length whether the folder lines were shortened or some left out. |
-| `Not served:` | The files no agent reaches, grouped by why (SkillCDN 0.7.0): one meant for agents among them goes where the format serves it. |
+| `The kinds of work it has skills for, ... (N of 1500 characters):` | A line a folder that holds skills, the first sentence of its description, as `skillcdn skills --kinds` and a console's `console skills --kinds` print them: an agent reads them once to tell whether a job has a skill here. A folder's first sentence names what its skills do today, and nothing that is only planned; over 1,500 characters the lines are cut to one length. |
+| `What a client is told on connect (N of 2000 characters ...)` | The connection instructions much as a client gets them, a little shorter than the service's, which names the pack by its address and says more of the search: the root description, the page to start at or else the README, a line per folder that describes itself, the way from a job to its skill and the documents by folder; beside the length, whether the lines say less in order to fit or some are left out. |
+| `Not served:` | The files no agent reaches, grouped by why: one meant for agents among them goes where the format serves it. |
 | `Index diagnostics:` and `Notes:` | A diagnostic (a link or a `start` that names no file, a fragment that names no section, a picture without words, a quotation of a derived document not found in its source) fails the check with exit `1`: fix it in the file it names. A note fails nothing. |
 
 More on a row, by its first cell:
 
 - `extension: listed`, or `not listed (<reason>)`: after `listed`, `N bytes as served, in one piece: over ...` (the note `served_large` counts these skills) says that a host that shows the skill in its own list is handed more at once than any one tool result holds.
-  What its model gets of that is the host's to decide: Claude Code gave it whole (2.1.333, 2026-12), and a client that reads the document with a tool of its own cuts what is past its bound.
+  What its model gets of that is the host's to decide, and a client that reads the document with a tool of its own cuts what is past its bound.
   What shortens the context shortens the document.
 
 The report ends `ok: no index diagnostics` when it passes.

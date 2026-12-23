@@ -135,7 +135,7 @@ Produces the **check report**.
 
 1. `npx @skillcdn/cli@latest check` in the checkout or the working folder until it prints `ok: no index diagnostics`.
    Fix each diagnostic in the file it names (a picture without words, a file, an original or a fragment a link names that is not there).
-   None is explained away or carried into the delivery: the exit code is 1 while one is left, a deployment publishes no pack that has one, and what it calls a note fails nothing and is read as below (skillcdn 0.7.1, checked 2026-12).
+   None is explained away or carried into the delivery: the exit code is 1 while one is left, a deployment publishes no pack that has one, and what it calls a note fails nothing and is read as below.
    A section it notes as longer than one read (`section_large`) is split under more headings ([layout.md](references/layout.md), "Headings").
    Read the documents it lists with their section counts: a document with no sections has no headings and is read whole; a document named as too large to search is split.
    Read the instructions a client is told on connect: they quote the manifest's description and send the client to the map `start` names.

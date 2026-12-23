@@ -1,7 +1,7 @@
 # Release review: a service shipped a version
 
 When SkillCDN, the console or another service the skills state facts about ships a version, the change under the skills is the service's own.
-The review covers every skill and shared page that states how the service behaves; its findings are the sentences the release made stale, folded in by phase 5 with the version and the month, and the fresh run goes to the skill the release changes most.
+The review covers every skill and shared page that states how the service behaves; its findings are the sentences the release made stale, folded in by phase 5 in the shape the checkout's guide gives such a fact, the versions read recorded once where the checkout keeps them, and the fresh run goes to the skill the release changes most.
 Steps 1 to 5 are phase 1's, step 6 is phase 2's, and step 7 is done in phase 5.
 
 1. **Read the release**, the changelog entries between the two versions and the diff of the specifications and the author guides.

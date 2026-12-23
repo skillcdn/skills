@@ -57,7 +57,7 @@ A source that is pictures alone (a folder of scans) is kept in `sources/` and na
 
 The checks, with the placeholders in place:
 
-- `npx @skillcdn/cli@latest check` passes: it reports a picture without any words, and a placeholder is words (skillcdn 0.7.1, checked 2026-12).
+- `npx @skillcdn/cli@latest check` passes: it reports a picture without any words, and a placeholder is words.
 - `pdf_check.py` names the figures not described and the scanned pages not transcribed, in its report and under `figures_not_described` and `scans_not_transcribed` of `--json`.
   The two lists fail nothing of their own.
   A scanned page left untranscribed is still a page under the threshold, and the check exits 1 until it is in the profile's `accept_loss`, with the reason the report gives (`scanned, not transcribed: no model that takes pictures`), on the user's word.

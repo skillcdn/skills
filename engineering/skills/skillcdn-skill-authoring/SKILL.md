@@ -142,7 +142,7 @@ Produces the **draft**: the skill directory, its rows in the catalogs, its row i
 3. The listings `guide/adding.md` names for a skill, an area's first skill and a new family: where a README holds its skill table between `<!-- skillcdn:catalog -->` marks, `npx @skillcdn/cli@latest catalog --write <file>` writes the table from the descriptions and no row is written by hand.
    Then the skill's section in the jobs index `docs/pack/jobs.md` (the sentence a user says, what comes back, the skill's path, the other phrasings, the look-alike skill and when it is the better choice), and the skill's row on its milestone's page under `guide/roadmap/` with the status `next`.
 4. `node scripts/check.mjs` until it reports nothing; then `npx @skillcdn/cli@latest check` until it prints `ok: no index diagnostics` and lists the skill under the extension with no warnings.
-   Read the skill's `context:` line there, against 16,384 bytes of instructions and included files, and any `page N ends inside` line under it: cut the body or link what one phase reads, and split the block a page breaks.
+   Read the skill's `context:` line there, against 16,384 bytes of instructions and included files, and any `page N ends` line under it: cut the body or link what one phase reads, and split the block a page breaks.
    Without npm or the network, say so and go on with the first check alone.
 5. Self-review by distillation.md "Before the draft is shown"; fix what it finds.
 

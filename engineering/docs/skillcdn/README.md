@@ -51,7 +51,7 @@ There is no chronological log and no run narrative.
 
 ## Adding what a run taught
 
-A host or the service that behaved differently from a sentence here: that sentence changes, with the source and the month.
+A host that behaved differently from a sentence here: that sentence changes, with the source and the month; where the service did, the sentence changes and carries neither.
 Something one skill's method learned: that skill's own reference.
 Examples name no one and no project: placeholders for paths, sessions, addresses and requests.
 An agent that meets such a difference while running one of these skills without the repository at hand reports it in its delivery, for whoever maintains the skill.

@@ -9,7 +9,7 @@ It needs the checkout, the connection and a way to start fresh agents, as any ve
 
 | The pack is read | The notes |
 |---|---|
-| Through a SkillCDN Console that takes notes on a pack (from console 0.6.4 on) | `console skills --notes`, whole, every page of it: under each skill or page its notes, the oldest first, then the jobs no skill fit. To whoever keeps the pack the list ends with the console's skill for a keeper, [`keeping-the-pack`](skill://gh/skillcdn/console/skills/keeping-the-pack/SKILL.md); read it before the first verdict. |
+| Through a SkillCDN Console | `console skills --notes`, whole, every page of it: under each skill or page its notes, the oldest first, then the jobs no skill fit. To whoever keeps the pack the list ends with the console's skill for a keeper, [`keeping-the-pack`](skill://gh/skillcdn/console/skills/keeping-the-pack/SKILL.md); read it before the first verdict. |
 | Any other way | Where the keeper collected them: the maintainer lists of deliveries, the git host's issues, a file. Asked when the request does not say: "Where are the notes on the skills: issues of the repository, a file, or shall I take only what you tell me now?" |
 
 A note is a pointer to a run, never the run.
