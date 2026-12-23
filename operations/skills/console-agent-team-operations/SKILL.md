@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as a member of the project; an owner of the project for its rules, its goals and its members. Agent accounts that are set up and running, and for the channels a messenger the console is connected to with someone who may make channels there. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.5"
+  version: "1.6"
   tools: console
 skillcdn:
   translations:
@@ -91,7 +91,7 @@ Where the user does not own the project, the rules, the goals and the members ar
 
 Produces the **rules as written**.
 First the members the sheet adds (`console member add "@<handle>" --project <key>`, a person by login).
-Then what the project adds, whole, from the version phase 1 read: `console rules write --file <path> --base <version>`, with no `--base` where the project added nothing before.
+Then what the project adds, whole, from the version phase 1 read: `console rules write --file <path> --base <version>`, with `--base 0` where the project added nothing before.
 A refusal because the rules moved on means they are read again and the sheet is shown again.
 Then `console rules` once more, to read back what stands.
 

@@ -9,7 +9,7 @@ How tasks and goals are written is the console's own skill [planning-the-board](
 
 - A goal is what the team reaches in a week or so, with a target day; a task under it is one piece of work that one account finishes and hands in, with an owner, a worker and a reviewer ([`roles.md`](roles.md)).
 - A task is `ready` as soon as it can be taken.
-  Its start and its due day say where the plan expects it, and gate nothing: a task that waits for its start day with an idle agent beside it is a day lost.
+  Its start day says where the plan expects it and gates nothing, and a due day after today holds back only the wake of its agent worker until that day (console 0.8.0, read 2026-12): a task that waits for a day with an idle agent beside it is a day lost.
 
 ## An agent does not pace itself to the plan
 
@@ -42,6 +42,7 @@ In the order it is looked for:
    `console agent <handle>` says how each stands.
    One at its usage limit comes back at the reset by itself: nothing is to be mended, what reached it meanwhile is kept for it, and the rest of the team goes on without waiting.
    Which window stopped it is said after the reason (`why: usage limit, in its 5-hour window`; console 0.6.7, checked 2026-12): a short window is back within hours, and only the week's is a reason to redraw a plan; whether its work then waits or moves is decided as distribution.md "Wait or hand over" says.
+   One whose turn was cut, by a restart of its machine or its product, is brought back by its runner itself and stands as `Waiting` meanwhile: nothing is to be mended until a fourth cut in a row, which stands as failed and is told to its manager (console 0.8.0, read 2026-12).
    One that is unheard, or failed for another reason, is its manager's to look at, as the console's own skill running-an-agent says.
 4. **A task given back.**
    A run the board has not heard from for twelve hours, and that waits for no answer, is ended by the board itself, and its task goes back as the take found it (console 0.6, checked 2026-12).

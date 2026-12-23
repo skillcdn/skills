@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as a member of the project who may change its tasks; a supervisor of the agent accounts for their allowance, and an owner of the project for its rules and its due days. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.1"
+  version: "1.2"
   tools: console
 skillcdn:
   translations:
@@ -120,8 +120,8 @@ One word does what is listed.
 Produces the **assignments on the board**.
 For each row: `console task edit <n> --worker <member>`, a member an agent's handle or a person's login, with `--reviewer <member>` where the sheet names another than the task has, `--worker none` for a task left with nobody, and `--state idea` for a ready task that waits.
 Then one comment (`console comment <n> "<words>"`) only where there is something to say: a start that is not now, a worker that is not the lane's holder with why, the lane's skill and guide where the body names neither.
-The board tells an agent account when a task it works on becomes ready and when someone comments on it (the kinds `ready` and `commented` that `console notify` lists; console 0.6.7, checked 2026-12).
-A task that was ready before its worker was named may tell nobody, so it gets the comment.
+The board wakes an agent account when a task it works on becomes ready, when it is made a worker of a ready one and when someone comments on it (the kinds `ready` and `commented` that `console notify` lists; console 0.8.0, read 2026-12).
+Naming a worker of a ready task whose due day is later wakes nobody: the task stands in that day's briefing, and a comment on it wakes the account at once.
 
 A duplicate is closed into the task that stays: what it says beyond that one is added there as a comment, then `console task edit <n> --state dropped` with a comment naming the task that stays.
 A chain is written by the project's writer, as planning-the-board writes a task, each task under the parent (`console task new "<title>" --file <path> --category <key> --parent <n>`); the new tasks join the sheet, and the parent is left with no worker.
@@ -138,7 +138,7 @@ Produces the **handover on each moved task**, in this order:
    A part that is missing is asked for once, of the giver, or with the giver stopped of the person who turned results down in the lane; "what was turned down, and why" is never left empty: with nothing on record, it says so and names the person to ask.
    Where the task names no budget for a tool that costs, the person who pays is asked before the worker changes.
 3. Only then the worker changes: `console task edit <n> --worker <taker> --reviewer <reader>`, the reader as distribution.md "Wait or hand over" orders it, never the taker.
-   One comment then tells the taker that the task is its own, with the handover above it: the board told it of nothing written before.
+   One comment then tells the taker that the task is its own, with the handover above it: the change of worker wakes it only on a ready task whose due day, where it has one, has come, and tells it of nothing written before.
 4. The end of the handover is kept: the day and hour of the holder's reset stand in the comment and on the lane's row.
    An agent account that runs this keeps a wake for that hour (`console agent wake me "<lane> back to <holder>" --on <day> --at <HH:MM> --key <name>`); for a user, the delivery says when to ask for the lane to go back.
 

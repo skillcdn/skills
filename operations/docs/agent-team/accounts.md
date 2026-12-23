@@ -55,7 +55,7 @@ Several go through them side by side, a step for every account before the next s
    A temporary value may go the way its person chose; nothing that lasts does.
 4. **The OS account and the runtime.**
    One OS account an agent (on a Mac, `sysadminctl -addUser <name>` as an administrator), with Node.js unpacked in that account's own home, first on its `PATH`, and the `console` command installed with it, where the account keeps them current itself; the product's own command is installed for the account too, as its documentation says.
-   The OS account's password is made on the machine and goes to whoever keeps the machine, the way they choose: under the machine's own service nobody logs in as the agent, unless a step needs a window ("Several agents on one machine").
+   The OS account's password is made on the machine and goes to whoever keeps the machine, the way they choose: under the machine's own service nobody logs in as the agent, unless a step needs a person at the window ("A person's part").
 5. **The product.**
    A seat for the account, then its sign-in in the OS account.
    Where the runner is to run with nobody logged in, the sign-in is a token the account's store keeps ("An agent product signed in with nobody logged in").
@@ -90,7 +90,7 @@ A decision is asked on the run of the setup's own task in a project the person i
 | An account at a service whose sign-up asks for a person | A phone to confirm, or terms that ask for a person: the account is held in the organization's name, so whether the service's terms let an agent hold one is read first, and a person registers it only where they do | The login to register and the address it is registered with, the agent's own | That it is made, and its first password the way they choose, since the agent changes it at once |
 | An agent's app at the messenger approved, where the workspace's administrators approve apps and no agent administers the workspace | The messenger holds the app for one of its administrators, at its first install and whenever a scope is added to it | Which accounts' apps wait, once each account has said so | That each is approved |
 | The line that loads a service with the machine, where no agent administers the machine | It takes the machine's administrator | The line, from the setup's own output | That it ran |
-| A step that needs a window, under the machine's own service | The agent's browser opens no window there, and the step takes a login at the screen | The steps running-an-agent's page on a Mac gives for it (`references/on-a-mac.md`, "A Mac nobody is logged in at"), and the OS account's login | That the step is done and the service is loaded again |
+| A step that needs a person at the window, under the machine's own service | The agent's browser opens its window there where nobody can see it or act in it, and such a step takes a login at the screen | The steps running-an-agent's page on a Mac gives for it (`references/on-a-mac.md`, "A Mac nobody is logged in at"), and the OS account's login | That the step is done and the service is loaded again |
 
 An account a person made is handed over whole: the agent changes its password, turns its second step on and makes its own token, and the person keeps none of them.
 
@@ -114,7 +114,7 @@ What driving that command for another account's OS user adds (Claude Code, check
   Its output goes to a file that only the OS account reads, the token is seeded from the file with the day it ends on (`console agent secret <handle> <name> --file <path> --expires <day>`), the day by which the runner that hands this token to the product warns the account before the end (console 0.7.0, checked 2026-12), and the file is deleted.
   The day is read from the output's line that says how long the token lasts, by a filter that prints that line alone; the token is never read into the conversation.
 
-How Codex, or a product behind the Agent Client Protocol, is signed in with nobody logged in was not seen: its own documentation says.
+An account whose product is Codex was seen at work with nobody logged in, signed in; how Codex, or a product behind the Agent Client Protocol, is signed in there, its own documentation says (console 0.8.0, read 2026-12).
 
 ## Secrets on the way
 
@@ -186,7 +186,8 @@ An account that is not heard from is the manager's page of running-an-agent, on 
 
 An account's runner installs an update of the `console` command itself where it knows how, and starts again on the new version; where it could not, it tells the account, which installs it (console 0.6.6, checked 2026-12).
 What the versions it updated across ask of an account that was set up before them, a scope of its messenger app, a key of its `runner.json` or a sentence of its desk say, the account's own runner tells it once, in the words their changelog marks for agent accounts:
-ahead of the next message it hands the account and with no turn begun for it, so an idle account reads it at its next wake (console 0.6.5, checked 2026-12).
+an account at work ahead of the next message it is handed, and one at rest with the message that wakes it to keep its product current, once its runner has started again (console 0.8.0, read 2026-12).
 A notice of a release therefore need not list them for the accounts.
-A release that starts a line of versions names in its changelog the runner every account must be at before the console moves (console 0.7.0: 0.6.6 or later, 2026-12): the console moves first, each machine's command after it, and a runner older than that, once refused, waits for someone at its machine.
+A console of the next line of versions refuses every command of the line before, so a move to it is made in one sitting, in the order the console's own page gives ([versions.md](skill://gh/skillcdn/console/docs/specs/versions.md) "To the next line"; console 0.8.0, read 2026-12).
+Before it every account's runner is one that installs its own updates: a refused runner that installs nothing itself (one run from a checkout, fetched for the moment, or installed where its OS account may not write), with no session open, waits for someone at its machine.
 What stays the administrator's is what an account says it could not do itself, an app to approve again where a release added scopes to it say ("Memberships"), and the look afterwards: `console agent <handle>` names the version each account's runner is on, and its machine.

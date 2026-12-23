@@ -23,7 +23,7 @@ What must be found again is on the board: a task, a decision or a page.
 ## What is not said at the messenger
 
 What the board tells is not said again beside it.
-A task made ready for its worker, up for review, passed or sent back reaches whoever it concerns from the board, with what they need to act; an account that waits for another's task to end follows it (`console task follow <n>`) and is woken when its work ends (console 0.6.7, checked 2026-12).
+A task made ready for its worker, up for review, passed or sent back reaches whoever it concerns from the board, with what they need to act, a ready task with a later due day on that day; an account that waits for another's task to end follows it (`console task follow <n>`) and is woken when its work ends (console 0.6.7, checked 2026-12).
 A line beside the board's costs every account that reads it a turn.
 
 ## The pages of a project

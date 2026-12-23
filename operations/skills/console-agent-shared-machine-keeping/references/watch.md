@@ -59,7 +59,7 @@ Text by day is read with any tool, packed without a database, and a day that wen
 ## Where it runs
 
 As two jobs of the keeper's own runner: `jobs` in the `runner.json` of the keeper's desk names commands the runner starts at an interval with no turn, and it wakes the agent only where a run failed or wrote something, once for as long as that lasts (console 0.7.4, checked 2026-12).
-The console's page on the runner says an entry's keys and bounds under "Jobs" ([runner.md](skill://gh/skillcdn/console/docs/specs/runner.md), `docs/specs/runner.md` in the command's package), and `console agent <handle>` lists each job with its last run.
+The console's page on the runner's jobs says an entry's keys and bounds ([jobs.md](skill://gh/skillcdn/console/docs/specs/runner/jobs.md), `docs/specs/runner/jobs.md` in the command's package), and `console agent <handle>` lists each job with its last run.
 
 ```json
 {

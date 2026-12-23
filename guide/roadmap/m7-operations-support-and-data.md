@@ -42,10 +42,10 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
 - `console-agent-accounts-setup` (1.4): fresh runs of the served 1.0 and 1.1, on requests for several accounts on one machine, reached the plan by reading alone and were left unanswered, so that nothing was made (2026-12).
   No version from 1.2 to 1.4 has been run: each was dry-read as a change (2026-12).
   Untried: every phase after the plan (the accounts, the identities, the OS accounts, the seats, the token sign-in, the setup), other machines, other products and other kinds of administrator.
-- `console-agent-team-operations` (1.5): fresh runs of the served 1.0 on a project of a console (2026-12): the setup read the board and stopped at its questions, and the sweep read the decisions, the reviews and the accounts to its briefing; both were left unanswered.
-  Versions 1.2 to 1.5 were dry-read as changes and not run (2026-12).
+- `console-agent-team-operations` (1.6): fresh runs of the served 1.0 on a project of a console (2026-12): the setup read the board and stopped at its questions, and the sweep read the decisions, the reviews and the accounts to its briefing; both were left unanswered.
+  Versions 1.2 to 1.6 were dry-read as changes and not run (2026-12).
   Untried: the team sheet and every phase after it (the rules, the members, the channels, the week), a sweep's sends, other messengers, and a project whose user is not its owner.
-- `console-agent-task-assignment` (1.1): never run on a console.
+- `console-agent-task-assignment` (1.2): never run on a console.
   Two fresh sessions dry-read 1.0 from the files alone, each on an invented board with the commands' output given (2026-12): as a person's agent on a project with no lane sheet, and as an agent account on a standing word with an account stopped at its week's limit; 1.1 was dry-read as a change.
   It stays next until a run on a console, which waits for a project whose owner asks for its tasks to be given out.
   Untried: every command and every write on a console, the lane sheet derived from a real board, and a rehearsal by an understudy.
