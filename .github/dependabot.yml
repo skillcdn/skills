@@ -5,6 +5,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # The repository's own commit types (AGENTS.md, "Commits"): Dependabot adds the colon.
+    commit-message:
+      prefix: "ci(repo)"
     groups:
       actions:
         patterns: ["*"]
