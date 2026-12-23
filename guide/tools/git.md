@@ -31,12 +31,8 @@ A skill of another area that writes into a repository (a document, a design file
 Each page says what holds now, by topic.
 What the console and the standard say themselves is pointed to, not restated:
 `console.md`, `readme-guide.md` and the desk skill link the console's skills and its command's specification, and the standard's guide to writing a pack, by skill URI (`skill://gh/skillcdn/console/...`, `skill://gh/skillcdn/skillcdn/...`), and `npx @skillcdn/cli@latest check --references` asks whether each is still there.
-The pages stand at console 0.7.0 and SkillCDN 0.7.0 (2026-12), which changed none of their steps:
-the command and the console go together within one line of versions, `console skills` says the page a pack's manifest names as the first to read, a repository that is a pack has its README's skill table written by `skillcdn catalog --write` and held by `--check`, and its content check is `npx @skillcdn/cli@latest check`.
-From the console's 0.6.1 they say also who the console tells of what, how an agent account is named in a command, and that a git host's command signed in as the account is used as it is.
-From 0.6.3 they name the help page of one form of a command, a secret a member offered an account, whoever's word instructs an account by its own first words in place of a list of supervisors, which the console changed in two releases running, and the console's skill for trying a console on one computer.
-From 0.6.5 they read a bare word as a login first and a handle after, and look among the archived projects before one is made.
-From 0.6.6 the agreement's Start line takes the task, which prints what a run needs, a task names who judges it only where the user said, the delivery passes on whose verdict `console finish` says the setup task waits for, and a person is told of a task given to them once they turn that kind on.
+The pages were last read against console 0.7.0 and SkillCDN 0.7.0 (2026-12).
+A page names whoever's word instructs an agent account as its session's first words say who that is, never by a list of supervisors, since the console has changed who that is from one release to the next.
 A fact about a tool that can move (a command's flag, a host's file format) carries the month it was checked; a rule of the layout carries none, and changes when a run shows it wrong.
 The templates use placeholders (`<owner>`, `<key>`, `<check command>`), never a real repository, person or console.
 A formatter leaves one sentence per line as it is: Biome 2.6.11 and Prettier 3 did not join the lines of a paragraph (2026-12).

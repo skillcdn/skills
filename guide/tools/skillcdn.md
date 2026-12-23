@@ -46,52 +46,46 @@ No run's subject, person or customer, and no path of anyone's machine.
 ## Testing
 
 The authoring skill is exercised by making a skill from a job and having its fresh agent run it; the verification skill by verifying a skill that is already served, with a request that costs nothing to run where one exists, to the end.
-A release of SkillCDN or of the console is a change under every skill of the family at once: the verification skill's release review reads the changelog and the spec diff against every sentence of the set and of the skills that states how the service behaves, folds each in with the version and the month, and runs the skill the release changes most;
-the first release reviewed this way, 0.4.1, moved the originals and the pictures of a document pack into the format and the format's hygiene rule to the repository's visibility, which changed the document-pack skill's layout and its rule on what stays out.
-The second, SkillCDN 0.5.1 with the console 0.5.0, brought derived documents with checked quotations, section fragments in links, the layout of a long original, a lighter skill boost in the ranking and identifier queries matched as written, which changed the three document skills and the searching page;
-the console left the sentence a bound checkout carries as it was and raised both version floors to 0.5.0, which added the exit-4 outcome to the root rule.
-A later one, SkillCDN 0.5.3 with the console 0.5.2, changed two texts an agent is handed, the connection's folder lines, which now share the room and lose words before a folder is left out, and a skill's pages, which end after a line, with later parts that do not say the skill's facts again;
-and how a search reads a name joined by capitals, by its words where it names something (reading rules version 19).
-It changed sentences of the searching and serving pages and of the authors' pages and no step of a skill of this family; the search examples of `guide/finding.md` returned the same under the new rules;
-and the console's release left the sentence a bound checkout carries as it was, while its new setup of an agent account's machine reached the desk skill (`guide/tools/git.md`); the run that followed, of the question-answering skill on a public pack with a question on a name joined by capitals, met nothing the tools did differently from the pages.
-The fourth, SkillCDN 0.6.1 with the console 0.6.0, brought pages that end between two blocks of Markdown and say how many follow, the check's `context:` line and its note on a large skill, a manifest's `start`, links to another pack by skill URI with `check --references`, `skillcdn catalog`, and a served digest that follows the content alone;
-it rewrote `serving.md` and `searching.md` to what a skill acts on and moved the authoring skill's references out of its includes, and no fresh run followed it.
-The fifth, SkillCDN 0.6.2 with the console 0.6.1, kept what waits for its embedding where its words place it, bounded a command's reads in bytes, with a part of a skill that ends in the command for the next, and noted in the check the skills served as a long document;
-the console gave an agent account a browser of its own, let a command's own sign-in stay in the system's keychain and told a person of nothing they had not turned on.
-The session that made the first release had folded it into `serving.md` alone, and the review found the same fact stale in `searching.md`, the route through a console's command in `docs/pack/finding-a-skill.md` written to sizes and words the release changed, and a command in the README that no one had run (an account named without its sign, a task left an idea).
-A fresh reader given the changelogs and the spec diffs found ten sentences of the fold-in that said more than the sources and three stale ones the session had passed;
-the mode is now its own page, and the skill gained the pack review, whose first run on the same day's push found three unsafe steps that both readings of the change had passed: a change is read for what it makes an agent do, by a reader with that question alone, and not only for whether it is true.
-A session with nothing but the console's command found the payments skill by its first search and read all its parts to the last line (commit ad96837).
-The sixth, SkillCDN 0.6.3 with the console 0.6.2 and 0.6.3, changed what a command prints and little of what the service does:
-a listing of the skills alone with the documents counted, a page of a folder, an outline or a search that ends with the command for the next, a bare word read as the command's own in a directory bound to a pack, and a commit said to be embedding from the first search it answers;
-the console put its help in layers, let a member offer an agent account a secret and a supervisor hand their say on, and shipped a skill for trying a console on one computer.
-A fresh reader given the changelogs and the spec diffs found thirteen sentences, none that made an agent run a command the release broke, and two slips older than the release that no review had run: the finding page's console search with its words unquoted, where a second bare word is read as the folder and the search finds nothing, and a catalog check written with two files after one flag.
-It changed one step of one skill, the desk skill's token (1.13), and the serving page's wait, which was measured on the push that added the folder skill with a search started before it (commit 1195fc1): served sixty-nine seconds after the push, the skill first for its own name and for words of its description in the first search the commit answered, the embedding over four minutes later.
-The run that followed was that skill's own fresh run through the connection.
-The seventh, SkillCDN 0.6.4 with the console 0.6.4, changed how a search reads and what a console's command takes:
-a result says whether it is a close match and a search that finds none opens `No close match`, a skill result keeps 160 characters of its description where it kept 360, a pack says its kinds of work in one read (`skillcdn skills --kinds`, `console skills --kinds`), and the console's search takes every bare word as the query and a folder only by `--path`;
-the console also took notes on a pack's skills for a keeper (`console skill note`, the skill `keeping-the-pack`), made an agent account in no project with its onboarding as a message, and let one be an administrator.
-A fresh reader given the changelogs and the spec diffs found three sentences that would make an agent act wrongly, all of them in pages every session or every account meets:
-the finding page's console search, which sent a folder in as a word of the query; the desk skill's onboarding task, which a new account no longer has; and the studio page's task for the pack's maintainers where a note now goes.
-It changed the desk skill (1.14) and a sentence of each document skill, the finding page, the searching and serving pages, and the authoring guidance on a description, whose first sentence the check now holds to 200 characters for every skill as for every area.
-The eighth, SkillCDN 0.6.5 with the console 0.6.5, changed how a query in another script than the pack's finds a skill, by the title and description the skill carries in that language, and wrote down what one host of the skills extension does with a pack;
-the console named a member by login, handle or a handle alone, archived projects, let an account say where it listens and send its answers by a command, and started a Mac's runner with the machine, in no login.
-Two fresh readers, one a release, found one sentence that the release contradicted in the page every session reads first, that translations are not searched, and others in the serving, searching, console and browser pages and the authors' pages;
-a third, given the change with the release texts beside it, found five sentences of the fold-in that said more than their sources, one of them in the page every session reads, and a paragraph that sent an account to a window before saying that none opens.
-It changed no step of a skill.
-What it left for tasks of their own was taken up with SkillCDN 0.6.6 and the console 0.6.7 (2026-12): the sign-in follows the console's relay, the agent team set follows the release, and the route of a host that lists the skills itself was looked at once ([finding.md](../finding.md)).
-The finding round that followed is in [finding.md](../finding.md).
-The ninth, SkillCDN 0.7.0 with the console 0.7.0 (2026-12), grouped what the check does not serve by why, named a checkout's skills under `skill://local/`, ranked a search by words alone past what one client may ask, and refused more characters no reader sees, which `scripts/check.mjs` refuses too;
-the console let a judge ask a person about a task with no run (`console ask --task`), listed a member's reviews in `console work --person`, copied a key's code and never the key (`--copy --code`), and began the 0.7 line of versions.
-It changed pages of four document sets and the finding page, and two steps of skills, the sweep's look over reviews (`console-agent-team-operations` 1.5) and the work a member has in hand (`console-agent-task-assignment` 1.1);
-a fresh reader of the change, old text beside new, found no wrong command and no dangling link, and five sentences that said more than their sources, among them two of the sign-in's that the console has not seen run.
-No fresh run followed it.
-The tenth, SkillCDN 0.7.1 with the console 0.7.1 to 0.7.4 (2026-12), bounded a document's links by their number alone, so that the map of a chapter lists every file of it and a document past the bound leaves the index whole, and named the documentation of the version installed;
-the console moved what keeps a runner to a page per system, said in an account's line where a login keeps its runner and what the runner measures of its machine, let a runner run jobs by itself, passed a secret on at a supervisor's word, told a member once of a run it ended for silence, and put what a Mac desk's browser downloads into the desk.
-A fresh reader per service, given the changelogs and the spec diffs, found no stale sentence for SkillCDN and nine for the console, in the agent-team set, the accounts skill and the browser set; a third, given the change beside its sources, found three sentences that said more than them and one that read as true of every system and was a Mac's alone.
-It changed the plan of the accounts skill (`console-agent-accounts-setup` 1.4) and, with two proposals a fork had filed, the document-pack skill (1.12), whose cause for one of them the release had removed: a map's bound of two hundred files.
-That skill was run after it, by a fresh agent on the route the change added.
 The document research and the question-answering skills are exercised on a pack that is public, with a question in the pack's language, one in another, and one the pack does not answer, and the citations are opened.
 A change to any of them is dry-read before it is pushed.
-The round of notes, the verification skill's mode for a pack's keeper ([keeping.md](../keeping.md)), has not been run: its first run is the test of its page, with a keeper's own notes.
+The round of notes, the verification skill's mode for a pack's keeper ([keeping.md](../keeping.md)), is exercised with a keeper's own notes: its first run is the test of its page.
 A run is read against the files as the verification skill's `references/fresh-run.md` says; what a host or the service did differently goes into the sentence of the set it bears on.
+What a run has reached of each skill is in the roadmap's coverage notes ([M0](../roadmap/m0-making-skills.md), [M4](../roadmap/m4-engineering-documents-and-continuous-development.md)).
+
+### A release review
+
+A release of SkillCDN or of the console is a change under every skill of the family at once: the verification skill's release review reads the changelog and the spec diff against every sentence of the set and of the skills that states how the service behaves, folds each in with the version and the month, and runs the skill the release changes most.
+Its steps, with the fresh readers it asks, are the skill's `references/release-review.md`.
+The `skillcdn` command's help ends with the address of the documentation of the version installed, a pack for `skillcdn find` or a connection (0.8.0, 2026-12).
+The session that folds a release in is the one that cannot see the gaps of its change: each fresh reader of a fold-in found sentences in it that said more than their source, and a review found stale sentences the session had passed, the same fact on a sibling of a page it had brought up to date, and commands no one had run.
+Steps that were unsafe were found only by a reader asked what the change makes an agent do and nothing else, the second reading of the skill's pack review (`references/pack-review.md`).
+
+What the reviews so far show a release changes in this pack, by kind, each with the pages it lands in:
+
+- **What a pack of documents may hold**: originals and pictures, a document made from others, a section fragment in a link, the layout of a long original, how many links a file may hold, what stays out by who may see the repository.
+  It lands in the document-pack skill's `references/layout.md`, a sentence of each reading skill, and `searching.md`.
+- **The words a client is told on connect**: how the folders' lines are shortened, the page a manifest's `start` names, the kinds of work.
+  It lands in `serving.md` "The two checks", `searching.md` "What a search does", [finding.md](../finding.md) "What bounds it as the pack grows" and the rules for an area's description ([gotchas.md](../agreement/gotchas.md)).
+- **Where a page of a skill ends**: between which blocks, how many pages it says follow, what a part read through a command ends with, what a skill includes and what its served digest follows.
+  It lands in `serving.md` "What each way of receiving a skill brings", [skill-authoring.md](../skill-authoring.md) on size, `docs/pack/finding-a-skill.md`, and the includes named above.
+  A part after the first names the skill, its source and where its relative paths start, and says neither its description nor the rules above it again (`skillcdn skill` on a checkout, 0.8.0, 2026-12).
+- **How a search reads a query and ranks**: a skill's lift over a document, identifiers matched as written, a name joined by capitals, a close match and `No close match`, a query in another script, what waits for its embedding.
+  It lands in `searching.md`, `serving.md` "How long serving takes", a sentence of each document skill, `docs/pack/finding-a-skill.md`, and the [search examples](../finding-rounds.md#search-examples), asked again.
+  A skill is boosted over a document once, where the ranks are fused into one order (SkillCDN's ADR-0095, `docs/adr/search.md`, read 2026-12).
+- **What the indexer's check prints or refuses**: the `context:` line and its notes, what is not served and why, a checkout's skills under `skill://local/`, references to other packs, characters no reader sees.
+  It lands in `serving.md` "The two checks", [skill-authoring.md](../skill-authoring.md), [adding.md](../adding.md), [gotchas.md](../agreement/gotchas.md), and `scripts/check.mjs` where this repository's check holds the same rule.
+- **What a command prints and takes**, `skillcdn` and a console's reads of a pack: a listing with the documents counted, a page that ends with the command for the next, how a bare word is read, `--path`, `--kinds`, `skillcdn catalog`.
+  It lands in `docs/pack/finding-a-skill.md` "Through a console's command", [finding.md](../finding.md) "Through a console", and every command a README or `AGENTS.md` shows, each run again.
+  `skillcdn skills` lists every skill and counts the documents outside them without listing them (0.8.0, 2026-12).
+- **What a host does with the skills extension**: what it lists, how much of a long document its model gets.
+  It lands in `serving.md` "What each way of receiving a skill brings" and [finding.md](../finding.md) "What bounds it as the pack grows".
+- **The console's version floor and the sentence a bound checkout carries**: exit `4`, a new line of versions.
+  It lands in the first rule of the root `SKILLCDN.md` and in the git set's `console.md` and `agreement.md` ([git.md](git.md) "One console shape").
+- **The console's commands and what it gives an agent account**: its machine, desk and browser, its secrets and sign-ins, whose word instructs it, its runner, a keeper's notes, a task's reviews.
+  It lands outside this family: the desk skill and the git set ([git.md](git.md)), the agent-team set and the console skills ([console.md](console.md)), the browser set ([browser.md](browser.md)), the round of notes ([keeping.md](../keeping.md)).
+  A member whose run the console ended, not heard from for twelve hours, is told so once (the console's `docs/specs/runner/the-boards-wakes.md`, 0.8.0, read 2026-12).
+
+Read first the pages that sessions and accounts meet whatever their job, `docs/pack/finding-a-skill.md`, the desk skill and the studio pages: the sentences that made an agent act wrongly stood there.
+
+The last release reviewed this way is SkillCDN 0.7.1 with the console 0.7.1 to 0.7.4 (2026-12): the next review reads from those versions on, though some sentences of the pack already name a later one.
+The account of each review that this section once carried is git's: `git show 411ebaf:guide/tools/skillcdn.md` prints it.
