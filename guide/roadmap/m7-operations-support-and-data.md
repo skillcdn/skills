@@ -53,8 +53,9 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   On that Mac two fresh agents worked from the served files, reading only: one made a look, and one used 1.1 for a week's look, a capacity sheet and the checks before an update on a real record (2026-12).
   Its keeper installed a system update from these pages, with one restart and every runner and job back (2026-12).
   The way back a runner gives a turn the restart cut (1.4, from console 0.8.0) was dry-read by a fresh agent, on a runner that has it and on an older one; nothing was installed with it.
+  What keeps a runner was read from `runner.kept` (1.5) for the six accounts of that Mac, each kept by the machine's service (2026-12); one that a login or nothing keeps was not met.
   Untried: a restart that cuts the keeper's turn under a runner that brings it back, the watch installed from these pages on a machine that has none, an owner asked and a process ended on a word, an install with a login open at the screen, a runner moved,
-  what keeps a runner read from `runner.kept` (1.5, read in the console's specification), Linux beyond the script's paths on made-up files, Windows, and a machine with no console.
+  Linux beyond the script's paths on made-up files, Windows, and a machine with no console.
 - `sql-customer-lookup-reply` (1.2): never run by a fresh agent, and never on a live service.
   It was written from a member's account of three lookups and replies done on a live app with a SQL database, Stripe and Meta ads (2026-12).
   The statements' plans were read on a made-up SQLite schema, six fresh agents dry-read 1.0 with their findings tested on that schema and against local stand-ins for Wrangler, the D1 endpoint and curl, and the lines of 1.1 and 1.2 that keep tokens and values out of the process list were run in zsh and bash against a local server (2026-12).
