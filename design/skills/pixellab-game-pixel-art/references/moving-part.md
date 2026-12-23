@@ -1,6 +1,6 @@
 # A moving part of a settled picture
 
-Read before one part of a settled painting is set moving (a hand that opens on a title screen, an object it lets fall).
+Read before one part of a settled painting is set moving (a hand that opens on a title screen, an object it lets fall, a fire that burns across a scene).
 Every other pixel stays as settled and only the moving part is drawn, frame by frame; [settled-pictures.md](settled-pictures.md) holds for every frame.
 A settled figure acting where it stands, several parts at once (an idle, a gesture), goes by [acting.md](acting.md) as well.
 What is here was seen in 2026-12.
@@ -40,9 +40,51 @@ Start there; what stands here on hands is what other routes gave.
   Where it tumbles, check in every frame that, as a face leaves, the next face's marks come in and run on in the same direction.
 - **Smoke, fire and sparks of the painting** that only have to live in a loop are moved by code in the painting's own colours, where the person takes that: pixellab-title-screen-loop has a way for each.
   As pieces of their own they are generated ([kinds.md](kinds.md)).
+  Where the person takes no motion drawn by code, their motion in the painting is generated: within the motion tool's size by tool-notes.md "Animations", past it by "A moving part wider than the motion tool takes", below.
 - **What the frame cuts is composition.**
   An object the settled picture cuts at its edge keeps its cut and its size; a landing is shown by bounces whose height and travel shrink to a stop, never by shrinking the object or moving it into view.
 - **Track it by numbers**: per moving object and frame, its centre, angle, scale and lowest point, by script.
   The path runs on without a jump and does not read as turning on the spot; after the landing the lowest point stays on the ground, the side it rests on lies along the ground, the gap to its shadow is closed, and the motion stops on a frame the notes name.
 - **Look**: both arms' light and shadow skin colours, the seam where the moving part meets the still one, and the count of changed pixels outside the moving part, which is none; the frames side by side from just before the hand lets go to just after;
   the frame where the pose changes most and the loop's seam, for frames between; then two cycles recorded in the running game, for the arm's edge, the landing height, a cell edge of the sheet cutting the object, and any text over it while it moves and once it rests.
+
+## A moving part wider than the motion tool takes
+
+A fire across a full-screen scene, or smoke over it, spans more than `animate_image_pixminimax` takes (256 × 256 when checked), and the whole picture reduced to fit comes back in blocks (tool-notes.md "Animations").
+What held was seen once, on a fire in a 640 × 360 scene, and kept the moving picture as finely drawn as the still.
+Steps 2 and 6 follow from a trial on a made-up picture with stand-in frames, not from that run, and say so.
+
+1. **Every key moment is a full-size still first.**
+   The accepted picture is the first, and a loop's last; each other is one `create_image_pro` call from it, given as the style image and as the reference, the words saying what holds and what changes ("every <still thing> stays exactly where it is, only the <moving part> changes").
+   In that run what did not move came back in its place (prompts-and-guides.md "The reference wins over the words", on one picture in both roles): diff each still against the accepted picture outside the fire, and roll again only one whose fire no longer sits on what it burns on, since step 2 replaces every still's walls.
+   How many more stills, how many frames a run and how long the loop is are the plan's proposal, a guess the person corrects: the run's own were not recorded.
+   Where the fire is to reach farther than the accepted picture shows it, a still that shows it so is made and settled first, the wider fire painted into its guide as flat shapes, since the reference wins over the words.
+2. **One ground without the fire is made once** (from the trial), as this page's first bullet has it: the accepted picture with what the flames hide restored.
+   The flames are first covered with wall copied from beside or above them; where that reads right it is the ground, and nothing is paid.
+   Else a masked inpaint goes over it, since what lies under a mask steers (prompts-and-guides.md "Masked inpaint"), priced in the plan by its tiles; the trial's ground was drawn, so the inpaint is untried here.
+   Every frame, the key stills too, is laid on this ground: a still is a generation of its own, and its wall can differ from the last one's.
+3. **The stills go to the motion tool in overlapping parts**: there two squares of 360 × 360, the scene's height, set at its two ends so that they share a band 80 px wide, each reduced to 256 × 256 (71%).
+   Each run from one key still to the next is one call a part, that part of the one still as the first frame and of the next as the last, sent as tool-notes.md "Animations" says of a part of a scene.
+   The frame 0 it returns and a repeated end go as that section says, the still standing for the start, and the same frames are dropped from both parts, so that they stay in step.
+4. **Each part's frames are brought back to the part's size**: by Scale2x (also EPX: every pixel becomes four, a corner taking the colour of the two neighbours beside it where they are alike and neither of the other two shares it), then nearest sampling down to the part's size, then every pixel to the nearest of the stills' own colours, since the tool takes no palette.
+5. **The parts are joined, frame by frame, along the cheapest path through the band they share.**
+   The cost of a pixel there is the two parts' difference (the channels' differences summed) plus its brightness (R+G+B), so that the path runs through the dark, where a join shows least.
+   The path goes from the band's top row to its bottom, at most one column aside from row to row, with the least summed cost (dynamic programming, as a seam is carved); each row takes the left part up to the path and the right part from it.
+   No seam was seen.
+6. **Only the flames are taken from the motion, and laid on the ground.**
+   In that run the light on the walls jumped from frame to frame in the tool's frames, so the walls and what the fire burns on came from the stills, and the share of wall pixels changing per frame was about 0; how the flames were cut out was not recorded.
+   In the trial two ways failed, unseen by a check that looks only outside its own mask: a mask of where a frame differs from its start took in the lit wall, and flames alone laid on a still showed that still's old flame wherever the fire had sunk.
+   What held there: the flames told by their colours, listed from every key still and not from the accepted picture alone, as each connected patch of pixels in those colours and unlike the ground that holds a pixel brighter than any of the wall's, small holes inside a flame taken with it, inside a box round the fire's reach.
+   A list from the first still alone lost the whole fire where the next still drew it a few levels off.
+   A warm brick or a glowing lump in a flame's colour then mostly stays the ground's, the more so the fewer shades the fire has, and a spark brighter than the wall is kept; a fire with no colour of its own was not tried.
+   The number proves only the writing out: outside the flames' masks every frame written equals the ground, the key stills too.
+   The masks themselves are looked at, white on black, each beside its joined frame, for a brick taken as flame and for a flame left out.
+
+The words for a flame's motion say how it ends, not that a piece leaves it: "the tips dissolve into tiny sparks" held, where "the tips tear off" drew crescents hanging in the air.
+
+The moving part is the one thing shown that has passed through a scale by a fraction, which the skill's hard rules keep from everything else.
+It held for flames, which have no drawn line to keep, while every drawn line stays the ground's: a moving part with outlines (a figure, a hand) goes by the crop at its own scale or by edits (tool-notes.md "Animations").
+Other sizes, and more parts than two, are untried.
+
+The plan prices the ground's inpaint where one is needed, each key still as a scene's call with its seeds (prompts-and-guides.md "Seeds, and looking at every result") and each run between two stills as one call a part, read from `search_help(tool="animate_image_pixminimax")`.
+The first run between two stills is the probe: it is joined and watched at game speed before the other runs are spent.

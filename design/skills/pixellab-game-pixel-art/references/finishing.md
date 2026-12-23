@@ -67,7 +67,7 @@ Look at it, in this order; a piece that fails any line goes back to its step.
 **Beside the settled picture**, where the piece comes from one: at the same scale, at 4×, the settled picture next to every idle and one row of each animation, for hands, face and colours; a changed part measured before and after.
 
 **Beside the reference**, where the person named a picture as the look they want or already called pictures of the piece's kind right: the new pictures on one sheet with them, all at one scale, a set whole.
-Then every picture of the sheet measured alike, by script: the share of its visible pixels with R+G+B under 191 and the share over 574 (a quarter and three quarters of 765), its colours (how many, and which the bright pixels take), its pixel grid and line weight (pixel-size-and-detail.md).
+Then every picture of the sheet measured alike, by script: the share of its visible pixels with R+G+B under 191 and the share over 574 (a quarter and three quarters of 765), its colours (how many, and which the bright pixels take), its pixel grid, its line weight and its share of edge pixels (pixel-size-and-detail.md).
 The named picture sets the numbers; where none was named, those called right do.
 How far off fails is fixed before the first new picture is measured: the spread among the pictures called right, or with one picture a margin written in the notes.
 What the request itself asks otherwise (another light, a scene by day) is no failure.

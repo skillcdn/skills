@@ -1,6 +1,6 @@
-# Pixel size, level of detail and line weight: one look over a picture
+# Pixel size, level of detail, line weight and richness: one look over a picture
 
-Read before any part of a picture is drawn anew, before a guide or a style image is made from pixels of more than one source, and whenever the person who decides the look says parts of a picture differ in "resolution", "pixel size" or "feel".
+Read before any part of a picture is drawn anew, before a guide or a style image is made from pixels of more than one source, and whenever the person who decides the look says parts of a picture differ in "resolution", "pixel size" or "feel", or sends a picture back as poor or empty beside the others.
 Every measure here is a script over the picture's pixels.
 The numbers were measured on 640 × 360 scenes (2026-12) and show the shape: each region is read against the standard part's own value, not against them.
 How words, references and masks steer a picture is [prompts-and-guides.md](prompts-and-guides.md).
@@ -55,6 +55,23 @@ A region whose lines are thinner and lighter reads finer, whatever its grid.
   the outline round a part that code draws by phase 1's table (a mark on one unit, [kinds.md](kinds.md) "Characters and units"); and the lids, pupils and mouth the figure's acting moves ([acting.md](acting.md)), redrawn pixel by pixel in the face's own colours.
 - **Under a mask the old drawing wins over the words**: a drawing style is changed by what lies under the mask (prompts-and-guides.md "Masked inpaint").
 
+## How much a picture shows
+
+How much is drawn in a picture is a measure of its own, beside its grid, its cluster size and its line weight: a picture that shows less than the art beside it reads poor there.
+The word for it names no part of the picture ("more quality", "richer", "it looks empty").
+What stands here of its causes was seen in one run of 640 × 360 scenes (2026-12).
+
+- **The measure is the share of edge pixels**: a pixel counts where a colour step lies between it and its right or its lower neighbour, a step being any channel changing by more than about 24 of 255, as in "Measuring the grid".
+  It is read against the pictures the person accepted, every picture by one script and at one size: a picture doubled by whole pixels measures about half, and another threshold gives other numbers.
+  There the accepted pictures measured about 33% and those sent back about 23%, by that run's own script.
+  Grain and dither raise it too, an empty picture with grain far above a rich one, so the number says where to look and the eye confirms.
+- **The style image set it more than the words did**: it is a picture as rich as the result should be, of another subject where the picture is drawn anew (prompts-and-guides.md "The reference wins over the words").
+- **What raised it in the words was things one can name and traces of use**, not texture: the few largest things, and what use has left on them (wear, soot, a chip, a stain), since a long description loses its asks (prompts-and-guides.md "What the words draw").
+  A thing the picture does not show yet is put to the person first, then painted into the sketch, since a place goes into the guide.
+  Words for texture drew a part finer than its standard in another run, and it was turned down (the first section, above).
+- **A correction left standing lowered it**, picture after picture (settled-pictures.md "A word about a picture").
+- **A picture sent back as poor is not enlarged, sharpened or shown again**: it is measured, and the new one is drawn from it reduced to a rough colour sketch, never from it as it is, which comes back as itself (prompts-and-guides.md "The reference wins over the words"), then measured before it is shown (finishing.md "Before it is shown").
+
 ## A part drawn anew at the kept pixel size
 
 Before any part of a picture is generated again (an inpaint, an edit of a crop, a band), measure the kept area's pixel size and generate at it: for 2 px pixels on the crop reduced to half, the result doubled by nearest neighbour; for 1 px pixels at full size.
@@ -65,5 +82,6 @@ A regenerated part came back in 1 px pixels inside a picture of 2 px pixels, and
 
 - A guide or a style image that holds an area doubled by whole pixels makes the result draw that area at 2 px while the rest stays at 1 px.
   Test every guide and style image as "Measuring the grid" says before it is sent.
+  A rough colour sketch (prompts-and-guides.md "The reference wins over the words") is outside this test, which its blocks fail by design: it goes as a reference whose usage calls them blocks to be redrawn, never as the style image, its lines and textures all came new in the run seen, and what is measured is the result's own pixel size.
 - Scale2x on the coarse area mends only its edges: its flat textures stay 2 px.
 - What held: the style image of prompts-and-guides.md "The reference wins over the words" (the clean source's full frame, erased as that section says), at its own pixel size, and its detail copied (`style_copy` in the MCP tool, `style_options.detail` in the REST API); the guide carries the composition.

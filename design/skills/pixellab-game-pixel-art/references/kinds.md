@@ -26,6 +26,7 @@ Each line is a decision, written in `style-sheet.json`:
   A cell size per size class and where the anchor stands (the feet, the base's middle), with room for a weapon's reach and an animation's motion inside the cell.
 - **The tone in words.**
   The few phrases every prompt of a kind carries ("warm and hand-made", "clean and friendly") and the words that pull the wrong way: "cartoon" and "grin" drew chibi figures where the mood's own words did not.
+  A correction against one picture's fault is not one of them (settled-pictures.md "A word about a picture").
 - **One reference picture per kind.**
   A figure, a building, a ground tile, a UI piece, a scene: each the pick of an options sheet of truly different designs, made with the palette, picked by the person (a ground's options are a sheet of numbered independent tiles, tool-notes.md "Tiles and ground").
 
@@ -52,6 +53,7 @@ Pick or change; OK keeps my picks."
 In phase 4, beside its kind's route below:
 
 1. Read the request again, word by word, with every earlier word about the same piece: each message adds to the list and rarely replaces it, and each shape, size, place and thing to leave out is in the picture.
+   A correction against one fault stays on this list, which every result is checked against, and leaves the call's words once a result is clear of the fault (settled-pictures.md "A word about a picture").
 2. Start small: a scene by its composition ("Scenes and story pictures"); a new design at the size it will be drawn; a whole set with one piece end to end, laid beside its reference as the paragraph "Beside the reference" of finishing.md says, before the rest is generated.
 3. Every call carries the kind's reference picture as its style image and the palette where the tool takes them (tool-notes.md says which do not), so that every result is already in the style; a call from a settled picture goes by settled-pictures.md, and what goes with a new picture's guide by prompts-and-guides.md "The reference wins over the words".
    A picture the person names as the look they want is that reference for every piece asked in it, as its file, erased as that section says: described in words instead, it gave a set turned down twice (2026-12).
@@ -133,7 +135,7 @@ A brief that hands a piece to another agent says in its own words what is genera
 
 - **Generated where it is looked at as art**: smoke, fire, a glow, lit windows, a change of state (a figure burning to ash is the motion between two generated stills).
   Probe one first: a generated cloud has come out cartoonish or as flat blobs.
-  Smoke or fire already in a settled painting, to be set moving there, goes by [moving-part.md](moving-part.md).
+  A fire inside a scene is drawn with the scene ("Scenes and story pictures"); smoke or fire already in a settled painting, to be set moving there, goes by [moving-part.md](moving-part.md).
 - **By code, what the game computes**: a shadow under a figure, a flash, a shake, debris of a few pixels, a break into pieces (the piece's own pixels cut and moved).
   A puff of dust or smoke drawn by code (shapes in three tones of a ramp lit from the style's side, thinned by bites out of its rim rather than dither where the rim must be outlined) only where the person takes code-drawn parts.
 - **Particles** (snow, wind, sparks) from the free effect workbench: each layer in marker colours of its own, mapped to the palette after export, groups kept or dropped to set the density, with start and end frames made from the loop so it fades in without a jump.
@@ -156,13 +158,22 @@ A brief that hands a piece to another agent says in its own words what is genera
 - **One focus, read in under a second**: a big silhouette, strong contrast, nothing cut at a joint by the frame, the brightest pixel where the eye should go, and the focus clear of whatever the screen lays over it (a caption box, a HUD); it must read at the size it is shown and at the size a video shows it.
 - **Small first**: the composition at half size without colour (so without the style image and the palette of "Every generated piece", 3), approved, before the full picture; a picture whose composition is wrong is drawn again from the composition put right, not patched.
   The full picture follows the composition almost exactly, flaws included, so a flaw is corrected in the composition before the render (prompts-and-guides.md "The reference wins over the words"); the small composition does not show scale (prompts-and-guides.md "Sizes, and how tall a figure comes").
+- **A picked draft is a sketch of the picture, not the picture**: the approved composition, or a draft the person picked to go on from, settles where things stand, and the finished scene is a new generation from it, at its size on the game's art grid and at full detail.
+  A draft enlarged, or set moving as it is, is not that picture: shown so, it was sent back to be raised in quality from there (640 × 360 scenes, 2026-12).
+  The draft goes to the new call as the reference for the composition, as it is or reduced first to a rough colour sketch (prompts-and-guides.md "The reference wins over the words" says which and why).
+  The style image is a picture of another subject that the person accepted: the kind's reference picture or, where that shows this scene's things, the richest accepted picture that shows none of them.
+  The result is measured beside the pictures the person accepted before it is shown ([pixel-size-and-detail.md](pixel-size-and-detail.md) "How much a picture shows").
 - **A picture that is also cropped** to narrower windows (smaller banners cut from a wide one) has its figures inside the narrowest window already in the small composition: their spread is set there, and words asking them closer at the render were ignored.
 - **The camera and the closeness** come from a guide and from the description, not from words for the angle (prompts-and-guides.md "Camera angle", "Closeness and framing").
 - **The cast and the places stay themselves**: a face, a character, a place or a landmark the person settled is a reference for every picture that shows it, never the call's style image as well (prompts-and-guides.md "The reference wins over the words"), and only the details asked for change (settled-pictures.md "What is settled, and where it is kept").
 - **A misreading found at 4×** (finishing.md "Before it is shown"): in a picture not yet settled the picture is generated again; in a settled one the spot is mended by a masked inpaint (letters: prompts-and-guides.md "What the words draw").
   A new shape is not painted over it by script.
-- **A part that moves in a settled scene** (a hand that opens, an object it lets fall) goes by [moving-part.md](moving-part.md).
-- **A scene larger than a call** is generated at the cap and doubled by whole pixels, called "2×" when shown, or made as a painted backdrop is ("Ground and maps"); a version of a scene for another level is the same picture regraded by colour tables, not a new generation.
+- **A fire is one generation with what it burns on and what it lights**: its coal or wood and the walls round it are drawn in the same call.
+  Flames generated apart and laid in front of the coal or behind it read as paper (a 640 × 360 scene, 2026-12).
+- **A part that moves in a settled scene** (a hand that opens, an object it lets fall, a fire across the screen) goes by [moving-part.md](moving-part.md), from the finished scene and never from its draft.
+- **A scene larger than a call**, past the canvas cap of tool-notes.md "Scenes, textures and UI", is generated at the cap and doubled by whole pixels, called "2×" when shown, or made as a painted backdrop is ("Ground and maps").
+  A scene within the cap is generated at its size on the art grid, never smaller and enlarged to it.
+- **A version of a scene for another level** is the same picture regraded by colour tables, not a new generation.
 
 ## Screen mock-ups
 

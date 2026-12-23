@@ -68,9 +68,12 @@ Prices, sizes and limits change: each is read again from the tool itself before 
   A rigid turn (a cog, a wheel) came clean from it on the settled sprite with 8 frames and "spins clockwise steadily, a quarter turn, rigid rotation, crisp outline", looped on the last frame; 16 frames went muddy, and a rotation computed by script read as jagged to the person who decides the look (2026-12).
 - `animate_image_pixminimax` animates a picture from words for its motion, 4 to 40 frames in fours and at most 256 × 256 (its tool guide, checked 2026-12; both read again, with the price, from `search_help(tool="animate_image_pixminimax")`), and takes an end pose as well as a start (`first_frame_url`, `last_frame_url`).
   A picture larger than it takes is first reduced to its pixel unit ([pixel-size-and-detail.md](pixel-size-and-detail.md) "Measuring the grid"), then cropped to the region that moves with room round it for the motion, the frames going back at the crop's place.
-  Where it still does not fit, ask: "The moving part of <gesture> spans <w × h>, past the <limit> this tool takes.
+  The whole picture reduced by a fraction to fit, and enlarged again, came back in blocks (640 × 360 through 256 wide, 2026-12).
+  Where the moving part still does not fit, a soft part of a scene with no drawn line of its own (a fire, smoke) goes in overlapping parts, by [moving-part.md](moving-part.md) "A moving part wider than the motion tool takes".
+  For a figure's gesture, ask: "The moving part of <gesture> spans <w × h>, past the <limit> this tool takes.
   Crop it tighter (<what the crop would cut>), or draw this run as edits, one picture at a time?"
   It takes no palette.
+  Its frames come on transparency unless `no_background` is false, an opaque picture cut out of its first frame: a part of a scene is sent with it false (its tool guide, checked 2026-12; read, not run).
   Given a settled figure and an end pose edited from it, it drew both arms crossing, the going and the return a call each ([acting.md](acting.md) "Arms and hands" says what is kept of its frames).
   It returns the start as frame 0 before the frames asked: 12 asked at 192 × 192 came as 13 (2026-12).
   Diff frame 0 against the start and put the start's settled pixels in its place (the settled picture for the going, the settled end pose for the return); find the true last frame, and drop one that repeats an end before the row joins the idle or the return.
@@ -113,7 +116,7 @@ Prices, sizes and limits change: each is read again from the tool itself before 
 
 - `create_image_pro` returns a set of candidates of one description; the canvas is capped by area by aspect ratio (688 × 384 at 16:9 in its description, checked 2026-12) and the price and the number of candidates go by bands.
   `no_background=false` for a scene.
-  `style_image_url` with `style_copy` takes outline, detail and shading from a reference without its colours where a palette is given; the place and the size of what the reference shows come with them (prompts-and-guides.md "The reference wins over the words").
+  `style_image_url` with `style_copy` takes outline, detail and shading from a reference without its colours where a palette is given; the place and the size of what the reference shows, and how richly it is drawn, come with them (prompts-and-guides.md "The reference wins over the words").
 - A picture larger than the cap (a map backdrop, a wide title) is never generated whole, and separate calls from one layout do not join at their seams: [kinds.md](kinds.md) "Ground and maps" has the route.
 - `create_ui_asset` draws a kit of panel pieces, or one screen's pieces from a layout of them (kinds.md "UI pieces" has both routes); unlabelled pieces come back as empty frames, which is what 9-slicing needs; a word written on a piece is drawn into it; a "glass" inside came as a transparency checker in real pixels (2026-12).
 - `vfx_workbench` builds a particle effect from parts, renders it, and exports a sprite sheet with its JSON; its ready effects read cartoonish beside a restrained style (2026-12); kinds.md "Effects" has the layers that set the density.

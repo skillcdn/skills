@@ -11,6 +11,7 @@ One part of a settled picture set moving (a hand that opens, an object it lets f
 - Not settled: a later candidate nobody accepted, a recolour made on the way, the game's own sheet, and a picture approved "with these fixes" until every fix is in its pixels ([finishing.md](finishing.md) "Statuses").
   A game's sheets drift from what was settled without anyone deciding it: a front row redrawn by the turn to eight directions, colours moved by a palette snap.
   A new unit built on an unaccepted recolour came out with other details and colours, and the person saw it at once (2026-12).
+  A draft the person picked to go on from (a scene's small composition, a rough candidate) is not settled either: the pick settles its composition, and the picture is still to be drawn from it, not enlarged or set moving as it is ([kinds.md](kinds.md) "Scenes and story pictures").
 - Keep each settled picture unchanged, at 1×, in one folder, named for what it shows: `settled/` in the run folder while the run lasts, delivered to where the game keeps its references (a folder proposed with the delivery where it has none), with a line in the notes of what was settled and when, and a link.
   Every call, script and brief that makes something of that character starts from this folder and names it.
 - A new picture of what is already designed (a view of a place, a street, a landmark, a story's character) starts there too: the settled pictures of each thing it shows, concept art among them, are found first and given as references, and the brief says which of them each element must match.
@@ -47,6 +48,7 @@ Before a picture is settled, a word about it sends it back to be generated again
 each painted into the guide as a flat shape where it has a shape or a place and erased from the style image, the guide a reference alone, since the reference wins over the words and a style image brings back what it shows (prompts-and-guides.md "The reference wins over the words"), and said in the words only where it has neither (a material, a mood).
 Another candidate's parts wanted in it (its furniture, a prop) are such changes, painted into the guide: pasting them in from the other candidate, the joins inpainted, was turned down at once, a limb of two candidates' pieces not running as one arm.
 The result is laid beside the candidate for what else moved.
+A word that asks more of the whole picture ("more quality", "richer", "it looks empty") names no part, and words alone do not answer it: the picture is measured beside those the person accepted and drawn anew as [pixel-size-and-detail.md](pixel-size-and-detail.md) "How much a picture shows" says.
 Once it is settled, the word is taken by what it names:
 
 | The word names | What is done | What was seen (2026-12) |
@@ -54,11 +56,12 @@ Once it is settled, the word is taken by what it names:
 | A little more or less of size or place ("a little bigger", "off the hand") | The settled pixels moved, or scaled by a whole number, by script | A newly generated part was worse than the original in each of four rounds and some eighty generations, and the person pointed back to the original |
 | One fault in the picture (the floor, a cut edge) | Mended in its own pixels and nothing else touched: a masked inpaint of that spot (prompts-and-guides.md "Masked inpaint"), or a few pixels moved or recoloured; letters did not go by an inpaint (prompts-and-guides.md "What the words draw") | Regenerating the picture's parts changed the rendering, and it read as another picture |
 | Crisper outlines on a soft part of it | Generated over a guide line and put back inside that part alone ("Outlines on a soft part", below) | Outlines drawn by code were refused: of one even width, they read as drawn over the painting |
-| "Redraw", "draw it again" | A new generation | A reduced or hand-fixed copy is not a redraw |
+| "Redraw", "draw it again" | A new generation; where the composition is to stay, from the picture reduced to a rough colour sketch (prompts-and-guides.md "The reference wins over the words") | A reduced or hand-fixed copy is not a redraw, and the picture given as it is came back as itself |
 | One part of a figure changed: an outfit, which side a detail is on, the head's size | "A part changed, the rest kept", below | A patch pasted in, or a face painted over, is spotted |
 | A settled face: more detail, another colour | "A settled face", below | Each regeneration drew another person |
 | Praise for one candidate's colour | That candidate kept whole | Its colour grafted onto another candidate is a picture nobody chose |
 | A rule said again ("shaded") | Kept as written, at its written strength | "Shaded" pushed to "black" was turned down as a change nobody asked for |
+| A correction against one fault of one picture ("fewer folds", against a blur) | Held to that picture and that fault: it leaves the call's words once a result is clear of the fault, stays on the list each result is checked against, and goes into no other picture's call or brief; asked first where it may have been meant as a rule for every picture | Left standing, it emptied the pictures made after it (640 × 360 scenes) |
 | Several short messages about one look | Each adds to the list; every item of the whole list is checked before showing | A check against the last message alone missed half |
 | It could be more than one of these | Asked in one line before anything is spent: "Do you mean <the change> on this picture as it is, or a new drawing?" | |
 

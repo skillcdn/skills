@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a PixelLab account with an API token, reached through PixelLab's MCP server (or its REST API from a shell); a shell with Python and Pillow, or another image library, for the finishing scripts; a way to look at an image; the game's repository or asset folder. Running the game for the in-game look needs its engine. Works in any agent that can call MCP tools or HTTP and run a shell.
 metadata:
   author: skillcdn
-  version: "1.10"
+  version: "1.11"
   tools: pixellab
 skillcdn:
   translations:
@@ -44,8 +44,8 @@ Before the first message: call `get_balance` (free) for the plan and the generat
 Without the MCP server or a token, say what to add (the token is made on PixelLab's account page and given to the agent as a secret, never in a file or a message) and stop.
 Without a way to look at an image, stop: nothing here is judged blind.
 Without the engine, or before the screen a piece is for exists, pieces are checked on a mock-up of that screen ([kinds.md](references/kinds.md) "Screen mock-ups"), and the delivery says the in-game look was not seen.
-Read settled-pictures.md before the first message where the game has art, and acting.md, moving-part.md and general-models.md before it where a settled figure is to act; [tool-notes.md](references/tool-notes.md) and kinds.md (the style sheet, each kind's route) before phase 2 or, without it, 3;
-[prompts-and-guides.md](references/prompts-and-guides.md) (what steers a picture) before phase 4, and [pixel-size-and-detail.md](references/pixel-size-and-detail.md) before a part is drawn anew or a word compares parts' resolution.
+Read before the first message: settled-pictures.md where the game has art, moving-part.md where a settled scene is to move or a settled figure to act, acting.md and general-models.md for the figure; [tool-notes.md](references/tool-notes.md) and kinds.md before phase 2 or, without it, 3;
+[prompts-and-guides.md](references/prompts-and-guides.md) before phase 4, and [pixel-size-and-detail.md](references/pixel-size-and-detail.md) before a part is drawn anew or a word compares parts' resolution.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -146,7 +146,7 @@ The reserve pays for the rerolls; a piece that needs more than its share stops f
    Candidates go only where the look is truly open and the person wants a sheet; a comparison is a picture of its own, only where they must choose.
 6. Nothing finished is put to the person before it was looked at enlarged, moving and in the game, nor with a flaw a verdict sends back: their time is the dearest part of the loop.
 7. Approved with fixes is not approved: the fixes stay listed in the piece's spec until each is in its pixels, and the list is read before anything is shown or filed as final.
-8. A pass over many pictures (a filter, a new outline, a colour change) is shown on one or two first; a picture that is shown is never smoothed, filtered or scaled by a fraction.
+8. A pass over many pictures (a filter, a new outline, a colour change) is shown on one or two first; nothing shown is smoothed, filtered or scaled by a fraction but a scene's soft moving part (moving-part.md).
 9. Spend follows the plan: priced by the free calls before, counted after each call, stopped for a new estimate before the approved total is passed.
 
 ## Terminology

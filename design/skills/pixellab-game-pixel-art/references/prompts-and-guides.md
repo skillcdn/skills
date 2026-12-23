@@ -65,19 +65,34 @@ The tools' other behavior is [tool-notes.md](tool-notes.md); what a settled pict
   Correct the flaw in the layout by script first (the right count painted in, a face given its skin) and render from that: the count came right in three of three and the face in two of two.
   A thin limb painted into the layout only half came through.
   The corrected layout is a guide and is never shown.
+- **A reference brings back the drawing it holds, with its layout**: what goes in for the composition holds only as much drawing as may come back.
+  A draft made as a sketch (the small composition, a rough candidate the person picked to go on from) goes as it is, its usage the layout: a run of 640 × 360 scenes came to this for finishing a picked draft, the detail coming from the style image (below).
+  A picture drawn to the finish does not: an old version given as the composition reference, at its own size and reduced to a third alike, came back as itself with only its light changed, in two scenes of two.
+  So where a picture keeps its composition and every line and texture is to come new, it is first reduced to a rough colour sketch, by script: each aligned block of 8 × 8 px takes its mean colour, blocks of 5 × 5 inside a mask of the figures, the hands and the objects, and the whole is then cut to a few colours and kept at the picture's own size.
+  Its usage says what it is: "a rough colour sketch: only the composition, where each thing stands, its size and the pose; its blocks are to become finely drawn things".
+  From such a sketch heads, hands and objects came within 20 px of their places with every line and texture new, and a picture was picked within four tries a scene.
+  A proportion to put right (a thing too large, a limb too long) is corrected in the sketch first, as a layout's flaw is (above).
+  A draft whose own lines repeat in the first result, laid beside it, is reduced the same way before the next call.
 - A pose detail the guide shows (a bare hand, what a palm holds) carries over: say in the words what must differ.
-- **A style image brings its composition and its sizes**, not only its look.
+- **A style image brings its composition, its sizes and how richly it is drawn**, not only its look.
   What it shows comes back in the pose, the place and the size it has there, over the guide and the words: a style image that held props upright pulled re-posed props back upright, though both had them tumbling, and objects and figures that both asked 1.5 to 1.8 times as large came at the style image's size in four calls of four at 640 × 360.
   One cropped to another shape (640 × 248 for a 640 × 360 picture) moved the framing, the figure lower and smaller; with no style image the framing drifted.
   A soft area in it or in the guide comes back soft, and a chunky style image pulled a face back to chunky.
+  In one run of 640 × 360 scenes how much the result drew followed it as well, more than the words did (pixel-size-and-detail.md "How much a picture shows").
+  So the style image is chosen by what is to stay.
+  A picture that changes in a few things takes its own source, erased as the next bullet says.
+  A picture drawn anew (a picked draft finished, a scene sent back for how it is drawn) takes a picture of another subject that the person accepted, the composition coming from the reference: a finished picture of the same subject repeated its own layout, whatever the words said.
 - **So, before the first call, each figure and object that the new picture shows otherwise (another place, pose, size or design) or no longer shows is erased from the style image**, filled with what lies around it.
   What held pose and framing: as the style image, the full frame at the output's size from the clean source, so erased; the guide carrying the new layout; the words naming the pose that must hold ("not sitting flat but tumbling").
   So erased, things to be enlarged came as the guide had them in three calls of three, their small marks in the right count.
   Who an erased figure is comes from its own settled picture, given as one more reference whose usage says so ([kinds.md](kinds.md) "Scenes and story pictures"); where the style image is its only picture, from the figure cut out of it, which is untried.
-  A new picture of another place takes it whole but for its figures, as the style image alone; whether its place and its things then come through was not seen: look for them in the first result.
+  A new picture of another place or subject takes it whole but for its figures, as the style image alone.
+  Its things can come with it: a second one of an object that was to stand there once, and a hand of the viewer's, came into 640 × 360 scenes from their style images.
+  Take a picture that shows no such thing, or erase the thing from it as above; whether its place comes through was not seen: look for both in the first result.
 - **One picture as both the style image and a reference repeats its layout**: for a new composition the picture that gives the look is the style image alone.
   As the style image and the only reference, a guide came back from `create_image_pro` almost pixel for pixel in three calls of three (a run of 640 × 360 scenes), the flat shapes a script had drawn into it as flat as drawn.
   So both roles are for a guide whose every part is already as wanted (crisp parts pasted from the crisp source, pieces joined from generated pictures; never shown), at one pixel size (pixel-size-and-detail.md "Mixed pixel sizes from a guide or a style image").
+  They are also how each key still of a motion is drawn from one accepted picture, the words saying what holds and what changes: in one run what did not move came back in its place ([moving-part.md](moving-part.md) "A moving part wider than the motion tool takes").
   One flat shape was seen redrawn in both roles, in a route that held: a grey oval over a figure's face that the words named as where the face goes (settled-pictures.md "A part changed, the rest kept"); what made the difference was not seen.
   Any other guide with flat shapes, and that one where its oval came back flat, goes as a reference alone, its usage the layout, each shape first painted as what it stands for (a face given its skin, above), and the style image is the kind's reference picture, or the settled picture the guide was made from, erased as above.
   A general image model copies a style image that holds the composition outright ([general-models.md](general-models.md)).
