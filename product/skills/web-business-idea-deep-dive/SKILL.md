@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a web search tool and a way to read a page in full (a fetch tool, a driven browser, or a shell with curl). Optional, a tool that starts agents side by side for the branches, and what the three skills it calls need (a browser for the ad library, the DART website, a shell that reaches a store). Any agent with the first two can run it.
 metadata:
   author: skillcdn
-  version: "1.5"
+  version: "1.6"
   tools: web
 skillcdn:
   include:
@@ -52,7 +52,7 @@ The area's rules take this form here: what was observed stands in the notes and 
 
 | Input | Source |
 |---|---|
-| The idea | The request, or the row the user picked from the gates table (`report.md`) of [web-market-entry-signals](/product/skills/web-market-entry-signals/SKILL.md): its theme, country and source addresses start the notes. A table with no pick: ask which row. No idea and no table: the question above. |
+| The idea | The request, or the row the user picked from the gates table (`report.md`) of [web-market-entry-signals](/product/skills/web-market-entry-signals/SKILL.md): its theme, country and the addresses under its evidence start the notes. A row is a theme, not an offer: the line is proposed from it (the customer its note names, the price band under its evidence) and said to be the run's at the first checkpoint. An entry picked from a report of [meta-ad-library-rising-products](/product/skills/meta-ad-library-rising-products/SKILL.md) is taken the same way, its sellers the competition note's first names. A table with no pick: ask which row. No idea and no table: the question above. |
 | Country | The request, the picked row, or the user's company as the session knows it; else the one country whose main language the request is in (English points to none: asked). A seller in one country selling mostly to buyers in others names both, its own and the buyers' main ones, two at most: the first two the user names, else the two with the most buyers by a cited source; the rest listed in the review as not researched. Stated at the first checkpoint. |
 | What the user rules out | Optional, the user's own: a business they already run, a form that failed them before. It narrows the changed form and is written nowhere but as "ruled out by the user". |
 | Everything else | Derived and shown at the first checkpoint: who pays when it is not who uses, the material the product is made from, the store it sells in, if any (the one named, else its kind's largest by sales in the buyers' main countries, an assumption said so, and one alone where it would sell in several), with the category in the user's words and an assumed storefront, which the count's plan fixes, the branches and their budgets, today's date from the system, and the idea's folder: `<YYYY-MM-DD>-<idea>/`, the idea in a few hyphenated words, inside the market folder of [watch-record.md](/docs/market-research/watch-record.md). |
@@ -144,8 +144,8 @@ Say in one message what was made and that the review is internal: which of its n
 4. A competitor is described by what was observed: its prices, its scope, when it came in, the evidence of a gap.
    No sentence passes judgment on a company.
 5. The verdict comes in two forms, as given and changed, and says nothing its sections do not carry; an inference says it is one and names the counts it rests on.
-6. The price is argued against what the buyer would do instead, each way with its cost to them, and a way that is cheaper than ours is said to be: a price set beside flattering neighbours convinces only its writer.
-7. Friends and related parties are practice, never proof: only money or a signed word from people with no tie to the seller counts as a first customer.
+6. The price is argued against what the buyer would do instead, each way with its cost to them, and a cheaper way is said to be cheaper.
+7. Only money or a signed word from people with no tie to the seller counts as a first customer; friends and related parties are practice.
 8. The review goes to the user only after a reader who saw none of the research has read it, or says that none did.
 
 ## Terminology

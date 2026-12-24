@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a real browser engine to load facebook.com/ads/library, either a shell with a Chromium-family browser on the same machine or a browser the agent can drive (a built-in browser, a browser extension, a Playwright or Chrome DevTools server). Plain fetch and search tools cannot load the site. Any agent with one of the two can run it, whatever its vendor.
 metadata:
   author: skillcdn
-  version: "1.12"
+  version: "1.13"
   tools: meta-ad-library
 skillcdn:
   include:
@@ -110,7 +110,7 @@ By delivery.md: `report.md` in the user's language in the run's folder, and the 
 A request that asked more than a ranking (what to build, what to stock, what to write about) is answered in the section the report keeps for it, from the ranking.
 Remove the browser profile the page dump left behind, with the script's `clean` ([page-dump.md](/docs/meta-ad-library/page-dump.md) "The script").
 One message: where the files are, the three or four entries that matter most and why, the answer to what was asked, what was left out, and that running again in a week or two turns this snapshot into measured growth.
-For an item the user wants to enter, [meta-ad-library-creative-research](/marketing/skills/meta-ad-library-creative-research/SKILL.md) reads its ads in depth.
+For an item the user wants to enter, [meta-ad-library-creative-research](/marketing/skills/meta-ad-library-creative-research/SKILL.md) reads its ads in depth, and [web-business-idea-deep-dive](/product/skills/web-business-idea-deep-dive/SKILL.md) reviews it as a business, from its entry in the report.
 
 ### Watch mode
 
