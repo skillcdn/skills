@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Python 3 and a Chromium-family browser the agent can drive for the PDF (the helper script uses Playwright from Python with the Chrome or Edge already installed); without them the amounts are still checked and the HTML delivered, and the user prints the PDF. Works in any agent that can write files and run a shell.
 metadata:
   author: skillcdn
-  version: "1.2"
+  version: "1.3"
   tools: browser
 skillcdn:
   translations:
@@ -21,7 +21,6 @@ Where the customer asks for the effort behind a quote they hold, the detail shee
 A Korean quotation (견적서) has no statutory form, so an old spreadsheet is copied forward with its blank rows, its 규격 column where nothing has one and its tax on every line.
 This skill's form keeps what the receiver reads: who quotes to whom, for what, how much and on which VAT basis, the lines in units they recognize, and the terms.
 The form is fixed and is the run's reference, so none is asked for; an earlier quote gives names and terms, never its layout.
-Nothing is spent.
 
 ## How the user is involved
 
@@ -32,19 +31,19 @@ Nothing is spent.
   I will keep them in <the path of supplier.json> for the next quote.").
   The house-style question, where it is open, goes with this message, or with the preview when nothing else is asked.
   Everything else is derived and stated.
-- **Checkpoint:** one, the preview, after the render: the page pictures, the amounts, what was derived, and what to decide before sending.
+- **Checkpoint:** one, the preview, after the render: the page pictures, the amounts, what was derived, and what to decide.
   "OK" delivers the quote as shown: it confirms what the preview listed as taken from the request, the earlier quote or the price list, keeps the choices named there (the VAT basis, the last day of validity, the seal) and, where the house-style question went with the preview, the usual set.
   Where two versions were shown, the user names the one to send.
 - **Go-ahead:** when the user says to go ahead alone, the preview stop is skipped.
   What the request or the earlier quote stated stays in and the delivery lists it as resting on them, with everything else to decide; no price or term is invented to close the list, and sending stays the user's.
 - **Changes mid-run:** every correction goes into the quote file, and the whole quote is rendered and looked at again.
-  A request to trim the form re-enters at the composition rules for the whole form, not for the line named; a changed term changes the terms alone; the detail sheet is dropped or added by `layout`, and its kind set by `detailSheet`; a choice of one version sets `vat` to it and removes the other's files, and the files kept carry no version in their name.
+  A request to trim the form re-enters at the composition rules for the whole form, not for the line named; a changed term changes the terms alone; the detail sheet is dropped or added by `layout`, and its kind set by `detailSheet`.
 
 ## Requirements
 
 | What | Used for |
 |---|---|
-| A shell with Python 3, and Playwright in it for the PDF | The helper `scripts/render.py` in this directory checks the amounts and the house style, renders the quote file to HTML, measures the pages and prints the PDF. It runs with a Python that has Playwright (`python3 -c "import playwright"` answers); [tool-notes.md](references/tool-notes.md) "The Python" says where one is looked for and what is said before an install. Without Playwright the helper still checks and writes the HTML. |
+| A shell with Python 3, and Playwright in it for the PDF | The helper `scripts/render.py` in this directory checks the amounts and the house style, renders the quote file to HTML, measures the pages and prints the PDF. It runs with a Python that has Playwright (`python3 -c "import playwright"` answers); [tool-notes.md](references/tool-notes.md) "The Python" says where one is looked for and what is said before an install. |
 | A Chromium-family browser the agent can drive | Measuring the pages and printing A4 with backgrounds on. The helper launches the Chrome or Edge already installed; `python render.py --browser-check` proves the launch. Another route to the same PDF is in [rendering-html.md](/docs/browser/rendering-html.md) "PDF at a declared page size" and [headless.md](/docs/browser/headless.md) "Playwright from Python" (a browser download is asked first). Without one, deliver the HTML and say the PDF is printed from the browser's print dialog at A4, with no margins and background graphics on. |
 | The organization's records | The supplier record, the logo and the seal image, earlier quotes to this customer, a price list, the customer's folder, the house style: read where they exist, never asked for first. Look next to the request, in the customer's folder, in the folder that holds the customers' folders, in the organization's company and brand folders, and on the page or board it keeps for this customer where it has one. |
 
@@ -153,9 +152,10 @@ Apply them in phase 1, not after; the layout alone is settled by the render, whi
 | An item is priced from several parts | `details` under the one item: the parts as the user priced them, each named so that the customer can tell what it covers | The customer sees one line for each thing asked, and what makes its price |
 | The request lists goods under headings (a room, a phase, a kind), or asks for an amount per heading | Each heading is an item of 1 식, named as the request heads it, with its goods as `details`, on one page too | The customer reads a 소 계 for each heading they made |
 | No cover and detail sheet was asked for | `layout: single` first; `split` at once only where the rows are well past what a page holds (some 15 with two terms; tool-notes.md "Measuring and the pages") | Nothing to turn to |
-| It does not fit (exit 3), or the user asks for a cover and a detail sheet | `layout: split`; a flat list of goods is grouped by kind as items of 1 식 with `details` | The cover carries one line an item; type is never shrunk and names never cut to fit |
+| It does not fit (exit 3), or the user asks for a cover and a detail sheet | `layout: split`; a flat list of goods is grouped by kind as items of 1 식 with `details`, and the preview names the groups as the run's own | The cover carries one line an item; type is never shrunk and names never cut to fit |
 | The customer asks for the M/M or the cost behind a quote they hold | `layout: split` and `detailSheet: effort`: the quote as it was sent on the cover, an effort sheet behind it, by [effort-sheet.md](references/effort-sheet.md) | Their reviewer sets the cover's amounts against the sheet |
 | The request does not say the VAT basis | `vat: separate`, named at the preview with both totals as the user's to change | The lines are priced before tax, and the mark is always printed |
+| The customer's request asks for the amount with tax, alone or beside the amount before it | `vat: included` | Its closing rows give both |
 | The user asks to see both | `vat: both` until they pick | Two are for choosing; one is sent |
 | A term nobody stated | Left out, and listed to decide | It binds the organization |
 | A price the user leaves open when asked | The line is left out, and the preview names the requested thing that is not quoted | A line is not drawn without a price, and the customer is told |
