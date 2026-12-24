@@ -5,7 +5,7 @@ What they share at run time is the document set [`docs/market-research/`](../../
 
 ## The tools are public sources, and the chain is the job
 
-Five skills of two areas, and one mode of a sixth: `web-market-entry-signals` (the survey and its later rounds), `web-business-idea-deep-dive`, `web-store-release-count` and `dart-company-figures` in `product/`, `html-market-report-deck` in `design/`, and the watch mode of `meta-ad-library-rising-products`.
+Five skills of two areas, and a sixth by two handovers: `web-market-entry-signals` (the survey and its later rounds), `web-business-idea-deep-dive`, `web-store-release-count` and `dart-company-figures` in `product/`, `html-market-report-deck` in `design/`, and `meta-ad-library-rising-products`, whose watch mode feeds the survey and whose ranked report the deep dive starts from.
 They read official statistics, filings, app stores and other stores, and the public ad library with a search tool, a page reader or a driven browser, and a shell for their scripts, each named as a capability; there is no account to connect.
 
 The measuring again is not a skill of its own: a round reads what is due on the watch list, by the same gates, into the same file as the survey that wrote it, so it is a second entry into `web-market-entry-signals` (`references/round.md`).
@@ -57,5 +57,7 @@ The method is that of every family ([skillcdn.md](skillcdn.md#testing)); this on
 - **The company figures**: three public companies, one listed (a consolidated business report), one unlisted and audited (a separate audit report), one subsidiary of a listed parent (the announced figure consolidated, the sum matched in the parent's report).
 - **The deep dive**: two fresh runs on public ideas, in two countries and two kinds of customer.
 - **The market report**: a short issue of six to eight slides from placeholder research and one public brand site: the tokens taken from the site, an address and a check on every line of the ledger, small figures that all differ, the closing view checked against its slides, the render's findings at zero.
+- **The seam from the rising products**: one request that crosses it, a ranked report and then the deep dive on the entry the user picks.
+  Look for the entry's sellers at the start of the competition note, and no entry picked by the agent.
 - **The chain**: one request that needs it whole, the survey, two entrants through the company figures, then a short issue.
   A seam is tested only by a request that crosses it.
