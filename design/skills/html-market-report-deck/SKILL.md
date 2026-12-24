@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js, a Chromium-family browser (an installed Chrome or Edge, or Playwright's), a way to read web pages, and a way to look at an image. Without the browser or the image reader the skill stops before the first message and says what to add.
 metadata:
   author: skillcdn
-  version: "1.3"
+  version: "1.4"
   tools: browser
 skillcdn:
   include:
@@ -53,7 +53,7 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 
 | Input | Source |
 |---|---|
-| The research | What [web-market-entry-signals](/product/skills/web-market-entry-signals/SKILL.md) left in the market folder: the latest survey's gates table `report.md` and `notes/`, and `watch.json` with its observations. Taken first: what moved since the last issue. A verdict of `unknown` is shown as unknown; the watch list's statuses and the user's own plans are not shown. With no research, say that skill runs first. |
+| The research | What [web-market-entry-signals](/product/skills/web-market-entry-signals/SKILL.md) left in the market folder: the latest survey's gates table `report.md` and `notes/`, and `watch.json` with its observations. Taken first: what moved since the last issue. A verdict of `unknown` is shown as unknown; the watch list's statuses and the user's own plans are not shown. Research of the user's own in another shape (notes, a sheet) is taken on their word. A number nobody can open a source for keeps its row with the check `no-source`, is shown only where the user says so at the plan and then with whose it is in its caption ("our own count", "as <source> reported"), stands on the list to confirm, and carries no verdict. With no research, say that skill runs first. |
 | Company figures | `figures.json` of [dart-company-figures](/product/skills/dart-company-figures/SKILL.md), run in phase 2, into the issue's folder, on the entrants and incumbents of the notes that could stand on a card. A figure goes on a slide where its `check` is `matches` or `sums-up`; `announced-only` goes on the user's list to confirm. A US company's are read again in its SEC filing; where that site refuses the host, the copy the survey saved in its `work/` is read, and `facts.md` says so. |
 | An idea looked into | From `review.md` of [web-business-idea-deep-dive](/product/skills/web-business-idea-deep-dive/SKILL.md), only the numbers the user says may be public; never its verdict or its pilot plan. |
 | The brand, the contact, the name, what stays out | Asked. The issue goes out as the brand: no person and no company name stands on it unless the user gives one for it. |
@@ -70,6 +70,7 @@ Produces `brand.md`, by [design-system.md](references/design-system.md) "Reading
 A later issue reads `brand.md` and looks at the site again only for what changed.
 The look is offered on the root rule's routes with the site as it is recommended, since the issue goes out as the brand's; four looks from [html-design-variations](/design/skills/html-design-variations/SKILL.md) vary the cover and one body slide inside the site's tokens, at that skill's own stops.
 A magazine the user wants the issue to resemble is taken for its page composition only, where the user names one.
+A brand with no site yet gives what it has (a logo, a colour, an earlier issue), asked once; with none of these, three publications of the kind are found for the user to pick the reference from, and that skill's four looks vary the pick, said so at the plan and in the delivery.
 
 ### Phase 2: The numbers
 
@@ -88,7 +89,8 @@ One row a slide: its sentence, its scene from [scenes.md](references/scenes.md),
 - No scene twice in a row, and several scenes an issue that the last issue did not use.
   A numbered list of three lines is a document page, not a scene.
 - Under the question whether entrants earn, a card holds only a company that entered within the survey's window; an older one stands under its own head with the year it entered (a reader took an incumbent's profit there for the entrants'), as does an older company whose product entered in the window, its card saying the figures are the whole company's.
-  A later period's filed figures that turn the year's (a profit after a loss) stand in a line under them.- The closing view answers the series' questions in their order and ends on a question the reader would put to the brand; each of its sentences names in `plan.md` the slides it rests on.
+  A later period's filed figures that turn the year's (a profit after a loss) stand in a line under them.
+- The closing view answers the series' questions in their order and ends on a question the reader would put to the brand; each of its sentences names in `plan.md` the slides it rests on.
 
 Checkpoint: the rows as a short list, the closing view's sentences, the look's routes, the companies proposed for cards (the name, what it sells, its founding year, whether it is listed, both figures with their `check`) for the user to pick, and "OK builds it, a number changes that slide".
 
@@ -137,6 +139,7 @@ Read before the build and at the look.
 |---|---|
 | Every number in `facts.md` with its source's sentence, no finding, every page looked at, the closing view passed sentence by sentence | Delivered |
 | A number its source does not state as shown | Corrected to the source's scope, or dropped |
+| A number with the check `no-source` | Not shown; shown on the user's word at the plan, with whose it is in its caption, on the list to confirm and under no verdict |
 | A slide that explains its method, points to another page, carries a baseline nobody needs or a title that only labels | Rewritten to its one sentence; the wording into `banned` |
 | A scene the last issue used in the same place, or two alike in a row | Another scene, in the plan first |
 | A company card with an adjective ("profitable") for a figure, or a figure whose `check` is below `sums-up` | The amount from the filing; else no card, and the company on the user's list |
@@ -148,6 +151,7 @@ Read before the build and at the look.
   The series' own frame, in a magazine's manner, shows in the cover, the contents and the foot mark, nowhere else: an edition that left the site's look was sent back.
 - **Sources and methods stay in `facts.md`.**
   No source line, no counting method and no note on how a chart was made stands on a slide: the sources are the brand's record and the method its know-how.
+  The one exception is a `no-source` number the user had shown: its caption says whose it is, since a number without that reads as a checked one.
 - **Every number is checked against its source's sentence before it is drawn**, and recorded: an issue whose numbers were all read again found several wrong or wider than their source.
 - **A small figure is a different shape for every item**, drawn from real values: a straight line reads as made up.
 - **Nothing that is not the message:** no intro that explains the method, no page pointer, no filler title, no promise of a next issue or its date, no credit to a tool, no headcount or target of the brand's.

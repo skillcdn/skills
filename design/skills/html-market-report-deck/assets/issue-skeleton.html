@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en"><!-- lang is the issue's language: a script with no italic of its own (Hangul, kana, Han) sets the masthead upright -->
 <head>
 <meta charset="utf-8">
 <title>Market report issue</title>
@@ -43,9 +43,11 @@ body { font-family: var(--font); -webkit-font-smoothing: antialiased; word-break
 .card { background: var(--card); border: 1px solid var(--card-line); border-radius: var(--radius) }
 .plate .card { background: #fff; border-color: #dfe4ee }
 .plate .hd, .plate .ft, .plate .pn, .plate .cap { color: #6b7487 }
-.hero { border-color: var(--accent); box-shadow: 0 0 90px rgba(79, 125, 255, 0.28) }
+.hero { border-color: var(--accent); box-shadow: 0 0 90px color-mix(in srgb, var(--accent) 28%, transparent) }
 .num { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: -0.03em }
 .cap { font-size: 24px; line-height: 1.4; color: var(--ink-2); text-wrap: balance }
+
+:lang(ko) :is(.c-mast, .z-mast, .ft i), :lang(ja) :is(.c-mast, .z-mast, .ft i), :lang(zh) :is(.c-mast, .z-mast, .ft i) { font-style: normal; font-family: var(--font); font-weight: 800 }
 
 /* Slide 1, prefix c-: the cover. The masthead is the one place the serif leads. */
 .c-mast { left: 96px; top: 64px; font: italic 600 92px/1 var(--serif); letter-spacing: -0.02em }

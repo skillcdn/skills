@@ -22,7 +22,7 @@ What a text may state from a source is in [facts.md](/docs/writing/facts.md); th
 |---|---|
 | `confirmed` | The source was opened again and the sentence holds the number, for the same period and scope. |
 | `differs` | The source says another number, period or scope; the text takes the source's, or drops the number. |
-| `no-source` | No source could be opened. The number is not used in a verdict and not shown. |
+| `no-source` | No source could be opened. The number is not used in a verdict and not shown, except in a report the user hands out, where they say at its plan that it is shown: then with whose it is beside it ("our own count", "as <source> reported"), and on the list to confirm. |
 
 ## The check of a company's announced figure against its filing
 
