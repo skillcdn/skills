@@ -30,14 +30,13 @@ The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/engineering` and instal
 | [git-studio-setup](skills/git-studio-setup/SKILL.md) | Sets up a studio, the shared git repository in which a team and its agents keep producing one kind of thing or running one kind of round, with what it learns kept for the next session. |
 | [godot-game-production](skills/godot-game-production/SKILL.md) | Sets up how a small team makes a 2D game in Godot and plans its week: who decides and owns what, the data files the game reads, the checks and clips reviews stand on, tasks cut by discipline. |
 | [meta-ads-setup](skills/meta-ads-setup/SKILL.md) | Connects a web project to Meta ads and runs them end to end, with the agent doing every step a token allows. |
-| [skillcdn-document-answer](skills/skillcdn-document-answer/SKILL.md) | Answers a question from a pack of documents served through SkillCDN (a handbook, a manual, a policy set, an archive), with every citation verified against the section it quotes. |
+| [skillcdn-document-answer](skills/skillcdn-document-answer/SKILL.md) | Answers a question from a pack of documents served through SkillCDN (a handbook, a manual, an archive), every citation verified against its section, and keeps the answer as a note when asked. |
 | [skillcdn-document-pack](skills/skillcdn-document-pack/SKILL.md) | Turns documents a person has (PDF, Word, slides, spreadsheets, HTML, wiki and chat exports, plain text) into a pack in the SkillCDN Format that agents browse, search and read. |
-| [skillcdn-document-research](skills/skillcdn-document-research/SKILL.md) | Compiles what a pack of documents served through SkillCDN says about a subject, or answers a question or checks a claim from it, and keeps the result as a research note in the pack. |
 | [skillcdn-skill-authoring](skills/skillcdn-skill-authoring/SKILL.md) | Turns work a person and an agent have already done together into a skill in the SkillCDN Format, in a checkout of this repository or a fork of it. |
 | [skillcdn-skill-verification](skills/skillcdn-skill-verification/SKILL.md) | Verifies a skill in a repository of the SkillCDN Format the way a user's agent will meet it. |
 | [stripe-payments](skills/stripe-payments/SKILL.md) | Takes payments on a web project with Stripe, from a sandbox to live money, with the agent doing every setup step a key allows. |
 
-15 skills.
+14 skills.
 <!-- /skillcdn:catalog -->
 
 Documents for this area are in [`docs/`](docs/README.md) next to this file, where SkillCDN discovers them by default:

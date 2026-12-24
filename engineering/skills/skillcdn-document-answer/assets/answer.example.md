@@ -24,7 +24,7 @@ Not stated by the pack: <what the question wanted and no section states>. The ne
 
 <How it was reached, in one line: the sets, the searches, the sections read, the quotes that held.>
 
-<When the user wants it kept:> To keep this answer in the pack as a note for the next time, skillcdn-document-research writes it.
+<Where the pack's repository is the user's and nothing was said of keeping:> Say "keep it" and this answer goes into the pack as a note for the next time.
 ```
 
 The heading path is written as the result gives it, with ">" between its levels. The "Not stated by the pack" line is left out when every part of the question was answered. A question the pack does not cover at all keeps the first line ("Not stated by the pack."), the nearest passage, read and checked like any citation, and what was tried (the three searches and the outline, in the pack's words).

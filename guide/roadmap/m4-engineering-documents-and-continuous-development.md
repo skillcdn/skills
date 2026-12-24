@@ -17,8 +17,7 @@ How a team makes a game is in [M12](m12-games.md).
 | "Keep the project building as its tools move." Dependency and toolchain updates with the checks that prove them, one at a time, nothing merged on a green badge alone. | | engineering | The git host and the package manager | candidate |
 | "Build me an app for this and put it online." Its launch goes through `cloudflare-deploy` ([M5](m5-launch.md)). | [`cloudflare-new-app`](../../engineering/skills/cloudflare-new-app/) | engineering | Cloudflare | done |
 | "Make these documents searchable for our agents." | [`skillcdn-document-pack`](../../engineering/skills/skillcdn-document-pack/) | engineering | SkillCDN | done |
-| "What does the handbook say about this?" | [`skillcdn-document-research`](../../engineering/skills/skillcdn-document-research/) | engineering | SkillCDN | done |
-| "Answer this from the documents, with verified citations." | [`skillcdn-document-answer`](../../engineering/skills/skillcdn-document-answer/) | engineering | SkillCDN | done |
+| "What does the handbook say about this?" | [`skillcdn-document-answer`](../../engineering/skills/skillcdn-document-answer/) | engineering | SkillCDN | done |
 
 ## Coverage
 
@@ -59,12 +58,8 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   1.14 was not run; its page for a deployment's own directory holds sentences no run has followed.
   Untried: a pack pushed and served, Git LFS, and the publish with its pack token, which needs a live installation; the manifest's `search` field chosen otherwise than by default; a personal item the user keeps in the text of a private repository.
   And on the route for a model that takes no pictures: one that takes none in fact, for which a fork's report stands; the later run that finishes such a pack; formats other than PDF.
-- `skillcdn-document-research` (1.9): two fresh runs, in English and in Korean, on a handbook of twenty documents read through the command on a directory (2026-10): the maps, three searches each, the sections read by their offsets, the answer with what the handbook does not say, and the note committed on the user's word.
-  A fresh run of 1.8 in Korean, on a made-up pack of six documents that names a start page, compiled a reference across four documents, checked a claim two documents answer differently, and answered a third question from the note it had kept, each note a derived document whose quotes the check held (2026-12).
-  1.9 was not run.
-  Untried: a pack served by a deployment, one searched by meaning as well as by words, and the search across every pack of a deployment; a question about the pack itself; the original named behind a figure or a transcription; a note updated by its question asked again.
-- `skillcdn-document-answer` (1.8): a fresh run of the served skill answered three questions on a public pack, one in Korean and one outside the pack, every quote read again before the answer (2026-10).
-  A fresh run of the served 1.4 answered three questions asked in Korean on a public pack of English documents, every cited section read twice and cited by its path, heading and offset, after a first attempt that answered without loading the skill and took it on one line of direction (2026-11).
-  A fresh run of 1.7.1 answered five questions asked in English on a made-up Korean pack of six documents that names a start page, read with the `skillcdn` command on a directory: a claim a table row settles, a value behind a figure with its original named, a link followed to its section, a question about the pack itself and one the pack does not cover (2026-12).
-  1.8 was not run by a fresh agent; its search step was run again by its author.
-  Untried: a pack of many sets; a search by meaning; a claim the pack settles by implication alone; a result made from other documents; a search across the packs that finds no close match; a translation under a quote.
+- `skillcdn-document-answer` (2.0): 2.0 was walked on paper only, its reference compiled across documents and its answer kept as a note among it.
+  At 1.7.1 a fresh run answered five questions asked in English on a made-up Korean pack of six documents that names a start page, read with the `skillcdn` command on a directory: a claim a table row settles, a value behind a figure with its original named, a link followed to its section, a question about the pack itself and one the pack does not cover (2026-12).
+  At 1.4 a fresh run of the served skill answered three questions asked in Korean on a public pack of English documents, every cited section read twice and cited by its path, heading and offset (2026-11).
+  Those two were run in an earlier wording, as a skill of their own: fresh runs compiled a reference across four documents, checked a claim two documents answer differently, kept each as a derived note whose quotes the check held, and answered a later question from a note (2026-10, 2026-12).
+  Untried: the note written from this skill's verified quotes, and one updated by its question asked again; a reference in the answer's shape; a result made from other documents read in this skill's phase 4; a pack of many sets; a search by meaning; a claim the pack settles by implication alone; a search across the packs that finds no close match; a translation under a quote.

@@ -1,6 +1,6 @@
 ---
 name: skillcdn-document-pack
-description: Turns documents a person has (PDF, Word, slides, spreadsheets, HTML, wiki and chat exports, plain text) into a pack in the SkillCDN Format that agents browse, search and read. Use when the user wants a body of documents made searchable and readable by agents, wants documents or a new edition added to a pack, wants a pack published to their deployment, or asks for a handbook, a manual or an archive as a pack. To answer from a pack, use skillcdn-document-answer or skillcdn-document-research. Surveys the sources, plans the layout with the user, converts each to Markdown, lays them out one file per document or chapter with a title and a description, keeps each original in sources/, writes each set's map, keeps the figures with their words and transcribes the scans, points out what looks private with the repository's visibility for the user to decide, declares roots and language in the manifest, checks it with the indexer, and commits it to the person's repository or publishes it to a deployment's own directory.
+description: Turns documents a person has (PDF, Word, slides, spreadsheets, HTML, wiki and chat exports, plain text) into a pack in the SkillCDN Format that agents browse, search and read. Use when the user wants a body of documents made searchable and readable by agents, wants documents or a new edition added to a pack, wants a pack published to their deployment, or asks for a handbook, a manual or an archive as a pack. To answer from a pack, use skillcdn-document-answer. Surveys the sources, plans the layout with the user, converts each to Markdown, lays them out one file per document or chapter with a title and a description, keeps each original in sources/, writes each set's map, keeps the figures with their words and transcribes the scans, points out what looks private with the repository's visibility for the user to decide, declares roots and language in the manifest, checks it with the indexer, and commits it to the person's repository or publishes it to a deployment's own directory.
 license: MIT
 compatibility: Needs a shell with git and Node.js in a checkout of the target repository, and whatever converts the user's formats on this machine, found at run time; for PDFs, Python 3.9 or newer with pdfplumber (and pypdfium2 for pictures) runs the skill's scripts; figures and scanned pages want a model that takes pictures, and one that takes none leaves them marked for a later run. Works in any agent that can read files and run a shell.
 metadata:
@@ -13,7 +13,7 @@ skillcdn:
   translations:
     ko:
       title: 문서를 SkillCDN 문서 팩으로 만들기
-      description: 사용자가 가진 문서(PDF, 워드, 슬라이드, 스프레드시트, HTML, 위키와 채팅 내보내기, 텍스트)를 사용자의 저장소에 SkillCDN 포맷의 문서 팩으로 만들어, 에이전트가 SkillCDN을 통해 탐색하고 검색하고 읽게 합니다. 원본을 조사하고, 레이아웃을 사용자와 정하고, 각 문서를 마크다운으로 바꾸고, 문서나 장 단위로 한 파일씩 제목과 설명을 붙여 배치하고, 원본 파일은 문서 옆 sources/에 두고 프런트매터에 적고, 문서 세트마다 지도를 쓰고, 그림은 에이전트가 읽을 글과 함께 두고 스캔된 쪽은 글자로 옮기고, 비밀이나 개인정보로 보이는 것은 저장소의 공개 여부와 함께 알려 사용자가 정하게 하고, 매니페스트에 문서 디렉터리와 언어를 선언하고, 인덱서의 검사를 통과시킨 뒤 커밋하거나 설치의 디렉터리에 게시합니다. 문서 모음을 에이전트가 검색하고 읽을 수 있게 만들 때, 팩에 문서나 새 판을 더할 때, 팩을 설치에 게시할 때, 핸드북이나 매뉴얼이나 아카이브를 팩으로 만들 때 쓰세요. 팩에서 답을 찾을 때는 skillcdn-document-answer나 skillcdn-document-research를 쓰세요.
+      description: 사용자가 가진 문서(PDF, 워드, 슬라이드, 스프레드시트, HTML, 위키와 채팅 내보내기, 텍스트)를 사용자의 저장소에 SkillCDN 포맷의 문서 팩으로 만들어, 에이전트가 SkillCDN을 통해 탐색하고 검색하고 읽게 합니다. 원본을 조사하고, 레이아웃을 사용자와 정하고, 각 문서를 마크다운으로 바꾸고, 문서나 장 단위로 한 파일씩 제목과 설명을 붙여 배치하고, 원본 파일은 문서 옆 sources/에 두고 프런트매터에 적고, 문서 세트마다 지도를 쓰고, 그림은 에이전트가 읽을 글과 함께 두고 스캔된 쪽은 글자로 옮기고, 비밀이나 개인정보로 보이는 것은 저장소의 공개 여부와 함께 알려 사용자가 정하게 하고, 매니페스트에 문서 디렉터리와 언어를 선언하고, 인덱서의 검사를 통과시킨 뒤 커밋하거나 설치의 디렉터리에 게시합니다. 문서 모음을 에이전트가 검색하고 읽을 수 있게 만들 때, 팩에 문서나 새 판을 더할 때, 팩을 설치에 게시할 때, 핸드북이나 매뉴얼이나 아카이브를 팩으로 만들 때 쓰세요. 팩에서 답을 찾을 때는 skillcdn-document-answer를 쓰세요.
 ---
 # Documents into a pack
 
@@ -156,7 +156,7 @@ Produces the **commit**.
    read the section it names with `read_repo_file` and the offset and limit it gave, and outline one document with `browse_repo`, whose first page should name the document's original with where its bytes are and its pictures with their words.
    Without a connection, `skillcdn find <address> <words>`, `skillcdn file` and `skillcdn browse` do the three.
 3. Deliver in one message: the address or the directory; how many documents and sections, what was left out, the files whose conversion lost something and where the source is, and what to do next (connect an agent;
-   [skillcdn-document-answer](/engineering/skills/skillcdn-document-answer/SKILL.md) for a question put to the pack, [skillcdn-document-research](/engineering/skills/skillcdn-document-research/SKILL.md) for answers kept as notes in it).
+   [skillcdn-document-answer](/engineering/skills/skillcdn-document-answer/SKILL.md) for a question put to the pack, which it also keeps as a note in it when asked).
 
 ### Adding to a pack
 

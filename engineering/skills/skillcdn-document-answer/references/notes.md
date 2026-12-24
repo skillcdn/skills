@@ -6,7 +6,7 @@ A question answered once is answered for everyone who asks it next, when the ans
 
 A document set named `notes` under the pack's document roots (`docs/notes/` where `docs` is the root), with a map, declared in the manifest like any set.
 A pack of several areas keeps a notes set per area where the questions belong to one area.
-The next run's phase 1 searches it first, scoped with `path`, before searching the pack, and reads the note it finds.
+A later search over the pack names the note with the mark `(made from other documents: quote what it points to)`: the sections its quotes link to are read and cited in its place, so a note shortens the next run and is never its source.
 
 ## The shape of a note
 
@@ -19,7 +19,7 @@ description: What the handbook says about when a refunded card payment reaches t
 derived:
   kind: note
   from: /docs/invoicing.md
-  by: skillcdn-document-research
+  by: skillcdn-document-answer
   at: 2026-10
 ---
 
