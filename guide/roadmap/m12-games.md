@@ -29,12 +29,14 @@ The stage ends with the demo video and the store description: the store page its
 
 What a fresh run reached and what no run has, a skill each, kept as [the roadmap](../roadmap.md) says.
 
-- `web-game-design-document-prototype-test-plan` (1.2): a fresh run of 1.0 through the `skillcdn` command took a three-line idea for a game to the delivery, a one-page design with its nearest games read from store pages and a test plan of four stages with pass marks (2026-12).
-  1.1 was dry-read once.
-  1.2 rests on a report of one game designed over three weeks while its core changed several times, by a team that had not run this skill end to end, weighed by its keeper: looks in place of weeks, measures on a page of their own, what waits for the core, the day the core changes, a build's check and its tuning.
-  At 1.2 the keeper wrote a plan for an invented idea by the new pages, with no outside players and no date, and walked a second miss to the day's list; none of it was run with a build or a person.
-  A fresh agent then walked 1.2 on paper for a request with two cores and one person deciding, as far as the day that person called the core wrong; the message of that day, the page with several cores and the row on time come from what it met (2026-12).
-  Untried: all of 1.2 by an agent that has only the files, phase 6 with a real build, the build check and the tuning against a game, two cores side by side, `rules.md`, the measures page with real players, a go-ahead run, a run with no search tool, an earlier design page or a repository as the input, rows for the market, and the hand-off to `godot-game-production`.
+- `web-game-design-document-prototype-test-plan` (1.3): a fresh run of 1.0 through the `skillcdn` command took a three-line idea for a game to the delivery, a one-page design with its nearest games read from store pages and a test plan of stages (2026-12).
+  A fresh run of the served 1.2 took a browser game with two ideas for its core and one person deciding, nobody outside and no date, to the page, the plan and a rule agreed before the build, its nearest games read on a store of free games;
+  told that the person had played both cores and called the core wrong, it offered three new ones and wrote, for the two picked, the new page, the plan in the same file, the exact rules and their first values (2026-12).
+  That run opened no build: each look was reported to it.
+  1.3 folds in what that run had to guess (what holds from the word that the core is wrong to the pick, what a new design keeps, the rules and first values of several cores before their build, when a core chosen side by side has passed, a store that is not Steam).
+  A reader who had the files alone then ran it for three friends with a game to sell, a festival's date and twenty people to test with, through the page, the plan, the rules, a first look and the day the core was called wrong, no build opened (2026-12).
+  What that run guessed (a date that is not the prototype's, people who saw a build outside the plan, who decides the look) was written in after it and not run.
+  Untried: phase 6 with a build the run can open, the build check and the tuning against a game, the measures page with real players, a go-ahead run, a run with no search tool, an earlier design page or a repository as the input, rows for the market, and the hand-off to `godot-game-production`.
 - `godot-game-production` (1.5): a fresh run of 1.0 through the `skillcdn` command set up a young game repository with no board and no Godot on the machine (2026-12).
   It wrote the production sheet, committed the agreement and four format pages on the word, and worked a week of tasks back from a thirty-second clip, written as a plan file since nothing tracked it.
   1.2 and 1.3 were read as changes and not run.

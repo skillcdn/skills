@@ -1,15 +1,14 @@
 # The page: its parts, their tests, and the nearest games
 
-Phases 2 and 3 read this file: how the nearest games are found and read, the codes and marks the page's lines carry, what the run proposes and what it leaves open, the parts of `one-page.md` in their order with the test each must pass, and what happens to the page when the game changes.
+Phases 2 and 3 read this file, for the nearest games and for `one-page.md`: its codes and marks, its parts in their order with the test each must pass; phase 5 writes `rules.md` by "The rules as they stand".
 The shape is in [pages.example.md](../assets/pages.example.md).
 
 ## One page
 
 The page is what everyone who builds the game reads in a minute and remembers: what is not on it is not built the same way by two people.
-It prints on one page: about 700 words, or 1,800 characters of Korean, Japanese or Chinese, counted without the codes, the marks and the legend under the title (with them, about 850 words).
+It prints on one page: about 700 words, or 1,800 characters of Korean, Japanese or Chinese, counted without the codes, the marks and the legend under the title.
 It states and does not argue.
 Reasons, research, the history of a choice and anything cut go to `notes.md`, which the page links once at its foot.
-A page that only makes sense beside ten others is a long document cut in pieces, and nobody reads it.
 
 A page over its size is cut in this order, each cut written under "Cut from the page" in the notes: the nearest games, down to one line of names; the line of work nobody counts, down to the items that have no owner yet; the rules marked "later", down to their names; the columns for the demo and the full game.
 The hook line, the scene, the moment's loop, the rules of the first session and the risks are never cut.
@@ -26,6 +25,7 @@ Every line a person might correct begins with a code, a letter for its part and 
 The codes are the run's handles, and a person may point with one ("R2: three, not four"); nobody is asked to answer in codes.
 People answer in plain words, often while looking at a picture or a build: the run matches the answer to its line and says in its reply which line it took it for.
 A code keeps its line for good once the page was shown: a line taken out leaves its number unused, a new line takes the next one, and nothing is renumbered.
+A new design after a changed core goes on from the last number used in the folder, and a line it keeps keeps its code, so that no code means two things there.
 The test plan's rows are T1, T2 and on, and its rows for the market M1 and on, by the same rule.
 
 The legend of the marks stands under the page's title, with the page's day.
@@ -63,18 +63,19 @@ Each proposal has its reason in the notes, in a line.
 
 The run leaves open, as a question with who answers it, what is the person's to say: a matter of taste (the tone, the look, the story), of money (the price, what is bought), of their time and other people's, a promise to anyone outside, and any choice where two answers would make two different prototypes.
 The scene and the loop are the exception: where the idea is silent on them, or says only a part, the run proposes the rest, since the page cannot stand without them, and names the one alternative at the checkpoint.
-Where the person brings two or three cores, the hook, the scene and the loop are those of the one to be built first, marked open; the others stand under the hook, a line each, and the first look, which plays them side by side, chooses.
+Where the person brings two or three cores, all are built for the first look, which plays them side by side and chooses.
+The page's hook, scene and loop are then those of the core whose rules can be written most exactly today, marked open, with a line saying that this is not the choice; the others stand under the hook, a line each, and their rules go to `rules.md` in phase 5.
 
 ## Finding the nearest games
 
 The nearest games are the three to five a buyer would put beside this one.
 They are found by what the player does, and their pages are opened: a handful of pages, read as any visitor reads them.
-Counting a store's shelf is another job (below).
 
 1. **Search three ways**, since each finds what another misses: a web search kept to the store's address, by the words of the working sentence's action and its object, in the words a store page would describe them with; the store's own search and tag pages, by the tags the games found so far carry on their pages; and a roundup or list of the genre's releases of the last two years.
-   Counting the games under a tag without opening any can pass over a game that describes itself in the idea's own sentence.
+   Where the games are given away, a game jam's page of entries serves as that list; where none was read, the notes say so.
 2. **Open each candidate's store page** and read it to its end ([reading-pages.md](/docs/browser/reading-pages.md)): its name, the sentence it describes itself with, its release day, its full price as the page showed it, with the currency and the country it was read from (a store prices by the reader's country;
    a discount, a bundle and a game not yet released give no price), its languages, a sign of its sales (the review count, with the day read), and what its first screenshots show on the screen, where the agent can look at pictures (in a browser, or the image saved and opened); where it cannot, the notes say that the screenshots were not seen.
+   What the store's pages do not show (a release day, a count of reviews) is said once under the table, and its column left out.
    A search result's summary is a lead, never the reading.
    A page behind a wall (an age check, a sign-in, a region) is written "named and not opened", with why.
    A candidate opened and set aside is named in the notes in a few words, so that nobody opens it again.
@@ -84,10 +85,11 @@ Counting a store's shelf is another job (below).
    A count of games under a tag says how crowded a shelf is, not whether the idea exists.
    Few reviews on a near game say little about the idea: a game goes unfound for many reasons.
 
-Where fewer than three pages could be opened, the page says how many were, and none is added to fill the list.
+A store's search addresses (checked 2026-12 by plain requests, signed out) are found again, as any other store's are found, from the address bar after setting a filter by hand.
 
-On Steam (checked 2026-12 by plain requests, signed out): the search is `store.steampowered.com/search/?term=<words>&category1=998`, where `category1=998` keeps it to games; `tags=<id>` narrows it to a tag, the ids being the numbers each result row carries in `data-ds-tagids`; `l=english` sets the language of the text and `cc=<country code>` the country whose prices are shown.
-Find them again from the address bar after setting a filter by hand.
+- Steam: `store.steampowered.com/search/?term=<words>&category1=998`, where `category1=998` keeps it to games; `tags=<id>` narrows it to a tag, the ids being the numbers each result row carries in `data-ds-tagids`; `l=english` sets the language of the text and `cc=<country code>` the country whose prices are shown.
+- itch.io: `itch.io/search?q=<words>`, and a tag's games that play in a browser at `itch.io/games/platform-web/tag-<tag>`; the same address with `newest` in it answered 403.
+  Most of its pages show no release day, and few a rating.
 
 A **twin** is a game whose own description has the working sentence's verb, its object and its twist: the same action, on the same thing, with the same turn that makes it this game.
 Two of the three is a near game.
@@ -106,7 +108,8 @@ One sentence a store page could open with: what the player does and what happens
   A genre label with adjectives fails this.
 - It leads with what the nearest games do not show.
 - Where the person's words hold a sentence that already says what the player does and what happens because of it, that sentence is H1, to the letter from the first word of what the player does (a lead-in such as "it is a small game where" is left off), decided; a sharper one the run would rather have is H2 under it, proposed.
-  Where their words describe the game and hold no such sentence, the run writes H1 from their nouns and verbs, proposed.
+  A sentence of theirs that says what the player does and not what comes of it is still H1, decided, and what comes of it goes into H2, proposed.
+  Where their words describe the game and hold no sentence of what the player does, the run writes H1 from their nouns and verbs, proposed.
 - Where the nearest games' reviews could be read, the line avoids the words their unhappy players use most.
 
 ### Facts
@@ -129,7 +132,6 @@ Three to five lines.
 ### The loop
 
 The loop at each scale the game has, each on one line with its length as a number and what the player decides there: the moment (seconds), the session or the level (minutes), the run or the day (tens of minutes), and what carries over between runs.
-A game with fewer scales has fewer lines.
 Above the lines, the moment as one arrow line of three or four verbs.
 
 - A scale at which the player only watches says so.
@@ -146,6 +148,8 @@ What the player must know to play one moment, a line each.
 - Count them.
   A first session holds three or four.
   A longer list is cut to the three or four that the opening scene and the session's end need, and the rest are named as "later", each with the stage it comes back at once the plan has stages.
+- Where the rules can be counted out, by hand or by a short script, count them while writing: how many starts leave a choice, and how many none.
+  The count says what the rules allow, nothing of how they feel, and is no row of the plan.
 - For each choice the player makes, say when the other option is right.
   A choice whose best answer never changes (take the biggest, go to the nearest) is not a decision: it is left open as that question, for the person who decides, with the rule the run would try first proposed beside it.
 - Each rule answers which, how many, when, and what happens when two rules apply at once.
@@ -179,11 +183,12 @@ The rest stays in `notes.md`.
 
 Three to six ways the game fails, most dangerous first, each a plain sentence: "a level can be finished without the new move", "the best choice is always the same", "the first minute needs reading".
 Phase 4 ends each with the row of the test plan that tests it, or with "not tested in the prototype".
-Where the person gave a date, whether the game can be made by it is one of them, with its row in the test plan (test-plan.md "The making"): a plan rests on the makers' own estimate until one piece of each kind has been made to its end and its time counted.
+Where the person gave a date, whether the game can be made by it is one of them, with its row in the test plan (measures.md "The making"): a plan rests on the makers' own estimate until one piece of each kind has been made to its end and its time counted.
 
 ### People
 
 Who decides what, a line each, since they are often different people and change on the way: the direction (whether to go on), the core play, the look, the story.
+Whoever draws or writes does not thereby decide the look or the story: where nobody said who does, it is open.
 Whoever decides the core play plays every build from the first: a game its judge first plays at the end has had no judge until then.
 Then whose time the plan needs at each look: whoever draws, the native reader of each translation.
 Time nobody has promised is an open question.
@@ -193,9 +198,10 @@ What a person must do outside the page (play the twin, read a rating's rules, fi
 ## The rules as they stand
 
 The page says what the game is meant to be, in a minute's reading; whoever builds needs the exact rules, and the page has no room for them.
-From the first build on they live in `rules.md`, beside the page: every rule the build runs, in the order a session meets them, with its tables.
+They live in `rules.md`, beside the page, written in phase 5 before the first build is made: every rule the build is to run, in the order a session meets them, with its tables, and a section a core where a look plays several.
+What it adds to the page is proposed, said once in its first lines, and a hole stays a question under "Not said yet", never filled in silence.
 It may be long, is edited where it stands on the day a rule changes, and carries no history: what was decided, by whom, why and in place of what is the notes' record.
-A value is named by where it lives in the game's data and never typed in, since a typed number is wrong after the next tuning.
+A value is named and never typed in, since a typed number is wrong after the next tuning: by where it lives in the game's data, or, before a build exists, by its name in `first-values.json` beside it, the run's first guesses, which whoever builds takes as the build's data.
 A new attempt at the core gets a new `rules.md` whose first line says what the last one had that this one takes out ([before-the-core.md](before-the-core.md)).
 
 ## When the game changes
@@ -203,8 +209,6 @@ A new attempt at the core gets a new `rules.md` whose first line says what the l
 - The page carries its day under its title.
   A decision made after it changes the page the same day, or the page is wrong from that day on.
 - Until the delivery, and for every change that leaves the hook line and the moment's loop as they were, the page is edited in place and takes the new day.
-- After the delivery, a change of the hook line or of the moment's loop makes a new design, and the day it happens has its own list of what is done ([before-the-core.md](before-the-core.md) "The day the core changes").
-  The old file is renamed `one-page-<its day>.md` and its first line says that it is the earlier design and names the current page, because tasks and notes written from it still point at what it said.
-  `one-page.md` is always the current one.
+- After the delivery, a change of the hook line or of the moment's loop makes a new design: [before-the-core.md](before-the-core.md) "The day the core changes" says what is done that day, and what becomes of this page.
 - A word of the person given in chat is written as its point, who said it and when.
   Only the hook line and the scene keep their own wording; the rest of a conversation is not copied onto the page.

@@ -1,6 +1,6 @@
-# Measures: people outside the team, a simulator, the market, and pass marks
+# Measures: people outside the team, a simulator, the making, the market, and pass marks
 
-Read in phase 4 only where the means name people outside the team or rules that run with no screen, or the person asks for pass marks or for what the market must show; and in phase 6 before such a row is set.
+Read in phase 4 only before a row that is counted is written: where the means name people outside the team or a simulator someone will build, the person gave a date or the page lists a frame rate as a risk, or they ask for pass marks or for what the market must show; and in phase 6 before such a row is set.
 A plan whose every row is a look by the person who decides needs none of this page.
 Numbers here illustrate a shape; a run's pass marks come from its own page and means.
 
@@ -17,8 +17,11 @@ Numbers here illustrate a shape; a run's pass marks come from its own page and m
 A session someone watches does not count for "plays again": a watched player behaves as a guest.
 Friends are people outside the team and are written as friends: they are kinder than strangers, and a row that strangers can carry goes to strangers.
 
-With nobody outside the team within reach, these rows are not written.
-Their risks go under "Not tested in this prototype", the checkpoint says that this is the largest thing the prototype cannot tell, and each names what would make it testable: five people who have not seen the game.
+With nobody outside the team within reach, these rows are not written (test-plan.md "Ways to answer, by risk").
+The hook is tested before anything rests on it: the clip that asks whether it is read is cut from the first stage's build and shown to those whom no later row needs, since whoever has seen it is spent for a row about starting unaided; where there are too few for both, the clip waits until that row has been run.
+People are counted honestly: "a dozen players" with nobody named is an open question, not a means, and a group the person names and has not asked yet ("about thirty on a server") is a means as far as they say they will ask it.
+Asking them is the person's act.
+A retest with people needs new people, and the action says where they come from.
 
 ## A simulator
 
@@ -34,6 +37,16 @@ Once a build is being tuned, a stand-in with one habit taken away tells more tha
 | Luck decides | How much does skill move the result? | The gap between the search and random |
 | A mechanic earns its place | Does it change the result, and do players use it? | A player that may use it against one that may not; in a build's log, how often players use it when it is offered |
 | It drags, or runs away | Does a session end in time, and does a lead mean something? | The spread of session lengths against the page's range, and the share that ends by the cap; where there is a score, how early the result is settled: settled near the start, the rest is watching |
+
+## The making
+
+| Risk | Question | Way |
+|---|---|---|
+| It cannot be made in time | How fast is a piece really made, and how long does an answer take? | Only where the person gave a date for the prototype, the demo or the game; with no date there is no row. It is set at the first look after the core passes, since before that neither the list nor a finished piece is known: one piece of each kind is made to its end (designed, drawn, tuned, in the build) and its time counted, with the time each look waited for its answer, which is usually the longer; a task under "What a stage needs". The remaining list times those counts, with a margin, is set against the date, and a miss narrows the scope. |
+| It will not run | Does the heaviest scene hold its frame rate? | The heaviest scene the rules can actually produce, worked out from the rules, on the weakest machine the facts table names. A stress test far beyond what the rules can ever put on the screen proves nothing |
+
+The margin is the person's, else a quarter, said as the run's own judgment.
+The row on time needs no people outside, stands outside the count in "How many rows", and must pass only where the person says so.
 
 ## The market, after the prototype
 

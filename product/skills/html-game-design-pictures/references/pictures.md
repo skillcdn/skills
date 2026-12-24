@@ -6,7 +6,7 @@ How a page is written and drawn is [pages.md](pages.md).
 ## A choice picture, before any set
 
 The picture people answer most readily is not one of what exists but one that lets them choose: drawn for one question that is being decided now, at any time, and the only kind drawn while the game's core still changes.
-Between two cores it says which is built first: how one plays is decided by playing it.
+Between cores it says which are built for the next look: how one plays is decided by playing them side by side.
 
 - Two or three options, side by side, each in the same frame at the same size, shown on the same example at the same moment of play: the same three customers, the same hand, the same enemy.
 - One thing differs between them, and only that is marked (pages.md "A choice picture"); what is the same in all of them is said once, in a line above them.
