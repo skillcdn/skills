@@ -18,8 +18,9 @@ A game's pixel art is in [M12](m12-games.md).
 
 What a fresh run reached and what no run has, a skill each, kept as [the roadmap](../roadmap.md) says.
 
-- `figma-slides-from-content`: a fresh run moved a ten-page company profile into a deck of twelve styled slides and reached the delivery, both checkpoints as written (2026-10).
-  Untried: a slide the user edits mid-run, a document in a script with spaces, a deck with a single content slide.
+- `figma-slides-from-content` (1.1): a fresh run moved a ten-page company profile into a deck of twelve styled slides and reached the delivery, both checkpoints as written (2026-10).
+  1.1 was read against Figma's public pages for the server and not run: where Figma's skills come from, the plan and the seat seen through `whoami`, and the size of a return follow those pages (2026-12).
+  Untried: 1.1 with the server, Figma's skills taken from the host's plugin, a slide the user edits mid-run, a document in a script with spaces, a deck with a single content slide.
 - `html-deck-from-outline` (1.11): a fresh run of the served 1.2 made a Korean kickoff deck from meeting notes, the house-style check on and both checkpoints as written (2026-10).
   Fresh runs made a business plan in the report register with a feedback round on the whole deck's look, at 1.4 and rerun at 1.5, and at 1.5 a deck in the proposal register from a one-line request, with its own research, a look picked by the variation skill's route and two notes answered (2026-11).
   A fresh run of 1.9 made an English board report of ten pages from nine lines of notes on the Node route, the gaps left to the agent and a note on density answered: its report was empty and six of its eight body pages ended at half the page (2026-12).

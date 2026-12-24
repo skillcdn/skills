@@ -2,10 +2,10 @@
 name: figma-slides-from-content
 description: Moves a document (a proposal, a report, any PDF) into an existing Figma Slides deck as new slides, one per page, built in the deck's own design system rather than a generic one. Use when a user says "put this PDF into this deck", "move this proposal into Figma as it is", "make slides from this document in the style of this deck", or asks for a deck's slides to be tidied to one scale and spacing. A deck from scratch with nothing to match is Figma's own slides guidance, not this skill. Reads the document's text with its sizes and positions and its images, measures the deck's existing slides for the type scale, colors, margins, bullet marks, cards and shadows, plans one slide per page with a layout type, builds them through the Figma MCP server, and checks every slide by numbers and zoomed renders so that alignments hold on the glyphs and every element of one role is identical across slides.
 license: MIT
-compatibility: Needs the Figma MCP server with use_figma, get_figma_skill and upload_assets, a Figma account that can write to the deck (writing through the server needs a paid Full seat), and a shell with Node.js and npm for reading the PDF and posting uploads. Works in any agent that can call MCP tools and run a shell.
+compatibility: Needs the Figma MCP server with use_figma and upload_assets, Figma's own skills figma-use and figma-use-slides, a Figma account that can edit the deck, on a Professional, Education, Organization or Enterprise plan with a Full seat, and a shell with Node.js and npm for reading the PDF and posting uploads. Works in any agent that can call MCP tools and run a shell.
 metadata:
   author: skillcdn
-  version: "1.0.1"
+  version: "1.1"
   tools: figma
 skillcdn:
   include:
@@ -37,16 +37,16 @@ Nothing is spent and nothing is deleted.
 | What | Used for |
 |---|---|
 | `use_figma` of the Figma MCP server | Every read and write in the deck, as Plugin API JavaScript: inspection, the build, the audit, inline screenshots with `node.screenshot()`. |
-| `get_figma_skill` | Figma's own guidance, read before the first write: the index at `skill://index.json`, then the `figma-use` and `figma-use-slides` skills and the slides references the index and the skill link (gotchas, lifecycle, grid, content). This skill does not restate them. |
+| Figma's skills `figma-use` and `figma-use-slides` | Figma's own guidance, read before the first write, with the slides references it links (gotchas, lifecycle, grid, content), from where this host has it (tool-notes.md "Figma's skills"). This skill does not restate them. |
 | `upload_assets` | Image fills for the document's images: one upload URL per image, posted from the shell. |
 | A shell with Node.js and npm | Reading the PDF (a PDF library and a canvas package installed in the scratch folder), cropping images, posting uploads. |
-| Write access to the deck | Writing through the server needs a paid Full seat (Figma MCP server, checked 2026-10). It shows at the first write, in phase 5: a write that fails with a permission error stops the run with that message, and nothing is probed before. |
+| Edit access to the deck, on a plan that writes | `whoami`, where the server has it, names the plan and the seat before the first message (tool-notes.md "Plan and seat"); else it shows at the first write, in phase 5. A write refused for permission stops the run with that message. |
 
 Check the tools before the first message.
 Without the Figma server, stop and ask the user to connect it; without a shell, stop and say that the document cannot be read.
 `get_metadata` does not work on Slides files: read the deck with `use_figma` only.
 Optional: `get_screenshot` for a slide the user wants to see at a chosen size; inline screenshots inside `use_figma` cover the run.
-How these tools behaved in this skill's own phases is in [tool-notes.md](references/tool-notes.md); read it before phase 3.
+How these tools behaved in this skill's own phases is in [tool-notes.md](references/tool-notes.md); read it before phase 1.
 
 ## Inputs
 
@@ -74,8 +74,8 @@ Produces the **intake record**: the document, the file key, the scratch folder, 
    One missing: ask for it and stop.
    "Which document and which deck?
    A PDF path and the deck's link."
-2. Load Figma's guidance with `get_figma_skill`: the index, `figma-use`, `figma-use-slides`, and that skill's references for gotchas and the slide lifecycle.
-   Pass the skill names in `use_figma`'s `skillNames` as the guidance says.
+2. Load Figma's guidance: `figma-use`, `figma-use-slides`, and that skill's references for gotchas and the slide lifecycle.
+   Name the skills to `use_figma` where the guidance says to.
 3. Install the PDF reader in the scratch folder, and run every script from that folder as the working directory ([document-reading.md](references/document-reading.md) "Setup").
 4. List the slide grid with a read-only `use_figma` script: rows with their names, slides with id, name and child count.
    Every slide in that listing is protected; the audit compares against it.

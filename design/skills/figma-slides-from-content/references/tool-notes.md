@@ -2,11 +2,21 @@
 
 What the server and the Plugin API did in runs of this skill, by topic, as it holds now.
 Figma's own guidance (`figma-use`, `figma-use-slides` and its references) is the base; these notes add what the guidance did not say or said differently when met.
-A fact that can change names the month it was checked.
+
+## Figma's skills
+
+The Figma plugin of the agent's own app, or what that app has in its place, brings them as the host's skills, and Figma's help page links an archive of them, the repository `figma/mcp-server-guide` on GitHub, under `skills/` (read 2026-12).
+`get_figma_skill`, a server tool that returned them from an index at `skill://index.json` (met 2026-10), is not on Figma's public tool list (read 2026-12): use it where the server lists it.
+With none of these, read `skills/figma-use` and `skills/figma-use-slides` from that repository with the shell; where it cannot be reached, ask the user to install the plugin.
+
+## Plan and seat
+
+Writing needs edit access to the deck on a Professional, Education, Organization or Enterprise plan, and a Full seat where the deck is outside the user's drafts (Figma's pages, read 2026-12); a write of 2026-10 needed a Full seat.
+A Starter plan, or a seat that is not Full, on the plan the deck is in (`whoami` names every plan of the account) is said to the user before the document is read, with the question whether to go on, since the write may be refused.
 
 ## Return payload
 
-`use_figma` returns only the script's `return` value, capped at 20 KiB; a larger return fails the whole call and none of its edits land (Figma MCP server, checked 2026-10).
+`use_figma` returns only the script's `return` value, capped at 20 KiB when met (2026-10) and at 48,000 bytes by Figma's page (read 2026-12); a larger return fails the whole call and none of its edits land (met 2026-10).
 Inspection scripts aggregate (counts, sets of style strings, first characters) and never return node trees; a build returns ids and child counts.
 
 ## Slide rows
@@ -23,8 +33,6 @@ Inspection scripts aggregate (counts, sets of style strings, first characters) a
 ## Text sizing
 
 A text node given `resize(w, h)` after `textAutoResize = 'HEIGHT'` ends with that height and `textAutoResize = 'NONE'` (checked 2026-10).
-The order that works is width first, then `HEIGHT`.
-The signature in an audit: a text node with `textAutoResize === 'NONE'` and `height < fontSize`.
 Repair: set `WIDTH_AND_HEIGHT`, read the natural width, then `resize(width, height)` and `HEIGHT` again when it needs a fixed width or a non-left alignment, and recompute its `y`.
 
 ## Fonts
@@ -40,8 +48,6 @@ Repair: set `WIDTH_AND_HEIGHT`, read the natural width, then `resize(width, heig
   In a Windows PowerShell, `curl` is an alias of another command and refuses `-F`; use `curl.exe` or a POSIX shell.
 - URLs posted in parallel from background shells landed only one image; posting them one after another in one foreground command landed all (checked 2026-10).
   A node whose fill stayed `SOLID` after the round was not uploaded; request new URLs for those nodes only.
-- A raster crop with the page's background in its margins shows as a box on a colored slide.
-  Flood-fill the margins from the border to transparent before the upload (document-reading.md "Images"; the example script's `--transparent` mode does it).
 
 ## Addressing nodes
 
@@ -56,11 +62,10 @@ For a glyph check, group the mark and its text temporarily (`figma.group([...], 
 
 ## Scripts without spaces
 
-Figma wraps Korean, Japanese and Chinese text at any character, so a fixed-width box breaks a word where the width runs out.
+Figma wraps Korean, Japanese and Chinese text at any character.
 Explicit `\n` at the document's own line ends, with the box wide enough for the longest line, is the only reliable break; `textAutoResize = 'WIDTH_AND_HEIGHT'` with explicit breaks never wraps.
 
 ## Validation
 
-`get_metadata` is refused on Slides files; every check is a read-only `use_figma` script.
 `console.log` output is not returned.
 An error inside the script discards every edit of that call, so a long build is split into batches of three to five slides.
