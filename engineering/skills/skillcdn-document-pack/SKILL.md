@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git and Node.js in a checkout of the target repository, and whatever converts the user's formats on this machine, found at run time; for PDFs, Python 3.9 or newer with pdfplumber (and pypdfium2 for pictures) runs the skill's scripts; figures and scanned pages want a model that takes pictures, and one that takes none leaves them marked for a later run. Works in any agent that can read files and run a shell.
 metadata:
   author: skillcdn
-  version: "1.13"
+  version: "1.14"
   tools: skillcdn
 skillcdn:
   include:
@@ -26,7 +26,8 @@ The format is SkillCDN's and is not restated here ([the format](skill://gh/skill
 
 ## How the user is involved
 
-- **Questions:** three at most, asked in one message at the start and only when the request leaves them open: where the documents are, which repository or folder they go into (for a deployment's own directory, its origin and the pack's address), and what language they are written in when the sources do not say.
+- **Questions:** three at most, asked in one message at the start and only when the request leaves them open: where the documents are, which repository or folder they go into, and what language they are written in when the sources do not say.
+  Whether the repository is or will be private, where neither its page nor a command says, is asked with the layout checkpoint, which needs it.
 - **Checkpoints:** the layout plan, before anything is converted; the pack, after the check passes and before it is committed; the delivery.
   One short message each, in plain words; one word continues.
 - **Go-ahead:** when the user says to go ahead alone, the pack is committed without being shown first.
@@ -38,19 +39,18 @@ The format is SkillCDN's and is not restated here ([the format](skill://gh/skill
 | What | Used for |
 |---|---|
 | A shell with git and Node.js in a checkout of the target repository; Node.js 24 or newer for the check | The layout, the files, `npx @skillcdn/cli@latest check`, the commit. |
-| For a deployment's own directory instead: a working folder, the `skillcdn` command (0.7.0 or newer), and a token that may publish at the address, which the user gives in the environment (`SKILLCDN_URL`, `SKILLCDN_TOKEN`) or keeps with `skillcdn login --url <origin> <address> --publish`, never in the conversation, the pack or a note | `skillcdn publish` in place of the commit and the push. |
 | What converts each format on this machine, found at run time ([conversion.md](references/conversion.md) says how to look); for PDFs, the skill's `scripts/` where Python with pdfplumber is at hand ([pdf.md](references/pdf.md)) | Turning each source into Markdown, and checking each PDF page by page. A format nothing converts is reported, never guessed at. |
 | A model that takes pictures | Describing a figure and reading a scanned page. Whether the agent's model takes them is settled before any picture is opened, never by opening one, which can end the session; where it takes none, or nothing says, read [no-vision.md](references/no-vision.md) before the survey. |
 | Optional: Git LFS (`git lfs version`) | An original over what the host takes as a file as it is (100 MB at GitHub, checked 2026-10; another host's limit from its documentation, found by searching the host's name with "file size limit"), kept in the pack as a pointer the host serves the file for. LFS storage and bandwidth are metered by the host (GitHub gives an account a free quota and sells more; the account's billing page, which the owner opens, says what is left; checked 2026-10), so the layout checkpoint names each such file's size against it, and nothing is tracked before the user's word. |
-| Optional: the SkillCDN connection to the repository, or the `skillcdn` command on a directory (`npx @skillcdn/cli@latest` in its place where `skillcdn --version` is older than 0.7.0) | Trying the pack as an agent will meet it, before and after the push. |
+| Optional: the SkillCDN connection to the repository, or the `skillcdn` command on a directory (`npx @skillcdn/cli@latest` in its place where it is not installed or `skillcdn --version` is older than 0.7.0) | Trying the pack as an agent will meet it, before and after the push. |
 
 Check these before the first message.
-Without a checkout or, for a deployment's own directory, a working folder, stop: say that the pack is written into a checkout of a repository the user owns, and offer to make one (`git init` in a new directory, or a clone of theirs).
+For a pack that goes to a deployment's own directory (`local/<owner>/<name>`), where no git host is read, read [deployment-directory.md](references/deployment-directory.md) as soon as the request or the user's answer says so, before stopping for a missing checkout: it says what stands there for the checkout, the commit and the push.
+Without a checkout, stop: say that the pack is written into a checkout of a repository the user owns, and offer to make one (`git init` in a new directory, or a clone of theirs).
 Without a converter for a format, convert what can be converted, list the files that could not, and say what would convert them.
 A private repository is served only to the people the git host shows it to, by a deployment configured for signing in with its app installed on the repository:
 the address's page says how, a person's AI app connects with an access token the deployment issues them once signed in, and an agent with nobody to sign in uses a repository token that a signed-in person who can open the repository makes ([permissions](skill://gh/skillcdn/skillcdn/docs/specs/permissions.md)).
-A pack in a deployment's own directory (`local/<owner>/<name>`) is private only where its operator made it so, then read with the token that publishes or one the operator, the person's account page or `skillcdn login --url <origin> <address>` gives; it takes no Git LFS, and a file only up to the size the deployment sets.
-Say so in the first message for a private repository or such a directory, so that the user knows how their agents will reach the pack.
+Say so as soon as the repository is known to be private, so that the user knows how their agents will reach the pack.
 
 Links that start with `/` are files of the pack this skill is from, which is not the repository the documents go into: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -67,7 +67,6 @@ Links that start with `/` are files of the pack this skill is from, which is not
 
 Each phase produces a named artifact.
 Scratch files stay outside the repository, or in a set's `.convert/<stem>/` until their work is done ([pdf.md](references/pdf.md)); only the pack is committed or published.
-For a deployment's own directory, the working folder stands for the checkout throughout: making the pack private is asking its operator to, an original over the size the deployment takes stays out with the user's word, named at the checkpoint, and git, LFS and the commit apply only where the folder is a git repository.
 
 ### Phase 1: Survey
 
@@ -79,8 +78,8 @@ Produces the **inventory**: every source with its format, size, language, the st
    leaf through a scanned source's first pages and table of contents, enough to plan its chapters, the transcription waiting for phase 3; note a Word file with tracked changes or comments; and note which files are over what the host takes as a file as it is (Requirements), which go through Git LFS.
 2. Note what looks secret or personal (a credential, a person's data, a customer's material) and what the user may not mean (drafts, duplicates, older versions of a document that exists in a final form), beside the repository's visibility,
    read from the host's page of the repository (a private one carries the host's lock and label), from the host's own command where the shell has one (`gh repo view --json visibility` at GitHub), else from the user's word, which the checkpoint repeats; a repository with no remote has none yet, and where it is pushed decides.
-   The layout checkpoint lists each item, and the user decides to keep it, to leave it out of the converted text (which leaves it in the original, which the pack still carries), or to make the repository private;
-   where the repository is private already, the choice is between the first two, and an original that holds a live credential is named on its own, since whether it goes into `sources/` is the user's word too.
+   The layout checkpoint lists each item, and the user decides to keep it, to leave it out of the converted text (a line where it stood says that a passage was left out, never what it held; the original, which the pack still carries, keeps it), or to make the repository private;
+   where the repository is private already, the choice is between the first two, and an original that holds a live credential is named on its own, since whether it goes into `sources/` is the user's word too: the recommendation is to keep it out, its document then naming it in words.
    Nothing is left out on the agent's own judgment.
 3. Note the language of each source, and where one source mixes languages.
 
@@ -94,9 +93,7 @@ Produces the **layout plan** by layout.md: the document sets, the file for each 
    A chapter too long for one file becomes a folder of its sections with a map of its own.
 3. A manifest at the root with the document roots, the language and the root map as its `start`, the page every client is told to read first; a manifest of its own in a folder written in another language; the `license`, offered with the default layout.md "Manifests" gives (none for an organization's own documents in a private repository, a permissive one only where anyone may pass the text on);
    and, offered for a pack whose text should stay out of the deployment's embedding model or out of its search across packs, the `search` field that keeps it out, with the recommendation layout.md gives ([layout.md](references/layout.md), "Manifests").
-4. Where there is no git host, the working folder is the pack's original, since the deployment keeps only what was published: the plan names where it stays (a folder that is not wiped; a local git repository where git is at hand).
-   With none, or where someone else published since, `skillcdn pull <address> <empty folder>` fetches the tree in place first, the hidden profiles and records with it.
-5. The originals: each source file copied as it is into `sources/` of the document set its documents belong to ([layout.md](references/layout.md), "Document sets"), so that an agent reaches the figure, the table or the page a chapter was made from through the link a result gives;
+4. The originals: each source file copied as it is into `sources/` of the document set its documents belong to ([layout.md](references/layout.md), "Document sets"), so that an agent reaches the figure, the table or the page a chapter was made from through the link a result gives;
    a file over what the host takes as it is goes through Git LFS, named at the checkpoint since it needs the tool and the user's word.
    The images that carry meaning go beside their documents in `images/`.
 
@@ -152,14 +149,13 @@ Checkpoint, skipped on a go-ahead: the tree of the pack, the counts, the check's
 
 Produces the **commit**.
 
-1. Commit the pack's files and nothing else, as the repository's agreement says, naming any unrelated change left in the tree; among them a `.gitattributes` that marks the originals binary (`*.pdf binary`, a line per format, since git may take a PDF for text and change its line ends in another checkout) and names what LFS tracks.
+1. Commit the pack's files and nothing else, as the repository's agreement says, naming any unrelated change left in the tree; among them a `.gitattributes` that marks the originals binary (`**/sources/** binary`, since git may take a PDF or a text original for text and change its line ends in another checkout) and names what LFS tracks.
 2. Push only as the repository's agreement allows, with the user's word: a push to the default branch is what SkillCDN serves, and a repository with no remote waits, its delivery saying how it will be served once pushed.
    Read [serving.md](/engineering/docs/skillcdn/serving.md) before the push, for how to see which commit is served and how long it takes.
-   For a deployment's own directory, in place of the commit and the push, with the user's word: `skillcdn publish <folder> <address> --wait`, which checks the folder again and returns once the new tree is served; its answer (the commit, the version, what changes for agents) is shown as it is; a refusal changed nothing and names what to mend.
    Once served and connected (a private repository through the sign-in and the token the Requirements describe), ask one of the three questions through `search_repo`;
    read the section it names with `read_repo_file` and the offset and limit it gave, and outline one document with `browse_repo`, whose first page should name the document's original with where its bytes are and its pictures with their words.
    Without a connection, `skillcdn find <address> <words>`, `skillcdn file` and `skillcdn browse` do the three.
-3. Deliver in one message: the address or the directory; a publish's version, and that the operator or an administrator puts an earlier one back (`skillcdn versions <address>` lists them); how many documents and sections, what was left out, the files whose conversion lost something and where the source is, and what to do next (connect an agent;
+3. Deliver in one message: the address or the directory; how many documents and sections, what was left out, the files whose conversion lost something and where the source is, and what to do next (connect an agent;
    [skillcdn-document-answer](/engineering/skills/skillcdn-document-answer/SKILL.md) for a question put to the pack, [skillcdn-document-research](/engineering/skills/skillcdn-document-research/SKILL.md) for answers kept as notes in it).
 
 ### Adding to a pack
@@ -194,4 +190,3 @@ A new edition of a source replaces its original in `sources/` under the same fil
 | Inventory | The survey of the sources: formats, sizes, languages, structure, images, what stays out. |
 | Layout plan | The pack before it is made: sets, files, splits, maps, manifests, what stays out. |
 | Converter | What turns one format into Markdown on this machine, found at run time. |
-| Working folder | Where a pack for a deployment's own directory is made and kept between publishes. |

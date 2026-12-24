@@ -10,6 +10,7 @@ Look before converting, in this order, and tell the user what was found:
 1. A converter already installed: a document converter that reads many formats and writes Markdown (`pandoc --version`; it does not read PDF), a PDF text extractor with its companions (`pdftotext -v`;
    `pdftoppm` renders a page to an image and `pdfimages` pulls the pictures out, in the same poppler tools), the office suite's own command line (`soffice --version`), or a Python with the libraries that read PDF with the sizes of its text (PyMuPDF, `python3 -c "import fitz"`), Word and spreadsheets (`python3 -c "import ..."`).
    The host's own file reading often reads PDF, Word and spreadsheets too; when it does, it is the simplest path for a few documents.
+   Where none of these is there, a Word file, a deck or a workbook of the XML formats (`.docx`, `.pptx`, `.xlsx`) is a zip archive of XML that the standard library of the runtime at hand reads: a heading by its paragraph's style, a tracked change by its insert and delete elements, a slide's notes in a part of their own, the pictures as files in the archive.
    For a PDF, this skill's scripts are the first path where Python is at hand ([pdf.md](pdf.md)); their libraries are permissive, where PyMuPDF is AGPL and the poppler tools GPL, which matters where tools are handed on with a setup.
 2. Something installable without administrator rights, with the user's agreement: a package of the language runtime at hand (`pipx`, `npx`), named as the user's platform installs it that day.
 3. For images and scans, the agent's own vision model: look at the image, write what it shows.
@@ -19,8 +20,8 @@ A format nothing converts is reported with the files that have it, and what woul
 
 ## The originals
 
-Every source file goes into the pack as it is, copied unchanged into `sources/` of the document set its documents belong to ([layout.md](layout.md) "Document sets"), before anything is converted from it, and the document names it in its front-matter `source`.
-Its name is kept, except that spaces and the characters a link or an LFS pattern cannot carry are replaced with hyphens, and the set's map names the original by the name it had.
+Every source file goes into the pack as it is, but for one the user kept out at the layout checkpoint, copied unchanged into `sources/` of the document set its documents belong to ([layout.md](layout.md) "Document sets"), before anything is converted from it, and the document names it in its front-matter `source`.
+Its name is kept, letters of any script with it, except that spaces and the characters a link or an LFS pattern cannot carry are replaced with hyphens, and the set's map names the original by the name it had.
 It is what an agent opens when the converted text is not enough: a figure described in a sentence, a table flattened, a scanned page transcribed.
 A result names it with the document and says where its bytes are; the hosts send it as a download, so a place in it is said in words ("page 12 of the original").
 A file over what the host takes as it is (100 MB at GitHub, checked 2026-10) goes through Git LFS (`git lfs track "<pattern>"`, with the user's word), and a reader of the pack is sent to where the host serves the file.
