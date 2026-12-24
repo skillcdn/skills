@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git in the game's repository, a Godot project (another engine keeps the contracts and replaces the engine notes), and the board the team works on, a SkillCDN Console's through the `console` command where there is one. Recording clips needs Godot with a display. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.5"
+  version: "1.6"
   tools: godot
 skillcdn:
   translations:

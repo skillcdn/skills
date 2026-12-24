@@ -37,11 +37,11 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   A reader who had the files alone then ran it for three friends with a game to sell, a festival's date and twenty people to test with, through the page, the plan, the rules, a first look and the day the core was called wrong, no build opened (2026-12).
   What that run guessed (a date that is not the prototype's, people who saw a build outside the plan, who decides the look) was written in after it and not run.
   Untried: phase 6 with a build the run can open, the build check and the tuning against a game, the measures page with real players, a go-ahead run, a run with no search tool, an earlier design page or a repository as the input, rows for the market, and the hand-off to `godot-game-production`.
-- `godot-game-production` (1.5): a fresh run of 1.0 through the `skillcdn` command set up a young game repository with no board and no Godot on the machine (2026-12).
+- `godot-game-production` (1.6): a fresh run of 1.0 through the `skillcdn` command set up a young game repository with no board and no Godot on the machine (2026-12).
   It wrote the production sheet, committed the agreement and four format pages on the word, and worked a week of tasks back from a thirty-second clip, written as a plan file since nothing tracked it.
   1.2 and 1.3 were read as changes and not run.
   At 1.4 its keeper walked a review and a handover (phase 5) from the checkout's files, on a scratch repository with no board and no Godot, as far as a red check sent the piece back (2026-12).
-  1.5 adds what a build check needs (two builds under one seed, a play at a person's pace, a thing on and off) and what makes a simulated player worth believing, from a report of one game's making, and was not run.
+  1.5 adds what a build check needs (two builds under one seed, a play at a person's pace, a thing on and off) and what makes a simulated player worth believing, from a report of one game's making, and was not run; 1.6 takes the test plan's exact rules and first values as what the first build runs, not run either.
   Untried: a board on a console, with the hand-off to `console-agent-team-operations` and, for its tasks, to `console-agent-task-assignment`; a review on the game's screen, and a handover a next member took up; a clip recorded with Godot.
   What 1.3 says of the git host's workflow (the group a cancel is keyed by, what a path filter skips) is from the host's documentation, not from a run.
 - `pixellab-game-pixel-art` (2.0.1): the evidence for 2.0 is one agent's use of 1.x for one game over a month, one person deciding its look, not a fresh run of the new version.
