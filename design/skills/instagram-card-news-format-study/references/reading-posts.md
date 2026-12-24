@@ -12,6 +12,7 @@ The bio, the name line and the link in bio say what the account calls itself and
 
 ## Which posts to read
 
+A visible post that another account made (its link is under that handle) is listed in `profile.md` with the handle alone and, unless the user named it, neither opened nor read for the spec, since its format is that account's: it counts among the posts visible, not in the categories, their shares or the cadence, and the delivery says how many there were.
 The spec needs every slide type the account uses, and a type is only known from the slides.
 Read, slide by slide, at least one post of each kind the account has among the visible posts:
 
@@ -29,19 +30,16 @@ Read, slide by slide, at least one post of each kind the account has among the v
 Read every post visible without signing in (about a dozen at the time of writing): each carousel slide by slide, a single image as a one-slide post, a video at three frames.
 A type seen once stays tentative, what the account never does on a kind is only said of a kind read twice, and a spec written from half the visible posts missed the build the account used most.
 Only when the user limits the reading is the floor three kinds and two posts of the kind the user's own post will be (the account's most common kind when the request names none); told to read one post alone, that one is read, the profile left unopened, and every type of the spec is tentative.
-A post the user names is read whatever its kind.
 A post marked as an advertisement (the site's paid-partnership label, a hashtag that says so) is read like any other and counted in the kinds when the account's visible carousels are mostly such posts, since that is then the account's format; otherwise it is left out of a genre sample, and the count is said.
 A kind the table lacks gets a key of its own in `kinds`, named in plain words, and the delivery names it.
-One post named as the reference is read first and its kind is the user's; the account's other visible posts of that kind are read to confirm its types.
 
 An account often builds one kind several ways: a story as a long feature of sentences over photos, as a photo story carried by short boxed lines, or as a short news post of a cover and one or two photos with the facts in the caption.
 Name each build by its slide count and what carries the text, record the builds as `kinds` in the spec, and apply "two of the user's kind" to the build when the posts allow it.
-A video post is read at three frames for its text and layout (posts.md "A video post"); its motion is not part of the card format.
+A video's motion is not part of the card format.
 
 ## Stepping and reading
 
 Step each carousel and read every slide at zoom as posts.md "Stepping a carousel" and "Reading a slide" say, the whole carousel to its last slide; where no control steps it, stop and say so, because the slides' text is only in the images.
-Each slide's row is recorded before stepping on.
 
 ## Measuring sizes and colors
 

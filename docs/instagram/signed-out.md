@@ -8,6 +8,7 @@ What any browser does on any site is in [driven-browser.md](/docs/browser/driven
 
 A profile at `https://www.instagram.com/<handle>/` shows its name line, its bio and links, its counts, and a grid of about a dozen recent posts once the grid is scrolled to the end of what loads signed out; older posts, and in one run the weekend's posts, needed an account (checked 2026-10).
 The grid shows neither dates nor captions.
+A tile whose link is under another handle is that account's post, published with this one (checked 2026-12).
 Each tile links to a post page at `/<handle>/p/<id>/`, a video's to `/<handle>/reel/<id>/`, and a post page opens from its URL without an account, with every slide of a carousel and the whole caption ([posts.md](posts.md)).
 The profile also shows its highlights by name and cover: sets of stories, not posts, where an account may keep older card news the grid no longer shows (checked 2026-10).
 Signed out, a pinned post carries no label: posts at the head of the grid whose dates are older than the ones after them are pinned.

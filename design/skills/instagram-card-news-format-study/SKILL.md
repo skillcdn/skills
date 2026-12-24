@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a browser the agent can drive (navigate and report its URL, set the viewport, take a screenshot, click and hover with real input, zoom into a region, read the page's text, run a script in the page), or a shell with Node.js or Python and an installed Chrome, Edge or Chromium that a script of the run's own drives headless the same way; optionally a web search tool, to find a genre's accounts. No account and no sign-in. Works in any agent with a driven browser or such a shell.
 metadata:
   author: skillcdn
-  version: "1.20.1"
+  version: "1.21"
   tools: instagram
 skillcdn:
   include:
@@ -55,7 +55,6 @@ Where the first page fails, and fails again after a few seconds, while a second 
 
 A browser that cannot set the viewport is tried at its desktop width: zoom into one slide, and where its type reads, go on at that width and say so; where it does not, stop and say what is missing.
 A headless browser is the run's own: its viewport is set when its context is made and nothing is reset; its screenshots and its cookie state are files in a folder of the run's own under the host's scratch folder, read after each script run, never written into the spec folder, and removed when the run ends.
-No sign-in: the posts visible without an account are the sample, and the delivery says how many that was.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -95,7 +94,6 @@ Produces the **slide log** (`slide-log.md`, a table by [reading-posts.md](refere
 2. Open each post once, close the prompt, read its post object first (posts.md "The post object":
    the date, the slide count, the caption whole) into `profile.md`, then step the carousel with real pointer clicks on its next control (the browser's click, at its coordinates or on its element, or the headless script's mouse) and zoom into the post's region on every slide to read the type (posts.md "Stepping a carousel" and "Reading a slide").
 3. Record the row before stepping on: the account's own text counted in its script; the material's own text (a frame's subtitles, labels, a logo) noted for what it is and where it sits, and not counted; sizes, weights and colors as estimates, taken as reading-posts.md "Measuring sizes and colors" says and marked so.
-   A count is the row, not an impression.
 4. Read the caption whole (reading-posts.md "The caption") and record its parts in order, its endings, its mentions and its credit line.
 
 ### Phase 3: Derive the spec

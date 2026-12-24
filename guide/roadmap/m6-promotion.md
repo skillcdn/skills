@@ -35,7 +35,8 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   No version from 1.3 to 1.7 has had a fresh run: 1.6 was walked on paper against a ledger built locally, its one statement run on SQLite (2026-12).
   The ended hook of 1.7 runs that statement and was not run.
   Untried: a run with a token (the datasets, the domain, a campaign created paused and activated, the spend sync, the review).
-- `instagram-card-news-format-study` (1.20): fresh runs, local and served, studied named accounts to the delivery and read every post visible without signing in, with a browser tool and, from 1.5, by the headless route, through 1.14 (2026-11); two at 1.9 wrote a genre's common form from four and five accounts (2026-10).
+- `instagram-card-news-format-study` (1.21): fresh runs, local and served, studied named accounts to the delivery and read every post visible without signing in, with a browser tool and, from 1.5, by the headless route, through 1.14 (2026-11); two at 1.9 wrote a genre's common form from four and five accounts (2026-10).
+  At 1.21 a post another account made is left out of the spec, after a signed-out profile showed three such tiles among twelve (read in a browser, 2026-12); no study was run at 1.21.
   With the site walled from the host, six runs at 1.10 to 1.13 read at most a results page's thumbnails or six samples by eye, and designed the rest or took the stand-in (2026-10).
   A served run at 1.18 on an agent account's headless browser, whose tools act on elements, stepped one named post to its last slide and reached the delivery (2026-11); no run is recorded since.
   Untried: the frame-stack fields of the example, single images and videos read as the skill now says, an account whose visible posts show more than one carousel of each kind, the measured block edges, and a reference with its genre in one run, for something new.
