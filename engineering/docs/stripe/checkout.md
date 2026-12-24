@@ -82,6 +82,7 @@ a delivery whose row carries it is a no-op, any other is worked again, which is 
 
 Products and prices are created per mode with `POST /v1/products` and `POST /v1/prices`, the price with a `lookup_key` such as `<product>-<currency>-<interval or once>` that the code resolves at checkout time (`GET /v1/prices?lookup_keys[]=...&active=true`).
 A price is immutable: a price change creates a new price with `transfer_lookup_key=true`, which moves the key atomically, and archives the old one with `active=false` (prices reference, checked 2026-10).
+An archived price still bills the subscriptions made on it, so a change reaches new buyers alone and a subscriber renews at the price they were sold (manage prices page, checked 2026-12); moving them to the new price is the operator's own act on each subscription, after the notice their terms and their market's law ask for.
 The product's `id` can be chosen on creation (`<project>-<product>`), which makes the sync idempotent across runs: create, or on `resource_already_exists` update the name and description.
 A product's metadata carries the app's product id so that a dashboard reader can map back.
 

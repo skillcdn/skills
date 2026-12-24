@@ -33,7 +33,7 @@ CREATE TABLE orders (
   currency TEXT NOT NULL,
   discount_amount INTEGER NOT NULL DEFAULT 0,   -- what Stripe's promotion code took off, written at settlement through fromMinorUnits, in whole units as amount is
   promotion_code TEXT,                          -- the code used, from the session, written at settlement
-  status TEXT NOT NULL DEFAULT 'pending',       -- pending | paid | refunded | disputed | expired (the session expired unpaid) | failed (a delayed payment failed)
+  status TEXT NOT NULL DEFAULT 'pending',       -- pending | paid | refunded | disputed | expired (the session expired unpaid) | failed (a delayed payment failed, or the session could not be created)
   payment_key TEXT,                    -- the PaymentIntent id (`free_<session id>` for an order Stripe completed with no payment)
   method TEXT,                         -- card, link, ... from the charge; 'code' for a free order
   buyer_email TEXT,                    -- from Checkout's customer_details for a guest
@@ -150,11 +150,20 @@ The session names no `payment_method_types`, so that Checkout shows every method
 - `POST /api/orders`: body `{ productId, subjectId?, locale? }`.
   Validates the product, finds the buyer (member session, else the guest cookie, set here when missing), fixes the currency from the market, runs the attribution providers (below) and stores their result in `attribution`,
   creates the order row as `pending` at the full price with the deployment's `livemode`, and creates the Checkout Session with the parameters of checkout.md's table (`adaptive_pricing[enabled]=false` among them) and answers `{ ok, orderId, url }`; the client navigates to `url`.
+  One thing is paid for once, so before a row is made: a subject for which `isUnlocked` holds answers 409 with where it is, and, for a recurring product, a member for whom `hasActivePlan` holds is sent to the portal, since a second Checkout would bill them twice a period.
+  A `pending` order of the same buyer, product, subject and currency made in the last day is used again, not made again (read by the subject's index, or the member's where there is no subject), and every session is created with its order's id as the `Idempotency-Key`:
+  Stripe answers the first session to a repeated key while it keeps it, a day at least, which is a session's own default life (API reference "Idempotent requests", read 2026-12; not run), so a later press or tab opens the same payment page, and one session is paid once; two presses at one moment may still make two orders, settled and marked as two buyers' are.
+  The saved answer is kept whatever it was, a `500` too, so an order whose session could not be created is set `failed` and never used again; a repeat refused because the first is still in progress was not saved and is tried again.
+  Where Stripe refuses the repeat because a parameter changed (the locale, a partner's code), a new order is made.
+  Two buyers on two devices can still both pay for one subject: each is settled as it is, and the operator panel marks the later one.
   Rate limit: no more than six pending orders per subject or device in ten minutes.
   A partner link's code, when the project has them, is passed to Stripe as checkout.md says of promotion codes; an order Stripe completes with no payment (a 100 percent code) is settled by the same confirmation and webhook path, never by the app alone.
 - `POST /api/payments/confirm`: body `{ sessionId }` from the success page.
   Retrieves the session, finds the order by `metadata.order_id` or `client_reference_id`, and settles as checkout.md "Confirming a payment" says: the session's `livemode` equals the deployment's; the currency equals the order's; `amount_subtotal` equals the order's amount in minor units;
   `amount_total` is the subtotal minus the discount Stripe reports, which is written to `discount_amount` with the code from the breakdown; `payment_status` is `paid`, or `no_payment_required` with a total of 0 for a free code; a session complete and `unpaid` (a delayed method) answers that the payment is being processed, and the webhook settles it later.
+  A subscription sold with a trial is due nothing on its first day, so its session's amounts are not the price and the rule above would refuse it:
+  there the price is checked on the subscription (`GET /v1/subscriptions/<id>`: its item's price `unit_amount` and `currency` equal the order's, its `trial_end` set, since by the time an event is worked the trial may be over), and the order is settled as a zero-amount one, the whole price as `discount_amount` and `method` `trial`, its money counted from the first paid renewal.
+  Its `payment_status` is `paid`, for the trial's zero invoice (API reference, read 2026-12); what it carries in `amount_subtotal` and `amount_total` was not seen in a run: verification.md's subscription step reads them in the sandbox before this branch is trusted.
   Answers `{ ok }` to anyone with the session id and the order's product, grant and where to go next only when the caller's member session or guest cookie matches the order.
   An already paid order answers success without granting again; a refunded or disputed one answers 409, and the success page shows its own message for that case rather than "nothing was charged".
 - `POST /api/webhooks/stripe`: raw body, signature check (503 when the secret is unset, 400 on a bad signature), an event whose `livemode` disagrees with the deployment's answered 200 ignored, then by event type as checkout.md "The webhook endpoint" lists;
@@ -266,6 +275,8 @@ The hooks are where other integrations attach: the ads integration adds an attri
 
 The project's local secrets example file gains the names with comments: `STRIPE_SECRET_KEY` (the sandbox's key locally, the restricted runtime key on the Worker), `STRIPE_WEBHOOK_SECRET` (the CLI listener's locally, the endpoint's on the Worker), `STRIPE_MODE` (`sandbox` locally; on the Worker a var in the Wrangler configuration, `sandbox` until the live switch sets `live`).
 When the Wrangler configuration declares `secrets.required`, the two secret names are added there, since local development loads only the listed names.
+On a typed project (`cloudflare.config.ts`, what `cloudflare-new-app` writes) the two secrets are declared with `bindings.secret()` and the mode is `STRIPE_MODE: bindings.text("sandbox")` ([platform.md](/engineering/docs/cloudflare/platform.md) "The configuration file"), `PROJECT` is its `worker.name`, and the secrets go to the Worker by automation.md's `cf` form;
+its dev server handed a local webhook route the declared names alone (seen 2026-12; the text binding was not run).
 `DEPLOY.md`'s secrets section and `docs/payments.md` list them.
 No key goes into `wrangler.jsonc`'s `vars`.
 
@@ -281,7 +292,8 @@ an event tagged for another site settles nothing; an expiry moves only a `pendin
 every order of a dispute's creation, its close as won or lost, a partial and a full refund, with redeliveries mixed in, ends in the same grant, the one the final facts call for, also on an order whose percent code left a discount with decimals; two disputes on one payment keep the grant revoked while either is open or lost, and a lost one won later restores it whichever of its events comes first;
 a refund and a dispute of a subscription's first charge and of a renewal's are matched through the invoice (a stubbed Stripe answering the invoice payment and the invoice) and change only that payment's grant; each statement of those batches is bound with exactly as many values as its highest parameter number, which D1 requires:
 the stack's in-memory D1 fails such a batch itself, and a test on a plain SQLite driver checks the count, since node:sqlite binds a missing one as NULL;
-the Checkout form for a one-time and a recurring product carries the order id and the site's tag in every place, the promotion code switch and the Managed Payments field, and no buyer data in metadata; the confirmation reveals the grant only to the matching cookie; the dictionary of product copy has every locale.
+the Checkout form for a one-time and a recurring product carries the order id and the site's tag in every place, the promotion code switch and the Managed Payments field, and no buyer data in metadata; the confirmation reveals the grant only to the matching cookie;
+the orders route refuses an unlocked subject and a member with an active plan, and gives a second press the pending order it has; a trial's session settles by the subscription's price and counts as no revenue; the dictionary of product copy has every locale.
 
 ## `docs/payments.md` template
 
@@ -306,7 +318,7 @@ Buy button on <page> -> POST /api/orders -> Stripe Checkout -> /pay/success -> P
 Orders table: the funnel, with the checkouts that expired and the failed attempts' decline codes, which say why buyers did not pay; an order whose dispute took the money (a chargeback open or lost, not an inquiry) counts as refunded until the dispute is won. Settled revenue: Stripe's balance transactions (see the ledger page of the pack); the operator panel syncs them. Zero-amount orders are excluded from the numbers. On a shared account the ledger is read by this site's tag.
 
 ## Operator panel (spec)
-Orders list (search by email or id, status, amounts, discount, refund and dispute state, failed attempts, the PaymentIntent id linked to Stripe's dashboard page); checkouts started, expired and failed by day, with the decline codes; a refund action that calls POST /v1/refunds with the order's payment key, confirmed and audited; revenue by day and market from the ledger; webhook health (last events, the endpoint's status); subscriptions with status and period. A key with Balance Transactions Read, Charges Read, PaymentIntents Read and Webhook Endpoints Read for the figures; a key with Refunds Write and PaymentIntents Read only where the panel refunds.
+Orders list (search by email or id, status, amounts, discount, refund and dispute state, a paid order whose subject an earlier paid order already unlocked marked as paid twice, failed attempts, the PaymentIntent id linked to Stripe's dashboard page); checkouts started, expired and failed by day, with the decline codes; a refund action that calls POST /v1/refunds with the order's payment key, confirmed and audited; revenue by day and market from the ledger; webhook health (last events, the endpoint's status); subscriptions with status and period. A key with Balance Transactions Read, Charges Read, PaymentIntents Read and Webhook Endpoints Read for the figures; a key with Refunds Write and PaymentIntents Read only where the panel refunds.
 
 ## Done by a person
 <the dashboard checklist with the menu paths of the day, ticked as GET /v1/account shows them set>

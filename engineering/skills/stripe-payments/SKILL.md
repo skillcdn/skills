@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js, npm, git and curl in a checkout of the project with its dependencies installed, a Stripe account the user can create keys for, network access to api.stripe.com, and the Stripe CLI (installed with npm) for local webhook tests. The live phase needs the project deployed with cloudflare-deploy. A browser the agent drives is optional, for the test payments. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.6"
+  version: "1.7"
   tools: stripe
 skillcdn:
   include:
@@ -161,7 +161,7 @@ One message: where the buy flow is, what a purchase grants, what was created on 
 |---|---|
 | A test payment settles the order once, grants what the plan says, a resent event changes nothing, a refund and a dispute do their bookkeeping, the free code costs nothing and counts as nothing, an event of the other mode is ignored, the check passes | Accepted |
 | The flow passes but the project is not deployed yet, the live switch waits on the user's activation or keys (on an open site the sandbox key and endpoint leave the Worker until then, as verification.md says), or a test payment could not be made | Accepted with the gap named in `docs/payments.md` and the delivery |
-| An order is settled twice, a client-reported amount is trusted, a webhook with a bad signature or of the other mode is processed, a secret appears in a file or a message, paid content shows free because a key is missing | Redone before anything is committed |
+| An order is settled twice, a second payment page opens for a thing already bought or a plan already running, a client-reported amount is trusted, a webhook with a bad signature or of the other mode is processed, a secret appears in a file or a message, paid content shows free because a key is missing | Redone before anything is committed |
 
 ## Hard rules
 

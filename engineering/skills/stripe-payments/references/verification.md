@@ -17,7 +17,8 @@ Use the numeric loopback address: a hostname can resolve to IPv6 while the serve
 
 ## The order path
 
-With a browser the agent drives: open the buy surface on the dev server, press the button, try the declined card `4000 0000 0000 0002` on the hosted page (testing page, checked 2026-12), then pay with card `4242 4242 4242 4242`, any future expiry, any CVC and any postal code, and come back.
+With a browser the agent drives: open the buy surface on the dev server, press the button, try the declined card `4000 0000 0000 0002` on the hosted page (testing page, checked 2026-12), then pay with card `4242 4242 4242 4242`, any future expiry, any CVC and any postal code, and come back;
+a second press of the button before paying opens the same payment page, and one after it answers that the item is already unlocked.
 Without one, ask the user: "Open <local address>/<buy page>, press the buy button, and on Stripe's page first try card number 4000 0000 0000 0002, which is refused, then pay with 4242 4242 4242 4242, any future expiry date, any three digits, any postal code; tell me when you are back on the site."
 Then read the ledger: the order is `paid` once, with the PaymentIntent id and the method; the entitlement row exists (or the subscription row with `active` or `trialing`); `payment_events` holds the `checkout.session.completed` row from the webhook, its `processed_at` set, and the `notify:` guard when a notification hook exists; the success page shows the purchase.
 Then resend the event (`stripe events resend <event id>`, the id from the listener's file): the handler answers "duplicate event" and nothing changes.
@@ -41,7 +42,9 @@ The sandbox's test promotion code typed on the hosted page: the session complete
 
 ## Subscriptions
 
-When something recurs: the first payment settles the order and creates the subscription row; `stripe trigger invoice.paid` proves the renewal branch's wiring; the cancel route sets `cancel_at_period_end` on Stripe and in the row; the portal route answers a `billing.stripe.com` URL.
+When something recurs: the first payment settles the order and creates the subscription row;
+with a trial, the completed session's `amount_subtotal`, `amount_total` and `payment_status` are read first and build.md's trial branch held against them, and a second press of the subscribe button by the same member opens the portal;
+`stripe trigger invoice.paid` proves the renewal branch's wiring; the cancel route sets `cancel_at_period_end` on Stripe and in the row; the portal route answers a `billing.stripe.com` URL.
 A test clock (`POST /v1/test_helpers/test_clocks` and a customer created on it) advances time through a renewal when the plan wants the renewal grant proven end to end; otherwise the renewal is reported as proven at the wiring only.
 
 ## The project's own check
