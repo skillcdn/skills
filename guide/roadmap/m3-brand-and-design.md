@@ -20,11 +20,12 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
 
 - `figma-slides-from-content`: a fresh run moved a ten-page company profile into a deck of twelve styled slides and reached the delivery, both checkpoints as written (2026-10).
   Untried: a slide the user edits mid-run, a document in a script with spaces, a deck with a single content slide.
-- `html-deck-from-outline` (1.9): a fresh run of the served 1.2 made a Korean kickoff deck from meeting notes, the house-style check on and both checkpoints as written (2026-10).
+- `html-deck-from-outline` (1.10): a fresh run of the served 1.2 made a Korean kickoff deck from meeting notes, the house-style check on and both checkpoints as written (2026-10).
   Fresh runs made a business plan in the report register with a feedback round on the whole deck's look, at 1.4 and rerun at 1.5, and at 1.5 a deck in the proposal register from a one-line request, with its own research, a look picked by the variation skill's route and two notes answered (2026-11).
-  The helper was run at 1.7 with no route and on the Node route, and at 1.8 on test decks, where the Python route printed its PDF and its layout report (2026-11).
-  No fresh run from 1.6 on; 1.9 was read against the writing set by a fresh agent.
-  Untried: a fresh run of 1.6 or later, an answer that leaves the gaps to the agent, the bare-browser route, a finished deck to match, a client's logo, a photograph.
+  A fresh run of 1.9 made an English board report of ten pages from nine lines of notes on the Node route, the gaps left to the agent and a note on density answered: its report was empty and six of its eight body pages ended at half the page (2026-12).
+  At 1.10 the helper's fit was rendered on a ten-page report of that run's content and on a seven-page proposal with a loop, numbered rows and a Gantt chart, on the Node route, every page looked at; the bare browser's route printed its PDF with the sizes as written.
+  The plan's rule on length and the density verdict were not run from a fresh session.
+  Untried: a fresh run of 1.10, the fit on a diagram, brand panels and profiles and on the Python route, a finished deck to match, a client's logo, a photograph.
 - `html-product-deck` (1.2): a fresh run of the served 1.0 took a request for a product deck introducing one feature of a console to a delivered thirteen-slide deck under a go-ahead, every screen drawn and three render rounds to no finding (2026-11).
   No fresh run of 1.1 or 1.2; at 1.2 the renderer was run on the market report's two-slide skeleton, and no product deck was rendered again.
   Untried: 1.1 or later from a fresh session, the four-looks route and its seam with `html-design-variations`, captured screens, a deck shown on a call, a language other than Korean, and the cut-page case the double shot is for.

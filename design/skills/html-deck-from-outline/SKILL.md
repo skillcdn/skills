@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Python 3 for the helper and a Chromium-family browser (an installed Chrome or Edge, or Playwright's) for the PDF, the layout report and the contact sheet; the helper prints with Playwright from Python, with Node.js and playwright-core, or with the browser's own print, whichever the host has, and says which. Without any browser the HTML is still delivered and the PDF is printed by the user. Works in any agent that can write files, run a shell and look at an image.
 metadata:
   author: skillcdn
-  version: "1.9.1"
+  version: "1.10"
   tools: browser
 skillcdn:
   include:
@@ -34,7 +34,8 @@ The only tool beyond the shell is a browser.
   One short message each.
 - **Go-ahead:** both checkpoints skipped, the recommended register taken; the delivery still shows the sheet and names what was fixed after looking at it.
   An answer that leaves the gaps to the agent ("use your judgment") is not a go-ahead.
-- **Changes mid-run:** a note on the whole deck's look or register re-enters at the register, chosen again from its words and shown on the look sheet first (registers.md "Mid-run notes", [reviewer-notes.md](references/reviewer-notes.md)), a note on composition at the design floor for every slide, a note on one slide at its entry in the deck file.
+- **Changes mid-run:** a note on the whole deck's look or register re-enters at the register, chosen again from its words and shown on the look sheet first (registers.md "Mid-run notes", [reviewer-notes.md](references/reviewer-notes.md)), a note on composition at the design floor for every slide,
+  a note on density ("a wall of text", "let it breathe", "too thin") at the plan for every slide, a note on one slide at its entry in the deck file.
   Every round edits the deck file, renders the whole deck, measures it, reviews the sheet and delivers HTML and PDF again; neither is ever edited by hand.
 
 ## Requirements
@@ -42,7 +43,7 @@ The only tool beyond the shell is a browser.
 | What | Used for |
 |---|---|
 | A shell with Python 3 | The helper `scripts/render.py` in this directory: HTML, PDF, the layout report, the sheets. Without it, [layout.md](references/layout.md) gives the geometry and the markup of every block, enough to write the HTML by hand. |
-| A Chromium-family browser | The PDF, the report and the sheets, through the first route the host has: Playwright from Python; Node.js with `playwright-core`, through `PLAYWRIGHT_FROM` from a project that has it, else installed by the helper on its first run into a tools folder in the user's cache (said in the first message); the installed browser's own print and screenshot, which gives no layout report, said in the delivery. Without any browser, deliver the HTML and say the PDF is printed from the browser's print dialog with background graphics on. |
+| A Chromium-family browser | The PDF, the report and the sheets, through the first route the host has: Playwright from Python; Node.js with `playwright-core`, through `PLAYWRIGHT_FROM` from a project that has it, else installed by the helper on its first run into a tools folder in the user's cache, or the folder `DECK_TOOLS` names (said in the first message); the installed browser's own print and screenshot, which gives no layout report, said in the delivery. Without any browser, deliver the HTML and say the PDF is printed from the browser's print dialog with background graphics on. |
 | A way to look at an image | The look sheet and the contact sheet are looked at by the agent; without an image reader, stop and say so. |
 | The organization's tokens and logos | From its brand file, a previous deck or its site, written into the deck file; the defaults in layout.md otherwise, said in the delivery. |
 
@@ -61,7 +62,7 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 | Theme and logos | From the organization's files or the matched deck; a second brand color is `accent`; the client's logo only from an asset the organization holds. |
 | Tool marks | A named product's mark from its brand page (search its name with "brand assets") or a public brand-icon set, named in the delivery; never a generic icon; where none is found or the request forbids it, the name in type. |
 | Photographs | For a report's cover or a slide: files the organization or the user holds; asked once where the register calls for one and none is at hand; a slide without one takes a definition list. |
-| Cover, closing, footer | Title lines, one tagline; a report's kind label, meta rows (the author and the organization from the first message, today's date in the deck's language, the classification from the audience) and document name; contact lines as the organization's decks carry them, else the thanks line and the mark. A product without a name is named by what it does. |
+| Cover, closing, footer | Title lines, one tagline; a report's kind label, meta rows (the author from the first message, the date of the meeting the deck is for, else today's, in the deck's language, the classification from the audience; a row nobody gave a value for is left out and listed in the delivery, never printed as "to be confirmed") and document name; contact lines as the organization's decks carry them, else the thanks line and the mark. A product without a name is named by what it does. |
 | People | The organization's own profile cards; nothing a record does not say; without records, the name and the role from the outline, the rest marked to be confirmed. |
 | Output names | `YYYY-MM-DD-<client>-<subject>` for the three files, short lowercase ASCII slugs, `<client>` dropped where there is none; where the organization keeps such documents, else next to the outline, else a folder named for the subject under the working directory. |
 | Everything else | Derived and shown at the plan checkpoint: the sections, the slide types and blocks, the file names, what was left out. |
@@ -71,7 +72,8 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 ### Phase 1: Read the outline into slides
 
 Read the whole outline, then, before the first slide's text, the writing set's [readers.md](/docs/writing/readers.md), [sentences.md](/docs/writing/sentences.md) and [facts.md](/docs/writing/facts.md), and for an external deck [outside-readers.md](/docs/writing/outside-readers.md) and [house-style.md](/docs/writing/house-style.md); the deck's own forms win.
-Derive the register and plan the slides with that register's composition rules and block table in registers.md: every slide a type and one to three blocks, so that nothing has to shrink; no two consecutive slides share a layout; a report opens with its contents (that slide carries no section label) and carries a section label on every other body slide.
+Derive the register and plan the slides with that register's composition rules and block table in registers.md, as many slides as the outline fills and no more (registers.md "Rules for both"):
+every slide a type and one to three blocks, so that nothing has to shrink; no two consecutive slides share a layout; a report opens with its contents (that slide carries no section label) and carries a section label on every other body slide.
 A section the outline gives nothing for is one slide that says what is to be confirmed, or is dropped and listed at the checkpoint.
 Keep the outline's own words.
 Apply the design floor while planning.
@@ -97,7 +99,8 @@ python render.py <deck.json> <look.html> --look <look.png>
 ```
 
 It refuses an external deck that fails the style check and lists each offending string with its path: fix the deck file and run again (`--no-check` renders a draft anyway; never a delivery).
-It writes the HTML with the images embedded, prints the PDF through the first browser route the host has and says which, writes the layout report when a driver is there, and tiles the sheet (layout.md "Printing, the layout report and the contact sheet").
+It writes the HTML with the images embedded, sets a content slide whose blocks end short of the page larger until they use it (up to 1.3 times, said in a line),
+prints the PDF through the first browser route the host has and says which, writes the layout report when a driver is there, and tiles the sheet (layout.md "Printing, the layout report and the contact sheet").
 
 ### Phase 4: Review
 
@@ -124,7 +127,8 @@ The next change is made in the deck file.
 | A business plan or a report composed as a poster: one photograph, big type, no figures | Rebuilt in the report register |
 | A report slide whose table, figures or schedule fills the page, every figure with its source or tag | Pass |
 | The report names an overflow, a cut, an overlap, a lone word, a wrapped value or a padded box | Fixed in the deck file (fewer words, a split slide, a wider column, a shorter label, a block the content fits or a smaller `row_h`), rendered again; never in the CSS, never by hand |
-| A content slide filled under the threshold, or one whose blocks end in the upper half though the report passed it | A second block joins it, or a block grows (a larger statement `size`, a taller `row_h` or `h`), with content from the outline, the answers or the research; `valign: "center"` only moves it, counts for neither, and is for a slide that is one statement; rendered again |
+| A content slide filled under the threshold after the helper set it larger, or one whose blocks end in the upper half though the report passed it | The outline has more for it: a second block joins it. It has no more: the slide is merged into its neighbour of the same section, and the deck is a page shorter. Never a fact repeated from another slide to fill one, and never a slide left thin; `valign: "center"` only moves it and is for a slide that is one statement; rendered again |
+| "A wall of text", "let it breathe" | Fewer words on every slide before a smaller type: a sentence to a phrase, a cell to a number, the detail a reader can do without cut and listed in the delivery; a slide that still holds three full blocks is split. The fill threshold still holds: air is larger type and wider rows, not an empty half |
 | A figure in a report without its source or its tag | Tagged before the render |
 | A note on the whole deck's look | The register chosen again from its words (a company presentation is a report), the look sheet shown, every slide rebuilt; a second such note goes to the user with both look sheets |
 
@@ -134,7 +138,7 @@ Rejected on sight in both registers; registers.md adds each register's own.
 Checked on the sheet in phase 4.
 
 - Same-size cards of icon plus heading plus text as the page structure, and nested cards.
-- Big-number tiles with small labels as the way to show figures; a report's `kpi` carries its source or tag and a sentence, one to three per deck.
+- Big-number tiles with small labels as the way to show figures; a report's `kpi` carries its source or tag and a sentence, one to three figures per deck beside the ask's own panel.
 - A label above a heading other than a report's section label from its contents; section numbers where the sequence carries no information.
 - Gradient text, decorative blur, thick colored left borders, emoji or glyphs standing in for icons, a generic icon standing in for a named product.
 - Line breaks inside words, a lone word on a second line, a value that wraps in a list, a tile or a cell.

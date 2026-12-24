@@ -20,7 +20,8 @@ A fact that can go stale names where it was seen and the month.
   With the bare browser alone it is skipped with a message, and the review relies on the sheet; the delivery says so.
 - A fill under the threshold on a slide with `valign: "center"` measures the blocks' own height, not their position: a centered short list is still a thin slide.
 - The fill spans the outermost block edges and says nothing of the lower part of the page: slides measured 0.63 to 0.77 (a stack of three rows at `row_h` 1.25in beside one line each, a statement beside five facts) read as half-used on the sheet, and a run's first fix was to center them.
-  The sheet decides, and the fix is content.
+  The sheet decides.
+- A deck from nine lines of notes rendered at the sizes as written ended six of eight body pages at half the page with an empty report, and its run repeated figures across slides to pass the threshold; set larger by the helper, such pages measured 0.71 to 0.85 with nothing added, and a slide of three or four facts beside a statement stayed under the threshold: that one is merged.
 - The lone-word check compares the last line's width with the last word's; a line that mixes type sizes can be reported once too often, and the sheet decides.
 
 ## The contact sheet

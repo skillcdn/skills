@@ -20,7 +20,12 @@ The look sheet (SKILL.md, phase 1) shows the cover and one body slide, the one t
 
 - **Content from the outline and the user's answers.**
   A figure the outline gives is tagged with where it comes from (the organization's own count, a pilot's result); one the outline does not source, and anything the user left open, is "to be confirmed", in the deck's language.
+  A figure of the organization's own that the user's notes state is tagged as theirs ("Clinic records, Q3"), not "to be confirmed".
   A section the outline gives nothing for is one slide that says what is to be confirmed, or is dropped and listed at the plan checkpoint; the length rules below bend before this rule.
+- **As many slides as the outline fills.**
+  A fact stands on one slide; the slides after it refer to it and do not print it again.
+  Two thin slides of one section are one slide: nine lines of notes make a report of six to eight pages, not twelve.
+  The block tables below are written for a plan; another kind of document (an operating review, a status report) takes the row whose content is nearest (its results as the summary, its measures as a table, its decisions as the ask) and leaves out the rows it has nothing for.
 - **A schedule only as the outline gives it.**
   Months make a Gantt chart; a horizon without months ("the first year") makes `steps` in stages or a `timeline` by quarter, the split said to be the agent's in the delivery; no cadence, no interim date, no "weekly" the outline does not say.
   A range given for several items in sequence is split, and the delivery says the split is the agent's.
@@ -98,7 +103,7 @@ The composition rules:
 - **A section label only from the contents.**
   The label above a title is the section's number and name, never a kicker written for one slide.
 - **Figures carry their source.**
-  A `kpi` panel (one to three figures per deck, each a value with its unit, a label in one sentence, and its source or its tag) or a `table` with a `note` line naming the sources.
+  A `kpi` panel (one to three figures per deck beside the ask's own panel, each a value with its unit, a label in one sentence, and its source or its tag) or a `table` with a `note` line naming the sources.
   An amount the outline does not give (the ask) is a panel whose value is "to be confirmed", or the numbered list alone.
 - **Facts in rows are a table:** the features and their value to the user, the revenue lines, a comparison; a header row and the first column bold.
   A wide table splits across two slides rather than shrinking its type.
@@ -131,6 +136,7 @@ Blocks for this register:
 |---|---|
 | On the whole deck's look or register (plain, not professional enough, not the kind of document expected, too much like a poster) | The register, chosen again by "Which register" with the note's own words: a note that names a kind of document ("like a company presentation", "like a business plan", "like a proposal") takes the register that table gives it, which may be the one in use, and "presentation" or "PT" for a company's own deck is a company presentation, a `report`; a note that only calls the deck plain or not professional takes a proposal to the report and keeps a report a report, its rules re-read |
 | On composition (predictable, too many icons, boxes everywhere) | The design floor, every slide |
+| On density (a wall of text, let it breathe, too thin) | The plan, every slide: SKILL.md "Verdicts" says what is cut and what is merged; the register stays, and no look sheet is shown |
 | On one slide's content | That slide's entry in the deck file |
 
 More on a row, by its first cell:

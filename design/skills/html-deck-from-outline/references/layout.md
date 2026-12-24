@@ -140,9 +140,17 @@ A mark is never recolored; a colored mark sits on white, so the node that carrie
 - A page that overflows prints a cut: the fix is in the deck file (fewer words, fewer items, a split slide), never in the CSS.
 - **The layout report** (`--report <json>`) measures the rendered page in the browser before the PDF is printed, and names each finding by the block's `data-path`:
   a block or a header beyond the page or below the content frame, text cut inside a box, two text elements whose boxes overlap, a title or a list item whose last line is one word alone, a fact value, a row title, a KPI value, a Gantt bar text or a stack label that wraps, a box in the body (a background or a border, no mark inside,
-  not a stack's aside, 0.75in or taller) four times taller than the text in it when that text is twelve characters or more, and a content slide whose blocks use less than the fill threshold of the body's height (0.5 by default, `--fill` sets it; a lower half left empty is what the floor rejects; the contents slide is exempt).
+  not a stack's aside, 0.75in or taller) four times taller than the text in it when that text is twelve characters or more, and a content slide whose blocks use less than the fill threshold of the body's height (0.6 by default, measured after the fit below, `--fill` sets it; a lower half left empty is what the floor rejects; the contents slide is exempt).
   It needs a driver (Playwright from Python or Node); with the bare browser alone it is skipped with a message, and the review says so.
   By hand, the same measurements come from `getBoundingClientRect` on every `[data-path]` element and on the text leaves of a slide, and from `Range.getClientRects` for the line boxes.
+- **Fitting a short page.**
+  Before anything is printed the helper measures every content slide once in the browser and sets one whose blocks end short of the page larger, type, rules and boxes together, in steps of a tenth up to 1.3 times.
+  It stops before the blocks pass nine tenths of the body, a block leaves the page's width, a statement takes a fourth line, or a value takes a second line (a fact's value, a row's title, a table cell).
+  No slide is set more than two steps above the deck's fullest slide, so that one deck keeps one scale of type; widths written in inches (`columns`, a table's, `split`, `stack`) keep their share of the page.
+  The step is written into the HTML as the slide's `--fit`, which the PDF, the sheets and the report all read, and the report names it as `fitted`.
+  It needs a driver; on the bare browser's route the sizes stay as written, said in a line.
+  `fit: false` on a slide or in `meta`, or `--no-fit`, turns it off: for a deck matched to a finished one, whose sizes are that deck's.
+  By hand, the same is `zoom` on the body's blocks, with each inch width divided by it.
 - **The contact sheet** (`--sheet <png>`) tiles the pages three per row at a small size: from the PDF with PyMuPDF where it is installed; else from the HTML, which the helper lays out three per row with `zoom` into a sheet page beside the PNG and screenshots with the browser route it has.
   **The look sheet** (`--look <png>`) is the same for the cover and one body slide in each register, two per row with the register as the label, and skips the style check.
   **One page at full size** (`--page <n> <png>`) is the screenshot of that slide alone, for a closer look.

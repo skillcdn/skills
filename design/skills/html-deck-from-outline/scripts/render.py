@@ -3,7 +3,7 @@
 
 Usage:
   python render.py <deck.json> <out.html> [--pdf <out.pdf>] [--report <out.json>] [--sheet <out.png>]
-                   [--page <n> <page.png>] [--fill <ratio>] [--route python|node|bare] [--no-check]
+                   [--page <n> <page.png>] [--fill <ratio>] [--route python|node|bare] [--no-check] [--no-fit]
   python render.py <deck.json> <look.html> --look <look.png> [--look-slide <index>] [--route ...]
 
 - One slide is one 13.333in x 7.5in page, on screen and in print. meta.register picks the frame: "proposal" (a light
@@ -23,9 +23,13 @@ Usage:
   or a tools folder in the user's cache, installed there once); the installed browser's own --print-to-pdf and
   --screenshot (no layout report on that route). --route forces one. The route taken is printed.
 - --report measures the rendered pages in the browser: overflow, cut text, overlapping texts, a lone word on a last line,
-  wrapped values, and a content slide filled under --fill (0.5). --sheet tiles the pages three per row, from the PDF
+  wrapped values, and a content slide filled under --fill (0.6). --sheet tiles the pages three per row, from the PDF
   with PyMuPDF where it is installed, else from the HTML through the browser. --look prints the cover and one body
   slide in both registers on one image, for the plan checkpoint.
+- A content slide whose blocks end short of the page is set larger, in steps of a tenth up to 1.3 times and no more than
+  two steps above the deck's fullest slide, until they use it: measured once in the browser and written into the HTML as the slide's --fit, so every output shows the same
+  sizes. meta.fit false, fit false on a slide or --no-fit leaves the sizes as written, as does a route with no driver.
+  The report measures the page as fitted and names the step in "fitted".
 - Image paths are resolved relative to the deck file; a path that does not exist prints a warning and draws nothing.
 """
 import base64
@@ -178,6 +182,13 @@ def _img(path, cls="", h=None):
     return f'<img class="{cls}" src="{d}"{hs}>'
 
 
+def _share(widths):
+    """Widths written in inches keep their share of the page when the slide is set larger: each is divided by --fit."""
+    if isinstance(widths, (int, float)):
+        return f"calc({widths}in / var(--fit, 1))"
+    return re.sub(r"(?<![\w.])(\d+(?:\.\d+)?)in\b", r"calc(\1in / var(--fit, 1))", str(widths))
+
+
 def _icon(name, size=0.3, extra=""):
     inner = ICONS.get(name or "")
     if not inner:
@@ -214,6 +225,7 @@ body { font-family: @FONT, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; c
 .tag { position: absolute; right: 0; top: 0.1in; background: @NAVY; color: #fff; font-size: 12pt; font-weight: 700; padding: 0.06in 0.3in; border-radius: 999px; }
 .body { flex: 1; display: flex; flex-direction: column; gap: 0.26in; min-height: 0; }
 .body.center { justify-content: center; padding-bottom: 0.3in; }
+.slide[data-fit] .body > * { zoom: var(--fit, 1); }
 .note { position: absolute; left: 0.55in; right: 0.55in; bottom: 0.12in; font-size: 10.5pt; color: @MUTE; line-height: 1.35; }
 .pageno { position: absolute; right: 0.5in; bottom: 0.26in; font-size: 9.5pt; color: @FAINT; letter-spacing: 0.05em; }
 .footer { position: absolute; left: 0.55in; right: 0.55in; bottom: 0.22in; display: flex; justify-content: space-between; align-items: baseline; font-size: 9pt; color: @FAINT; letter-spacing: 0.03em; }
@@ -230,7 +242,7 @@ body { font-family: @FONT, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; c
 
 /* statement */
 .statement .st { margin: 0; font-weight: 700; color: @NAVY; line-height: 1.42; letter-spacing: -0.01em; }
-.statement .st b { color: @ACCENT; margin-right: 0.16in; }
+.statement .st b { color: @ACCENT; font-weight: inherit; margin-right: 0.16in; }
 .statement .sb { margin: 0.24in 0 0; font-size: 13.5pt; color: @INK; line-height: 1.6; }
 
 /* facts (definition list) */
@@ -452,7 +464,7 @@ body { font-family: @FONT, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; c
 .cover .stripe { position: absolute; border-radius: 999px; transform: rotate(40deg); }
 .cover .ttl { position: absolute; left: 0.75in; top: 2.05in; width: 10.5in; }
 .cover .ttl h1 { margin: 0; font-size: 50pt; font-weight: 700; color: @NAVY; line-height: 1.22; }
-.cover .tagline { margin: 0.35in 0 0 0.03in; font-size: 16pt; color: @MUTE; }
+.cover .tagline { margin: 0.35in 0 0 0; font-size: 16pt; color: @MUTE; }
 .cover .logos { position: absolute; left: 0.75in; top: 5.5in; display: flex; align-items: center; gap: 0.3in; }
 .cover .logos img { height: 0.36in; display: block; }
 .cover .logos img.client { height: 0.4in; }
@@ -550,7 +562,7 @@ class Renderer:
     def columns(self, blk, path):
         inner = "".join(f'<div class="col">{self.block(b, f"{path}.blocks[{i}]")}</div>' for i, b in enumerate(blk["blocks"]))
         cls = " stretch" if blk.get("stretch") else ""
-        return f'<div class="cols{cls}" style="grid-template-columns:{blk.get("widths", "1fr 1fr")};column-gap:{blk.get("gap", 0.4)}in">{inner}</div>'
+        return f'<div class="cols{cls}" style="grid-template-columns:{_share(blk.get("widths", "1fr 1fr"))};column-gap:{blk.get("gap", 0.4)}in">{inner}</div>'
 
     def statement(self, blk):
         lead = f"<b>{_e(blk['lead'])}</b>" if blk.get("lead") else ""
@@ -590,7 +602,7 @@ class Renderer:
 
     def table(self, blk):
         widths = blk.get("widths")
-        colgroup = ("<colgroup>" + "".join(f'<col style="width:{w}in">' if isinstance(w, (int, float)) else f'<col style="width:{w}">'
+        colgroup = ("<colgroup>" + "".join(f'<col style="width:{_share(w)}">'
                                            for w in widths) + "</colgroup>") if widths else ""
         head = "".join(f"<th>{_e(c)}</th>" for c in blk["columns"])
         body = "".join("<tr>" + "".join(f"<td>{_e(c)}</td>" for c in row) + "</tr>" for row in blk["rows"])
@@ -723,7 +735,7 @@ class Renderer:
         if aside:
             cells.append(f'<div class="aside" style="grid-row:1 / span {len(items)}"><h3>{_e(aside["title"])}</h3>{self.ticks(aside["items"])}</div>')
         cols = blk.get("cols", "3in 5.6in 1fr" if aside else "3in 1fr")
-        return f'<div class="stack" style="grid-template-columns:{cols}">{"".join(cells)}</div>'
+        return f'<div class="stack" style="grid-template-columns:{_share(cols)}">{"".join(cells)}</div>'
 
     def timeline(self, blk):
         cols = blk["cols"]
@@ -856,7 +868,7 @@ class Renderer:
         left, right = blk["left"], blk["right"]
         lhtml = self.ticks(left["items"], left.get("size", 13), left.get("gap", 11))
         rhtml = self.diagram(right["diagram"]) if right.get("diagram") else self.shots(right["items"])
-        return f'<div class="split" style="grid-template-columns:{blk.get("left_w", 6.0)}in 1fr"><div>{lhtml}</div><div>{rhtml}</div></div>'
+        return f'<div class="split" style="grid-template-columns:{_share(blk.get("left_w", 6.0))} 1fr"><div>{lhtml}</div><div>{rhtml}</div></div>'
 
     def block(self, blk, path="$"):
         k = blk["kind"]
@@ -926,6 +938,8 @@ class Renderer:
         sub = f'<h2>{_e(s["subtitle"])}</h2>' if s.get("subtitle") else ""
         note = f'<div class="note">{"<br>".join(_e(n) for n in notes)}</div>' if notes else ""
         cls = " center" if s.get("valign") == "center" else ""
+        if meta.get("fit", True) and s.get("fit", True):
+            lab += " data-fit"
         numbered = meta.get("page_numbers", True)
         if self.reg == "report":
             sec = f'<div class="sec">{_e(s["section"])}</div>' if s.get("section") else ""
@@ -958,6 +972,40 @@ class Renderer:
         return document(title, self.css, pages)
 
 
+# A content slide whose blocks end short of the page is set larger, in steps, until they use it: the page is composed
+# for its content and not for the longest slide of the deck. Measured once in the browser on the plain page, then
+# written into the HTML as each slide's --fit, so the PDF, the sheet and a single page all show the same sizes.
+FIT_JS = r"""
+(() => {
+  const CAP = 1.3, SPAN = 0.2, AIM = 0.92, STEP = 0.1;
+  const used = (body) => {
+    const b = body.getBoundingClientRect(); let low = b.top;
+    for (const el of body.children) { const e = el.getBoundingClientRect(); if (e.height) low = Math.max(low, e.bottom); }
+    return b.height > 0 ? (low - b.top) / b.height : 1;
+  };
+  const rows = (el) => { const rg = document.createRange(); rg.selectNodeContents(el); return new Set([...rg.getClientRects()].filter((r) => r.width > 0.5).map((r) => Math.round(r.top))).size; };
+  const lines = (body) => Math.max(0, ...[...body.querySelectorAll(".st")].map(rows));
+  // the values a list, a row or a table sets on one line: a step that sends one of them to a second line is not taken
+  const wraps = (body) => [...body.querySelectorAll(".facts dd, .row .t, .kpi .kv, .gantt .gbar, .stack .lab, .table th, .table td")].reduce((n, el) => n + rows(el), 0);
+  const wide = (body) => { const b = body.getBoundingClientRect(); return [...body.querySelectorAll("*")].some((el) => el.getBoundingClientRect().right > b.right + 1); };
+  const slides = [...document.querySelectorAll("section.slide[data-fit]")];
+  const best = slides.map((s) => {
+    const body = s.querySelector(".body"); if (!body) return 1;
+    s.style.setProperty("--fit", "1"); let z1 = 1; const most = Math.max(3, lines(body)), set = wraps(body);
+    for (let z = 1 + STEP; z <= CAP + 0.001; z += STEP) {
+      const zz = Math.round(z * 100) / 100; s.style.setProperty("--fit", String(zz));
+      if (used(body) > AIM || lines(body) > most || wraps(body) > set || wide(body)) break;
+      z1 = zz;
+    }
+    return z1;
+  });
+  // one deck, one scale of type: no slide is set more than SPAN above the slide that could grow least
+  const top = Math.round((Math.min(...best) + SPAN) * 100) / 100;
+  return slides.map((s, i) => { const z = Math.min(best[i], top); s.style.setProperty("--fit", String(z)); return z; });
+})()
+"""
+
+
 def document(title, style, pages, extra_css=""):
     return (f'<!doctype html><html><head><meta charset="utf-8"><title>{_e(title)}</title>'
             f"<style>{style}</style>{('<style>' + extra_css + '</style>') if extra_css else ''}</head><body>\n{pages}\n</body></html>")
@@ -965,6 +1013,7 @@ def document(title, style, pages, extra_css=""):
 
 SHEET_CSS = """
 @page { size: auto; margin: 0; }
+html { background: #e9edf3; }
 body { background: #e9edf3; display: grid; grid-template-columns: repeat(@COLS, max-content); gap: 0.12in; padding: 0.12in; width: max-content; margin: 0; counter-reset: s; }
 .slide { zoom: @ZOOM; margin: 0 !important; counter-increment: s; box-shadow: 0 0 0 1px #c5ccd8; }
 .slide::after { content: counter(s, decimal-leading-zero); position: absolute; right: 0.14in; top: 0.1in; font: 700 26pt sans-serif; color: rgba(34,64,142,0.5); z-index: 9; }
@@ -982,7 +1031,7 @@ def sheet_page(deck_html, cols, zoom):
 
 MEASURE_JS = r"""
 (() => {
-  const FILL = window.__fill || 0.5;
+  const FILL = window.__fill || 0.6;
   const out = { fill_threshold: FILL, findings: 0, slides: [] };
   const rect = (el) => el.getBoundingClientRect();
   const pathOf = (el) => { const p = el.closest("[data-path]"); return p ? p.dataset.path : ""; };
@@ -1037,6 +1086,7 @@ MEASURE_JS = r"""
       const br = rect(body); let low = br.top, high = br.bottom;
       for (const el of body.children) { const e = rect(el); if (e.height === 0) continue; low = Math.max(low, e.bottom); high = Math.min(high, e.top); }
       r.fill = br.height > 0 && low > high ? Math.round(((low - high) / br.height) * 100) / 100 : 0;
+      const fz = Number(s.style.getPropertyValue("--fit")); if (fz > 1) r.fitted = fz;
       if (r.fill < FILL && !body.querySelector(".toc")) r.under_filled = true;  // the contents slide is exempt
       // a box four times taller than the text in it: a sentence centered in a tall tile reads as padding, not structure
       for (const el of body.querySelectorAll("*")) {
@@ -1073,7 +1123,7 @@ MEASURE_JS = r"""
 })()
 """
 
-NODE_SCRIPT = r"""// Written by render.py: pdf | report | shot with playwright-core and an installed browser.
+NODE_SCRIPT = r"""// Written by render.py: pdf | report | fit | shot with playwright-core and an installed browser.
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import os from "node:os";
@@ -1105,9 +1155,11 @@ try {
   if (cmd === "pdf") {
     await page.pdf({ path: out, width: "13.333in", height: "7.5in", printBackground: true, preferCSSPageSize: true });
   } else if (cmd === "report") {
-    await page.evaluate(`window.__fill = ${Number(extra) || 0.5}`);
+    await page.evaluate(`window.__fill = ${Number(extra) || 0.6}`);
     const result = await page.evaluate(fs.readFileSync(process.env.DECK_MEASURE, "utf8"));
     fs.writeFileSync(out, JSON.stringify(result, null, 1));
+  } else if (cmd === "fit") {
+    fs.writeFileSync(out, JSON.stringify(await page.evaluate(fs.readFileSync(process.env.DECK_FIT, "utf8"))));
   } else if (cmd === "shot") {
     await page.screenshot({ path: out, fullPage: true });
   } else {
@@ -1233,7 +1285,7 @@ def _browser_env():
 
 
 def browser_task(route, info, cmd, html_path, out_path, fill=0.55, width=1300, height=900):
-    """cmd: pdf | report | shot. Returns True when the file was written."""
+    """cmd: pdf | report | fit | shot. Returns True when the file was written."""
     if route == "python":
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
@@ -1258,6 +1310,9 @@ def browser_task(route, info, cmd, html_path, out_path, fill=0.55, width=1300, h
                 data = pg.evaluate(MEASURE_JS)
                 with open(out_path, "w", encoding="utf-8") as f:
                     json.dump(data, f, ensure_ascii=False, indent=1)
+            elif cmd == "fit":
+                with open(out_path, "w", encoding="utf-8") as f:
+                    json.dump(pg.evaluate(FIT_JS), f)
             else:
                 pg.screenshot(path=out_path, full_page=True)
             b.close()
@@ -1270,11 +1325,14 @@ def browser_task(route, info, cmd, html_path, out_path, fill=0.55, width=1300, h
             f.write(NODE_SCRIPT)
         with open(measure, "w", encoding="utf-8") as f:
             f.write(MEASURE_JS)
-        env = {**os.environ, "PLAYWRIGHT_FROM": info, "DECK_MEASURE": measure}
+        fitjs = os.path.join(tools, "fit.js")
+        with open(fitjs, "w", encoding="utf-8") as f:
+            f.write(FIT_JS)
+        env = {**os.environ, "PLAYWRIGHT_FROM": info, "DECK_MEASURE": measure, "DECK_FIT": fitjs}
         subprocess.run(["node", script, cmd, os.path.abspath(html_path), os.path.abspath(out_path), str(fill), str(width), str(height)], check=True, env=env, timeout=300)
         return os.path.exists(out_path)
     if route == "bare":
-        if cmd == "report":
+        if cmd in ("report", "fit"):
             return False
         profile = tempfile.mkdtemp(prefix="deck-")
         args = [info, "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}", "--hide-scrollbars"]
@@ -1288,6 +1346,26 @@ def browser_task(route, info, cmd, html_path, out_path, fill=0.55, width=1300, h
             _rmtree(profile)
         return os.path.exists(out_path)
     return False
+
+
+def fit_pages(route, info, doc, near):
+    """The document with each fitted slide's --fit written into it; unchanged where no driver can measure it."""
+    if "data-fit" not in doc or route not in ("python", "node"):
+        return doc, None
+    tmp_html, tmp_json = near + ".fit.html", near + ".fit.json"
+    try:
+        with open(tmp_html, "w", encoding="utf-8") as f:
+            f.write(doc)
+        if not browser_task(route, info, "fit", tmp_html, tmp_json):
+            return doc, None
+        with open(tmp_json, encoding="utf-8") as f:
+            sizes = iter(json.load(f))
+        doc = re.sub(r"(<section [^>]*) data-fit>", lambda m: f'{m.group(1)} data-fit style="--fit:{next(sizes, 1)}">', doc)
+        return doc, doc.count('style="--fit:') - doc.count('style="--fit:1"')
+    finally:
+        for p in (tmp_html, tmp_json):
+            if os.path.exists(p):
+                os.remove(p)
 
 
 def print_pdf(route, info, html_path, pdf_path):
@@ -1402,7 +1480,8 @@ def look_sheet(spec, theme, out_html, out_png, route, info, body_index=None):
             pages.append(rd.slide(slides[cover_i], m, cover_i, label))
         if body_index is not None:
             pages.append(rd.slide(slides[body_index], m, body_index, label))
-    doc = sheet_page(document("look", Renderer(theme, rec).css, "\n".join(pages)), 2, 0.47)
+    doc, _ = fit_pages(route, info, document("look", Renderer(theme, rec).css, "\n".join(pages)), out_html)
+    doc = sheet_page(doc, 2, 0.47)
     with open(out_html, "w", encoding="utf-8") as f:
         f.write(doc)
     print("look html:", out_html, f"(register {rec} recommended, body slide {body_index})")
@@ -1441,7 +1520,8 @@ def main(argv):
         print(f"house-style check passed ({resolve_style(meta)[2]})")
     theme = {**DEFAULT_THEME, **meta.get("theme", {})}
     out_html = args[1]
-    needs_browser = any(k in args for k in ("--pdf", "--report", "--sheet", "--look", "--page"))
+    fitting = meta.get("fit", True) and "--no-fit" not in args
+    needs_browser = fitting or any(k in args for k in ("--pdf", "--report", "--sheet", "--look", "--page"))
     route, info = (choose_route(opt("--route")) if needs_browser else (None, None))
     if needs_browser:
         print("browser:", describe_route(route, info))
@@ -1449,12 +1529,17 @@ def main(argv):
         bi = opt("--look-slide")
         return 0 if look_sheet(spec, theme, out_html, opt("--look"), route, info, int(bi) if bi is not None else None) else 1
     register = meta.get("register", "proposal")
+    doc, fitted = fit_pages(route if fitting else None, info, Renderer(theme, register).html(spec), out_html)
     with open(out_html, "w", encoding="utf-8") as f:
-        f.write(Renderer(theme, register).html(spec))
+        f.write(doc)
     print("html:", out_html, f"({len(spec['slides'])} slides, register {register})")
+    if fitted is not None:
+        print(f"fit: {fitted} slide(s) set larger to use the page")
+    elif fitting:
+        print("fit: skipped (no browser driver to measure with): short pages keep the sizes as written")
     pdf = opt("--pdf")
     if "--report" in args:
-        layout_report(route, info, out_html, opt("--report"), float(opt("--fill", 0.5)))
+        layout_report(route, info, out_html, opt("--report"), float(opt("--fill", 0.6)))
     if pdf:
         print_pdf(route, info, out_html, pdf)
     if "--sheet" in args:
