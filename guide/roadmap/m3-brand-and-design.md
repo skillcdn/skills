@@ -26,9 +26,10 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   At 1.10 the helper's fit was rendered on a ten-page report of that run's content and on a seven-page proposal with a loop, numbered rows and a Gantt chart, on the Node route, every page looked at; the bare browser's route printed its PDF with the sizes as written.
   The plan's rule on length and the density verdict were not run from a fresh session.
   Untried: a fresh run of 1.10, the fit on a diagram, brand panels and profiles and on the Python route, a finished deck to match, a client's logo, a photograph.
-- `html-product-deck` (1.2): a fresh run of the served 1.0 took a request for a product deck introducing one feature of a console to a delivered thirteen-slide deck under a go-ahead, every screen drawn and three render rounds to no finding (2026-11).
-  No fresh run of 1.1 or 1.2; at 1.2 the renderer was run on the market report's two-slide skeleton, and no product deck was rendered again.
-  Untried: 1.1 or later from a fresh session, the four-looks route and its seam with `html-design-variations`, captured screens, a deck shown on a call, a language other than Korean, and the cut-page case the double shot is for.
+- `html-product-deck` (1.3): a fresh run of the served 1.0 took a request for a product deck introducing one feature of a console to a delivered thirteen-slide deck under a go-ahead, every screen drawn and three render rounds to no finding (2026-11).
+  A run of 1.2 by the files made an English deck of ten slides for a product with no site, from a page of the user's notes, every screen drawn, in a look of its own, two render rounds to no finding (2026-12); the search for three product pages to pick a reference from was not run.
+  The helper passed the pin that sat on a row's text on one slide: an overlap is found only by looking.
+  Untried: the four-looks route and its seam with `html-design-variations`, the pick among three found pages, captured screens, a deck shown on a call, and the cut-page case the double shot is for.
 - `html-market-report-deck` (1.3): two fresh runs each made an issue from a market survey's folder, with no finding of the renderer, their stops answered and notes from the user (2026-11).
   The first, at 1.0, made eleven slides in a brand site's look, every number read again in its source and four companies' figures read on DART; the second, at 1.2, was found from a request for this month's market report and made ten slides from a second survey.
   No run of 1.3 is recorded.

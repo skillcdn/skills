@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js, a Chromium-family browser (an installed Chrome or Edge, or Playwright's), a way to read the product's pages and documents, and a way to look at an image. Without the browser or the image reader the skill stops before the first message and says what to add.
 metadata:
   author: skillcdn
-  version: "1.2.1"
+  version: "1.3"
   tools: browser
 skillcdn:
   include:
@@ -55,7 +55,7 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 | Input | Source |
 |---|---|
 | The product | The request: a name, a link, a folder, or one feature of a product named in a sentence. Asked where the request gives nothing to read. |
-| What the product does | Its own pages and documents, read in full in phase 1: the site, the documentation, a README and release notes, a document pack the host is connected to. Never memory or a search summary. |
+| What the product does | Its own pages and documents, read in full in phase 1: the site, the documentation, a README and release notes, a document pack the host is connected to; for a product with none of these yet, the notes the user wrote into the request, which are then the one source and every claim's origin in `facts.md`. Never memory or a search summary. |
 | Screens | In this order: files the user hands over; captures from a site, a demo or a preview the agent can open; scenes drawn from what the documents say a screen holds (building.md "Screens"). |
 | The reader and the use | Asked; the request's implication is the default, a buyer who is not technical where nothing says. |
 | What stays out, and features still being built | Asked. By default the organization's internal screens, figures and ways of working stay out, and so does a feature the documents do not describe as there, or describe and mark as not yet proven. |
