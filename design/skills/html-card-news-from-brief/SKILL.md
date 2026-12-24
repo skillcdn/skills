@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js and a Chromium-family browser that playwright-core can launch (an installed Chrome, Edge or Chromium, or playwright-core's own), a network for web fonts, and a way to show a local page to the user (the host's browser or preview pane) or to attach images; ffmpeg, optional, for video slides. Works in any agent that can run a shell and attach files.
 metadata:
   author: skillcdn
-  version: "1.18"
+  version: "1.19"
   tools: browser
 skillcdn:
   include:
@@ -83,7 +83,7 @@ Everything else is derived, and said at the plan checkpoint:
 ### With no format spec
 
 Say so in the first message, ask for the reference where the request names none, and offer the routes of [format-spec.md](/docs/card-news/format-spec.md) "Where a spec comes from", read first, in its order with the first recommended:
-the reference varied by the design variations; the reference as it is, for a user who says so; and, where the user has no reference, the study's candidates for a pick that becomes the reference, rather than a format of the user's own.
+the reference varied by the design variations; the reference as it is, for a user who says so or whose own account it is; and, where the user has no reference, the study's candidates for a pick that becomes the reference, rather than a format of the user's own.
 On the user's word the route runs before phase 1, each skill stopping at its own checkpoints: the study; then the research where there is no brief, so that it reads the spec's categories, canvas and frames; then, on a designed route, the design variations.
 The first message offers the route and the research on the request's story together, and the user's answer on the route takes the research with it.
 Where the study cannot reach the reference's site from this host, the routes change as that section says, offered in its order, each with what its spec will lack.

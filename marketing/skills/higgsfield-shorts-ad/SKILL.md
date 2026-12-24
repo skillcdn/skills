@@ -110,7 +110,7 @@ Produces the **concept**, the **cast list**, the **shot list** ([example](assets
 Read first: [cast.md](references/cast.md) and [design.md](references/design.md); of [pronunciation.md](/docs/higgsfield/pronunciation.md), "In any language" and the section of the dialogue language;
 and, for every word the ad speaks or shows, [readers.md](/docs/writing/readers.md) (the viewer, the language, plain words) and [facts.md](/docs/writing/facts.md) (what the ad may say of the product). story.md and the pronunciation page are the lines' own rules and win where they are sharper.
 
-Before the story, the directions: by the pack's rule on starting from a reference, [web-concept-variations](/product/skills/web-concept-variations/SKILL.md) runs on the reference where it is at hand (the mechanism as the analysis brief reads it, the product as the subject), stopping at its own sheet,
+Before the story, the directions: by the pack's rule on starting from a look that exists, [web-concept-variations](/product/skills/web-concept-variations/SKILL.md) runs on the reference where it is at hand (the mechanism as the analysis brief reads it, the product as the subject), stopping at its own sheet,
 and the user's pick is the story's rule, device, figure and hook as the variation set's [handoff.md](/docs/variation/handoff.md) "By producing skill" says; the reference's own mechanism carried straight is the second offer, taken when the user says so or when that skill is not at hand, said so in the plan.
 On a go-ahead the recommended direction is taken.
 Nothing is spent here: the directions are text.

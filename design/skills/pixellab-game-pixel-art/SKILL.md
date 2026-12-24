@@ -79,7 +79,7 @@ Each reference page is read at its moment, and not before:
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
 The area's rule on matching what exists takes this form here: the game's style sheet, asset format, art and settled pictures are read first and win, and phase 2 writes only what the game lacks.
-The pack's rule on starting from a reference: a picture drawn with the reference as its style image is the reference varied.
+The pack's rule on starting from a look that exists: a picture drawn with the reference as its style image is the reference varied.
 
 ## Inputs
 

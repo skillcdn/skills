@@ -68,7 +68,7 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 
 Produces `brand.md`, by [design-system.md](references/design-system.md) "Reading the brand's site".
 A later issue reads `brand.md` and looks at the site again only for what changed.
-The look is offered on the root rule's routes with the site as it is recommended, since the issue goes out as the brand's; four looks from [html-design-variations](/design/skills/html-design-variations/SKILL.md) vary the cover and one body slide inside the site's tokens, at that skill's own stops.
+The look is the site's as it is, recommended since the issue goes out as the brand's; the other route offered is four looks from [html-design-variations](/design/skills/html-design-variations/SKILL.md), which vary the cover and one body slide inside the site's tokens, at that skill's own stops.
 A magazine the user wants the issue to resemble is taken for its page composition only, where the user names one.
 A brand with no site yet gives what it has (a logo, a colour, an earlier issue), asked once; with none of these, three publications of the kind are found for the user to pick the reference from, and that skill's four looks vary the pick, said so at the plan and in the delivery.
 

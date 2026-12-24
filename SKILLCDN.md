@@ -51,9 +51,10 @@ One person runs the skills of every area together: a skill that needs what anoth
 what comes back is taken as the user's own input, chosen among as the skill says.
 `docs/pack/jobs.md`, read through the repository connection, says which skill makes what, and a page another area documents is read where the work meets it.
 
-**Start from a reference.**
-A skill that makes something in a style starts from a reference and offers, in this order: the reference changed by the pack's variation skill at the user's pick, the reference as it is, and a design from nothing only where no reference can be had, said so at every step.
-A request that names no reference is asked for one before any route is offered, and where the user has none the skill finds candidates and the user picks.
+**Start from a look that exists.**
+A skill with a look of its own to give (minutes, a quotation, a deck in its own registers, an app's look drawn from its brief), or one that mends what is there, looks for no reference; a look the user names is matched.
+One that makes something in a style keeps the user's own look as it is (their brand, their site, an earlier piece) unless they ask for another; from another's work it offers, in this order, the reference changed by the pack's variation skill at the user's pick, then the reference as it is.
+Where the request names neither it asks once, before any route is offered; where the user has none, by the request or by the answer, it finds candidates and the user picks; a design from nothing comes only where no reference can be had, said so at every step.
 
 **Deliver something the user can hold.**
 The result is a file, a link or a document, never only a description of it.

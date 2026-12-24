@@ -50,10 +50,11 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   A run inside the card news build read an eight-slide draft as the reference and handed its pick to the build, which planned from it (2026-10).
   Neither later version has been run: 1.2 was dry-read, and 1.3 had no fresh run (2026-11).
   Untried: a reference the run must find, and a merge or more on one axis.
-- `html-card-news-from-brief` (1.18): fresh runs, local and served, built four to eight slides to the delivery on measured specs, on designed specs, on the stand-in format and with the site walled from the host, running the study, the research and the variations inside where an input was missing, the last at 1.13 (2026-11).
+- `html-card-news-from-brief` (1.19): fresh runs, local and served, built four to eight slides to the delivery on measured specs, on designed specs, on the stand-in format and with the site walled from the host, running the study, the research and the variations inside where an input was missing, the last at 1.13 (2026-11).
   With no spec, runs took the route to a format of the user's own (1.8) and the slight-change route (1.13).
   No version from 1.14 to 1.17 was run by a fresh agent: 1.14 and 1.15 were dry-read, and the video helper and export of 1.15 were tried on a generated video and a two-slide page (2026-11).
   A run of 1.17 by the files took a Korean shop's notice of its own, with no reference, no brief and no photo, to five slides on the stand-in: near-black slides with the type in the lowest sixth, the body under what a phone shows; at 1.18 the same post was built again on the stand-in's flat form, the server, export, review and sheet scripts as written, the lines as planned (2026-12).
+  1.19, by which the user's own account is taken as it is, was not run.
   Untried: the routes that take a reference as it is and that make something new from a reference, a post at a second ratio, a build with fewer clear frames than its stacks need, a breach of "never" caught by the review, and the sequence check on an account whose build varies its order.
   Untried since 1.15: a video slide built in a fresh run, an account's folder, the downloader route, a run without the three former includes, and that a fresh agent finds the routes under "With no format spec" and plans from a brief without the fields page.
   Untried at 1.18: a brief of the user's own subject written by a fresh agent, with the user's photos, and the flat form in a Latin script.

@@ -109,7 +109,7 @@ The spec recommends the order from a summary through requirements, inputs and th
   An alternative named in two words ("an image search") sent one fresh agent with a text-only search tool past it to the stand-in and another to measuring thumbnails.
   The ways around a site the host cannot reach, in their order with what each lacks, are written once in `docs/browser/walls.md`; a skill names its own rungs in its own words and links the page from the step that meets the wall.
 - Routes a skill offers are written in the order of preference, the default first, and the input the default needs is asked before any lesser route is offered.
-  A list ordered by the user's wishes let fresh agents recommend the one route that needed no input, a format of the user's own, whenever the request named no reference; the root rule on starting from a reference fixes the order for every skill that works in a style.
+  A list ordered by the user's wishes let fresh agents recommend the one route that needed no input, a format of the user's own, whenever the request named no reference; the root rule on starting from a look that exists fixes the order for every skill that works in a style.
 - A character that compatibility normalization (NFKC) turns into another names its code point beside it in prose (`①`, U+2460) and is an escape in code and in data.
   Claude Code normalizes a skill taken through the skills extension before its model reads it (2026-12): a circled number in a house style read as a plain digit, and a range in a pattern ended at another letter.
   `scripts/check.mjs` holds it; the ellipsis, which becomes three dots, and the modern Hangul letters, which become the same letters of another block, are left as they are.
