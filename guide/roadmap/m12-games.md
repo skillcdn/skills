@@ -51,12 +51,13 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   At 1.0 a hand tossed a coin at the viewer, and a person who watched the loop play found two faults; at 1.1 a hand tossed a die up and caught it, and a person watched the loop play and approved it.
   1.2 was dry-read by a fresh agent and not run.
   Untried: the heel over the cuff in a throw toward the viewer, the one a person had faulted; a picture widened first; runs of in-betweens by this skill's words; another action than a throw; the REST API; a loop played in a game's engine.
-- `html-game-design-pictures` (1.2): no fresh run through the service yet, which is why its row is not done.
+- `html-game-design-pictures` (1.3): no fresh run through the service yet, which is why its row is not done.
   At 1.0 the author ran the helper on an invented game repository, two pictures drawn and looked at, and a fresh agent compared the skill twice with its source and dry-read it once (2026-12).
   At 1.1 its keeper followed the files from a request in Korean on another invented repository with a marked design page: the tool set up, a flow and a system picture with a loop, an empty frame, a `wanted` line and marked lines drawn and looked at at both sizes, then a member added and one removed, a label retired and a `holds` broken (2026-12).
   The pictures' last rows came out cut or doubled, which the look caught and no finding did; 1.2 shoots a taller window and cuts the picture back, drawn three times over and looked at.
+  1.3 puts a choice picture before any set, from a report of one game's design in which the set went stale at each change of the core and the pictures answered were choices: its keeper drew one of three options with a marked difference and a temporary picture on the same repository, and looked at it at both sizes.
   Untried: the three checkpoints with a person, a game with no build, art cut from a sheet or exported from an engine, `reader.py` and `helpers.py`, a picture past twenty-five boxes, the README and the step in a repository's check.
-  Untried too: a correction by label from someone who does not decide, a host with no browser, WebKit's draw, whose Swift program was never run, a builder in another language, and the whole by an agent that has only the files.
+  Untried too: a correction by label from someone who does not decide, a host with no browser, WebKit's draw, whose Swift program was never run, a builder in another language, a choice about a look at the game's own size, a pick that turns an option decided and retires the others, and the whole by an agent that has only the files.
 
 ## Jobs with no skill yet
 

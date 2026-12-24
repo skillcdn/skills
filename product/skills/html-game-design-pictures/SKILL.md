@@ -1,22 +1,24 @@
 ---
 name: html-game-design-pictures
-description: "Draws a game's design as pictures a team corrects by pointing: flow and system pictures of labelled boxes, each marked built, decided, open or proposed, the built facts read from the game's own data. Use when a user says \"draw our game's design as pictures\", \"a visual game design document\", \"show what is built and what is still undecided\", \"diagram the game's flow and systems\", \"a plan I can point at instead of a long document\". The game on one page with its prototype's test plan is web-game-design-document-prototype-test-plan; how the team makes the game is godot-game-production, its art pixellab-game-pixel-art. Reads the repository's data, art and design documents, agrees the list of pictures, sets up a small tool in the repository (one page of boxes a picture, one stylesheet, one command that draws each to a PNG with a Chromium-family browser), draws one picture for the look and then the rest, looks at every one, and leaves a README on how to redraw and how to change a box. Nothing is spent."
+description: "Draws a game's design as pictures a team corrects by pointing: flow and system pictures of labelled boxes, each marked built, decided, open or proposed, the built facts read from the game's own data. Use when a user says \"draw our game's design as pictures\", \"a visual game design document\", \"show what is built and what is still undecided\", \"diagram the game's flow and systems\", \"a plan I can point at instead of a long document\", \"show these three options side by side so I can pick\". The game on one page with its prototype's test plan is web-game-design-document-prototype-test-plan; how the team makes the game is godot-game-production, its art pixellab-game-pixel-art. Draws first the picture a choice needs, options side by side with only their difference marked, and the whole set once the game's core is settled. Sets up a small tool in the repository that draws each page of boxes to a PNG with a Chromium-family browser, and looks at every picture. Nothing is spent."
 license: MIT
 compatibility: Needs the game's repository or the folder of its design, a shell with Python 3 for the helper, a Chromium-family browser (an installed Chrome, Chromium or Edge) for the PNGs, and a way to look at an image. Without a browser the pages are still built and the user opens them; without Python the page format is enough to write the builder in the repository's own language. Works in any agent that can write files, run a shell and look at an image.
 metadata:
   author: skillcdn
-  version: "1.2"
+  version: "1.3"
   tools: browser
 skillcdn:
   translations:
     ko:
       title: 게임 기획을 그림으로 (흐름도와 시스템도, 칸마다 번호와 구현·결정·미정·제안 표시)
-      description: "게임 기획을 긴 글 대신 그림 여러 장으로 그립니다. 흐름 그림(플레이 한 번, 플레이 사이, 게임 전체)과 시스템 그림(캐릭터, 장소, 아이템, 규칙)으로 나누고, 칸마다 짧은 번호와 구현·결정·미정·제안 중 하나를 붙여서 번호만 짚어 고칠 수 있게 합니다. '우리 게임 기획을 그림으로 그려줘', '그림으로 된 기획서 만들어줘', '뭐가 구현됐고 뭐가 미정인지 보여줘', '게임 흐름과 시스템을 도식으로 정리해줘', '긴 문서 말고 짚어서 고칠 수 있는 기획서'라고 할 때 쓰세요. 원페이지 기획서와 프로토타입 검증 계획은 web-game-design-document-prototype-test-plan, 팀이 게임을 만드는 방식은 godot-game-production, 픽셀 아트는 pixellab-game-pixel-art입니다. 저장소의 데이터, 아트, 기획 문서를 읽고, 그릴 그림 목록을 정하고, 저장소 안에 작은 도구(그림마다 칸을 적은 페이지 하나, 스타일시트 하나, PNG로 그리는 명령 하나)를 만들고, 한 장을 먼저 그려 모양을 확인한 뒤 나머지를 그립니다. 이미 구현된 숫자는 그릴 때마다 게임 데이터에서 읽으므로 데이터가 바뀌면 다시 그리기만 하면 됩니다. 비용은 들지 않습니다."
+      description: "게임 기획을 긴 글 대신 그림 여러 장으로 그립니다. 흐름 그림(플레이 한 번, 플레이 사이, 게임 전체)과 시스템 그림(캐릭터, 장소, 아이템, 규칙)으로 나누고, 칸마다 짧은 번호와 구현·결정·미정·제안 중 하나를 붙여서 번호만 짚어 고칠 수 있게 합니다. '우리 게임 기획을 그림으로 그려줘', '그림으로 된 기획서 만들어줘', '뭐가 구현됐고 뭐가 미정인지 보여줘', '게임 흐름과 시스템을 도식으로 정리해줘', '긴 문서 말고 짚어서 고칠 수 있는 기획서', '이 세 가지 안을 나란히 보여줘'라고 할 때 쓰세요. 핵심 플레이가 아직 바뀌는 동안에는 지금 정할 물음 하나에 그림 한 장(안 두세 개를 나란히, 다른 점만 표시)부터 그리고, 전체 세트는 핵심이 굳은 뒤에 그립니다. 원페이지 기획서와 프로토타입 검증 계획은 web-game-design-document-prototype-test-plan, 팀이 게임을 만드는 방식은 godot-game-production, 픽셀 아트는 pixellab-game-pixel-art입니다. 저장소의 데이터, 아트, 기획 문서를 읽고, 그릴 그림 목록을 정하고, 저장소 안에 작은 도구(그림마다 칸을 적은 페이지 하나, 스타일시트 하나, PNG로 그리는 명령 하나)를 만들고, 한 장을 먼저 그려 모양을 확인한 뒤 나머지를 그립니다. 이미 구현된 숫자는 그릴 때마다 게임 데이터에서 읽으므로 데이터가 바뀌면 다시 그리기만 하면 됩니다. 비용은 들지 않습니다."
 ---
 # A game's design in pictures you can point at
 
 A game that is being made goes in: its repository, with the data its build reads, its art, and whatever says what is planned.
-A set of pictures comes out, from a handful to a dozen: the flows (how one session goes, what lies between sessions, the player's whole way) and the systems (one for each kind of content and each set of rules, one for the premise and the principles).
+What comes out depends on where the game stands.
+While its core still changes, one picture a question that is being decided now: two or three options side by side in the same frame, only their difference marked, for the person to pick from; a set drawn then is thrown away at the next change.
+Once the core is settled, a set of pictures, from a handful to a dozen: the flows (how one session goes, what lies between sessions, the player's whole way) and the systems (one for each kind of content and each set of rules, one for the premise and the principles).
 A box carries a label such as `D4` in its corner, so that a correction is one line that names it, and a mark that says where it stands: built, decided, open or proposed.
 A number that is in the game is read from the game's data each time a picture is drawn, and the art shown is the game's own, so when the data changes the pictures are drawn again and no page is edited.
 The pictures are small pages of boxes in a tool folder of the repository, drawn to PNG by one command, with a README on how to redraw and how to change a box.
@@ -28,7 +30,10 @@ A design in prose is answered in paragraphs; a picture is read in a minute and c
   "Who decides the game's design: whose word makes a box decided?"
   "Where is what was decided and is not built yet written down: a design page, a task board, a channel?"
   "Which language are the pictures in?" where the documents do not settle it.
+  "Is the core of the game settled, or still changing?" where neither the request nor the documents show it; unanswered, it is taken as still changing.
 - **Checkpoints:** the list of pictures; the first picture, for the look, how much a box says and the labels; the delivery.
+  A choice picture is its own checkpoint, and it asks one thing: which option.
+  People answer in their own words ("the second, but cheaper"); the run finds the label, and no message asks for an answer by label.
 - **Go-ahead:** "go ahead alone" asks nothing that has a default and shows the list and the first picture without waiting.
   No box becomes decided on the run's own reading: what no record of the person's word supports is open or proposed.
 - **Changes mid-run:** a correction by label is phase 6, at any time.
@@ -69,10 +74,12 @@ What is drawn is in [pictures.md](references/pictures.md), how it is drawn in [p
 ### Phase 1: Read, and list the pictures
 
 Read [pictures.md](references/pictures.md) before this phase.
-Produces the **list of pictures**: each with its name, its kind (flow or system), the one question it answers, its label letter, the data files and documents it reads, and about how many boxes it has.
+Produces the **list of pictures**: each with its name, its kind (choice, flow or system), the one question it answers, its label letter, the data files and documents it reads, and about how many boxes it has.
+While the core still changes, or where the request is a choice, the list is the choice pictures for what is being decided now and at most the flow inside one session; the rest of the set is named as waiting for the core, not drawn.
 The game's scales give the flow pictures, its kinds of content and sets of rules the system pictures.
 For every box-to-be, where its truth is settles its mark (pictures.md "The four marks").
 The phase ends with one message, which is the first checkpoint.
+A choice picture alone waits for no list: it is drawn at once, as phase 2 draws a first picture, and sent with "<The question>? A: <what it is>. B: <what it is>. I would take <one>, because <why>."; phases 3 to 5 wait for a set.
 
 Checkpoint: "I would draw <the game> as <n> pictures.
 Flows: <name: its question, one line each>.
@@ -88,7 +95,7 @@ Draws it with `--small`, clears every finding the draw prints, then looks at the
 Produces the **first picture**.
 
 Checkpoint: the picture itself, attached or by its path, with "This is the look of all <n>.
-Every box has a label: to change one, name it (\"<a label of this picture>: <an example>\"). <The counts by mark.> Can you read it at the size you see it, and does a box say about as much as you want?
+<The counts by mark.> Say what to change in your own words; the label in a box's corner is there if you want to point. Can you read it at the size you see it, and does a box say about as much as you want?
 OK draws the rest."
 
 ### Phase 3: The rest of the set
@@ -131,7 +138,9 @@ Read before each checkpoint and before the delivery.
 | The draw prints a finding (text that spills, boxes that overlap, an arrow or its words across a box, art that did not load) | Fixed in the page and drawn again until it prints none |
 | A box that needs a paragraph | Cut to its name, its numbers and one line; the reason stays in the design documents |
 | A picture that cannot be read in its small copy | Split in two, or its boxes cut; never smaller type |
-| Art the game does not have yet | An empty frame that says so; nothing is drawn to fill in for it |
+| Art the game does not have yet | An empty frame that says so; nothing is drawn to fill in for it. In a choice picture about a look, a picture the person or the art's maker supplied is shown, framed and tagged as temporary |
+| A full set asked for while the core still changes | The choice pictures and one flow are drawn; the rest is listed as waiting, and the person may still say to draw it |
+| A choice picture whose options differ in more than the thing being chosen | Redrawn on one example, the same in every option, with what does not change said in a line |
 | A picture drawn and not looked at | Not delivered |
 | A system the data holds and no picture shows | Added to the list, or named in the delivery as left out and why |
 
@@ -145,7 +154,7 @@ Read before each checkpoint and before the delivery.
 4. No picture is shown that was not looked at as last drawn, at full size and at reading size.
 5. A picture is corrected in its page and drawn again.
    A PNG is never edited and never committed: it is output, drawn from the commit it names.
-6. The run shows the game's own art or an empty frame, and makes no art.
+6. The run shows the game's own art or an empty frame, and makes no art; a temporary picture someone supplied for a choice is shown tagged as temporary.
 7. The run changes the pictures and their tool.
    A box that is built changes when the game does: that is a task for whoever makes the game, and the picture follows at the next draw.
 
@@ -153,7 +162,8 @@ Read before each checkpoint and before the delivery.
 
 | Term | Meaning |
 |---|---|
-| Picture | One PNG of the set, drawn from one page: a flow or a system |
+| Picture | One PNG, drawn from one page: a choice, a flow or a system |
+| Choice picture | Two or three options for one question, side by side on the same example, only what differs marked |
 | Page | A file of `pages/` in the tool folder, written by hand (header lines, boxes, arrows), from which one picture is drawn |
 | Box | One thing of the design: a step, a member of a system, a rule, a question |
 | Label | A letter or two for the picture and a number (`D4`), unique over the set, never given to another box |

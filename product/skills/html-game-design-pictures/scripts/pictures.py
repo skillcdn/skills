@@ -113,6 +113,15 @@ body { font: 19px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans"
 .big { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .quiet { font-size: 16px; color: #4b5565; }
 .want { font-size: 16px; }
+.row > .cluster, .grid > .cluster { margin-bottom: 0; }
+.part { border: 2px solid #8b93a1; border-radius: 8px; background: #ffffff; padding: 12px 16px; }
+.part h3 { margin: 0 0 4px; font-size: 20px; }
+.part p { margin: 4px 0; }
+.differs { background: #ffd966; box-shadow: 0 0 0 4px #ffd966; border-radius: 3px; }
+tr.differs > td { background: #ffd966; box-shadow: none; }
+.same { margin: 0 0 46px; font-size: 19px; color: #4b5565; }
+.temp { position: relative; display: inline-block; outline: 3px dashed #b54708; outline-offset: 3px; }
+.temp::after { content: attr(data-note); position: absolute; left: 0; bottom: 0; padding: 1px 6px; background: #b54708; color: #ffffff; font-size: 12px; font-weight: 700; }
 .pixel { image-rendering: pixelated; vertical-align: middle; }
 .no-art { display: inline-flex; align-items: center; justify-content: center; width: 112px; min-height: 92px; padding: 6px; border: 2px dashed #8b93a1; background: repeating-linear-gradient(135deg, #ffffff 0 9px, #eef0f3 9px 18px); color: #4b5565; font-size: 13px; line-height: 1.25; text-align: center; }
 .bottom { display: flex; justify-content: space-between; gap: 24px; margin-top: 38px; font-size: 15px; color: #667085; }

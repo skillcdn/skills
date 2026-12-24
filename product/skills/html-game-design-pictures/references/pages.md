@@ -85,6 +85,25 @@ The builder adds the rest: the title and its question at the top, the legend wit
   The draw counts such lines apart from the boxes.
 - A page may carry a `<style>` of its own to place things (a column's width); how a mark, a label and a box look is `style.css`, once, so that the pictures read as one set.
 
+### A choice picture
+
+```html
+<p class="same">The same in all three: three customers, a crossing of {{ get("day.tide.low_seconds") }} seconds.</p>
+<div class="row">
+  <div class="cluster" label="Q1" mark="proposed"><h2>A · paid on landing</h2>
+    <div class="stack">
+      <div class="part"><h3>Boarding</h3><p>0 coins</p></div>
+      <div class="part"><h3>Landing</h3><p><span class="differs">9 coins</span></p></div>
+    </div></div>
+  <div class="cluster" label="Q2" mark="proposed"><h2>B · paid on boarding</h2> ... </div>
+</div>
+```
+
+Each option is a `cluster` with a label and the mark `proposed`; inside it, `part` is a plain box with no label and no mark, the same parts in the same order in every option.
+`differs`, on a `span` or a table's `tr`, marks what is not the same as in the other options, and nothing else is coloured; `same` is the line of what does not change.
+A supplied picture that stands in for art is wrapped as `<span class="temp" data-note="temporary">{{ art("<its path>", 3) }}</span>`, the note in the page's language, and kept in the tool folder.
+A tool folder whose `style.css` was written before these classes existed takes them from the helper's stylesheet (`part`, `differs`, `same`, `temp`, and a `cluster` inside a `row`).
+
 ## Numbers from the data
 
 `{{ expression }}` is a Python expression over the game's data, filled everywhere in the page: the header, the boxes, an arrow's words.

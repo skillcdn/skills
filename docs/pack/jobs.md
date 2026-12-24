@@ -219,7 +219,8 @@ Every skill in the pack has a section here.
 
 ### "Draw our game's design as pictures."
 
-- You get: a handful to a dozen pictures of a game that is being made: the flows (one session, what lies between sessions, the player's whole way) and the systems (each kind of content, each set of rules, the premise and the principles), every box with a label you point at to correct it and a mark (built, decided, open, proposed);
+- You get: while the game's core still changes, one picture a question you are deciding, two or three options side by side with only their difference marked;
+  once it is settled, a handful to a dozen pictures of the game: the flows (one session, what lies between sessions, the player's whole way) and the systems (each kind of content, each set of rules, the premise and the principles), every box with a label you point at to correct it and a mark (built, decided, open, proposed);
   a small tool in the game's repository that draws them again with one command, the built numbers and the art read from the game's own data at each draw; and a README on how to redraw and how to change a box.
 - Skill: [`product/skills/html-game-design-pictures/`](/product/skills/html-game-design-pictures/SKILL.md)
 - Also asked as: "a visual game design document", "show what is built and what is still undecided", "diagram the game's flow and systems", "D4 should be three, not four", "the data changed, draw the pictures again".

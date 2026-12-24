@@ -3,8 +3,23 @@
 Phases 1, 3 and 6 read this file: how a game's design is cut into pictures, what goes in a box, how boxes are labelled, what each of the four marks means and where its truth is, and how a correction changes a picture.
 How a page is written and drawn is [pages.md](pages.md).
 
+## A choice picture, before any set
+
+The picture people answer most readily is not one of what exists but one that lets them choose: drawn for one question that is being decided now, at any time, and the only kind drawn while the game's core still changes.
+Between two cores it says which is built first: how one plays is decided by playing it.
+
+- Two or three options, side by side, each in the same frame at the same size, shown on the same example at the same moment of play: the same three customers, the same hand, the same enemy.
+- One thing differs between them, and only that is marked (pages.md "A choice picture"); what is the same in all of them is said once, in a line above them.
+- An option is named in its heading by a short letter of the page's language (A, B, C) and a few words, and is a box marked proposed with a label of the picture's letter; what stands inside it is plain parts with no labels of their own.
+- Its numbers come from the data where the build has them, and a number an option would change is typed, since it is the proposal.
+- Where the choice is about how something looks at the size the game shows it, the options are also shown at that size, beside the enlarged ones.
+  A look cannot be chosen from an empty frame: a picture the person or the art's maker supplied is shown, tagged as temporary, and the run makes none.
+- The person's pick is the option as drawn and worded: a condition added afterwards makes a new option and a new picture.
+  The picked option becomes a decided box with who and when; the others leave the page, their labels retired and named in a comment beside it, and the picture as it was shown stays as the record of what was chosen between.
+
 ## The set
 
+Drawn once the core is settled (the person who decides it has played it and goes on), or on the person's word: before that, most of a set is out of date at the next change and is not drawn again.
 Two kinds of picture, each answering one question, which is printed under its title.
 
 **Flow pictures** show what happens in time, one for each scale the game has.
@@ -48,7 +63,9 @@ The reason for a choice, its history and the alternatives stay in the design doc
 ## Labels
 
 A label is a letter or two for its picture and a number: `D1`, `D2` for the day's flow, `K11` for a creature.
-It is unique over the whole set, drawn in the corner of its box, and it is what people say and write when they correct the design.
+It is unique over the whole set and drawn in the corner of its box, so that a correction can name it.
+People mostly answer in their own words, or by an option's letter: the run matches what they said to its label and says in its reply which box it took it for, and nobody is asked to answer by label.
+What a label is for is the weeks after: a box that keeps its label can be found again from an old message, a task or a commit.
 
 - Numbers follow the reading order when a picture is first drawn.
   A box added later takes the next free number of its letter, wherever it sits; the ledger (`labels.tsv`) shows what is taken.
