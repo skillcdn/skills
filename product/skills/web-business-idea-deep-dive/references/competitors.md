@@ -7,7 +7,9 @@ Read by the competition branch and before the section is written.
 
 A competitor sells the same result to the same payer.
 Two lists are kept apart from the start: those that sell to consumers and those that sell to businesses or institutions, since their prices, their sales and their numbers do not compare.
-What the buyers do today in place of any product (by hand, with a general tool, through a person they pay) is written as a third, short list of substitutes: it is what the idea must beat first.
+What the buyers do today in place of any product is a third list, "The buyer's other ways": doing it themselves (by hand, with a general tool, through a free public service), a person they pay, and doing nothing.
+Each is a row with what it costs the buyer in money, in their own time and in what they must still do, read at its source (the public service's fee page, the tool's price page, a rate a professional body or the person's own page publishes) or said to be an estimate.
+It is what the idea must beat first, and the row that is cheaper than the idea is written as plainly as the rest: the review's offer is argued from this list (verdict.md "The offer against the buyer's other ways").
 
 ## Finding them
 

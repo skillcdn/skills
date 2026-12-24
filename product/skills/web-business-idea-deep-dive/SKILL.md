@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a web search tool and a way to read a page in full (a fetch tool, a driven browser, or a shell with curl). Optional, a tool that starts agents side by side for the branches, and what the three skills it calls need (a browser for the ad library, the DART website, a shell that reaches a store). Any agent with the first two can run it.
 metadata:
   author: skillcdn
-  version: "1.4.1"
+  version: "1.5"
   tools: web
 skillcdn:
   include:
@@ -17,14 +17,14 @@ skillcdn:
 ---
 # One business idea, reviewed in depth
 
-An idea in one line goes in (what is sold, to whom, at about what price), in the user's words or as a row of a gates table; a review document comes out, its parts as phase 4 lists them.
+An idea in one line goes in (what is sold, to whom, at about what price), in the user's words or as a row of a gates table; a review document comes out, opening with the decision, its parts as phase 4 lists them.
 Four branches read public sources into notes of facts, and the review is written from them.
 The idea is judged twice, as given and in a changed form, because an idea stopped as given often works with a narrower scope, another source of material or another way of selling.
 
 ## How the user is involved
 
 - **Questions:** only what the request leaves open, in one message: "What is the idea in one line: what is sold, to whom, and at about what price?", and "From which country do you sell, and where are most of the buyers?" where nothing points to one (Inputs), even after a go-ahead.
-- **Checkpoints:** the idea as given with the research plan, before any search; the review, in plain words, with what the user decides.
+- **Checkpoints:** the idea as given with the research plan, before any search; the review, read cold first, in plain words, with what the user decides.
   A store's count adds its terms stop and a load past its cap.
 - **Go-ahead:** the first checkpoint is stated and not waited on.
   The review still lists what the user decides.
@@ -39,7 +39,7 @@ The idea is judged twice, as given and in a changed form, because an idea stoppe
 | A web search tool | Every branch. Recognize it by its action: a query in, titles and links out. |
 | A way to read a page in full: a fetch tool, a browser the agent drives, or a shell with curl | The statute, the terms of service, the statistics table, the price page. [reading-pages.md](/docs/browser/reading-pages.md) says which tool reads what; a site the host cannot reach is met by [walls.md](/docs/browser/walls.md). |
 | A file tool | The notes and the review; without one, the review goes in the reply, the notes summarized under it. |
-| Optional: a tool that starts agents side by side | The four branches at once, as [fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md) "A subagent" says. Without it, one branch after another. |
+| Optional: a tool that starts agents | The four branches side by side and the review's cold reader, as [fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md) "A subagent" says. Without it, one branch after another, and the session reads the decision alone. |
 
 Check the first two before the first message; without either, stop and say what to add.
 The three skills it calls check their own tools.
@@ -103,10 +103,15 @@ Produces **`review.md`**, in the user's language and the shape of [review.exampl
 - **The idea as given:** holds, or is stopped, reason by reason, each naming its section.
 - **A changed form**, judged by the same four sections, or "none", with why.
 - **Where to win and what to avoid**, from the competitors' observed gaps.
-- **A pilot** of the form that holds, in stages measured by how the product is paid for, each with its stop line.
+- **The offer** against each of the buyer's other ways, doing it themselves included, with what each costs them, and where the first week disappoints.
+- **What one sale leaves**, the guesses it hangs on, each at twice, and the cash beside the full cost.
+- **The first test**, which takes money or a signed word from strangers before anything is built or paid for, then **a pilot** of the form that holds, in stages measured by how the product is paid for, each with a stop line that can be read on its day.
 - **For the user to decide**, then the sources and what was not verified.
+- **The decision**, written last and placed first: one screen that carries the decision alone.
 
-Checkpoint: both verdicts in a sentence each, the three findings that weigh most, what the user decides, what was not verified, where the file is, the ad research's shortlist where one waits, and a count the store paused.
+Then the cold read: a fresh agent is given the review and none of the research, and each of its findings is answered in the review (verdict.md "The cold read").
+
+Checkpoint: the decision as the review opens with it, what the cold read found and what it changed, what the user decides, what was not verified, where the file is, the ad research's shortlist where one waits, and a count the store paused.
 Phase 5 waits for the user's word.
 
 ### Phase 5: Deliver
@@ -125,6 +130,9 @@ Say in one message what was made and that the review is internal: which of its n
 | The market's size | Base and spend from official statistics or a count of the store it sells in, every assumption a row | Spend is an estimate, or sales a proxy's multiple: its grade and a range | A share with no source multiplied in, or any share of the whole inside a store or where a few products take most sales: find its source, read entrants' outcomes, or take it out |
 | A legal risk | The article, the case or the platform's clause, at its source's address | Commentary only: marked as commentary and turned into a question | "It is fine" with no basis: deleted |
 | The verdict | Two forms, each sentence naming its section | No changed form: "none", with why | Stronger than its sections, or an inference without its counts: lowered, or the counts named |
+| The offer | Every other way of the buyer's with its cost, the cheaper ones said to be | A cost that is an estimate: said so | Set only beside competitors' prices, or no first week: the buyer's other ways read, the disappointment written |
+| The test and the pilot's lines | Money or a signed word from strangers, each line a number read on its day | A blank line: its stage waits for the user | First customers neither tested nor called a hope, a line its date cannot read or no result could cross: rewritten |
+| The decision | One screen that a reader of nothing else can decide from | | Longer, or holding what no section carries: cut |
 
 ## Hard rules
 
@@ -136,6 +144,9 @@ Say in one message what was made and that the review is internal: which of its n
 4. A competitor is described by what was observed: its prices, its scope, when it came in, the evidence of a gap.
    No sentence passes judgment on a company.
 5. The verdict comes in two forms, as given and changed, and says nothing its sections do not carry; an inference says it is one and names the counts it rests on.
+6. The price is argued against what the buyer would do instead, each way with its cost to them, and a way that is cheaper than ours is said to be: a price set beside flattering neighbours convinces only its writer.
+7. Friends and related parties are practice, never proof: only money or a signed word from people with no tie to the seller counts as a first customer.
+8. The review goes to the user only after a reader who saw none of the research has read it, or says that none did.
 
 ## Terminology
 

@@ -85,7 +85,7 @@ Every factor of every size is a row; a size whose factors are not all in the tab
 
 ## Three sizes, kept apart
 
-1. **The whole market:** everyone who has the problem, at what they spend on it today, substitutes included.
+1. **The whole market:** everyone who has the problem, at what they spend on it today, on their other ways (competitors.md "Who counts") included.
 2. **The base case:** the part the idea as given can reach where it sells (the pilot's country; for a store with a storefront for each country, the storefronts of the buyers' main countries, counted each in its own rows;
    for a store with one storefront for every country, one market, with the buyers' main countries as rows where a source gives their shares) through the channel it would sell in, at the share's range, or from the entrants' outcomes in a market inside one store or where a few products take most of the sales.
    Low, middle and high are three rows, not one number.

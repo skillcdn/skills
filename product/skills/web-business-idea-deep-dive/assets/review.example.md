@@ -4,13 +4,27 @@ Date: <YYYY-MM-DD>. Country: <code>, or <seller's code> selling to <buyers' code
 
 Every value below is a placeholder that shows the shape; none is a finding.
 
+## The decision
+
+As given: <holds | stopped>, because <the reason that weighs most>. Changed form: <what changes>; <holds | holds only on question <n> for a lawyer>.
+The buyer's cheapest other way is <which>, at <cost in money and time>; ours is <price>, <dearer | cheaper> by <what>, worth it to <which buyer> because <what was observed>.
+One sale leaves <n>, hanging on <the guess>; at twice that, <n>. Cash before the first test: <n>; to the pilot's end: <n>, <n> with our own time.
+First test: <n> <strangers> at <place> asked by <date> for <a deposit | a signed order>; it goes on at <n>.
+Not known: <what would change the verdict>. Decide first: <the choice>.
+
 ## The idea as given
 
 <What is sold>, to <whom>, at about <price band>. <Who pays>, where that is not who uses it. Made from: <kinds of material>.
 
 ## Competition
 
-Substitutes today: <what buyers do without any product>.
+### The buyer's other ways
+
+| Way | Costs the buyer | Their own time | Still theirs to do | Source |
+|---|---|---|---|---|
+| Do it themselves, <with what> | <fee or 0> | <hours> | <all of it> | <address> (official) |
+| <A person they pay> | <band> | <hours> | <what> | <address> (announced) |
+| Nothing | <what they lose> | 0 | | <address> |
 
 ### Sold to consumers
 
@@ -100,6 +114,35 @@ Questions for a lawyer:
 
 **Where to win:** <the gap observed in the closest competitor>. **What to avoid:** <the crowded form>.
 
+## The offer
+
+Against "The buyer's other ways" above:
+
+| Way | Costs the buyer | Their own time | Still theirs to do |
+|---|---|---|---|
+| Ours: <the form that holds> | <price> | <hours> | <what> |
+
+<Doing it themselves is cheaper than ours by <n>.> Ours is worth its price to <which buyer>, by <the observation>; <to the others the research found no reason>.
+
+The first week: <what the buyer must still do themselves>; <what the product does not cover, by row <n> of "Law">; <what they wait for, and how long>.
+
+## What one sale leaves
+
+| Row | Value | Grade | Source |
+|---|---|---|---|
+| Price | <n> | | the idea line |
+| Cut | <n> | announced | <address> |
+| To deliver: <hours> at <rate> | <n> | estimate | assumption |
+| To win the buyer | <n> | estimate | assumption |
+| Left | <n> | computed | price − cut − delivery − winning |
+
+Hangs on: <the hours to deliver>; at twice, <n> is left. <The cost to win>; at twice, <n>.
+Cash paid out before the first test: <n>; before the first sale: <n>; to the pilot's end: <n>. The full cost to the pilot's end, our own <hours> at <rate> included: <n>.
+
+## The first test
+
+<n> <people with no tie to us> at <the place, which holds about <n> of them (source)>, asked by <date> for <a deposit of <n> | a signed order> at <price>, with the first week said. Goes on at <n> who pay or sign; under it, <stop | change what>. Friends and people we trade with: asked for practice, counted apart.
+
 ## Pilot
 
 Form tested: <the changed form, since the idea as given is stopped>. Who: <buyers>. When: <window from the calendar>. Where: <region or channel>.
@@ -108,11 +151,11 @@ Paid for: <again and again, or once and sold only once made>.
 
 | Stage | Ends with | Measured | Stops under |
 |---|---|---|---|
-| <A free part out> | <week> | <response to it> | <line> (<source>) |
-| <Intent counted> | <week> | <how many leave an intent to buy> | blank: the user decides |
-| <On sale> | <week> | <how many of them buy> | <line> (<source>) |
+| <A free part out> | <week> | <response to it> | <number>, read <date> in <where> (<source>) |
+| <Intent counted> | <week> | <how many leave an intent to buy> | blank: the user decides before the stage starts |
+| <On sale> | <week> | <how many of them buy> | <number>, read <date> in <where> (<source>) |
 
-Where it sells while the pilot runs, the measures are the cost to win a buyer at or under <what the first payment leaves after the cut>, <n> % buying again within <period>, and error reports under <n> per <unit>.
+Where it sells while the pilot runs, the measures are the cost to win a buyer at or under <what the first payment leaves after the cut and the cost to deliver>, <n> % buying again within <period>, and error reports under <n> per <unit>.
 
 ## For the user to decide
 

@@ -157,9 +157,10 @@ Every skill in the pack has a section here.
 
 ### "Look into this idea properly before we build it."
 
-- You get: one review document of a business idea:
+- You get: one review document of a business idea, read cold by a second reader before you see it and opening with one screen that carries the decision:
   what is sold to whom and who pays, the market's size with every assumption in a table and the weeks of the year it buys, the competitors with the company behind each, its revenue, price bands and when it came in,
-  every route to the material the product needs, the legal risks by article or case with a design that avoids each, a verdict on the idea as given and on a changed form, a pilot in stages with a stop line each, and the questions for a lawyer.
+  every route to the material the product needs, the legal risks by article or case with a design that avoids each, a verdict on the idea as given and on a changed form, the price set against what the buyer would do instead, what one sale leaves and the cash it takes,
+  a first test that takes money or a signed word from strangers, a pilot in stages with a stop line each, and the questions for a lawyer.
 - Skill: [`product/skills/web-business-idea-deep-dive/`](/product/skills/web-business-idea-deep-dive/SKILL.md)
 - Also asked as: "research the law, the supply, the market and the competitors for this", "can we do this business", "dig into the market I picked", "is this legal and who else sells it", "a review document for this idea".
 - Not this one when: you want to know which market to enter (the entry signals above), one company's figures checked against its filings (the company figures below), or a competitor's ad creatives studied (the creative research under Marketing).
