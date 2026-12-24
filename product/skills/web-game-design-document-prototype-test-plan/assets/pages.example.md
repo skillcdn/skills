@@ -1,6 +1,6 @@
-# The three files of a run, with placeholders
+# The files of a run, with placeholders
 
-`notes.md`, `one-page.md` and `prototype-tests.md`, in the order they are written. Angle brackets are placeholders and every value is one: none is a finding. A part with nothing to say is written "none", so that the next reader sees what was looked for. The files are in the person's language; the marks are translated once, in the legend, and the codes stay as they are.
+`notes.md`, `one-page.md` and `prototype-tests.md`, in the order they are written; `rules.md`, written from the first build on, has no fixed shape beyond what page-parts.md "The rules as they stand" says. Angle brackets are placeholders and every value is one: none is a finding. A part with nothing to say is written "none", so that the next reader sees what was looked for. The files are in the person's language; the marks are translated once, in the legend, and the codes stay as they are.
 
 ## notes.md
 
@@ -14,8 +14,8 @@ What the person has said, in their words:
 - "<their sentence>" (<who>, <day>, <where>)
 Working sentence: <what the player does, on what, and what happens because of it>.
 Nobody has spoken to: <the scene | the loop's lengths | the rules | the scope | what it will not do>.
-Decides what the game is: <who>. Plays each build: <who>.
-Means: <n> weeks at <n> hours a week, built by <who>; outside the team: <n friends, n strangers, where from | none within reach>; rules run with no screen: <yes | no | not known>. Assumed, not said: <which of these>.
+Decides the direction: <who>; the core play: <who>, who plays each build; the look: <who>; the story: <who>.
+Means: built by <who>; a date: <day, what it is for | none given>; outside the team: <n friends, n strangers, where from | none within reach>; rules run with no screen: <yes | no | not known>. Assumed, not said: <which of these>.
 Store: <store>, <said by the person | assumed from the platform>.
 
 ## Nearest games
@@ -36,15 +36,15 @@ Opened and set aside: <name: why, in a few words | none>.
 ## Cut from the page
 - <a line that did not fit, and why it is not on the page>
 
-## Questions asked and answered
-- <the question> → <the answer, who, day | no answer: the default taken>
+## Decided, asked and answered
+- <the question, or what was decided> → <the answer, who, day, why; replaces <line | nothing>> | <no answer: the default taken>
 ```
 
 ## one-page.md
 
 ```markdown
 # <Working title> on one page
-<YYYY-MM-DD>. Marks: [decided: who, day] the person's own word; [proposed] the run's suggestion until they say; [open: who answers] not yet answered; [built: build] a build shows it. Correct a line by its code.
+<YYYY-MM-DD>. Marks: [decided: who, day] the person's own word; [proposed] the run's suggestion until they say; [open: who answers] not yet answered; [built: build] a build shows it. Correct a line in your own words; its code is a handle.
 
 **H1 <The hook line: what the player does and what happens because of it.>** [<mark>]
 H2 <A sharper line the run proposes, where H1 is the person's own.> [proposed]
@@ -58,7 +58,7 @@ H2 <A sharper line the run proposes, where H1 is the person's own.> [proposed]
 | F5 | Languages on day one, markets | <languages>, <markets> [<mark>] |
 | F6 | Tone and look | <a few words> [<mark>] |
 | F7 | One session | <minutes> [<mark>] |
-| F8 | Built by | <who>, <n> weeks at <n> hours to the prototype [<mark>] |
+| F8 | Built by | <who>; decided after <n> looks<, by <date>> [<mark>] |
 
 ## The opening scene [<mark>]
 - S1 <The input: what the player does first.>
@@ -97,11 +97,11 @@ N1 <Name> (<what it shares>), N2 <name>, N3 <name>. Ours shows <what is seen and
 - K1 <A way the game fails, as a plain sentence.> → T1
 - K2 <...> → T2
 - K3 <...> → not tested in the prototype
-- K4 It cannot be made in the time. → T3
+<- K4 It cannot be made by <the date>. → T2>
 
 ## People
-- P1 <Who> decides <what>. <Who> plays every build.
-- P2 The plan needs <whose hours, how many a week> [<mark>].
+- P1 Direction: <who>. Core play: <who>, who plays every build. Look: <who>. Story: <who>.
+- P2 The plan needs <whose time, at which looks> [<mark>].
 
 Notes: notes.md. Test plan: prototype-tests.md.
 ```
@@ -110,50 +110,49 @@ Notes: notes.md. Test plan: prototype-tests.md.
 
 ```markdown
 # <Working title>: what the prototype must show
-<YYYY-MM-DD>. From one-page.md of <day>. Pass marks and rule: <not agreed yet | fixed by <who> on <day>, before the first build was seen>.
-Means: <n> weeks at <n> hours, built by <who>, played by <who>, outside the team <who, how many | none>, simulator <yes | no>. Assumed: <which>.
+<YYYY-MM-DD>. From one-page.md of <day>. Rule: <not agreed yet | fixed by <who> on <day>, before the first build was seen>.
+Means: built by <who>, played by <who>, <a date | no date>, outside the team <who, how many | none>, simulator <yes | no>. Assumed: <which>.
+
+## The rule
+Applied after each look to its rows. Must pass: <rows>.
+- Go on: <the must-pass rows passed, and at most <n> of the others missed>.
+- Fix and look once more: <which result>; the fix is <the row's action>, looked at again at the next look.
+- Change the core or stop: <the same must-pass row missed again after its fix, for the same reason>; <toward what, where a control was played>.
 
 ## Stages
-| Stage | Week | What is seen | The question it closes | Who judges, how it is shown |
+| Stage | What is seen | The question it closes | Who judges, how it is shown | <Date, where one was given> |
 |---|---|---|---|---|
-| 1 | <n> | <the smallest playable form of the opening scene> | <question> | <who> plays; a short clip for <whom> |
-| 2 | <n> | <what is added> | <question> | <who> |
+| 1 | <the smallest playable form of the opening scene<, in <two | three> rough cores side by side>> | <question> | <who> plays | |
+| 2 | <what is added: one element, the rest at first values> | <question> | <who> | |
 
-Retests: <row, week, its new people | none planned>.
+Retests: <row, at which look, its new people | none planned>.
 
 ## Rows
-| Row | Stage | Risk | Look or measure | Way | Passes when | Luck passes it | A miss leads to |
-|---|---|---|---|---|---|---|---|
-| T1 | <1 | each> | K1 | Look | <who> plays and is asked "<the question>: <answer | answer | answer>" | <who> answers "<answer>" | | <the action> |
-| T2 | 1 | K2 | Measure | <the way, with n people, who they are>; then asked "<the open question>" | <k of n>, floor <rate>, from <the page | a benchmark, address, day | the run's own judgment> | <one time in n> | <the action, the week of the one more test, and its new people> |
-| T3 | each | K4 | Measure | The day each stage is seen, set against its week | No stage more than a week late | | The scope is narrowed: <what goes first> |
+| Row | Stage | Risk | Way | Passes when | A miss leads to |
+|---|---|---|---|---|---|
+| T1 | <1 | each> | K1 | Look: <who> plays and is asked "<the question>: <answer | answer | answer>" | <who> answers "<answer>" | <the action> |
+| <T2, where a date was given> | <the first after the core passes> | K4 | The time one piece of each kind took to its end, and how long each look waited for its answer, set against <the date> | <the remaining list fits, with a margin of <a quarter>> | The scope is narrowed: <what goes first> |
 
-Must pass: <rows>.
+Measured rows, by measures.md, where the means carry them: <none | T3 <the way, n people, k of n, floor, where it is from, how often luck passes it>>.
 Changed rows: <~~T2~~ → T5, <day>, <the reason> | none>.
+
+## Held back until the core passes
+- <drawn motion in several directions | tutorial and ability text | the shop and growth between sessions | fine tuning | a trailer>: back at stage <n>
 
 ## Not tested in this prototype
 - <K3>: <why: no means | cut by rank | after the prototype>; testable with <what>
 
-## What measuring needs
-| Needed | For row | Owner | Ready by stage |
+## What a stage needs
+| Needed | For | Owner | Ready by stage |
 |---|---|---|---|
-| <a local log of these events: ...> | <row> | <who> | <n> |
+| <a command that records a clip or a still of a named moment, from one seed> | every look | <who> | 1 |
 | <n people who have not seen the game> | <row> | <who asks them | open> | <n> |
-
-## The rule
-Applied after each stage to its rows.
-- Go on: <the must-pass rows passed, and at most <n> of the others missed>.
-- Fix and test once more: <which result>; the fix is <the row's action>, tested again at <stage | a fix of <n> weeks after the prototype>.
-- Change direction or stop: <the same must-pass row missed again after its fix>; <toward what, where a control was played>.
 
 ## After the prototype: the market
 <none asked>
-| Row | Way | Pass mark | From |
-|---|---|---|---|
-| <M1> | <the store page's wishlists after <n> weeks> | <number> | <benchmark tier, address, day | own judgment> |
 
 ## Record
-| Stage | Day | Shown | Said (who: the point) | Rows: result against pass mark or answer | Outcome by the rule | Changes before the next stage |
-|---|---|---|---|---|---|---|
-| | | | | | | |
+| Stage | Day | Shown | Said (who: the point) | Rows: result against its answer or pass mark | Misses: the reason, and which time for that reason | Outcome by the rule | Changes before the next look |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
 ```

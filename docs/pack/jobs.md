@@ -210,10 +210,11 @@ Every skill in the pack has a section here.
 
 ### "Write a one-page game design document for our game idea."
 
-- You get: the game on one page (the hook line, the opening scene, the loop with its lengths, the rules of a first session, the scope by counts, what it will not do, the nearest games opened on the store, the risks), every line with a code you point at and marked as your decision, a proposal or an open question;
-  and a test plan for its prototype: the stages with the question each closes, the rows measured against a pass mark with what a miss leads to, what measuring needs, and the rule for going on, fixing or stopping, fixed before a build is seen.
+- You get: the game on one page (the hook line, the opening scene, the loop with its lengths, the rules of a first session, the scope by counts, what it will not do, the nearest games opened on the store, the risks), every line marked as your decision, a proposal or an open question;
+  and a test plan for its prototype: the rule for going on, fixing or changing the core, fixed before a build is seen, the builds you play in their order with the question each closes, what a miss leads to, and what is not made until the core passes;
+  once a build exists, how it is checked before you play it, how its numbers are tuned, and what is done on the day the core changes.
 - Skill: [`product/skills/web-game-design-document-prototype-test-plan/`](/product/skills/web-game-design-document-prototype-test-plan/SKILL.md)
-- Also asked as: "a GDD for this game", "what should our prototype prove", "a playtest plan with pass marks", "go or no-go criteria for the prototype", "we played the build, update the design and the test plan".
+- Also asked as: "a GDD for this game", "what should our prototype prove", "a playtest plan with pass marks", "go or no-go criteria for the prototype", "we played the build, update the design and the test plan", "the core of our game changed, what now".
 - Not this one when: the game is being made and you want its design drawn as pictures from its data (below), who owns what and the week's tasks (game production under Engineering), its art (the pixel art under Design), or whether the genre sells at all (the store's release count and the idea review above).
 
 ### "Draw our game's design as pictures."

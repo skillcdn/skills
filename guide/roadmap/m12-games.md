@@ -29,9 +29,12 @@ The stage ends with the demo video and the store description: the store page its
 
 What a fresh run reached and what no run has, a skill each, kept as [the roadmap](../roadmap.md) says.
 
-- `web-game-design-document-prototype-test-plan` (1.1): a fresh run of 1.0 through the `skillcdn` command took a three-line idea for a game to the delivery, a one-page design with its nearest games read from store pages and a test plan of four stages with pass marks (2026-12).
-  1.1 was dry-read once, and no run of it is recorded.
-  Untried: the re-entry after a build was seen (phase 6), a go-ahead run, a run with no search tool, rows for a simulator, an earlier design page or a repository as the input, rows for the market, and the hand-off to `godot-game-production`.
+- `web-game-design-document-prototype-test-plan` (1.2): a fresh run of 1.0 through the `skillcdn` command took a three-line idea for a game to the delivery, a one-page design with its nearest games read from store pages and a test plan of four stages with pass marks (2026-12).
+  1.1 was dry-read once.
+  1.2 rests on a report of one game designed over three weeks while its core changed several times, by a team that had not run this skill end to end, weighed by its keeper: looks in place of weeks, measures on a page of their own, what waits for the core, the day the core changes, a build's check and its tuning.
+  At 1.2 the keeper wrote a plan for an invented idea by the new pages, with no outside players and no date, and walked a second miss to the day's list; none of it was run with a build or a person.
+  A fresh agent then walked 1.2 on paper for a request with two cores and one person deciding, as far as the day that person called the core wrong; the message of that day, the page with several cores and the row on time come from what it met (2026-12).
+  Untried: all of 1.2 by an agent that has only the files, phase 6 with a real build, the build check and the tuning against a game, two cores side by side, `rules.md`, the measures page with real players, a go-ahead run, a run with no search tool, an earlier design page or a repository as the input, rows for the market, and the hand-off to `godot-game-production`.
 - `godot-game-production` (1.4): a fresh run of 1.0 through the `skillcdn` command set up a young game repository with no board and no Godot on the machine (2026-12).
   It wrote the production sheet, committed the agreement and four format pages on the word, and worked a week of tasks back from a thirty-second clip, written as a plan file since nothing tracked it.
   1.2 and 1.3 were read as changes and not run.

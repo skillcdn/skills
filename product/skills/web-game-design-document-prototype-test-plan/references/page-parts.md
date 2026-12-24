@@ -23,7 +23,8 @@ Without one, the scene's lines say where things are on the screen, and the page 
 ## Codes and marks
 
 Every line a person might correct begins with a code, a letter for its part and a number: H1 the hook line, then F the facts, S the scene's lines, L the loop's, R the rules, C the scope's rows, W what the game will not do, N the nearest games, K the risks, P the people.
-The person corrects by pointing ("R2: three, not four", "K3 is no risk"), so the lines stay short and nobody has to quote a sentence back.
+The codes are the run's handles, and a person may point with one ("R2: three, not four"); nobody is asked to answer in codes.
+People answer in plain words, often while looking at a picture or a build: the run matches the answer to its line and says in its reply which line it took it for.
 A code keeps its line for good once the page was shown: a line taken out leaves its number unused, a new line takes the next one, and nothing is renumbered.
 The test plan's rows are T1, T2 and on, and its rows for the market M1 and on, by the same rule.
 
@@ -34,7 +35,7 @@ The marks are written in the page's language.
 
 | Mark | The line is | Written with |
 |---|---|---|
-| decided | The word of the person who decides | Who (their name, else their role) and the day; a link only where a record exists that the page's readers can open |
+| decided | The word of the person who decides | Who (their name, else their role) and the day; a link only where a record exists that the page's readers can open; in the notes, why, and which line it replaces |
 | proposed | The run's own suggestion, standing until that person says yes or changes it | Nothing more on the page: its reason is in the notes |
 | open | A question nobody has answered | The question, and who answers it |
 | built | In a build someone played | The build, from phase 6 on |
@@ -45,7 +46,7 @@ The marks are written in the page's language.
   Their "something like a fishing game, but tense" decides the fishing and the tension, not the rod, the lake or the timer the run then writes.
 - Silence is not a yes.
   A proposal the person read and did not answer stays proposed, and so does everything on a go-ahead.
-  A proposal becomes decided by their yes to its code, by "yes to all", or, for a number a pass mark counts against, by their OK on that pass mark (test-plan.md "A pass mark that measures").
+  A proposal becomes decided by their yes to it, in any words that name it, by their yes to all of them, or, for a number a pass mark counts against, by their OK on that pass mark (measures.md "A pass mark that measures").
   An answer that could be either ("the rest is OK") leaves the proposals proposed, and the next message says so in a line, with the words that would accept them.
 - Built says that the line is in a build someone played, not that its row passed or that anyone agreed to it: a line can be built and still proposed, and then carries both.
 - A fact about the outside (another game's price, a benchmark) is not a mark: it stands with its address and the day it was read.
@@ -62,6 +63,7 @@ Each proposal has its reason in the notes, in a line.
 
 The run leaves open, as a question with who answers it, what is the person's to say: a matter of taste (the tone, the look, the story), of money (the price, what is bought), of their time and other people's, a promise to anyone outside, and any choice where two answers would make two different prototypes.
 The scene and the loop are the exception: where the idea is silent on them, or says only a part, the run proposes the rest, since the page cannot stand without them, and names the one alternative at the checkpoint.
+Where the person brings two or three cores, the hook, the scene and the loop are those of the one to be built first, marked open; the others stand under the hook, a line each, and the first look, which plays them side by side, chooses.
 
 ## Finding the nearest games
 
@@ -177,22 +179,31 @@ The rest stays in `notes.md`.
 
 Three to six ways the game fails, most dangerous first, each a plain sentence: "a level can be finished without the new move", "the best choice is always the same", "the first minute needs reading".
 Phase 4 ends each with the row of the test plan that tests it, or with "not tested in the prototype".
-Whether the game can be made in the time is always one of them, and the test plan always has its row (test-plan.md "The making"): a plan rests on the makers' own estimate until one piece of each kind has been made to its end and the days counted.
+Where the person gave a date, whether the game can be made by it is one of them, with its row in the test plan (test-plan.md "The making"): a plan rests on the makers' own estimate until one piece of each kind has been made to its end and its time counted.
 
 ### People
 
-Who decides what, and whose hours the plan needs each week: the person who plays every build, whoever draws, the native reader of each translation.
-Hours nobody has promised are open questions.
-A game judged by a person only at the end has had no judge until then.
+Who decides what, a line each, since they are often different people and change on the way: the direction (whether to go on), the core play, the look, the story.
+Whoever decides the core play plays every build from the first: a game its judge first plays at the end has had no judge until then.
+Then whose time the plan needs at each look: whoever draws, the native reader of each translation.
+Time nobody has promised is an open question.
 
 What a person must do outside the page (play the twin, read a rating's rules, find the players) is a line under "Tasks for people" in the notes, with who and by when, and the delivery names them.
+
+## The rules as they stand
+
+The page says what the game is meant to be, in a minute's reading; whoever builds needs the exact rules, and the page has no room for them.
+From the first build on they live in `rules.md`, beside the page: every rule the build runs, in the order a session meets them, with its tables.
+It may be long, is edited where it stands on the day a rule changes, and carries no history: what was decided, by whom, why and in place of what is the notes' record.
+A value is named by where it lives in the game's data and never typed in, since a typed number is wrong after the next tuning.
+A new attempt at the core gets a new `rules.md` whose first line says what the last one had that this one takes out ([before-the-core.md](before-the-core.md)).
 
 ## When the game changes
 
 - The page carries its day under its title.
   A decision made after it changes the page the same day, or the page is wrong from that day on.
 - Until the delivery, and for every change that leaves the hook line and the moment's loop as they were, the page is edited in place and takes the new day.
-- After the delivery, a change of the hook line or of the moment's loop makes a new design.
+- After the delivery, a change of the hook line or of the moment's loop makes a new design, and the day it happens has its own list of what is done ([before-the-core.md](before-the-core.md) "The day the core changes").
   The old file is renamed `one-page-<its day>.md` and its first line says that it is the earlier design and names the current page, because tasks and notes written from it still point at what it said.
   `one-page.md` is always the current one.
 - A word of the person given in chat is written as its point, who said it and when.

@@ -55,7 +55,7 @@ Each line is a job the pack does end to end.
 | "What is taking off in this market?" | The products and services advertised more and more, counted in the public ad library. |
 | "Come up with names for our game." | Five to eight names in every language you sell in, each searched on the store and on the web for the same and near names, with a recommendation; the trademark search is set up for your pick. |
 | "Draw our game's design as pictures." | Pictures of the game's flow and systems, every box labelled so that you correct it by pointing and marked built, decided, open or proposed, the built numbers and the art read from the game's own data at each draw. |
-| "Write a one-page game design document for our idea." | The game on one page, every line marked as your decision, a proposal or an open question, and what its prototype must show: the stages, the pass marks and the rule for going on or stopping, fixed before a build is seen. |
+| "Write a one-page game design document for our idea." | The game on one page, every line marked as your decision, a proposal or an open question, and what its prototype must show: the builds you play, what waits until the core passes, and the rule for going on, fixing or changing the core, fixed before a build is seen. |
 | **Engineering** | |
 | "Build me an app for this and put it online." | A web app live on your own domain or a free address; then, when you ask, payments, ads and an admin to watch them, each by a skill of its own that starts from the live app. |
 | "Make these documents searchable for our agents." | A handbook or a body of specifications as a pack an agent searches and answers from, with checked citations. |
