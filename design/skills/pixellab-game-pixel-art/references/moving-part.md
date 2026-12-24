@@ -1,70 +1,62 @@
 # A moving part of a settled picture
 
-Read before one part of a settled painting is set moving (a hand that opens on a title screen, an object it lets fall, a fire that burns across a scene).
+Read before one part of a settled painting is set moving (an object that falls, a fire that burns across a scene, steam over it).
 Every other pixel stays as settled and only the moving part is drawn, frame by frame; [settled-pictures.md](settled-pictures.md) holds for every frame.
-A settled figure acting where it stands, several parts at once (an idle, a gesture), goes by [acting.md](acting.md) as well.
+A settled figure acting where it stands goes by [acting.md](acting.md) as well.
+A hand that opens or throws has its own skill, [pixellab-title-screen-loop](/design/skills/pixellab-title-screen-loop/SKILL.md), with a loop's smoke, lamps and breath moved by code in the painting's colours: start there.
 What is here was seen in 2026-12.
-A hand that opens or throws, above all in a loop, has its own skill, [pixellab-title-screen-loop](/design/skills/pixellab-title-screen-loop/SKILL.md): the motion judged free as a block-out, the poses set on a jointed 3D hand, then drawn over.
-Start there; what stands here on hands is what other routes gave.
 
+- **What moves was generated with the picture it stands in.**
+  A fire, steam or particles made apart and laid on a scene came back nearly every time; the still with the fire in it is made and settled first, and its motion is split from that still (below).
+  Steam and breath are drawn into the still before anything moves, and the still is the loop's first and last frame.
+  Steam or breath a settled still lacks is added by a masked inpaint; that picture is the loop's first and last frame, and only the vapour, in a few steps of density, is laid over the untouched settled picture.
 - **What stays is pixels.**
-  The background is restored once where the moving part uncovers it, then held; the parts that do not move (the other arm, the sleeve the hand comes out of) stay the settled pixels.
+  The background is restored once where the moving part uncovers it, then held; the parts that do not move stay the settled pixels.
   An arm drawn again whole came in other colours than the other arm, and a background generated with every frame shimmered at its edges.
+- **Whether a still figure in a scene moves at all is asked** ([scenes.md](scenes.md) "When it moves"): overdone breath and parts moving apart were sent back.
 - **The moving part goes on a clear layer**, pinned to the still parts at one point.
-  Where a cuff hides the wrist, the painted arm stays whole and only the hand turns, at the wrist: a title loop a person approved was made so.
-  Where the hand came out of a sleeve, pinned at the wrist while its pose changed much, it read as a cut: there the arm turns from the elbow and the hand's pivot follows it.
-- **A change of pose between two ends** (a fist that opens, where only the open hand is settled).
-  First the missing end is drawn, each input given one role: a photograph of a real hand in the pose, its thumb on the same side as the drawn hand's, for the joints and what covers what only; the settled picture for colours and lines only.
-  A fist made from the open hand alone came with its fingers stacked in parallel and its palm too long; with the roles split, the thumb came over the first two fingers.
-  Then the two ends, given together, frame the frames between, which are all that is drawn.
-  Each frame between is a pose of the whole hand, picked from those that run on from the fist and from those that run on from the open hand: fingers set one at a time, to their joints' lengths and with a stagger, still bunched at the tips or seemed to grow.
-  A fist opens from its nails against the palm, the thumb and the index finger leaving it first; a fingertip that vanishes in a frame between reads as a finger growing.
-  For a throw, a real release is studied frame by frame before the hand is drawn: where the hidden fingertips come back, when the thumb clears the fingers, which fingers still lie over the object as it leaves.
-  Both the missing end and the frame between were made as a general image model's edit, fitted back (settled-pictures.md "A part changed, the rest kept", route 3; [general-models.md](general-models.md)).
-  PixelLab's `animate_image` and `animate_image_pixminimax` take a first and a last frame too (tool-notes.md "Buildings, props and their states", "Animations"); the second drew a figure's arms crossing (acting.md).
-  Of a hand that opens, one opened four fingers as a block, the other led with the index finger, and neither was used whole.
-  What kept every pose was `edit_animation` (tool-notes.md "Animations") over flat pictures of the jointed hand.
-- **A hand's frames are checked before the object goes in.**
-  On a clear background: the glove's cover of the palm held, and the cut line at the wrist clear of an outstretched thumb or little finger.
-  Then, by script, the jumps of visible finger area between neighbouring frames and the frames where the wrist's mask cuts a fingertip, each looked at slowed: a count says where to look, not whether the hand is right, since skin area and a still wrist both passed a gesture that read as anatomically impossible.
-  The held object first shows in one frame, that frame's fingers laid over it, and nowhere outside the hand before; it is watched at game speed with the object, and slowed, the whole palm moving against the still cuff.
 - **An object of the painting that moves** is cut out of the settled picture.
-  What the frame or another part hid is generated by a masked inpaint ([prompts-and-guides.md](prompts-and-guides.md) "Masked inpaint"), not painted by script, and every pixel that showed is checked unchanged before it moves.
-  The generated part can grow a mark the object does not have (one more spot, a pattern run on): count the marks and look for broken edges.
+  What the frame or another part hid is generated by a masked inpaint ([tool-notes.md](tool-notes.md) "Masked inpaint"), not painted by script, and every pixel that showed is checked unchanged before it moves.
+  The generated part can grow a mark the object does not have: count the marks and look for broken edges.
 - **A spin or a tumble is the person's choice.**
-  In the picture this comes from, no route both tumbled the object and kept its painted look.
-  Generated anew for each frame, its marks, size and place jumped; built as a solid with its faces taken from the painting, it tumbled and held together but no longer looked painted, and was turned down; the painted cut-out turned in the picture's plane keeps the look but only spins, one face going round, and can come to rest on a corner.
-  In a title loop a person approved the solid, computed for each frame with one ray a pixel and drawn in a few flat tones and the outline of the painted object instead of its faces.
+  Generated anew for each frame, an object's marks, size and place jumped; built as a solid with its faces taken from the painting, it tumbled but no longer looked painted, and was turned down; the painted cut-out turned in the picture's plane keeps the look but only spins.
   Before frames are spent, ask with a one-frame sample of each: "The <object> can spin as painted, one face turning, or tumble with faces drawn new, which look less like the painting (one frame of each attached).
   Which?"
-  Where it tumbles, check in every frame that, as a face leaves, the next face's marks come in and run on in the same direction.
-- **Smoke, fire and sparks of the painting** that only have to live in a loop are moved by code in the painting's own colours, where the person takes that: pixellab-title-screen-loop has a way for each.
-  As pieces of their own they are generated ([kinds.md](kinds.md)).
-  Where the person takes no motion drawn by code, their motion in the painting is generated: within the motion tool's size by tool-notes.md "Animations", past it by "A moving part wider than the motion tool takes", below.
-- **What the frame cuts is composition.**
-  An object the settled picture cuts at its edge keeps its cut and its size; a landing is shown by bounces whose height and travel shrink to a stop, never by shrinking the object or moving it into view.
-- **Track it by numbers**: per moving object and frame, its centre, angle, scale and lowest point, by script.
-  The path runs on without a jump and does not read as turning on the spot; after the landing the lowest point stays on the ground, the side it rests on lies along the ground, the gap to its shadow is closed, and the motion stops on a frame the notes name.
-- **Look**: both arms' light and shadow skin colours, the seam where the moving part meets the still one, and the count of changed pixels outside the moving part, which is none; the frames side by side from just before the hand lets go to just after;
-  the frame where the pose changes most and the loop's seam, for frames between; then two cycles recorded in the running game, for the arm's edge, the landing height, a cell edge of the sheet cutting the object, and any text over it while it moves and once it rests.
+  A thrown object's flight and landing are computed as pixellab-title-screen-loop says.
+- **What the frame cuts is composition**: an object the settled picture cuts at its edge keeps its cut and its size.
+- **Look**: the seam where the moving part meets the still one, and the count of changed pixels outside the moving part, which is none; then two cycles recorded in the running game.
+
+## The motion tool
+
+- `animate_image_pixminimax` animates a picture from words for its motion, 4 to 40 frames in fours and at most 256 × 256 (its tool guide, checked 2026-12; both read again, with the price, from `search_help(tool="animate_image_pixminimax")`), and takes an end pose as well as a start (`first_frame_url`, `last_frame_url`).
+  The words name the one part that moves and everything that stays still.
+- A picture larger than it takes is first reduced to its pixel unit ([pixel-size-and-detail.md](pixel-size-and-detail.md) "Measuring"), then cropped to the region that moves with room round it, the frames going back at the crop's place.
+  The whole picture reduced by a fraction to fit, and enlarged again, came back in blocks (640 × 360 through 256 wide).
+- For a figure's gesture whose moving part still does not fit, ask: "The moving part of <gesture> spans <w × h>, past the <limit> this tool takes.
+  Crop it tighter (<what the crop would cut>), or draw this run as edits, one picture at a time?"
+- It takes no palette.
+  Its frames come on transparency unless `no_background` is false: a part of a scene is sent with it false (its tool guide; read, not run).
+- It returns the start as frame 0 before the frames asked: 12 asked at 192 × 192 came as 13.
+  Diff frame 0 against the start and put the start's settled pixels in its place; find the true last frame, and drop one that repeats an end before the row joins what follows.
+- `animate_image` takes a first and a last frame too; of a hand that opens, one tool opened four fingers as a block and the other led with the index finger, and what kept every pose was `edit_animation` over flat pictures of a jointed hand ([characters.md](characters.md) "Other animations").
 
 ## A moving part wider than the motion tool takes
 
-A fire across a full-screen scene, or smoke over it, spans more than `animate_image_pixminimax` takes (256 × 256 when checked), and the whole picture reduced to fit comes back in blocks (tool-notes.md "Animations").
-What held was seen once, on a fire in a 640 × 360 scene, and kept the moving picture as finely drawn as the still.
+A fire across a full-screen scene, or smoke over it, spans more than `animate_image_pixminimax` takes (256 × 256 when checked), and the whole picture reduced to fit comes back in blocks.
+What held was seen once, on a fire in a 640 × 360 scene generated in one call with what it burns on, and kept the moving picture as finely drawn as the still.
 Steps 2 and 6 follow from a trial on a made-up picture with stand-in frames, not from that run, and say so.
 
 1. **Every key moment is a full-size still first.**
    The accepted picture is the first, and a loop's last; each other is one `create_image_pro` call from it, given as the style image and as the reference, the words saying what holds and what changes ("every <still thing> stays exactly where it is, only the <moving part> changes").
-   In that run what did not move came back in its place (prompts-and-guides.md "The reference wins over the words", on one picture in both roles): diff each still against the accepted picture outside the fire, and roll again only one whose fire no longer sits on what it burns on, since step 2 replaces every still's walls.
+   In that run what did not move came back in its place ([prompts-and-guides.md](prompts-and-guides.md) "The pictures that go in", on one picture in both roles): diff each still against the accepted picture outside the fire, and roll again only one whose fire no longer sits on what it burns on, since step 2 replaces every still's walls.
    How many more stills, how many frames a run and how long the loop is are the plan's proposal, a guess the person corrects: the run's own were not recorded.
-   Where the fire is to reach farther than the accepted picture shows it, a still that shows it so is made and settled first, the wider fire painted into its guide as flat shapes, since the reference wins over the words.
-2. **One ground without the fire is made once** (from the trial), as this page's first bullet has it: the accepted picture with what the flames hide restored.
+   Where the fire is to reach farther than the accepted picture shows it, a still that shows it so is made and settled first, the wider fire painted into its guide as flat shapes.
+2. **One ground without the fire is made once** (from the trial): the accepted picture with what the flames hide restored.
    The flames are first covered with wall copied from beside or above them; where that reads right it is the ground, and nothing is paid.
-   Else a masked inpaint goes over it, since what lies under a mask steers (prompts-and-guides.md "Masked inpaint"), priced in the plan by its tiles; the trial's ground was drawn, so the inpaint is untried here.
+   Else a masked inpaint goes over it, since what lies under a mask steers, priced in the plan by its tiles; the trial's ground was drawn, so the inpaint is untried here.
    Every frame, the key stills too, is laid on this ground: a still is a generation of its own, and its wall can differ from the last one's.
 3. **The stills go to the motion tool in overlapping parts**: there two squares of 360 × 360, the scene's height, set at its two ends so that they share a band 80 px wide, each reduced to 256 × 256 (71%).
-   Each run from one key still to the next is one call a part, that part of the one still as the first frame and of the next as the last, sent as tool-notes.md "Animations" says of a part of a scene.
+   Each run from one key still to the next is one call a part, that part of the one still as the first frame and of the next as the last, sent as "The motion tool" says of a part of a scene.
    The frame 0 it returns and a repeated end go as that section says, the still standing for the start, and the same frames are dropped from both parts, so that they stay in step.
 4. **Each part's frames are brought back to the part's size**: by Scale2x (also EPX: every pixel becomes four, a corner taking the colour of the two neighbours beside it where they are alike and neither of the other two shares it), then nearest sampling down to the part's size, then every pixel to the nearest of the stills' own colours, since the tool takes no palette.
 5. **The parts are joined, frame by frame, along the cheapest path through the band they share.**
@@ -72,19 +64,16 @@ Steps 2 and 6 follow from a trial on a made-up picture with stand-in frames, not
    The path goes from the band's top row to its bottom, at most one column aside from row to row, with the least summed cost (dynamic programming, as a seam is carved); each row takes the left part up to the path and the right part from it.
    No seam was seen.
 6. **Only the flames are taken from the motion, and laid on the ground.**
-   In that run the light on the walls jumped from frame to frame in the tool's frames, so the walls and what the fire burns on came from the stills, and the share of wall pixels changing per frame was about 0; how the flames were cut out was not recorded.
-   In the trial two ways failed, unseen by a check that looks only outside its own mask: a mask of where a frame differs from its start took in the lit wall, and flames alone laid on a still showed that still's old flame wherever the fire had sunk.
-   What held there: the flames told by their colours, listed from every key still and not from the accepted picture alone, as each connected patch of pixels in those colours and unlike the ground that holds a pixel brighter than any of the wall's, small holes inside a flame taken with it, inside a box round the fire's reach.
-   A list from the first still alone lost the whole fire where the next still drew it a few levels off.
-   A warm brick or a glowing lump in a flame's colour then mostly stays the ground's, the more so the fewer shades the fire has, and a spark brighter than the wall is kept; a fire with no colour of its own was not tried.
-   The number proves only the writing out: outside the flames' masks every frame written equals the ground, the key stills too.
-   The masks themselves are looked at, white on black, each beside its joined frame, for a brick taken as flame and for a flame left out.
+   In that run the light on the walls jumped from frame to frame in the tool's frames, so the walls and what the fire burns on came from the stills; how the flames were cut out was not recorded.
+   In the trial two ways failed: a mask of where a frame differs from its start took in the lit wall, and flames alone laid on a still showed that still's old flame wherever the fire had sunk.
+   What held there: the flames told by their colours, listed from every key still, as each connected patch of pixels in those colours that holds a pixel brighter than any of the wall's, small holes inside a flame taken with it, inside a box round the fire's reach.
+   The masks themselves are looked at, white on black, each beside its joined frame, for a brick taken as flame and for a flame left out: a count of changed pixels outside the masks proves only the writing out.
 
-The words for a flame's motion say how it ends, not that a piece leaves it: "the tips dissolve into tiny sparks" held, where "the tips tear off" drew crescents hanging in the air.
+The words for a flame's motion say how it ends, not that a piece leaves it: "the tips dissolve into tiny sparks" held, where "the tips tear off" drew crescents hanging in the air; a wide fire asked to "die down" smeared into one colour.
 
 The moving part is the one thing shown that has passed through a scale by a fraction, which the skill's hard rules keep from everything else.
-It held for flames, which have no drawn line to keep, while every drawn line stays the ground's: a moving part with outlines (a figure, a hand) goes by the crop at its own scale or by edits (tool-notes.md "Animations").
+It held for flames, which have no drawn line to keep, while every drawn line stays the ground's: a moving part with outlines (a figure, a hand) goes by the crop at its own scale or by edits ("The motion tool").
 Other sizes, and more parts than two, are untried.
 
-The plan prices the ground's inpaint where one is needed, each key still as a scene's call with its seeds (prompts-and-guides.md "Seeds, and looking at every result") and each run between two stills as one call a part, read from `search_help(tool="animate_image_pixminimax")`.
+The plan prices the ground's inpaint where one is needed, each key still as a scene's call with its seeds (prompts-and-guides.md "Seeds, and a fault that follows the guide") and each run between two stills as one call a part, read from `search_help(tool="animate_image_pixminimax")`.
 The first run between two stills is the probe: it is joined and watched at game speed before the other runs are spent.

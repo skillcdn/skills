@@ -11,7 +11,7 @@ What is here was seen in 2026-12 on a painted figure animated for a game's idle.
   Where it shows the figure at another size, ask with the first questions: "The game shows <figure> at <size>: animate the settled picture itself, or a <size> sprite drawn from it first?"; where it does not show the figure yet: "The game does not show <figure> yet: where will it, and at what size?
   At the picture's own size it acts itself; at another, a sprite of that size is drawn from it first."
   (Its generations are read by `search_help` at the size of the game's other figures and priced again in the plan once the size is answered.)
-  A sprite is drawn by `create_image_pro` with the settled picture as its reference and style image, at the sprite's size ([prompts-and-guides.md](prompts-and-guides.md) "Sizes, and how tall a figure comes"), in the one direction the game shows and not turned; its generations are in the price, and it is settled on its own (settled-pictures.md "A sheet from a settled picture") before it acts.
+  A sprite is drawn by `create_image_pro` with the settled picture as its reference and style image, at the sprite's size ([prompts-and-guides.md](prompts-and-guides.md) "How large a figure comes"), in the one direction the game shows and not turned; its generations are in the price, and it is settled on its own (settled-pictures.md "A sheet from a settled picture") before it acts.
 - **The game's tick and when a gesture plays** are read from its code or its sheet format.
   Else they go in the first message, for the user to answer or pass on to whoever builds the game: "How many times a second does the game change a sprite's picture, may a picture be held for several of those, and when does <gesture> play: after how many idle loops, or on what event?"
   Where the game sets no tick of its own and its engine plays each animation at a speed of its own (Godot's frames a second per animation, for one), the tick is that animation's frames a second;
@@ -28,21 +28,21 @@ What is here was seen in 2026-12 on a painted figure animated for a game's idle.
   Two such edits that fail end the edits: what failed is shown to the person, and the next route (route 2 below, untried) is theirs to choose: "Two edits of <key pose> came out wrong (attached: <what failed>).
   Shall I try it from a posed guide in PixelLab (untried for a gesture; about <n> generations, <within the reserve | past the approved total>), which redraws the figure and keeps only the arms, or will you change the pose?"
   A changed pose is a new key pose, its two edits counted afresh.
-- **A gesture is priced** from its key poses: each one edit; each run of frames between two key poses one call of `animate_image_pixminimax` from its two ends, as "Two arms that cross" says, where its moving part fits the tool after the reduction and crop of tool-notes.md "Animations" (checked before the plan), else as the person answers that page's question:
+- **A gesture is priced** from its key poses: each one edit; each run of frames between two key poses one call of `animate_image_pixminimax` from its two ends, as "Two arms that cross" says, where its moving part fits the tool after the reduction and crop of moving-part.md "The motion tool" (checked before the plan), else as the person answers that page's question:
   a tighter crop (one call), or one general image model's edit per picture of the run, fitted back; for frames picked one by one where the arms cross, a roll of that run for each such frame, priced in the plan as a third of the run's frames, a guess, until the first run where the arms cross counts them, and the rest priced again from that count as a new estimate before more is spent;
   a masked inpaint for what a part uncovers; and the figure's cut where it is paid (`remove_background`).
   The plan's reserve comes on top, as for any piece.
   The first gesture's first run is the probe, shown to the person as the first moving result of a new kind, and the rest waits for their word on it.
 - **Frames come from timing.**
   A run's frame count is the number of different pictures it needs: holds lengthen it on the game's ticks and add no picture.
-  The plan starts from 12 pictures a call, the run seen (illustrative, 2026-12: a gesture of about 3.3 s was 66 ticks at the game's 20 a second, its runs drawn at 12 frames a call at 192 × 192 and the rest of its ticks held), rounded to the tool's step (fours when checked; [tool-notes.md](tool-notes.md) "Animations"), spare frames dropped.
+  The plan starts from 12 pictures a call, the run seen (illustrative, 2026-12: a gesture of about 3.3 s was 66 ticks at the game's 20 a second, its runs drawn at 12 frames a call at 192 × 192 and the rest of its ticks held), rounded to the tool's step (fours when checked; moving-part.md "The motion tool"), spare frames dropped.
 - **Each version of a gesture is kept**: its clip at game speed (an MP4 or a GIF) with its PNG frames, as `<gesture>-v<n>` in the run folder, and its numbers (key poses, frames, holds, each moving part's travel) in `notes.md`, so that a word naming a version has something to open.
 
 ## Parts, timing and what carries them
 
 - **Each part moves as a block, by whole pixels, with its own timing.**
   The face, the head and what is worn on it (a hood, a hat) move together, as one block, and come straight back; only the lids, the pupils and the mouth are drawn apart.
-  A tilt that changes the face's own pixels (rows or columns shifted, never a resampled rotation, [kinds.md](kinds.md) "The style sheet") changes the settled face, so it is asked first: "<Gesture> reads better with the head tilted, which shifts the face's pixels by <n>.
+  A tilt that changes the face's own pixels (rows or columns shifted, never a resampled rotation, [style-sheet.md](style-sheet.md)) changes the settled face, so it is asked first: "<Gesture> reads better with the head tilted, which shifts the face's pixels by <n>.
   May the face change that much, or shall the head only move?"; without that yes the head moves whole.
   The lag of the head behind the shoulders is set at the neck, under the jaw line.
   Cloth moves with the body as one block, from collar to hem, changing picture only on the frames the body does; its folds move as "Cloth" says.
@@ -50,7 +50,7 @@ What is here was seen in 2026-12 on a painted figure animated for a game's idle.
 - **Every frame keeps the settled picture's canvas and place**: the finishing's placement step (finishing.md "The finishing script, in order", 7) moves none of them.
 - **A figure's motions share one rest pose**, the idle's one sheet, which each starts from and returns to: side by side, the one motion that held the waist still read with an upper body of another length at the same point of the breath.
   Each clip's return to rest is compared with the idle clip, what moves on its own (a blink) left out.
-- **What a moved part uncovers** (the body under a lifted arm, the clothes under a strand, the ground behind the figure) is restored once by a masked inpaint at the kept pixel size ([prompts-and-guides.md](prompts-and-guides.md) "Masked inpaint", [pixel-size-and-detail.md](pixel-size-and-detail.md) "A part drawn anew at the kept pixel size"), then held.
+- **What a moved part uncovers** (the body under a lifted arm, the clothes under a strand, the ground behind the figure) is restored once by a masked inpaint at the kept pixel size ([tool-notes.md](tool-notes.md) "Masked inpaint", [pixel-size-and-detail.md](pixel-size-and-detail.md) "A part drawn anew at the kept pixel size"), then held.
 - **The face's pixels placed for each frame** (lids, pupils, mouth) are kept as layers against the settled picture (settled-pictures.md "A part changed, the rest kept"), so that a rerun of the finishing keeps them.
 - **A part is measured with what carries it taken out.**
   Subtract the body's travel, the shoulders' rise, the head's turn or the breath first, then compare the part with the settled picture and with the frame before, everything but what was meant to change.
@@ -63,9 +63,9 @@ What is here was seen in 2026-12 on a painted figure animated for a game's idle.
 
 - **Two arms that cross**, cut and turned one at a time, read wrong in the body's depth and in which hand lay over which.
   What held: the figure cut onto a clear background (by script where the settled picture has its own layers or a clean ground, else by `remove_background`, a paid call), what lies behind it restored as above; its end pose made as a general image model's edit fitted back ([general-models.md](general-models.md)) and settled by the person;
-  the two poses matched at the eyes, the shoulders and the waist and in pixel size and colours; and the frames between drawn by `animate_image_pixminimax` from both ends, the going and the return a call each (tool-notes.md "Animations").
+  the two poses matched at the eyes, the shoulders and the waist and in pixel size and colours; and the frames between drawn by `animate_image_pixminimax` from both ends, the going and the return a call each (moving-part.md "The motion tool").
   Of its frames only the moving arms and hands are kept, by a mask per frame (the connected region at the moving part where the frame differs from the start by more than a small threshold, checked by eye), their colours fitted to the settled picture's as general-models.md "Fitting the result back" does (step 3), never to a palette; the rest of each frame is the settled pixels, moved as blocks.
-  Each call's frame 0 gives way to its start's settled pixels (tool-notes.md "Animations").
+  Each call's frame 0 gives way to its start's settled pixels (moving-part.md "The motion tool").
   The frames where the arms overlap are picked one at a time; a frame between can hole the back of a hand or lose a pattern on what the hand wears.
 - **Without a general image model** (no account, or the person declines it), a key pose comes from PixelLab by settled-pictures.md "A part changed, the rest kept", route 2: the arms posed in a guide, the figure generated anew from it, and only the arms kept, the rest the settled pixels.
   Untried for a gesture.
@@ -148,11 +148,11 @@ What is here was seen in 2026-12 on a painted figure animated for a game's idle.
 
 - **Time is set by holding pictures on the game's own ticks**: a pose the arm passes through quickly holds one tick, a pose that takes weight holds more; so held, the crossing of the arms read natural.
   The holds go into the sheet's spec ([finishing.md](finishing.md) "The finishing script, in order", 8).
-  Read from a recording, timing is counted in picture changes (finishing.md "Moving").
+  Read from a recording, timing is counted in picture changes ([before-showing.md](before-showing.md), 6).
 - **A gesture that reads rushed** is lengthened by holds in its rise and in its fall, each apart, the order and the pixels of its poses unchanged, repeated frames aside.
   A stroke alone is slowed the same way, by longer holds on the frames where the hand touches.
 - **A clip made to show a gesture** has padding before and after: the gesture's own length is read without it.
-  When the game plays it is the answer to the first message's question (above); until it comes, each gesture is seen in the game, in a scratch copy, played once after one idle cycle, as finishing.md "In the game, at 1×" asks.
+  When the game plays it is the answer to the first message's question (above); until it comes, each gesture is seen in the game, in a scratch copy, played once after one idle cycle, as before-showing.md, 7, asks.
 
 ## Showing, a word about a motion, and the delivery
 
@@ -165,7 +165,7 @@ What is here was seen in 2026-12 on a painted figure animated for a game's idle.
   A word that names neither ("softer") is asked about in one line before anything is spent: "Softer in which part: less travel, a slower move, or fewer rebounds?"
   A word that names an earlier version opens that version's clip and its numbers first.
   Rebounds swapped between two gestures move each one's start, peak and stop frames, and the other fixes are checked still in.
-- **A yes is recorded with its version and what it covered** (finishing.md "Showing it"), so that a yes on one part is not passed on as the version's approval.
+- **A yes is recorded with its version and what it covered** (before-showing.md "Showing it"), so that a yes on one part is not passed on as the version's approval.
   A gesture settled says which version it is.
 - **What is delivered**: the idle placed where the game already loads that figure's idle, the engine's own resources made from its sheet by the game's code (finishing.md "The finishing script, in order", 8), and where there is no such place, as sheet and spec; each gesture as sheet and spec, its playback open until it is decided.
   The delivery says which.

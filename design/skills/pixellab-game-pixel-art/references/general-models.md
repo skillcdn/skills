@@ -1,10 +1,10 @@
 # A general image model's edit, fitted back to the art grid
 
-Read before a general image model, one not made for pixel art (the Gemini app, OpenAI's image model), touches a picture of the game: a route for a small correction where PixelLab's edit drifts ([settled-pictures.md](settled-pictures.md) "A part changed, the rest kept").
+Read before a general image model, one not made for pixel art (the Gemini app, OpenAI's image model), touches a picture of the game: a route for a small correction where PixelLab's edit drifts ([settled-pictures.md](settled-pictures.md) "A part changed, the rest kept"), and for evening the detail of one whole picked picture.
 What is here was seen in 2026-12 on the models those products served then, and every number shows the shape.
 
 It takes the person's account in such a product: its app, driven in a browser signed in as them (the selection tool and the corner mark below are the app's), or its API with a key they give as a secret.
-Before the route is offered, ask: "A fix or a small new pose like this may come cleaner from a general image model's edit than from PixelLab's.
+Before the route is offered, ask: "A fix, a small new pose or an evening of detail like this may come cleaner from a general image model's edit than from PixelLab's.
 Is there an account of yours I may use for it (the Gemini app, OpenAI's API), how: its app in a browser, or an API key, and does an edit there cost you anything (a plan's limit, a price per image)?"
 That answer is what the plan prices its calls at, approved as PixelLab's are.
 
@@ -13,11 +13,15 @@ That answer is what the plan prices its calls at, approved as PixelLab's are.
 - **An edit of a picture the game already has, not a new picture.**
   Given a style image of the game's own art, its new pictures came in another style (the Gemini app) or with odd fingers and a look unlike the game's (OpenAI's model).
   An edit of a 640 × 360 picture given at twice its size stayed close to it: OpenAI's model returned 1672 × 941, with 5 % of pixels far from the source once fitted back to 640 wide and the 640 grid kept over about half the picture; the Gemini app returned 2720 × 1530 on the input's grid.
-- **A small correction**, not a part's drawing style redrawn: the Gemini app kept what it was told to keep so well that the asked change came weak.
+- **A small correction**, not one part's drawing style redrawn: the Gemini app kept what it was told to keep so well that the asked change came weak.
+- **The detail of a whole picked picture evened.**
+  A large picture the person had picked, its face, clothes and background drawn at different levels of detail and line weight, went in whole, once, with the ask "keep the people, the background and the composition exactly; bring every part to one level of detail", and was accepted where some eleven crops and masked redraws in the pixel tools had failed.
+  The direction is written into the ask, and there it was the fine parts made coarser ([pixel-size-and-detail.md](pixel-size-and-detail.md)).
+  A new picture asked of the same model from nothing came in another style: it evens what exists.
 - **A new pose of one small part of a settled picture** (a hand closed, a frame between two ends), each input given one role ([moving-part.md](moving-part.md)), or the end pose of a settled figure's gesture (both arms crossed), the frames between then PixelLab's ([acting.md](acting.md)).
 - **Its new picture comes on a grid of its own.**
   Three asked in words for "640 × 360 art pixels" came on grids 480 and 320 wide, and one given a style picture on the 640 grid came near it only weakly.
-  Find the grid ([pixel-size-and-detail.md](pixel-size-and-detail.md) "Measuring the grid") before reducing, reduce to it, and say the art size it came at in the line of how the picture was made.
+  Find the grid (pixel-size-and-detail.md "Measuring") before reducing, reduce to it, and say the art size it came at in the line of how the picture was made.
 - **A style image that holds the composition is copied.**
   Given the game's earlier picture with its props erased, a result differed from it in only 5 % of pixels (a sum of channel differences over 60), the erased props back in their old places.
   Given another scene in the same pixel style, 64 % differed: a new composition, the written layout (a low angle, a figure leaning toward the viewer, a hand reaching to the camera) followed only weakly, the face softer, the mouth a pink line.
