@@ -60,7 +60,9 @@ A project without a per-attempt row stores the attribution on the order alone an
 When `stripe-payments` ran, its `src/lib/payments/hooks.ts` is where the ads code attaches: an attribution provider that returns `attributionForMeta(request, row)` for the order row, `trackCheckout` called where the order is created with a positive amount (a code entered later on the hosted page cannot be known here;
 the zero-amount rule is the purchase's), and an `onPaid` hook that hands `trackPurchaseOnce` with the buyer's email to the background, never awaited by the settlement.
 The attribution provider returns an empty object for a market that measures nothing, so that no IP or user agent is stored while measurement is off.
-`trackPurchaseOnce` writes its guard row only after a successful send and retries once itself after a short wait, because a settlement path that finds the order already paid does not run the hooks again;
+They are kept only until they are sent: once the purchase event is accepted and its guard row written, `trackPurchaseOnce` takes them out of the order's row (`UPDATE orders SET attribution = json_remove(attribution, '$.ip', '$.userAgent') WHERE id = ?`; the statement ran on SQLite 3.54, 2026-12, not on D1).
+An order that never pays, or whose worker stopped between the guard row and this statement, keeps them until a sweep of the project's own empties them, and the privacy page states the period that holds.
+`trackPurchaseOnce` writes its guard row only after a successful send and retries once itself after a short wait, because a settlement path that finds the order paid and its hooks marked done does not run them again;
 an order whose attribution carries no measurement fields is treated as opted out; an unmapped currency or locale drops the event; `value` goes through the project's minor-units formatter, never a division by 100.
 Without the payments module, the two events are left as exported functions with a note in `docs/ads.md` saying where to call them.
 
