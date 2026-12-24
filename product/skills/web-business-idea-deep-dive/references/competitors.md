@@ -47,7 +47,7 @@ A brand older than the product (a company that added the service to an existing 
 
 One date says when one competitor came in; the dates together say whether the field is filling, and so what it will be when the idea can first be sold.
 
-- Where the idea sells in a store, the store's count gives the periods (sizing.md "The count"): `released` by period with its `share_of_store` beside, a period not over set only against its stretches, and `announced` for what is coming.
+- Where the idea sells in a store, the store's count gives the periods (store-sizing.md "The count"): `released` by period with its `share_of_store` beside, a period not over set only against its stretches, and `announced` for what is coming.
   This branch counts no listing of its own; where the idea would sell in several stores, the section names the one counted.
 - Where nothing is counted, the named competitors' dates put by period show a direction only: they are a floor, and no number of entrants is written from them.
 

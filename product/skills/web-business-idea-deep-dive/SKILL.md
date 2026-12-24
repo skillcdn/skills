@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a web search tool and a way to read a page in full (a fetch tool, a driven browser, or a shell with curl). Optional, a tool that starts agents side by side for the branches, and what the three skills it calls need (a browser for the ad library, the DART website, a shell that reaches a store). Any agent with the first two can run it.
 metadata:
   author: skillcdn
-  version: "1.6"
+  version: "1.7"
   tools: web
 skillcdn:
   include:
@@ -73,12 +73,12 @@ Checkpoint: the line, who pays, the material, the country, the store, its catego
 
 Produces **four notes**, `notes/<branch>.md`, by [branch-note.md](references/branch-note.md).
 One agent a branch where the host starts them side by side; else the session works the branches in turn, by the same pages.
-Where the idea sells in a store, the session counts it first with [web-store-release-count](/product/skills/web-store-release-count/SKILL.md) ([sizing.md](references/sizing.md) "The count"): `law` and `supply` start meanwhile, `market` and `competition` once its snapshots are written.
+Where the idea sells in a store, the session counts it first with [web-store-release-count](/product/skills/web-store-release-count/SKILL.md) ([store-sizing.md](references/store-sizing.md) "The count"): `law` and `supply` start meanwhile, `market` and `competition` once its snapshots are written.
 
 | Branch | Finds | By |
 |---|---|---|
 | `competition` | Who sells the same result to the same payer, the company behind each, its price bands, when it came in | [competitors.md](references/competitors.md) |
-| `market` | How many could buy, what they spend today, when in the year they buy | [sizing.md](references/sizing.md), with the sources of [sources.md](/docs/market-research/sources.md) |
+| `market` | How many could buy, what they spend today, when in the year they buy | [sizing.md](references/sizing.md), with store-sizing.md where the idea sells in a store, and the sources of [sources.md](/docs/market-research/sources.md) |
 | `supply` | Every route to the material, what each yields, costs and risks | [supply.md](references/supply.md) |
 | `law` | The laws the idea meets, by article or case, and a design that avoids each risk | [legal-table.md](references/legal-table.md) |
 

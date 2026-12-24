@@ -19,7 +19,7 @@ A `disputed` or `unknown` row is a question for the lawyer, and a verdict that r
 
 A field is crowded when two things hold, each by counts and not floors, and both are written with their counts.
 Entry rose: the releases went up from each full period to the next over the last four full periods, three rises in a row, read in quarters where each of the last four holds about 30 releases or more, else in years (the count's own threshold for counting by year), even where the file holds the other length too, with the category's share of the store's releases beside.
-And the entrants' outcomes fell: the median, or the upper quartile where the median is zero, lower in the later of the last two periods, of either length, that compare at a like age (sizing.md "At a like age").
+And the entrants' outcomes fell: the median, or the upper quartile where the median is zero, lower in the later of the last two periods, of either length, that compare at a like age (store-sizing.md "At a like age").
 Where a first version cannot be sold within the current period (by "Supply"), the last full period's count is carried to that date by adding its change in number (its count less the one before) once for each period until then, never by compounding a rate, which would say more than four counts carry: an inference that says it is one and names the counts.
 Entry that rose while outcomes held or could not yet be compared, fewer than four full periods counted (a count by year over two years), a floor, or a count of updates names a direction, which the user weighs among what they decide, and stops nothing alone.
 
