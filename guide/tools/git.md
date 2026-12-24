@@ -60,7 +60,8 @@ A studio skill is written as an extension, and the template for it is a fenced b
   The file's opening (`layout.md`) and the agreement's documentation protocol (`agreement.md`) both say that a change of behavior gets an entry where an alternative was turned down, and change together: a run that took "behavior is no decision" for the whole rule wrote nothing and rebuilt such an alternative.
 - One agreement, short enough for every session.
   A skill never writes a rule into `CLAUDE.md`; it adds to the section of `AGENTS.md` that agreement.md names, in English, or to the folder's `AGENTS.md` where the rule is one folder's.
-  What an agent is handed without asking stays within the size `agreement.md` "The size" gives, held by the check each repository carries (`testing.md` "The check"); the sizes are those of SkillCDN's own repository, settled from what Claude Code and Codex say of such files (its ADR-0149, 2026-12).
+  What an agent is handed without asking stays within the size `agreement.md` "The size" gives, held by the check each repository carries (`testing.md` "The check"), whose Node.js program the setup skill ships as text (`scripts/check-agent-files.mjs`) and which changes with that paragraph;
+  the sizes are those of SkillCDN's own repository, settled from what Claude Code and Codex say of such files (its ADR-0149, 2026-12).
   A skill whose addition would take the file past 8 KiB moves out a part, in the order of `agreement-growth.md`, in the same commit.
 - No host settings.
   A skill never writes or edits a host's settings file (`.claude/settings.json` and its kind): what an agent may do in a folder without asking is the person's to grant in their host, which asks them before such a write or refuses it, so a step that writes one stops a run at a refusal and leaves a person who is not a developer a file to write by hand.

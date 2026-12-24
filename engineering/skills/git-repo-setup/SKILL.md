@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git, and the runtime of the stack the repository will hold (Node.js, Python, Go, Rust) where it holds code. The console command, signed in, for the console project (recommended; without it the repository tracks its work in a file). The git host's command (gh for GitHub), signed in, to create the remote and give teammates access. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.23"
+  version: "1.24"
   tools: git
 skillcdn:
   translations:
@@ -44,14 +44,8 @@ Before the first message, `gh auth status` (without the git host's command the u
 
 What every repository of this pack shares is the area's set [`engineering/docs/git/`](/engineering/docs/git/README.md), each page read before the phase that needs it:
 
-| Page | Read before |
-|---|---|
-| [layout.md](/engineering/docs/git/layout.md) | The plan |
-| [console.md](/engineering/docs/git/console.md) | The plan, where a console answers |
-| [testing.md](/engineering/docs/git/testing.md) | The plan |
-| [agreement-growth.md](/engineering/docs/git/agreement-growth.md) | The plan, where phase 1 finds a folder's rules or a file past its size |
-| [agreement.md](/engineering/docs/git/agreement.md) | The files |
-| [readme-guide.md](/engineering/docs/git/readme-guide.md) | The files |
+- **The plan:** [layout.md](/engineering/docs/git/layout.md), [testing.md](/engineering/docs/git/testing.md), [console.md](/engineering/docs/git/console.md) where a console answers, and [agreement-growth.md](/engineering/docs/git/agreement-growth.md) where phase 1 finds a folder's rules or a file past its size.
+- **The files:** [agreement.md](/engineering/docs/git/agreement.md) and [readme-guide.md](/engineering/docs/git/readme-guide.md).
 
 A page is read the way this skill was (through a console, `console skill --file <path from the pack's root>`), each in a call of its own, from the folder this skill was loaded in or before the new folder is bound: a bound checkout reads its own project's pack, which may be another.
 A page of the set that cannot be read stops the phase that needs it, said to the user, and nothing of it is written from memory; without the two writing pages phase 4 names, the files are written by this skill's hard rules.
@@ -61,7 +55,7 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 
 | Input | Source |
 |---|---|
-| The folder | In a member's desk, the folder `console desk` wrote (its `AGENTS.md` says whose desk it is, and it names no project): a new folder under its `work/`, once `git -C <desk> check-ignore -q work/` shows that a desk that is a repository keeps it out. Elsewhere the current directory when it is empty or holds only its binding file, or the one the user names, and a new folder named after the repository when the current one holds something else |
+| The folder | In a member's desk, the folder `console desk` wrote (its `AGENTS.md` says whose desk it is, and it names no project): a new folder under its `work/`, once `git -C <desk> check-ignore -q work/` shows that a desk that is a repository keeps it out. Elsewhere the folder the request is about, named or the current one ("this repository"); else the current directory when it is empty or holds only its binding file, and a new folder named after the repository when it holds something else |
 | What the repository is for, who uses it, and what its first version does and leaves out | The request; what it leaves open is asked: "Who will use it, and what must the first version do (and leave out)? A sentence each is enough; 'not decided yet' is an answer too." What stays open becomes a task, or without a console a line of `docs/status.md` |
 | The repository alone, or the app too | Asked with the others when the folder is empty and the request is for a product whose code starts from a framework's scaffold: "This is a web app. Shall I set up the repository alone now, with the code scaffolded into it later, or do you want the app built too, which is the job of cloudflare-new-app? I suggest <one of them, and why>." The app too: the request is [cloudflare-new-app](/engineering/skills/cloudflare-new-app/SKILL.md)'s, which runs this skill on its folder. The repository alone: the stack is still asked or derived, no skeleton is made, and the check is the content check of testing.md "By stack" |
 | Who works in it, and who owns the remote | The request; asked when others are named or only mentioned ("a team of three"): "What are <their> logins on GitHub and on the console? I will invite them once the repository exists. Which account or organization at the git host should own the repository? Yours, `<login>`, unless you say another." Nobody else: the user alone, the remote under the account `gh` is signed in to. A teammate `console people` does not list is not of the workspace yet: the plan names letting them in as an administrator's step |
@@ -76,7 +70,6 @@ Each phase produces a named artifact and ends with one line to the user.
 ### Phase 1: Frame
 
 Produces the **frame**: the tools found, what the request settles, and the folder's state: empty or absent; a fresh scaffold; code without an agreement; or an agreement already there (`AGENTS.md`, `CLAUDE.md`, `docs/`, a folder's README with rules), which is mapped onto the layout in the plan (which file becomes which, what moves, every rule kept word for word).
-Nothing is moved before the plan.
 
 ### Phase 2: Plan
 
@@ -113,13 +106,13 @@ Without a console, this phase only makes the folder and `docs/status.md` takes t
 
 Produces the **repository**.
 Read the pages of the files, and, before the first document is drafted, [readers.md](/docs/writing/readers.md) (the reader, the language) and [facts.md](/docs/writing/facts.md) (what a document may state, what is still open).
-Then, in this order, each step a line to the user and, at the end of the phase, one report on the setup task:
+Then, in this order, each step a line to the user, with one report on the setup task at the end:
 
 1. The stack's skeleton, for an empty folder with a stack: the package manager's own init, and the tools and the runtime version file testing.md names, each at the version it says how to find.
    A scaffold keeps its own choices, and a file already there is kept and completed, never replaced.
    The repository alone of a web app skips this step and says so: its code is scaffolded in later (agreement.md "Code that arrives later").
 2. The files of the root: `.gitignore` (with `.skillcdn-console.json` in it for a public repository), `.gitattributes` (`* text=auto eol=lf`), `.editorconfig`, `.env.example` where the code reads an environment.
-3. The check as testing.md "The check" says, and `.github/workflows/check.yml`.
+3. The check as testing.md "The check" says, the size check on Node.js copied from [check-agent-files.mjs](scripts/check-agent-files.mjs), and `.github/workflows/check.yml`.
 4. The documents of layout.md, with content from the answers and the code: `docs/README.md`, `docs/brief.md` (what was answered), without a console `docs/status.md`, `docs/architecture.md` (for an empty folder, the parts the stack implies and "nothing else yet"), `docs/decisions.md` with the answers' and the setup's decisions, `docs/agreement/pushing.md` with the push steps agreement.md gives.
 5. `AGENTS.md` by agreement.md, section by section, with the binding sentence `console use` printed at the head of its workflow and its Skills section for the project's pack, and `CLAUDE.md` importing it; a folder's own as agreement-growth.md says.
 6. `README.md` by readme-guide.md, in the readers' language.
@@ -147,7 +140,7 @@ Where the user keeps the remote for later, steps 3 and 4 wait: the remote is one
 Produces the **delivery**.
 On the board: the commit handed in on the setup task (`console hand-in <commit url> --label "<words>"`), a last report with the check and the continuous integration result, and `console finish --summary "<what was done, what is left>"`.
 To the user, one message: the repository's address, the tree in a few lines, the check and its result, the console project with its goal and tasks, the setup task's page and whose verdict it waits for, as `console finish` said,
-what each teammate must accept or do (the invitation on the git host, `console login` and, for a public repository, `console use <key>` in their checkout), what waits for the project's owner or an administrator, and what was not verified, said so.
+what each teammate must accept or do (the invitation on the git host, `console login` and, for a public repository, `console use <key>` in their checkout), what waits for the project's owner or an administrator, and what was not verified.
 
 ## Run by another skill
 
@@ -186,4 +179,4 @@ Where the caller keeps the remote, this skill ends after phase 4 with the files 
 | Term | Meaning |
 |---|---|
 | Binding | The checkout's link to a console project: the project's key and the console's address in `.skillcdn-console.json`, written by `console use`. |
-| Desk | A member's own repository, private and wholly theirs, whose files `console desk` writes. |
+| Desk | A member's own folder, private to them, whose files `console desk` writes. |

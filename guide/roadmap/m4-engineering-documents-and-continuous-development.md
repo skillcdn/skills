@@ -24,10 +24,12 @@ How a team makes a game is in [M12](m12-games.md).
 
 What a fresh run reached and what no run has, a skill each, kept as [the roadmap](../roadmap.md) says.
 
-- `git-repo-setup` (1.23): fresh runs (2026-11) set up an empty folder as a TypeScript command-line tool on an existing private console project, a repository in an existing project from the desk of a member who owns no project, a private remote with a collaborator at a stand-in for the git host, and at 1.13 a public repository that a teammate joined from a fresh clone.
+- `git-repo-setup` (1.24): fresh runs (2026-11) set up an empty folder as a TypeScript command-line tool on an existing private console project, a repository in an existing project from the desk of a member who owns no project, a private remote with a collaborator at a stand-in for the git host, and at 1.13 a public repository that a teammate joined from a fresh clone.
   In 2026-12 a web app's setup ran through `cloudflare-new-app` to its working agreement, and at 1.23 a small existing Node.js repository reached a green check in a clean clone, where a second fresh agent kept `docs/decisions.md` through three changes.
   Run by `git-studio-setup`, it stalled an ad studio's fresh run at its plan with nobody in the chat (2026-11); the hand-back written for that (1.18), 1.21, 1.22 and what the 1.23 run folded in were not run.
-  Untried: continuous integration at a real git host; the Go size check; an existing repository whose agreement is past the size bound; a caller that leaves the remote to it, and one that keeps it and is handed the collaborators; a member with no project that fits and no right to make one.
+  At 1.24 its keeper followed the checkout's files on an existing Node.js repository whose agreement was past its bound, with a folder's own rules, no console and no remote, to a green check in a clean clone;
+  the size check the skill ships was tried at each of its bounds on a throwaway repository (2026-12).
+  Untried: a fresh agent's run of 1.24, and one on an agreement past its bound; continuous integration at a real git host; the Go size check; a caller that leaves the remote to it, and one that keeps it and is handed the collaborators; a member with no project that fits and no right to make one.
 - `git-studio-setup` (1.6): three fresh runs at 1.2 (2026-11).
   One built a card news studio from the served skill and took its first post to `review`, its approval asked on the board; a cold session entered that studio on one sentence, stopped at the editor's pick and folded what it learned into the studio's pages; one built an ad studio of creatives and rounds and stalled at `git-repo-setup`'s plan with nobody in the chat.
   At 1.6 its keeper followed the checkout's files through a market watch studio with no console and no remote: a round went from the new command through the person's state to its day's folder, with both checks and the review screen (2026-12).
