@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git, and the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as the member whose desk it is. The git host's command (gh for GitHub), signed in as that member, to create the remote; without it the member creates an empty private repository and gives its address. git-lfs where large files will be kept. For the desk's pages, npm and a browser on the same machine. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.14"
+  version: "1.15"
   tools: git
 skillcdn:
   translations:
@@ -63,7 +63,7 @@ Produces the **frame**: the tools found, who the desk is for, and the folder's s
 
 Produces the **plan**.
 Ask the questions of Inputs that remain, in one message, then show, one line each: the folder; the files that are there, which are the command's four (`README.md`, `AGENTS.md`, `CLAUDE.md`, `.gitignore`), or that `console desk` will write them;
-the remote (`<account>/desk`, private), the one to clone, or that it waits; git LFS, with the kinds of file it takes and what the git host's own page says of its LFS storage (a quota, a price), so that nothing large is pushed before the member knows; the pages or none.
+the remote (`<account>/desk`, private), the one to clone, or that it waits; git LFS, with the kinds of file it takes and what the git host's own page says of its LFS storage (a quota, a price); the pages or none.
 
 Checkpoint: "Here is the plan.
 Outside this machine, I will: create the private repository `<account>/desk`; push the desk to it.
@@ -75,6 +75,7 @@ One word proceeds.
 Produces the **desk's files**, as the command writes them.
 
 1. A desk that is at the git host already is cloned into an empty folder.
+   In a clone whose `.gitattributes` names LFS, `git lfs install --local` and `git lfs pull`, or its large files stay pointers.
    Where the current folder holds files `console desk` just wrote, clone beside it, say so, and go on in the clone.
 2. Where the folder holds no desk yet, `console desk`: with no argument in the folder's parent, where it makes `desk`; as `console desk .` inside an empty or cloned folder.
    It writes the four files, each only where no file of that name is there, and says which.
@@ -103,11 +104,10 @@ Where the remote waits, steps 4 and 5 do too, and the delivery names the local c
 ### Phase 5: Pages, where the request asked for them
 
 Produces the **pages, served and checked**, as pages.md says: the build served by `console serve`, the member named at its address, and the page opened for the person.
-It is one empty page of their own; what it shows is the next phase's.
 
 ### Phase 6: Deliver, and hand over
 
-Produces the **delivery**, one message: the desk's folder and its remote, private; git LFS where it was set up, and what the host says of its storage; the pages' address, who stops their server and how they are started again (pages.md), or that there are none; and what was not verified, said so.
+Produces the **delivery**, one message: the desk's folder and its remote, private; git LFS where it was set up, and what the host says of its storage; the pages' address, who stops their server and how they are started again (pages.md), or that there are none; and what was not verified.
 Then go on with the second line `console desk` printed: ask the member what they want to keep and to see here, and shape the desk to it, as the console's own skill [keeping-a-desk](skill://gh/skillcdn/console/skills/keeping-a-desk/SKILL.md) says.
 Its path on this machine is in that line, and `console help desk` names it.
 
