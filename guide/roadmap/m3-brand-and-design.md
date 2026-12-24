@@ -20,11 +20,12 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
 
 - `figma-slides-from-content`: a fresh run moved a ten-page company profile into a deck of twelve styled slides and reached the delivery, both checkpoints as written (2026-10).
   Untried: a slide the user edits mid-run, a document in a script with spaces, a deck with a single content slide.
-- `html-deck-from-outline` (1.10): a fresh run of the served 1.2 made a Korean kickoff deck from meeting notes, the house-style check on and both checkpoints as written (2026-10).
+- `html-deck-from-outline` (1.11): a fresh run of the served 1.2 made a Korean kickoff deck from meeting notes, the house-style check on and both checkpoints as written (2026-10).
   Fresh runs made a business plan in the report register with a feedback round on the whole deck's look, at 1.4 and rerun at 1.5, and at 1.5 a deck in the proposal register from a one-line request, with its own research, a look picked by the variation skill's route and two notes answered (2026-11).
   A fresh run of 1.9 made an English board report of ten pages from nine lines of notes on the Node route, the gaps left to the agent and a note on density answered: its report was empty and six of its eight body pages ended at half the page (2026-12).
   At 1.10 the helper's fit was rendered on a ten-page report of that run's content and on a seven-page proposal with a loop, numbered rows and a Gantt chart, on the Node route, every page looked at; the bare browser's route printed its PDF with the sizes as written.
   The plan's rule on length and the density verdict were not run from a fresh session.
+  At 1.11 a page and a sheet were taken on the bare browser's route before and after its shot was cut back: the footer of the page, lost before, is there (2026-12).
   Untried: a fresh run of 1.10, the fit on a diagram, brand panels and profiles and on the Python route, a finished deck to match, a client's logo, a photograph.
 - `html-product-deck` (1.3): a fresh run of the served 1.0 took a request for a product deck introducing one feature of a console to a delivered thirteen-slide deck under a go-ahead, every screen drawn and three render rounds to no finding (2026-11).
   A run of 1.2 by the files made an English deck of ten slides for a product with no site, from a page of the user's notes, every screen drawn, in a look of its own, two render rounds to no finding (2026-12); the search for three product pages to pick a reference from was not run.

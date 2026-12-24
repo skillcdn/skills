@@ -41,9 +41,11 @@ import pathlib
 import re
 import shutil
 import stat
+import struct
 import subprocess
 import sys
 import tempfile
+import zlib
 
 DEFAULT_THEME = {
     "navy": "#22408E", "steel": "#7089BF", "accent": None, "ink": "#2A3242", "mute": "#5A6478",
@@ -1339,13 +1341,44 @@ def browser_task(route, info, cmd, html_path, out_path, fill=0.55, width=1300, h
         if cmd == "pdf":
             args += ["--no-pdf-header-footer", f"--print-to-pdf={os.path.abspath(out_path)}"]
         else:
-            args += [f"--window-size={width},{height}", f"--screenshot={os.path.abspath(out_path)}"]
+            # The last rows of a bare shot are not to be trusted (often a second copy of the page's top: Chrome 159,
+            # 2026-12), so the window is taller than the page and the picture is cut back.
+            args += [f"--window-size={width},{height + 200}", "--force-device-scale-factor=1", f"--screenshot={os.path.abspath(out_path)}"]
         try:
             subprocess.run(args + [_url(html_path)], check=False, timeout=180, capture_output=True, env=_browser_env())
         finally:
             _rmtree(profile)
+        if cmd == "shot" and os.path.exists(out_path):
+            keep_rows(out_path, height)
         return os.path.exists(out_path)
     return False
+
+
+def keep_rows(path, rows):
+    """Cut a PNG to its first rows. A row is filtered from the rows above it alone, so none is decoded."""
+    with open(path, "rb") as f:
+        data = f.read()
+    at, head, body, rest = 8, None, b"", []
+    while at < len(data):
+        size, kind = struct.unpack(">I4s", data[at:at + 8])
+        chunk, at = data[at + 8:at + 8 + size], at + 12 + size
+        if kind == b"IHDR":
+            head = list(struct.unpack(">IIBBBBB", chunk))
+        elif kind == b"IDAT":
+            body += chunk
+        elif kind != b"IEND":
+            rest.append((kind, chunk))
+    if not head or head[6] or rows >= head[1]:  # interlaced, or no taller already: left as the browser wrote it
+        return
+    channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[head[3]]
+    line = 1 + (head[0] * channels * head[2] + 7) // 8
+    head[1] = rows
+
+    def piece(kind, chunk):
+        return struct.pack(">I", len(chunk)) + kind + chunk + struct.pack(">I", zlib.crc32(kind + chunk) & 0xffffffff)
+    with open(path, "wb") as f:
+        f.write(data[:8] + piece(b"IHDR", struct.pack(">IIBBBBB", *head)) + b"".join(piece(*one) for one in rest)
+                + piece(b"IDAT", zlib.compress(zlib.decompress(body)[:rows * line], 6)) + piece(b"IEND", b""))
 
 
 def fit_pages(route, info, doc, near):

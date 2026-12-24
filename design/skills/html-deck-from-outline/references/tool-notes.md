@@ -28,7 +28,7 @@ A fact that can go stale names where it was seen and the month.
 
 - PyMuPDF was absent wherever Playwright from Python was.
   The sheet is then the browser's screenshot of a sheet page the helper writes beside it from the HTML, each slide scaled with `zoom` three per row; it differs from the PDF only where the print cut a page, which the layout report names.
-- A sheet of a long deck is a tall image; the bare browser takes it with `--screenshot` and a window height the helper sets from the page count.
+- A sheet of a long deck is a tall image; the bare browser takes it with `--screenshot` and a window height the helper sets from the page count, 200 pixels over it and cut back, since the last rows of such a shot come out wrong ([headless.md](/docs/browser/headless.md)).
 
 ## Reading the helper through SkillCDN
 
