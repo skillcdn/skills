@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git and Node.js, git-lfs where a unit holds pictures or video, and what git-repo-setup needs (the console command and the git host's command, signed in). Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.5"
+  version: "1.6"
   tools: git
 skillcdn:
   translations:
@@ -34,7 +34,7 @@ Nothing is produced by this skill: the first unit is made afterwards, with the s
 
 | What | Used for |
 |---|---|
-| A shell with git and Node.js | The studio's commands, which have no dependency |
+| A shell with git and Node.js | The studio's commands |
 | git-lfs, where a unit holds pictures or video | The outputs; `git lfs version` says whether it is there, and without it the plan says how it is had and no large file is committed until it is |
 | [git-repo-setup](/engineering/skills/git-repo-setup/SKILL.md) | The repository itself. Load it with this skill, before the first message: its Requirements say how the run starts (`console whoami`, the git host's command) and those checks are this run's |
 | The pack skills the studio will extend | Their questions, inputs and checkpoints, read in phase 2. Found by a search of the pack for the words of the job |
@@ -102,7 +102,7 @@ In this order, each a line to the user:
    A standing answer nobody gave is left out of the table, so that the pack skill still asks it.
 5. `docs/policy.md` from the answers, in the language layout.md gives the documents; `docs/guides/<step>.md` for what the team already knows, one fact in one page, and none for a step nothing is known about yet; a format the team has, under `formats/`; then `docs/start.md`, a row for every skill and guide page.
 6. `docs/architecture.md`: the parts, and each unit's states as a table: what each means, who writes it, what the check asks from it.
-7. `npm run check`, then `npx --yes @skillcdn/cli@latest check --references`, until both pass and every pack skill linked is found; the first still warns that the agreement and the documents' map are not written, which phase 4 does.
+7. `npm run check`, then `npx --yes @skillcdn/cli@latest check --references`, until every pack skill linked is found and only what phase 4 writes is missing: the first warns of the agreement and the documents' map, and both fail the start page's link to `decisions.md`.
    `npm run new` on a throwaway slug for each unit, `npm run gallery`, then those folders and rows removed.
 
 In a repository in production, step 5 moves each standing instruction to its one line of the policy and each lesson to the sentence of its guide page, the dated log they came from removed in the same commit; a page that restated a pack skill becomes the lines that differ, in the job's skill.
@@ -120,7 +120,7 @@ Produces the **committed repository**, pushed where it has a remote.
 ### Phase 5: Delivery
 
 Produces the **delivery**, one message: the repository; each unit and its states in a line; each studio skill with the pack skill it extends and the command that loads it; what the policy holds and leaves open; what a session reads at its start, in bytes;
-`npm run serve` and the address it prints (started now only if the user wants to look); the two checks and their results, and with no remote the local commit and that continuous integration has not run; the first thing to do, which is one unit made with the studio skill; what was not tried.
+`npm run serve` and the address it prints (started only if the user asks); the two checks and their results, and with no remote the local commit and that continuous integration has not run; the first thing to do, which is one unit made with the studio skill; what was not tried.
 The next tasks are on the board.
 
 ## Adding a job later

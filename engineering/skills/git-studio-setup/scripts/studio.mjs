@@ -19,6 +19,8 @@ export const statesOf = (u) => [...u.states, "archived"];
 export const reached = (u, data, state) => data.status !== "archived" && u.states.indexOf(data.status) >= u.states.indexOf(state);
 // The day a record holds for its state: <state>.at (approved, published) or <state>_for (scheduled), else none.
 export const dayOf = (data) => String(data[data.status]?.at ?? data[`${data.status}_for`] ?? "").slice(0, 10);
+// A ledger's state cell: the state, and the day the record holds for it. The new and the file command write the same.
+export const stateCell = (data) => [data.status, dayOf(data)].filter(Boolean).join(" ");
 
 // The unit a command is about: its name as the first argument, which a studio of one kind may leave out.
 export function pickUnit(positional) {
@@ -85,7 +87,7 @@ export function syncLedger(u) {
   for (const item of items(u)) {
     const row = ledger.rows.find((r) => r.slug === item.slug);
     if (!row || !item.data) continue;
-    const state = [item.data.status, dayOf(item.data)].filter(Boolean).join(" ");
+    const state = stateCell(item.data);
     if (row.state === state) continue;
     const c = cellsOf(ledger.lines[row.n]);
     c[1] = state;

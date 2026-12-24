@@ -10,7 +10,7 @@
 import { execSync } from "node:child_process";
 import { cpSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { SLUG, addRow, args, items, pickUnit, readJson, readLedger, recordName, root, sharedKeys, units, writeJson } from "./studio.mjs";
+import { SLUG, addRow, args, items, pickUnit, readJson, readLedger, recordName, root, sharedKeys, stateCell, units, writeJson } from "./studio.mjs";
 
 const { positional, options } = args();
 const { u, rest: [slug] } = pickUnit(positional);
@@ -43,5 +43,5 @@ if (typeof options.for === "string") {
 if (data.format && !existsSync(join(root, "formats", data.format))) console.warn(`formats/${data.format} is not there yet`);
 for (const o of units) if (o !== u && typeof options[o.folder] === "string") data[o.folder] = options[o.folder].split(",").map((s) => s.trim()).filter(Boolean);
 writeJson(join(dir, recordName(u)), data);
-addRow(u, slug, { state: data.status, what: options.what, keys: keys.join(", "), who: options.who, note: options.allowed === true ? "" : options.allowed });
+addRow(u, slug, { state: stateCell(data), what: options.what, keys: keys.join(", "), who: options.who, note: options.allowed === true ? "" : options.allowed });
 console.log(`${u.folder}/${slug} is started; its row is in ${u.ledger}`);

@@ -79,7 +79,7 @@ One per unit, at the path its entry names, outside the unit's folder, which the 
 ```markdown
 # <What the studio has made | tried | read>
 
-One row per <unit> from the moment it is started. `npm run new` adds the row and `npm run file` writes its state; `keys` are two to four specific names of what is <made | tried | read>, and a <unit> that holds a key of another row is made only on <the approver>'s word, kept in `note`. Search this table for a name; do not read it whole. The table ends this file.
+One row per <unit> from the moment it is started. `npm run new` adds the row and `npm run file` writes its state; `keys` are <two to four specific names of what is made | one name that joins the object with the change | one name that joins the scope with the period>, and a <unit> that holds a key of another row is made only on <the approver>'s word, kept in `note`. Search this table for a name; do not read it whole. The table ends this file.
 
 | slug | state | what | keys | who | note |
 |---|---|---|---|---|---|

@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { SLUG, config, dayOf, items, reached, readLedger, recordName, refsOf, root, sharedKeys, standing, statesOf, units } from "./studio.mjs";
+import { SLUG, config, items, reached, readLedger, recordName, refsOf, root, sharedKeys, standing, stateCell, statesOf, units } from "./studio.mjs";
 
 const errors = [], warnings = [];
 const error = (where, what) => errors.push(`${where}: ${what}`);
@@ -61,7 +61,7 @@ for (const [u, all] of byUnit) {
     if (!ledger) continue;
     const row = ledger.rows.find((r) => r.slug === slug);
     if (!row) { error(dir, `no row in ${u.ledger}`); continue; }
-    const state = [data.status, dayOf(data)].filter(Boolean).join(" ");
+    const state = stateCell(data);
     if (row.state !== state) error(dir, `the ledger says "${row.state}" and the record "${state}": npm run file`);
     if (!row.what || !row.keys.length) (firstPerson && reached(u, data, firstPerson) ? error : warn)(dir, `its ledger row names no ${row.what ? "keys" : "content"}`);
     const shared = sharedKeys(ledger, slug, row.keys);
