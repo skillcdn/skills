@@ -41,7 +41,7 @@ In the order it is looked for:
 2. **Reviews that wait** ([`reviews.md`](reviews.md)).
 3. **An account that is not at work.**
    `console agent <handle>` says how each stands.
-   One at its usage limit comes back at the reset by itself: nothing is to be mended, what reached it meanwhile is kept for it, and the rest of the team goes on without waiting.
+   One at its usage limit comes back at the reset by itself: nothing is to be mended, what reached it meanwhile is kept for it, and the rest of the team goes on without waiting, but for the accounts whose seats draw on the same plan's windows.
    Which window stopped it is said after the reason (`why: usage limit, in its 5-hour window`): a short window is back within hours, and only the week's is a reason to redraw a plan; whether its work then waits or moves is decided as distribution.md "Wait or hand over" says.
    One whose turn was cut, by a restart of its machine or its product, is brought back by its runner itself and stands as `Waiting` meanwhile: nothing is to be mended until a fourth cut in a row, which stands as failed and is told to its manager.
    One that is unheard, or failed for another reason, is its manager's to look at, as the console's own skill running-an-agent says.
@@ -65,6 +65,9 @@ For a team:
 - A check that repeats (a service's health, a queue) costs no turn where the account's runner runs it: `jobs` in the desk's `runner.json`, which the account writes itself, names commands the runner runs at an interval, and the agent is woken only where one fails or writes something (`console agent <handle>` lists them).
 - Several heavy subagents at once spend a window many times faster than one session, and once it is spent the account's main session answers nobody either.
   Fewer are started at once while that would leave the main session too little.
+- Accounts whose seats draw on one plan's windows spend them together: long work begun on all of them at once used up a short window within minutes, and every account then waited for the same reset (seen 2026-12, Claude Code).
+  Before such work each account's windows are read (`console agent <handle>`, its usage line), and the work is begun on a few accounts at a time, the next once the first have shown what they take.
+  Accounts that show the same share used and the same reset, read at the same time, draw on one plan; whoever pays for the plan knows it for sure.
 
 ## Which model does what
 
@@ -72,3 +75,4 @@ The strongest model the product offers is for structure: planning a system, revi
 A cheaper one is for details that follow a structure already made.
 A check of someone's work is made by another agent than the one that did the work, in a session with none of its context: a fresh read finds what its author no longer sees.
 Which model an account runs on is set by its supervisors (`console agent set <handle> --model <name>`), from what the product offers that day.
+After an update of the product, an account's first start may still run on the model it had before: what it runs on is read again after a second start, before a new model is called unavailable (seen 2026-12, Claude Code).
