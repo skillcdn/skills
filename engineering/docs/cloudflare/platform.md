@@ -25,8 +25,8 @@ A project carries one of two configuration generations, and the file decides the
 
 | Generation | File | CLI | Written by |
 |---|---|---|---|
-| Typed (open beta) | `cloudflare.config.ts` at the project root: a TypeScript module built with `defineConfig`, `defineWorker`, `bindings` and `triggers` from `cf/config` | `cf`, a dev dependency of the project (`npx cf`; a global `npm install -g cf` hands each command to the project's copy) | `npm create cloudflare@latest -- <name> --framework=next` (through `create-vinext-app`), `cf init` for a new or an existing project, `cf migrate` on a Wrangler project |
-| Wrangler | `wrangler.jsonc` (TOML works too), with `"$schema": "./node_modules/wrangler/config-schema.json"` for editor help | Wrangler, `npx wrangler` | `npm create cloudflare@latest` for a plain Worker (`--type=hello-world`), the framework scaffolds before 2026-11 (the 2026-10 vinext scaffold among them), the OpenNext adapter |
+| Typed (open beta) | `cloudflare.config.ts` at the project root: a TypeScript module built with `defineConfig`, `defineWorker`, `bindings` and `triggers` from `cf/config` | `cf`, a dev dependency of the project (`npx cf`; a global `npm install -g cf` hands each command to the project's copy) | `create-vinext-app` for a Next.js app, `cf init` for a plain Worker or an existing project, `cf migrate` on a Wrangler project |
+| Wrangler | `wrangler.jsonc` (TOML works too), with `"$schema": "./node_modules/wrangler/config-schema.json"` for editor help | Wrangler, `npx wrangler` | The scaffolds before 2026-11 (the 2026-10 vinext scaffold among them), `create-vinext-app --legacy-wrangler-cloudflare-init` (read in its help, not run, 2026-12), the OpenNext adapter |
 
 What follows from the file:
 
@@ -37,7 +37,7 @@ What follows from the file:
   `package.json` must carry `"type": "module"` (`cf init` and `cf migrate` set it; without it Node.js warns on every load, and with `commonjs` the load fails).
 - A typed project's build writes the Build Output to `.cloudflare/output/v1/` (`v0` before cf 1.1, checked 2026-12) (`config.json` with the mode, `workers/<name>/` with the bundle and the assets); `cf deploy --prebuilt` deploys it, `cf deploy --dry-run` builds and validates it without credentials.
   `cf build`, and `cf deploy` without `--prebuilt`, run the framework's own build command (`vite build`), not the `build` script of `package.json`; a project whose `build` script has extra steps keeps them by writing the script as those steps followed by `cf build` (`tsc -b && cf build`), while the deploy skill builds with the script and deploys with `--prebuilt`.
-  Types: `npx cf workers types` writes `.cloudflare/types/index.d.ts` (the scaffold's `cf-typegen` script; the dev server and the build regenerate it), `tsconfig.json` includes `.cloudflare/types`, and the whole `.cloudflare/` is ignored by git.
+  Types: `npx cf workers types` writes `.cloudflare/types/index.d.ts` (a project's `cf-typegen` script where it has one; the dev server and the build regenerate it), `tsconfig.json` includes `.cloudflare/types`, and the whole `.cloudflare/` is ignored by git.
 - Local development of a typed project keeps its state (D1, KV, R2, the cache) under the project's `.cloudflare/state/v3/`, which `vite dev` and `vite preview` share; a `cf ... --local` command writes there too by default, to `.cloudflare/state` next to `cloudflare.config.ts` (cf 1.1, checked 2026-12);
   an older `cf` wrote to the user's configuration directory (`%APPDATA%\xdg.config\cloudflare\state` on Windows) unless `--persist-to .cloudflare/state` pointed it at the project's (seen 2026-11).
 
@@ -81,18 +81,20 @@ More on a row, by its first cell:
 
 - Read the framework guide for Next.js on Cloudflare's site before scaffolding; it names the path for a new app.
   When checked (2026-11) that path was vinext, a Vite-based implementation of the Next.js API surface, in beta:
-  the guide puts `create-vinext-app` first for a new app and `npx vinext check` then `npx vinext init` for an existing Next.js app, and `npm create cloudflare@latest -- <name> --framework=next` scaffolds the same app through `create-vinext-app` with the Cloudflare steps added (the compatibility date, the ignore list, the first commit).
-  That scaffold is a typed project: `cloudflare.config.ts` with `entrypoint: "vinext/server/fetch-handler"`, `nodejs_compat`, `runWorkerFirst` for every path but `/_next/static/*`, and `ASSETS` and `IMAGES` bindings,
+  the guide puts `create-vinext-app` first for a new app and `npx vinext check` then `npx vinext init` for an existing Next.js app.
+  `npm create cloudflare@latest` (C3), which the guide also showed, was retired at its 3.0.0 and scaffolds nothing: it prints the pages to read and exits 1 (seen 2026-12).
+  That scaffold is a typed project: `cloudflare.config.ts` with `entrypoint: "vinext/server/fetch-handler"`, `runWorkerFirst` for every path but `/_next/static/*`, an `ASSETS` binding and, with its images option, an `IMAGES` one,
   with `cf` and the Cloudflare Vite plugin as dev dependencies (the 2026-10 scaffold wrote a Wrangler file and built to `dist/`, and a project of that generation stays a Wrangler project).
   Bindings come from `cloudflare:workers`, and the compatibility dashboard at `vinext.dev/compatibility` lists what fails.
   The OpenNext adapter (`@opennextjs/cloudflare`) stays documented for an app with a gap vinext does not cover and is what the reference projects of this repository ran on; it needs `nodejs_compat`, `.open-next/worker.js` as `main`, `.open-next/assets` as assets, and `open-next.config.ts`.
   The vinext dev server listens on Vite's port 5173, and `vite preview` of the built Worker (the scaffold's `start` script) on 4173; `server.port` in `vite.config.ts` moves the first, so that one port appears in the example files and the callback URLs (checked 2026-11).
-- The scaffold's `package.json` scripts (`dev`, `build`, `start`, `preview`, `deploy`, `cf-typegen`) are the ones Workers Builds and the deploy skill call; keep their names.
+- The scaffold's `package.json` scripts (`dev`, `build`, `start`, `deploy`, and `preview` and `cf-typegen` where the project has them) are the ones Workers Builds and the deploy skill call; keep their names.
   `deploy` is `vinext-cloudflare deploy`, which builds with Vite and deploys through `cf` on a typed project and through Wrangler on a Wrangler one, takes `--skip-build` and `--dry-run`, and has no secrets flag (checked 2026-11).
 - `NEXT_PUBLIC_*` values are inlined at build time: they belong in the build's variables (Workers Builds build variables, or the shell that runs `npm run build`), not in the Worker's secrets. vinext replaces only the literal `process.env.NEXT_PUBLIC_X` form (a Vite define); `process.env?.X` and `import.meta.env` are left as they are (checked 2026-10).
-- The vinext scaffold declares an images binding (`IMAGES: bindings.images()`, checked 2026-11) for the framework's image optimization through Cloudflare Images: keep it only when the app uses `next/image`, with the Images row of tokens.md on the token; remove it, with the `imagesOptimizer()` line of `vite.config.ts` that goes with it, when the app serves plain `<img>`.
+- The vinext scaffold declares an images binding (`IMAGES: bindings.images()`) for the framework's image optimization through Cloudflare Images unless it is made with `--image-optimization none` (checked 2026-12):
+  keep it only when the app uses `next/image`, with the Images row of tokens.md on the token; remove it, with the `imagesOptimizer()` line of `vite.config.ts` that goes with it, when the app serves plain `<img>`.
   Whether a deploy with the binding needs the permission or costs anything was not checked.
-- Astro, React Router, SvelteKit, TanStack Start, Vue, Hono and plain Vite apps are first-class through the Cloudflare Vite plugin, with the same bindings; `npm create cloudflare@latest -- <name> --framework=<name>` scaffolds each (checked 2026-10), and which configuration generation it wrote is read from the result.
+- Astro, React Router, SvelteKit, TanStack Start, Vue, Hono and plain Vite apps are first-class through the Cloudflare Vite plugin, with the same bindings; each one's page under the framework guides names its scaffold command of the day (C3's `--framework=<name>` went with C3, 2026-12), and which configuration generation it wrote is read from the result.
 
 ## Plans and what they include
 

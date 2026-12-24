@@ -6,16 +6,15 @@ Platform-wide facts are in the shared pages.
 
 ## Scaffolding
 
-- `npm create cloudflare@latest` is interactive; its prompts (a name, the framework, TypeScript, git, deploy now) are answered in the shell, and `--help` lists the flags that preset them for a non-interactive run.
-  Answer "no" to deploying: the deploy skill does it with the user's word.
+- `create-vinext-app` asks its questions in the shell (the platform, the caches, image optimization, the package manager), and `--yes` with the flags `--help` lists answers them all; it never deploys.
+  `npm create cloudflare@latest` (C3) was retired at 3.0.0: it prints `Create Cloudflare has been retired` with the pages to read and exits 1, while the framework guide still showed its command two days later (seen 2026-12).
 - The scaffold's `package.json` scripts are what Workers Builds and the deploy skill call; renaming them breaks the handover.
-- The Next.js framework guide named vinext (beta) for a new app when checked (2026-10 and 2026-11); since 2026-11 C3's `--framework=next` hands the app to `create-vinext-app`, and the result is a typed Cloudflare configuration with `cf` where the 2026-10 scaffold had `wrangler.jsonc` (platform.md "The configuration file");
+- The Next.js framework guide named vinext (beta) for a new app when checked (2026-10 to 2026-12), and the result is a typed Cloudflare configuration with `cf` where the 2026-10 scaffold had `wrangler.jsonc` (platform.md "The configuration file");
   its compatibility dashboard is the place to look when a feature misbehaves, and the OpenNext adapter is the proven fallback the reference projects ran on.
   A fresh run records which path it took in `docs/decisions.md`.
-- C3 runs the scaffold's `cf-typegen` script before `git init`; below the typed configuration's Node.js floor it fails there (`cloudflare.config.ts loading requires Node.js v22.18.0 or higher`) and leaves the project without a commit, while the same command on Node.js 24 made the commit (seen 2026-11).
-- C3 makes the repository and its first commit only in a folder outside every repository and with a git author set.
-  In a folder inside another repository, an ignored one too, it skips both with no line, and the outer repository stays the one git finds from the app folder;
-  with no `user.name` it says `Must configure user.name and user.email to use git. Continuing without git.` The line `Skipping git initialization.` is create-vinext-app's, which C3 starts with `--disable-git`, and shows in every run, the one that made the commit too (C3 2.76, create-vinext-app 1.4, seen 2026-12 on macOS, where the commit landed on `main`, Apple's git setting `init.defaultBranch`).
+- `create-vinext-app` ends with `git init` and no commit, in a folder inside another repository too, and needs no git author for that; the first commit is the run's, and where it is made in a folder that is no repository of its own it lands in the outer one (create-vinext-app 1.4.9, seen 2026-12 on macOS, where the branch was `main`, Apple's git setting `init.defaultBranch`).
+- Its `.gitignore` lists `.env*` and not `.dev.vars`: `git status` showed a `.dev.vars` as a new file until the ignore list of stack.md "Files at the root" was written (seen 2026-12).
+- Below the typed configuration's Node.js floor every `cf` command fails (`cloudflare.config.ts loading requires Node.js v22.18.0 or higher`, seen 2026-11; `npm view cf engines` named 22.19 for cf 1.4, 2026-12).
 - The README that `create-vinext-app` writes names its scripts with `pnpm` whatever package manager ran it (seen 2026-11).
 - Next.js 16 renamed the request interception file from `middleware` to `proxy` with a default export and removed `next lint` (release notes, checked 2026-10); the framework's own docs of the installed major say which file name and which lint setup apply.
 
