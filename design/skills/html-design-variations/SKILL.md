@@ -2,10 +2,10 @@
 name: html-design-variations
 description: Shows four looks for one design (a page's first screen, a deck's cover, a card news format) as HTML tiled on one contact sheet, from a reference, a concept or the thing as it is. Use when a user says "show me four looks for this", "give me design directions for this page", "variations of this cover", "how else could this deck look", "like this account's card news but different", "a card news format of our own", or wants looks before a page, a deck or a post is built. Reads the reference's aesthetics for what the look must say, places candidates on the design axes a still can show (palette, type, composition, imagery, shape), near or far as the request asks, renders each in a browser, judges each for the AI feel (icon card grids, gradients, mockups, kickers) before anything is shown, compares them with a recommendation and a runner-up, and hands the pick to the skill that produces (for card news, as a format spec). The concept behind a look is web-concept-variations. Nothing is spent.
 license: MIT
-compatibility: Needs a shell with Python or Node.js and a Chromium-family browser a headless driver can launch, or a browser the agent drives that can screenshot a local page; a way to look at an image (the host's image reader or a browser pane); a file tool. Without a browser or a way to look at a screen the skill stops before the first message and says what to add.
+compatibility: Needs a shell with Node.js and a Chromium-family browser a headless driver can launch, or a browser the agent drives that can screenshot a local page; a way to look at an image (the host's image reader or a browser pane); a file tool. Without a browser or a way to look at a screen the skill stops before the first message and says what to add.
 metadata:
   author: skillcdn
-  version: "1.9.2"
+  version: "1.10"
   tools: browser
 skillcdn:
   include:
@@ -37,14 +37,15 @@ The reference is read for what its look says before what it is, so that the look
 
 | What | Used for |
 |---|---|
-| A shell with Python or Node.js and a Chromium-family browser a headless driver can launch, or a browser the agent drives that screenshots a local page | Rendering each look at a desktop width and a phone width and tiling the contact sheet; the same browser looks at the pages of the kind the brief reads for the crowd. A browser download is asked first. |
+| A shell with Node.js and a Chromium-family browser `playwright-core` can launch, or a browser the agent drives that screenshots a local page | Rendering each look at a desktop width and a phone width and tiling the contact sheet; the same browser looks at the pages of the kind the brief reads for the crowd. A browser download is asked first. |
 | A way to look at an image: the host's image reader, or a browser pane | The verdict, which is made on the screens; without it nothing can be judged. |
 | A file tool | The looks as HTML files, the brief, the sheet and the handoff, in a run folder. |
 | Optional: a web search tool, or a page reader | Finding the pages of the kind the brief reads for the crowd, and reading the reference's page or the subject's brand file where there are any; without search, the crowd is read from pages the user names or from what the agent knows of the genre, marked as unseen. |
 
 Check the shell, the browser and the image reader before the first message: the browser by a launch and not a look at the disk (the render script on the skeleton, one look, is the launch); without a browser or a way to look at a screen, stop and say what to add, because a look nobody looked at is not shown.
 The skeleton of a look, with the rule that makes it read at phone width, is [look.example.html](assets/look.example.html);
-[shoot.example.py](scripts/shoot.example.py) renders the looks and tiles the sheet where the shell has Python with a headless driver, and where it has Node.js with `playwright-core` instead, the same steps are a short script of the run's own, launched as [headless.md](/docs/browser/headless.md) says.
+[shoot.example.mjs](scripts/shoot.example.mjs) renders the looks and tiles the sheet with Node.js and `playwright-core`, launched as [headless.md](/docs/browser/headless.md) says.
+Copy the script into `tools/` beside the run folder's `looks/`, never into `looks/`, which is handed on; `playwright-core` is borrowed through `PLAYWRIGHT_FROM` (the `package.json` of a project that has it), else installed once in that `tools/` folder (`npm install playwright-core`, no browser download), said in a line.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -53,7 +54,7 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 | Input | Source |
 |---|---|
 | The design to vary | From the request: which unit (a page's first screen, a deck's cover and a body slide, a post's cover, a card news format's cover and one body slide, a frame) and for what. Asked when the request names only a thing. |
-| The start | A reference (a link, a file, a screenshot), a concept handoff from [web-concept-variations](/product/skills/web-concept-variations/SKILL.md) (its effect brief, mechanism line and sample lines), or the design as it is (its address or a screenshot); from the request. With none of the three, the design as the user describes it, and the brief is written from their words and the crowd. The start's positions are the first row of the candidates, which "holds" refers to; with no start, that row is the crowd's positions where the request wants the genre, else the skeleton's own tokens and layout, said so. |
+| The start | A reference (a link, a file, a screenshot), a concept handoff from [web-concept-variations](/product/skills/web-concept-variations/SKILL.md) (its effect brief, mechanism line and sample lines), or the design as it is (its address or a screenshot); from the request, a reference before the design as it is where it gives both. With none of the three, the design as the user describes it, and the brief is written from their words and the crowd. The start's positions are the first row of the candidates, which "holds" refers to; with no start, that row is the crowd's positions where the request wants the genre, else the skeleton's own tokens and layout, said so. |
 | The distance | Derived from the request, as axes.md "The near and the far candidate" says: a slight change keeps the looks within one or two axes of the start; something new moves each two or three axes from it, holding the mechanism line; otherwise one near, one far and two between. Said in the first message. |
 | The words on it | From the concept handoff or the request: the headline, the one line, the ask, the subject's name where the request gives one, and a navigation of the subject's own sections where it has any; asked when neither gives them. The words are the same on every look, so that the sheet compares looks; the material a look shows (a document, a transcript, a diagram) carries its own words, the same across the looks that show it. |
 | The brand's tokens | Read from the subject's brand file, site or previous piece where there is one; the request says whether the looks may leave them. Without any, the looks set their own and say so. |
@@ -79,6 +80,7 @@ The phase ends with the readings and the crowd in a few lines to the user.
 
 Produces the **candidates** (`candidates.md`), by axes.md: the start's positions as the first row, then four looks, each a position on two or three of the axes a still can show (palette, type, composition, imagery, shape and surface) with the rest held at the start's;
 rhythm and the tone of the copy are held, because the words are the same and a still shows no motion; written before any file is made.
+Read [not-ai.md](/docs/variation/not-ai.md) "Signals in a look" before the positions are written: a position that is one of its signals is no candidate, and a look made on one is dropped at the verdict after it was rendered.
 One near (one axis moved, the control, the one exception to two or three), one far (two or three of the crowd's positions left, which may touch more axes, the other exception), two between on different sets of axes.
 The request's distance changes this set as axes.md "The near and the far candidate" says.
 The start itself is never one of the four; where the user asks to see the design as it is beside them, it goes on the sheet as the start, labeled so.

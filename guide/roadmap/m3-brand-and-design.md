@@ -33,7 +33,8 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   The first, at 1.0, made eleven slides in a brand site's look, every number read again in its source and four companies' figures read on DART; the second, at 1.2, was found from a request for this month's market report and made ten slides from a second survey.
   No run of 1.3 is recorded.
   Untried: the hand-off to a designer, and a second issue from the first one's folder.
-- `html-design-variations` (1.9): a fresh run made four looks for a post's cover from a concept handoff, and three made them for a card news format: two from a genre spec, one of them merging two looks into a fifth on the user's word and writing the designed spec the build followed, and one with no start spec (2026-10).
+- `html-design-variations` (1.10): a fresh run made four looks for a post's cover from a concept handoff, and three made them for a card news format: two from a genre spec, one of them merging two looks into a fifth on the user's word and writing the designed spec the build followed, and one with no start spec (2026-10).
   A served run of 1.5 inside the build took the slight-change route from a measured spec and handed the pick as a designed spec (2026-11).
-  No fresh run from 1.6 on; 1.7 was read against the writing set by a fresh agent.
-  Untried: a page or a deck as the unit; the something-new distance; more looks on one axis; a thin or absent genre spec filled from the stand-in; what 1.6 adds, the recommendation taken where no one can answer the pick and a walled crowd page passed over.
+  A fresh run of 1.9 took a page's first screen at the something-new distance from the user's own page with no reference, read the crowd on five pages, dropped one look at the verdict and rendered four at both widths; it was stopped before the sheet's table, the pick and the handoff (2026-12).
+  At 1.10 the Node render script made that run's eight screens and the same sheet; reading the signals before the candidates was not run.
+  Untried: the sheet, the pick and the handoff for a page; a deck as the unit; more looks on one axis; a thin or absent genre spec filled from the stand-in; the recommendation taken where no one can answer the pick.
