@@ -45,6 +45,7 @@ derived:
   A table's row is quoted as its cells' words; a sentence that holds a relative link is left out with `…`, since the link names no file from the notes folder and the check reports it.
   The check holds each quote against that section word for word, so a note the pack changed under is found.
 - A question asked again updates its note: the answer, the evidence and the date change; the file does not multiply.
+- A reference that is kept is one note, named by its subject: its answer holds the reference's parts with their statements, each part named by a bold line, since a heading would take the lines after it, the evidence too, into its section; and its evidence holds every quote.
 
 ## What stays out
 

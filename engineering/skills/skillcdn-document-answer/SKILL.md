@@ -1,6 +1,6 @@
 ---
 name: skillcdn-document-answer
-description: Answers a question from a pack of documents served through SkillCDN (a handbook, a manual, an archive), every citation verified against its section, and keeps the answer as a note when asked. Use when a user asks "what does the handbook say about this", "answer this from our documents", "is this true according to the manual", "which document covers this", "compile what our documents say about this", "check this claim and keep the result", or puts a question to any document pack. To turn documents into a pack first, use skillcdn-document-pack. Frames the question in the pack's words, reads the maps, searches by words and by meaning, reads the sections a result names by offset and limit, re-reads every cited section to check each quote word for word, drops what does not hold, and says plainly what the pack does not say; a reference across documents is searched until no new section turns up, and a kept answer is committed to the pack's repository as a note the next search finds. Nothing is spent.
+description: Answers a question from a pack of documents served through SkillCDN (a handbook, a manual, an archive), every citation verified against its section, and keeps the answer as a note when asked. Use when a user asks "what does the handbook say about this", "answer this from our documents", "is this true according to the manual", "which document covers this", "compile what our documents say about this", "research this in our documents and keep the note", or puts a question to any document pack. To turn documents into a pack first, use skillcdn-document-pack. Frames the question in the pack's words, reads the maps, searches by words and by meaning, reads the sections a result names by offset and limit, re-reads every cited section to check each quote word for word, drops what does not hold, and says plainly what the pack does not say; a reference across documents is searched until no new section turns up, and a kept answer is committed to the pack's repository as a note the next search finds. Nothing is spent.
 license: MIT
 compatibility: Needs the SkillCDN connection to the pack (the MCP tools browse_repo, search_repo and read_repo_file) or the skillcdn command with the pack's address or directory; to keep an answer as a note, a shell with git in a checkout of the pack's repository. Works in any agent that can call MCP tools or run a shell; an answer that is not kept needs no file tool.
 metadata:
@@ -13,7 +13,7 @@ skillcdn:
   translations:
     ko:
       title: 문서 팩에서 인용을 검증한 답과 조사 노트
-      description: SkillCDN으로 서빙되는 문서 팩(핸드북, 매뉴얼, 규정집, 아카이브)에서 질문에 답합니다. 인용은 모두 인용한 섹션을 다시 읽어 검증하고, 팩이 말하지 않는 것은 그렇다고 분명히 말하며, 원하면 답을 팩에 조사 노트로 남깁니다. "핸드북에 이건 뭐라고 돼 있어", "우리 문서에서 답 찾아줘", "매뉴얼대로면 이게 맞아?", "규정 어디에 있어", "우리 문서에서 이 주제를 다 모아서 정리해줘", "이 주장이 매뉴얼과 맞는지 확인하고 남겨줘"라고 하거나, 어떤 문서 팩에든 질문할 때 쓰세요. 문서를 먼저 팩으로 만들 때는 skillcdn-document-pack을 쓰세요. 질문을 팩의 말로 바꾸고, 지도를 읽고, 단어로, 배포가 의미 검색을 하면 의미로도 검색하고, 결과가 가리키는 섹션을 오프셋과 길이로 읽고, 답을 쓴 뒤 인용한 섹션을 모두 다시 읽어 한 글자씩 맞는지 확인하고 맞지 않는 것은 뺀 다음, 인용마다 경로, 제목, 오프셋과 길이를 달아 답합니다. 여러 문서를 가로지르는 참고 자료는 새 섹션이 더 나오지 않을 때까지 검색하고, 남겨 달라고 한 답은 다음 검색이 찾도록 팩의 저장소에 조사 노트로 커밋합니다. 비용이 들지 않습니다.
+      description: SkillCDN으로 서빙되는 문서 팩(핸드북, 매뉴얼, 규정집, 아카이브)에서 질문에 답합니다. 인용은 모두 인용한 섹션을 다시 읽어 검증하고, 팩이 말하지 않는 것은 그렇다고 분명히 말하며, 원하면 답을 팩에 조사 노트로 남깁니다. "핸드북에 이건 뭐라고 돼 있어", "우리 문서에서 답 찾아줘", "매뉴얼대로면 이게 맞아?", "규정 어디에 있어", "우리 문서에서 이 주제를 다 모아서 정리해줘", "우리 문서에서 이걸 조사해서 노트로 남겨줘"라고 하거나, 어떤 문서 팩에든 질문할 때 쓰세요. 문서를 먼저 팩으로 만들 때는 skillcdn-document-pack을 쓰세요. 질문을 팩의 말로 바꾸고, 지도를 읽고, 단어로, 배포가 의미 검색을 하면 의미로도 검색하고, 결과가 가리키는 섹션을 오프셋과 길이로 읽고, 답을 쓴 뒤 인용한 섹션을 모두 다시 읽어 한 글자씩 맞는지 확인하고 맞지 않는 것은 뺀 다음, 인용마다 경로, 제목, 오프셋과 길이를 달아 답합니다. 여러 문서를 가로지르는 참고 자료는 새 섹션이 더 나오지 않을 때까지 검색하고, 남겨 달라고 한 답은 다음 검색이 찾도록 팩의 저장소에 조사 노트로 커밋합니다. 비용이 들지 않습니다.
 ---
 # An answer from a pack of documents, with every citation checked
 
@@ -72,6 +72,7 @@ a document of many sections that the question is about is outlined with `browse_
 and what it was made from by the maps and the `Original:` line of each document's outline, cited by path alone where there is no heading.
 The frame's words are revised with the terms the maps use (the heading a map promised, the term a description defines).
 The first search takes one set, with `path`, when the maps put the question in one set, and the whole pack when they do not; a scoped search that finds nothing is run again over the whole pack with the same words before anything else, and that run is not one of the three searches.
+Where the pack has a notes set and the first search is scoped to another, the notes set is searched with the same words too, outside the three as well: a note on the question names the sections to read.
 
 ### Phase 3: Search
 
@@ -87,7 +88,8 @@ Produces the **candidates**: the sections a search named, with their path, headi
 2. A search finds nothing when no section it names bears on the frame: a search ranked by meaning always returns its nearest sections, so the heading path and the excerpt say so for a section far from the frame, and a section near it is read (phase 4's read of it) before it is dismissed; a search whose sections were read and gave no answer has found nothing.
    A search that finds nothing changes one thing at a time, in the order searching.md "When a search finds nothing" gives.
    Three searches, counting those of step 1, and the outline of the document that should hold it, that find nothing mean the pack does not say it: the nearest passage any search returned becomes the candidate, is read in phase 4 and checked in phase 5 like any citation, and phase 6 says what was tried.
-3. A reference to compile does not stop at the first section found, and the three searches do not bound it: search each word the maps and the sections read use for the subject, until a search names no section that was not read, and say in the answer which words were searched.
+3. A reference to compile does not stop at the first section found, and the three searches do not bound it: search each word the maps and the sections read use for the subject, until a search names no section that bears on the subject and was not read, and say in the answer which words were searched.
+   A search by meaning always returns its nearest sections: one far from the subject by its heading path and excerpt does not count, and phase 4's stop at the first section that answers does not hold for a reference, whose every candidate on the subject is read.
 
 ### Phase 4: Read
 
@@ -120,16 +122,17 @@ Produces the **draft** and the **verification**: the answer in the frame's shape
 Produces the **answer**, as [answer.example.md](assets/answer.example.md) shapes it: the answer in two or three sentences; the citations, each as the quote with `path`, the heading path and `offset`/`limit` (`docs/billing.md, Billing > Late fees, offset 1200 limit 800`), so that a reader with the connection opens the section in one call;
 where two documents disagree, both quoted and said so; what the pack does not say, and the nearest passage where the question is outside the pack; and one line on what to do next where the pack names it.
 The commit of the check's read, from its `Source` line, is named once, because offsets belong to it; a citation checked at another commit names its own, and a directory read with the command, whose `Source` line names no commit of its own, is named as the directory.
-A reference to compile takes the same shape at its own length: what the pack says of the subject under the headings the subject falls into, every statement with its quote and citation.
+A reference to compile has, in place of the one list of sources, a heading for each part the subject falls into, each statement there followed by its quote and citation; every other line of the example stays where its case arose.
+An answer or a reference is delivered in the reply itself, which is the document; a reference is written to a file as well where the host writes files, unless it is kept, the note then being the file.
 
 ### Phase 7: Keep, when the user asked
 
 Read [notes.md](references/notes.md) before this phase.
-Produces the **note**: the verified answer as a document of the pack's notes set, where the user asked for it to be kept and owns the repository.
+Produces the **note**: the verified answer as a document of the pack's notes set, where the user asked for it to be kept and a checkout of the pack's repository that they may commit to is at hand.
 
 1. Search the notes set, scoped with `path`, for a note on the question: one that exists is updated, never doubled.
-2. Write the note as notes.md shapes it, from the quotes that passed phase 5, and add its line to the set's map, with the set in the manifest's roots where it is new.
-3. Where the shell has npm, run `npx @skillcdn/cli@latest check` until it prints `ok: no index diagnostics`: it names a quote that is not in its section, has no link, or links a file or a section that is not there.
+2. Write the note as notes.md shapes it, from the quotes that passed phase 5, and add its line to the set's map; a set that is new is entered as notes.md "The map and the manifest" says.
+3. Where the shell has npm, run `npx @skillcdn/cli@latest check` at the checkout's root until it prints `ok: no index diagnostics`: it names a quote that is not in its section, has no link, or links a file or a section that is not there.
 4. Checkpoint, skipped on a go-ahead: the note as it will be committed.
    Commit as the repository's agreement says, and push only as it allows.
    Without a checkout, deliver the note as text and say where it would go.
@@ -145,7 +148,7 @@ Produces the **note**: the verified answer as a document of the pack's notes set
 | Three searches and an outline that find nothing | The pack does not say it; the nearest passage read, checked and quoted so that the user sees where the pack stops, what was tried listed, and where else to look when the pack names it |
 | A question wider than the pack | The part the pack answers, answered; the rest named as not in the pack |
 | A note the check names a quote of | The quote corrected from its section, or dropped with its claim; never committed as it was |
-| A claim to check | True, false, true with the condition or "not stated by the pack" with the nearest passage, as the question's row of Inputs says |
+| A claim to check | True, false, true with the condition, "the documents differ" with both quoted, or "not stated by the pack" with the nearest passage, as the question's row of Inputs says |
 
 ## Hard rules
 
