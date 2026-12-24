@@ -53,9 +53,10 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   Untried: the routes that take a reference as it is and that make something new from a reference, a post at a second ratio, a build with fewer clear frames than its stacks need, a breach of "never" caught by the review, and the sequence check on an account whose build varies its order.
   Untried since 1.15: a video slide built in a fresh run, an account's folder, the downloader route, a run without the three former includes, and that a fresh agent finds the routes under "With no format spec" and plans from a brief without the fields page.
   Untried at 1.18: a brief of the user's own subject written by a fresh agent, with the user's photos, and the flat form in a Latin script.
-- `html-card-news-batch` (1.1): never run.
+- `html-card-news-batch` (1.2): never run to a post.
   It was written from the record of a production repository's batches of five and ten posts, and the served 1.0 was dry-read once by a fresh agent (2026-11).
-  Untried: the skill itself end to end, a host other than Claude Code, the one-after-another alternative, more than ten workers at once, a separate reviewer compared with the orchestrator's own review, a remake batch through this brief, and the contact sheet script inside a real run.
+  A fresh run of 1.1 with three topics, no format and no tool that starts agents took the one-after-another alternative and spent itself inside the build's route to a format, the study of candidate accounts, before the batch's own plan (2026-12); the contact sheet script tiled one five-slide post of the build's.
+  Untried: the skill itself from its plan to its delivery, a host other than Claude Code past the first message, more than ten workers at once, a separate reviewer compared with the orchestrator's own review, a remake batch through this brief, and the contact sheet script on several posts.
 - `instagram-post-scheduling` (1.7): never run on the site from a fresh session; it was written from the record of one account booked this way for about two weeks.
   A fresh agent at 1.4 took a sample account through phases 1 to 5 as far as the first booking's button, the site's readings given in a file, and made every stop; three more signed in to a service made for the test from the browser set's sign-in page (2026-11).
   Nothing has been run since: 1.7 was dry-read (2026-12).

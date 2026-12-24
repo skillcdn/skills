@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a host tool that starts agents side by side and resumes one with a message, the pack in each of them, and what the research and the build need (a web search tool, a page reader, a shell with Node.js, a Chromium-family browser). Without such a tool the posts are made one after another.
 metadata:
   author: skillcdn
-  version: "1.1.1"
+  version: "1.2"
   tools: browser
 skillcdn:
   include:
@@ -39,7 +39,7 @@ it is read by a reviewer that made none of it; and this session, the orchestrato
 | What | Used for |
 |---|---|
 | A tool that starts agents side by side with a model and an effort setting each, and a message that resumes one (in Claude Code, `Agent` and `SendMessage`, checked 2026-11): a brief in, the agent's last message out, an id that takes a further message | The workers and the reviewers. Each host's way is in [fresh-agents.md](/engineering/docs/skillcdn/fresh-agents.md) "A subagent"; where a batch departs from that page is tool-notes.md "Side by side". |
-| The pack, in this session and in every agent it starts: the repository connection, or the skills where the host keeps them | This session loads both skills whole before phase 1 and works by them at the plan, the fixes and the alternative; a worker loads them again itself, a reviewer the build's verdicts. |
+| The pack, in this session and in every agent it starts: the repository connection, or the skills where the host keeps them | This session loads both skills (each `SKILL.md` with the pages it includes; a page a phase links is read at that phase) before phase 1 and works by them at the plan, the fixes and the alternative; a worker loads them again itself, a reviewer the build's verdicts. |
 | What the two skills need: a web search tool, a page reader, a shell with Node.js, a Chromium-family browser `playwright-core` can launch | Checked once here, as each skill's Requirements say: every worker meets the same host. |
 | A way to show images, or their paths | The contact sheets at the delivery. |
 
@@ -57,7 +57,7 @@ The area's rule to check the render takes this form here: every post is judged o
 |---|---|
 | Topics | The request's list, each a line with its links where the person has them; else the person's picks from the research's candidate list (`web-card-news-topic-brief`), made just before or run now to its candidate checkpoint and asked for enough cards to pick the batch from. A line without two articles has them searched for at the plan. For a remake ("remake every booked post with video") the posts are existing folders, and each brief carries the change in place of a topic. |
 | Count | The request's; else what the account's policy gives for the days named; else asked. |
-| Format | One spec for the batch: the account's (`formats/<name>/`), the folder the request names, or the one beside the run. With none, the format comes first, by the build's routes at their own stops, before the plan. |
+| Format | One spec for the batch: the account's (`formats/<name>/`), the folder the request names, or the one beside the run. With none, the format is a job of its own before the batch: the first message says so, the build's routes to a format run to their spec at their own stops with the first topic as the story (a study of other accounts, then four looks), and the batch's plan and its estimate start once the spec is there. |
 | Readers, stance and tone, voice, pictures | The account's policy, each line handed to the workers as written. Without a policy, the request's words, and for what they leave open the research's own question, asked once at the plan for the whole batch. |
 | Slides per post | Derived as the build's own count (the spec's `canvas.slides_per_post.typical`, within the `slides` range of the post kind's build under `kinds`), handed to the worker as a ceiling. |
 | Roles | Derived from what the host's tool offers, read from its own parameters and said at the plan. A **worker** runs one tier below the model this session runs on, at a high effort setting, never a lower one. A **reviewer** is a new agent per post, of the worker's tier at a high effort setting. A tool that takes no model starts them on this session's model, and the estimate says so. |
