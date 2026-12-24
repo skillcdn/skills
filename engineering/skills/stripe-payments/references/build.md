@@ -153,7 +153,7 @@ The session names no `payment_method_types`, so that Checkout shows every method
   One thing is paid for once, so before a row is made: a subject for which `isUnlocked` holds answers 409 with where it is, and, for a recurring product, a member for whom `hasActivePlan` holds is sent to the portal, since a second Checkout would bill them twice a period.
   A `pending` order of the same buyer, product, subject and currency made in the last day is used again, not made again (read by the subject's index, or the member's where there is no subject), and every session is created with its order's id as the `Idempotency-Key`:
   Stripe answers the first session to a repeated key while it keeps it, a day at least, which is a session's own default life (API reference "Idempotent requests", read 2026-12; not run), so a later press or tab opens the same payment page, and one session is paid once; two presses at one moment may still make two orders, settled and marked as two buyers' are.
-  The saved answer is kept whatever it was, a `500` too, so an order whose session could not be created is set `failed` and never used again; a repeat refused because the first is still in progress was not saved and is tried again.
+  The saved answer is kept whatever it was, a `500` too, so an order whose session could not be created is set `failed`, its ended hooks run, and it is never used again; a repeat refused because the first is still in progress was not saved and is tried again.
   Where Stripe refuses the repeat because a parameter changed (the locale, a partner's code), a new order is made.
   Two buyers on two devices can still both pay for one subject: each is settled as it is, and the operator panel marks the later one.
   Rate limit: no more than six pending orders per subject or device in ten minutes.
@@ -176,6 +176,7 @@ The session names no `payment_method_types`, so that Checkout shows every method
   The failures and expiries are recorded from the first build, since without them the figures show who paid and never why the others did not:
   each event finds its order by its own object's `metadata` (the session's, or the PaymentIntent's from `payment_intent_data`) and the site's tag, and writes its `payment_events` row with that order, a failed attempt's code, decline code and method in `detail`;
   `checkout.session.expired` then moves the order by `UPDATE orders SET status = 'expired' WHERE id = ? AND status = 'pending'`, `checkout.session.async_payment_failed` the same to `failed`, and `payment_intent.payment_failed` changes no status.
+  An update of the two that changed the row (`meta.changes`) runs the ended hooks with the order ("Settlement and entitlements", below).
   A refund or a dispute event is matched by its `payment_intent` to the payment it concerns, the first of these that holds: an order's `payment_key` (the order's own payment); a grant's `payment_key` (a renewal's); the session found by it (`GET /v1/checkout/sessions?payment_intent=<id>`), whose order, still `pending`, is settled from it first, as checkout.md says;
   the invoice it paid (`GET /v1/invoice_payments?payment[type]=payment_intent&payment[payment_intent]=<id>`, or on an API version before 2025-03-31 the charge's `invoice`, a reader looking in both, where a dispute, whose object names no invoice, fetches its charge first with `GET /v1/charges/<id>`;
   then `GET /v1/invoices/<invoice>`), whose copy of the subscription's metadata names the order and the site (access.md "Several sites on one account" says where it sits).
@@ -253,11 +254,14 @@ The handler whose fact write changed a row (its `meta.changes`) calls `onRefunde
 
 `src/lib/payments/entitlements.ts` is what pages ask: `isUnlocked(subjectId)`, `creditsOf(person)`, `hasActivePlan(memberId)` (status active or trialing, and the period end plus a 72-hour grace in the future).
 
-`src/lib/payments/hooks.ts`: `onPaid`, `onRefunded`, `onDisputed` as arrays of async functions `(order, context)` that never throw into the caller (each wrapped, failures logged),
+`src/lib/payments/hooks.ts`: `onPaid`, `onRefunded`, `onDisputed`, `onEnded` as arrays of async functions `(order, context)` that never throw into the caller (each wrapped, failures logged),
 and `attributionProviders` as functions `(request, draftOrder) => Record<string, string>` whose results are merged into the order's `attribution` JSON at creation, so that the webhook, which is not the buyer's request, finds there what the browser knew.
 Both settlement paths, the return confirmation and the webhook, call the same paid hooks, by the order's `hooks_done_at` mark (above): a path that finds the order paid with the mark set returns without them and one that finds it empty runs them, so they run again after a stop and may run twice where two paths meet, and a hook that needs a retry retries itself;
 a hook that must run once per order guards itself with a row in `payment_events` (`notify:<order id>`, `capi:<order id>`) written, with `processed_at`, after its work succeeded.
-The hooks are where other integrations attach: the ads integration adds an attribution provider and a paid hook that sends the purchase event; a notification (an operator's chat message, a receipt email) is a guarded paid hook.
+`onEnded` runs when an order leaves `pending` unpaid, to `expired` or `failed`: from the webhook's update that changed the row, and from the orders route where the session could not be created.
+It is where what was stored with the order for a payment that will not come is emptied; its work is an update that may run twice.
+The hooks are where other integrations attach: the ads integration adds an attribution provider, a paid hook that sends the purchase event and an ended hook that empties what it stored for that event;
+a notification (an operator's chat message, a receipt email) is a guarded paid hook.
 
 ## The pages
 
@@ -288,7 +292,8 @@ No key goes into the configuration's plain variables (`vars`, or `bindings.text`
 
 `tests/payments.test.ts`, run by the project's test script: the minor-unit conversion in both directions for a zero-decimal and a decimal currency; the lookup key format; the signature check accepts a correct signature and rejects a wrong one and an old timestamp; the amount rule accepts a session whose total is the subtotal minus a discount and refuses one whose subtotal differs from the order;
 a session or an event whose `livemode` disagrees with the mode variable settles nothing; a key of the other mode makes `stripeConfigured()` false; the webhook's idempotency (the same event twice settles once, an event whose row has no `processed_at` is worked again and settles once, and a renewal's invoice worked twice grants once) against an in-memory database;
-an event tagged for another site settles nothing; an expiry moves only a `pending` order, to `expired`, a failed attempt's row carries its codes and changes no order's status, and a delayed payment's success settles once by the amount rule; a settlement stopped after its update and before its hooks runs them on the event's retry, once the mark is set never again;
+an event tagged for another site settles nothing; an expiry moves only a `pending` order, to `expired`, and runs the ended hooks only when it moved one,
+a failed attempt's row carries its codes and changes no order's status, and a delayed payment's success settles once by the amount rule; a settlement stopped after its update and before its hooks runs them on the event's retry, once the mark is set never again;
 every order of a dispute's creation, its close as won or lost, a partial and a full refund, with redeliveries mixed in, ends in the same grant, the one the final facts call for, also on an order whose percent code left a discount with decimals; two disputes on one payment keep the grant revoked while either is open or lost, and a lost one won later restores it whichever of its events comes first;
 a refund and a dispute of a subscription's first charge and of a renewal's are matched through the invoice (a stubbed Stripe answering the invoice payment and the invoice) and change only that payment's grant; each statement of those batches is bound with exactly as many values as its highest parameter number, which D1 requires:
 the stack's in-memory D1 fails such a batch itself, and a test on a plain SQLite driver checks the count, since node:sqlite binds a missing one as NULL;

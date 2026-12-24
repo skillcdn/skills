@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js, npm, git and curl in a checkout of the project with its dependencies installed, a Stripe account the user can create keys for, network access to api.stripe.com, and the Stripe CLI (installed with npm) for local webhook tests. The live phase needs the project deployed with cloudflare-deploy. A browser the agent drives is optional, for the test payments. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.8"
+  version: "1.9"
   tools: stripe
 skillcdn:
   include:

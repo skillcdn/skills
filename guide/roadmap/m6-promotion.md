@@ -31,8 +31,9 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   The last run was at 1.5: 1.7 was dry-read, and 1.8 to 1.10 had no run (2026-12).
   At 1.10 its keeper proved the page-dump route on the KR market from a Mac with a shell: a keyword's first view, its most-recent sort, a date bound, an advertiser view and one ad by its id each gave a count and records, and nothing was read deeper (2026-12).
   Untried: a KR run past the collection, and the deep read in a shell without ffmpeg.
-- `meta-ads-setup` (1.6): a fresh run wired a stand-in app without a token (2026-10): the pixel on public pages, the server events, attribution on the row and the order, the privacy switch, and the site deployed switched off.
-  No version from 1.3 to 1.6 has had a fresh run: 1.6 was walked on paper against a ledger built locally, its one statement run on SQLite (2026-12).
+- `meta-ads-setup` (1.7): a fresh run wired a stand-in app without a token (2026-10): the pixel on public pages, the server events, attribution on the row and the order, the privacy switch, and the site deployed switched off.
+  No version from 1.3 to 1.7 has had a fresh run: 1.6 was walked on paper against a ledger built locally, its one statement run on SQLite (2026-12).
+  The ended hook of 1.7 runs that statement and was not run.
   Untried: a run with a token (the datasets, the domain, a campaign created paused and activated, the spend sync, the review).
 - `instagram-card-news-format-study` (1.20): fresh runs, local and served, studied named accounts to the delivery and read every post visible without signing in, with a browser tool and, from 1.5, by the headless route, through 1.14 (2026-11); two at 1.9 wrote a genre's common form from four and five accounts (2026-10).
   With the site walled from the host, six runs at 1.10 to 1.13 read at most a results page's thumbnails or six samples by eye, and designed the rest or took the stand-in (2026-10).
