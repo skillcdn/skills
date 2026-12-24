@@ -40,7 +40,8 @@ The document's one strength, that it outlasts the conversation, is what the file
 ### A folder the person keeps
 
 The agent works in the folder with its file tools and a session begins by opening the app in it.
-Where the app is open in an empty folder the person chose, that folder is the working folder and the files go at its root, so that the app finds the start page by itself; where its folder holds other things, the working folder is a new folder inside it, named for the work, and the app is opened there from then on: the delivery says so, since nothing in the folder above points to it.
+Where the app is open in a folder the person chose that is empty or holds only this work's material, that folder is the working folder and the files go at its root, so that the app finds the start page by itself.
+Where its folder holds other things, the working folder is a new folder inside it, named for the work, and the app is opened there from then on: the delivery says so, since nothing in the folder above points to it.
 Where the session's context does not say whose the working directory is, ask once: "Is `<path>` a folder on your computer that you chose, and will it still be there next time?"
 A temporary directory, a session's scratch folder and a path under the app's own data are not the person's folder, whatever they hold now.
 A folder on their computer that a session on a phone or on the web reaches through an app left open there is this place at a price the person pays at every session, so it is theirs to name and never the default.

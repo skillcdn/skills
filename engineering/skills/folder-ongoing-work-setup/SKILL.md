@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs an agent that can write files where a later session opens them again, which is a folder on the person's computer, a cloud drive through the app's connection, or a file the person saves and brings back. A shell or a code sandbox helps to measure a page and filter a record and is not required. Works in a chat app, a desktop app or a coding agent.
 metadata:
   author: skillcdn
-  version: "1.5"
+  version: "1.6"
   tools: folder
 skillcdn:
   translations:
@@ -22,7 +22,7 @@ Nothing of the work itself is done here, and nothing is written that nobody said
 
 ## How the user is involved
 
-- **Questions:** one message, only what the request leaves open (Inputs). Everything else is derived and shown in the plan.
+- **Questions:** one message, only what the request leaves open (Inputs).
 - **Checkpoints:** the plan (phase 2), whose message lists what is made outside the conversation; a scheduled task, asked on its own; the delivery.
 - **Go-ahead:** the questions are not asked: what the request does not say is written as not said yet and stands under the plan's "open".
   The plan is then shown and not waited for where the folder is one the app is open in or a carried file; it still waits where it makes a folder in a drive, a document in the person's account or a line in the app's memory or instructions, and a scheduled task always waits.
@@ -57,7 +57,7 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 | What is kept | Derived from the kind of work (layout.md "Starting values by kind") and shown in the plan: each record with what its columns hold and, where it has a `due`, the rule that sets it. Asked only where no row fits: "What do you want to find again later of each <thing>?" |
 | A folder or material that is there | The request and the place: notes, a sheet, an earlier folder. It is mapped onto the layout in the plan and nothing is moved before it |
 | The place | Taken as places.md "Finding out what this app has" says, for the device the person is on. The person is not asked where to keep the work: they hear it in the plan and change it by saying so |
-| The folder | Where the app is open in an empty folder the person chose, that folder: the files go at its root. Where its folder holds other things, or the place is a drive or a carried file, a new folder named by a short slug of the work in English; a document the app keeps is named in the person's own words for the work |
+| The folder | Where the app is open in a folder the person chose that is empty or holds only this work's material, that folder: the files go at its root. Where it holds other things, or the place is a drive or a carried file, a new folder named by a short slug of the work in English; a document the app keeps is named in the person's own words for the work |
 | Everything else | Derived and shown in the plan as a proposal: the words that start a session (the person's own from the request, else proposed), the stages (three to five, from where the person stands to the goal; one, to find the goal, where it is not known), the next session's first step (one step that fits a sitting; a measurement the work needs and the profile lacks comes first), the review day (four weeks on, or halfway to the goal's day where that is sooner, on a day the person works where their days are known), whether a schedule is proposed. Approved, a proposal is what the person said |
 
 ## Workflow
