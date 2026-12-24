@@ -32,10 +32,11 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
 - `web-game-design-document-prototype-test-plan` (1.1): a fresh run of 1.0 through the `skillcdn` command took a three-line idea for a game to the delivery, a one-page design with its nearest games read from store pages and a test plan of four stages with pass marks (2026-12).
   1.1 was dry-read once, and no run of it is recorded.
   Untried: the re-entry after a build was seen (phase 6), a go-ahead run, a run with no search tool, rows for a simulator, an earlier design page or a repository as the input, rows for the market, and the hand-off to `godot-game-production`.
-- `godot-game-production` (1.3): a fresh run of 1.0 through the `skillcdn` command set up a young game repository with no board and no Godot on the machine (2026-12).
+- `godot-game-production` (1.4): a fresh run of 1.0 through the `skillcdn` command set up a young game repository with no board and no Godot on the machine (2026-12).
   It wrote the production sheet, committed the agreement and four format pages on the word, and worked a week of tasks back from a thirty-second clip, written as a plan file since nothing tracked it.
   1.2 and 1.3 were read as changes and not run.
-  Untried: a board on a console, with the hand-off to `console-agent-team-operations` and, for its tasks, to `console-agent-task-assignment`; a review or a handover (phase 5); a clip recorded with Godot.
+  At 1.4 its keeper walked a review and a handover (phase 5) from the checkout's files, on a scratch repository with no board and no Godot, as far as a red check sent the piece back (2026-12).
+  Untried: a board on a console, with the hand-off to `console-agent-team-operations` and, for its tasks, to `console-agent-task-assignment`; a review on the game's screen, and a handover a next member took up; a clip recorded with Godot.
   What 1.3 says of the git host's workflow (the group a cancel is keyed by, what a path filter skips) is from the host's documentation, not from a run.
 - `pixellab-game-pixel-art` (1.11): a fresh run of 1.0 through the `skillcdn` command turned a game's picked hero to eight directions and walked it in four, priced by the free calls, and delivered sheets and specs in the game's format (2026-12).
   The author's test calls for 1.0 measured an options sheet, a pick turned to eight directions, a two-direction walk, a props sheet and two edits in a row.

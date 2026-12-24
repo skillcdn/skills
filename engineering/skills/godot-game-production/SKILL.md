@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git in the game's repository, a Godot project (another engine keeps the contracts and replaces the engine notes), and the board the team works on, a SkillCDN Console's through the `console` command where there is one. Recording clips needs Godot with a display. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.3"
+  version: "1.4"
   tools: godot
 skillcdn:
   translations:
@@ -43,12 +43,11 @@ Agents cannot feel how a game plays, so a person plays every stage and judges th
 | ffmpeg, where it is installed | A clip's frames made into a video; without it the frames are the clip |
 
 Before the first message: `git status` and the project's engine version (`project.godot`, or a version file the repository pins); `console whoami` where there is a console.
-Without a board, the week is written as a plan file in the repository's documents and the delivery says that nothing tracks it.
-Without Godot, the sheet and the week are written and the clip command is a task for development, said so.
+Without a board, the week is written as a plan file in the repository's documents.
+Without Godot, the sheet and the week are written and the clip command is a task for development, said so, and a review passes nothing, since it did not see the game's screen.
 How Godot behaved (clips, pixel-exact display, checks, scripts) is [godot-notes.md](references/godot-notes.md), read before phase 2.
 
-The project's owner is the person who owns the project on the board: the user, or whom the board names.
-Where it is not the user, the sheet and the week go to the owner as one decision with their text, and the checkpoint says so.
+Where the project's owner is not the user, the sheet and the week go to the owner as one decision with their text, and the checkpoint says so.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -58,7 +57,7 @@ The area's rule on showing a change before it lands takes this form here: the pr
 
 | Input | Source |
 |---|---|
-| The game | The repository the session is in, or the one the request names. Read: its agreement (`AGENTS.md`), its folders, its data and assets, its documents, its checks, the last weeks of its history. |
+| The game | The repository the session is in, or the one the request names. Read: its agreement (`AGENTS.md`), and what phase 1 lists. |
 | The team | The board's members and accounts with what each does, or the request; each member's role is derived from what it does, and shown in the sheet. |
 | Who decides | The request, the project's rules, the board's decisions; else asked (above). |
 | The data's format | The game's own; for a new game, JSON the game reads at start, a file a kind, which every member edits as text. |
@@ -113,13 +112,14 @@ Then the tasks are written as the console's skill for planning says (`console wh
 
 Entered on its own, on any day of the week: a task that is done or a member that must stop.
 A run that sets up goes from phase 4 to phase 6.
-Read [elements.md](references/elements.md) for the kind of piece.
+Read [elements.md](references/elements.md) for the kind of piece, with its "Review"; before a handover, weeks-and-tasks.md "Cutting tasks", on whether the work moves.
 Produces the **review** or the **handover**:
 
-- **A review**, by another member than the worker, on the game's screen: the task's body read against the result, the check green on its commit, the element's checklist, the whole picture each round, not only the part fixed, a measurement before any "too big" or "too dark".
+- **A review**, by another member than the worker, on the game's screen: the task's body read against the result, the check green on its commit, the element's checklist, the whole picture each round.
   What fixes how the game looks (a new reference, a new kind, the style, a screen's look) goes to the person who decides it as one decision with the picture and two answers ("good, put it in" or "something to fix"), and waits in review; a piece of a kind whose reference is fixed is judged by its reviewer in the game.
   The verdict names the commit and the decision it followed.
-- **A handover**, when a member's allowance or time ends: a comment on the task with the state, the files (the branch pushed, the originals, the scripts, the run's notes with what was spent), exactly the next step, what must be kept and what was rejected and must not be used again; the next member says back what it understood before it starts.
+- **A handover**, when a member's allowance or time ends (for one already stopped, from what its task and branch show, the unknown said so): a comment on the task with the state, the files (the branch pushed, the originals, the scripts, the run's notes with what was spent), exactly the next step, what must be kept and what was rejected and must not be used again;
+  the next member says back what it understood before it starts.
 
 ### Phase 6: Deliver
 
