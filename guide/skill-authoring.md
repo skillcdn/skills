@@ -12,7 +12,8 @@ This page adds what this repository asks on top of the spec, and how to write th
 
 - Every skill lives in an area: `<area>/skills/<name>/`.
   The area's `SKILLCDN.md` says who its skills are for and adds the rules they share; a skill inherits both and restates neither.
-- Prefix the skill name with the tool family it drives (`higgsfield-…`, `github-…`) so related skills sort together, and hyphenate every word of the name (`card-news`, not `cardnews`): search matches a name by its parts, and a match in a name counts twice a match in the body.
+- Prefix the skill name with the tool family it drives (`higgsfield-…`, `git-…`) so related skills sort together, and hyphenate every word of the name (`card-news`, not `cardnews`): search matches a name by its parts, and a match in a name counts twice a match in the body.
+  Where the family is a capability and no product, the prefix is what a user would call the thing: `html-…` for the `browser` family, whose skills render a page the agent wrote, and a long family is shortened (`meta-ads-…` for `meta-marketing-api`).
   The directory name is the skill name.
 - A skill carries what it cannot work without, because it may be mounted alone at `.../skills/<area>/skills/<name>`, installed as part of the area's Claude Code plugin, or copied into another agent: its workflow, checkpoints, verdicts and hard rules live in its own directory.
   From outside it links three things, each by a root-relative path.

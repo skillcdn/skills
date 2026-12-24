@@ -7,7 +7,7 @@ The set sits at the root because its readers are skills of several areas.
 ## The tool is a capability
 
 A browser is not one product: a skill's Requirements name the capabilities it needs and how to recognize each, and a product's tool name appears only as a dated example (the set's README, "What every browser skill does the same way" and "How these pages are written").
-The `metadata.tools` value is `browser` for a skill whose tool is the browser itself (a page the agent wrote, rendered to PNG or PDF); a skill whose tool is a site it reads with a browser keeps the site as its family (`instagram`, `meta-ad-library`, `web`).
+The `metadata.tools` value is `browser` for a skill whose tool is the browser itself (a page the agent wrote, rendered to PNG or PDF), and its name begins `html-`; a skill whose tool is a site it reads with a browser keeps the site as its family (`instagram`, `meta-ad-library`, `web`).
 
 ## What is shared and what stays where
 
