@@ -45,6 +45,7 @@ Example: [minutes.example.json](../assets/minutes.example.json), a fictional mee
 ## Terms
 
 The headings, the header labels and the columns where the organization's earlier minutes give no terms, in English: Date and time, Place, Attendees, Author; Overview, Decisions, Questions and answers, Reference., Items to confirm, Actions, Next meeting; Item, Owner, Planned; "and others".
+In English each side's name and a colon come before its people (`<client>: <name>, <title>; and others`), and the author is `<name>, <organization>`.
 In Korean: 일시, 장소, 참석, 작성; 회의 개요, 결정사항, 질의와 답변, 참고., 확인사항, 조치사항, 다음 회의; 항목, 담당, 예정; 외.
 
 ## Markup and style
@@ -62,7 +63,7 @@ What the helper renders, so that the HTML can be written by hand when the helper
   Every color of the document's own is a gray: `#1b1b1b` text, `#222` the top rule, `#999` section rules, `#c8c8c8` table borders, `#f2f2f2` header cells, `#555` the kind and the notes; the logos keep their own colors.
 - **Top.**
   One row: the logos at the left, each 4.5 mm tall with a 0.6 px gray hairline between them (or `org` in 9.5 pt gray type), the kind at the right in 9.5 pt gray; a 1.2 px rule under the row.
-  Then the title, then the header table (`table.meta`: a 22 mm label column with a light gray cell and 0.6 px borders).
+  Then the title, then the header table (`table.meta`: a label column of 22 mm or its longest label, which never wraps, with a light gray cell and 0.6 px borders).
 - **Sections.**
   `h2` for the heading, with `break-after: avoid` so that it never ends a page alone.
   A list is an `ol` with `1)` counters, the title in bold followed by the sentence, `break-inside: avoid` on each item.

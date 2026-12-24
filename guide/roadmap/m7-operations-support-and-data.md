@@ -31,9 +31,9 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   Access was then enabled by the person, the secrets set, and the operator's sign-in seen in the audit log.
   No version from 1.4 to 1.7 has been run: 1.5 was dry-read as a change, and at 1.7 its keeper walked the guard, the actions and the refund control on paper against a ledger built locally, with nothing built (2026-12).
   Untried: restricted live keys, the ads panel with a token, and chat alerts.
-- `html-meeting-minutes-from-notes` (1.2): a fresh run of the served version on a stand-in client, from thirteen lines of Korean notes with two internal remarks and a quoted figure, reached the delivery in two pages, both checkpoints as written and nothing sent (2026-10).
-  1.1 was run on the example file and an internal one, and 1.2 was dry-read and not run (2026-11).
-  Untried: a feedback round, a board entry as the record, minutes in another language, the sheet with PyMuPDF, and a logo the organization does not hold.
+- `html-meeting-minutes-from-notes` (1.3): a fresh run of the version first served, on a stand-in client, from thirteen lines of Korean notes with two internal remarks and a quoted figure, reached the delivery in two pages, both checkpoints as written and nothing sent (2026-10).
+  At 1.3 its keeper ran it by the files on an invented client, from sixteen lines of English notes with two internal remarks and a figure, with no client logo held: two pages, the sheet with PyMuPDF, and one feedback round through the minutes file (2026-12, on a Mac).
+  Untried: a board entry as the record, an organization's own terms from earlier minutes, and the same run by a fresh agent.
 - `html-korean-quotation-from-request` (1.2): three fresh runs of the served 1.0 on invented companies reached the delivery with the expected amounts (2026-12, on a Mac): a service on one page, goods for four rooms on a cover and a detail sheet, and a quote sent a week before, read from its PDF.
   A rerun of the goods request on the served 1.1 reached the preview, and a fresh run of the served 1.2, on a quote sent a week before with a term to relabel, reached the delivery with the effort sheet (2026-12).
   Left to the agent's judgment after the 1.1 rerun: which of two names in a signature is the recipient, where a lump that belongs to no heading stands, and whether a size from the price list is wanted under every name.

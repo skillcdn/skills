@@ -13,8 +13,8 @@
   "meta": [
     ["Date and time", "<weekday>, <date>, <time>"],
     ["Place", "<the client's office, by its official name>, <room>"],
-    ["Attendees", "<client> <name>, <title>; <name>, <title>; and others\n<organization> <name>, <title>"],
-    ["Author", "<organization> <name>"]
+    ["Attendees", "<client>: <name>, <title>; <name>, <title>; and others\n<organization>: <name>, <title>"],
+    ["Author", "<name>, <organization>"]
   ],
   "sections": [
     {

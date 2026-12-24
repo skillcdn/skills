@@ -68,7 +68,7 @@ body { font-family: @FONT; color: #1b1b1b; margin: 0; font-size: 10.5pt; line-he
 h1 { font-size: 18pt; margin: 0 0 1.5mm; letter-spacing: -0.2px; color: #111; }
 table { width: 100%; border-collapse: collapse; }
 table.meta { margin-bottom: 7mm; font-size: 10pt; }
-table.meta th { width: 22mm; text-align: left; background: #f2f2f2; color: #333; font-weight: 600;
+table.meta th { width: 22mm; white-space: nowrap; text-align: left; background: #f2f2f2; color: #333; font-weight: 600;
                 padding: 2mm 3mm; border: 0.6px solid #c8c8c8; }
 table.meta td { padding: 2mm 3mm; border: 0.6px solid #c8c8c8; }
 h2 { font-size: 12pt; color: #111; margin: 6mm 0 2.5mm; padding-bottom: 1mm; border-bottom: 0.6px solid #999;
@@ -85,7 +85,7 @@ table.grid thead { display: table-header-group; }
 table.grid th { background: #f2f2f2; font-weight: 600; text-align: left; padding: 1.8mm 2.5mm; border: 0.6px solid #c8c8c8; }
 table.grid td { padding: 1.8mm 2.5mm; border: 0.6px solid #c8c8c8; vertical-align: top; }
 table.grid tr { page-break-inside: avoid; break-inside: avoid; }
-table.kv th { width: 22mm; text-align: left; background: #f2f2f2; font-weight: 600; padding: 1.8mm 2.5mm; border: 0.6px solid #c8c8c8; }
+table.kv th { width: 22mm; white-space: nowrap; text-align: left; background: #f2f2f2; font-weight: 600; padding: 1.8mm 2.5mm; border: 0.6px solid #c8c8c8; }
 table.kv td { padding: 1.8mm 2.5mm; border: 0.6px solid #c8c8c8; }
 table.kv tr { page-break-inside: avoid; break-inside: avoid; }
 .note { font-size: 9pt; color: #555; margin-top: 1.5mm; }
