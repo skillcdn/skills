@@ -14,12 +14,13 @@ The order below is the order of the work; what is here was seen in one game's sc
    The caption box's or the HUD's rectangle was read from the game or asked in phase 1.
    Everything that matters stays clear of it with a margin of a few pixels: faces and hands, and equally a thing being handed over and the feet of someone standing behind.
    On a 640 × 360 scene with a box over rows 268 to 348, everything that mattered was kept above row 262 (illustrative).
+   In a layout drawn by script it is set some 12 px higher than wanted at that size, since the pictures came that much lower.
 4. **One light, and the darkness as a share.**
    The scene's light is taken from the style sheet or the accepted scenes and written as a ratio, never as "dark".
 5. **One focus.**
    The brightest thing in the scene is where the eye should go, and the description says so of it ("the brightest thing in the picture").
 6. **Who must not be seen.**
-   A face that the story hides is hidden in the description by what the figure wears (a hood, a brim, a high collar), at most a narrow flat band of skin left between, never darkened or smeared afterwards; no picture that shows that face from the front goes into the call, since it brings the face back.
+   A face that the story hides is hidden in the description by what the figure wears (a hood, a brim, a high collar), at most a narrow flat band of skin left between, or by how the head is turned (cheek, temple and ear in the light) or bowed under a peak, never darkened or smeared afterwards; no picture that shows that face from the front goes into the call, since it brings the face back.
 
 ## Small drafts first
 
@@ -50,11 +51,18 @@ The plan prices each scene as its drafts and three or four such calls on differe
 
 ## When it must change
 
-- A wrong composition is not patched, in the picture or in the draft: a new draft is generated, since a place moved or wiped by script in a draft came out as a stain, or the thing came twice.
+- But for the case two points below, a wrong composition is not patched, in the picture or in the draft: a new draft is generated, since a place moved or wiped by script in a draft came out as a stain, or the thing came twice.
   A scene generated whole again, with a new draft in the call and nothing of the returned picture, was accepted.
+- **For "draw it again" with the composition kept**, what gave a new picture at the first try: the composition in words alone (who is where, seen from which side, what lies in the middle, what closes the view), an accepted scene of another place as the style image, the settled pictures for the people.
+  Laid beside the old one at 160 × 90, it passes as the same scene in other lines; where the two still look like one drawing, it is generated again before anything is shown.
+- **One's own new picture, not yet shown and right but for a thing (never a face)**, may be the layout of a second call: the thing is moved by script and the gap filled with a part generated for that place.
+  Houses mirrored to fill a gap and a blurred or flat patch were copied as they stood.
+  A picture that was sent back never is a layout.
 - **A face in a scene that came wrong** (dark, crushed, showing where it must not) is not redrawn alone: the whole scene is generated again and a result chosen whose face is right from the start.
-  A masked redraw of the face alone came back crushed.
+  A masked redraw of the face alone came back crushed, over rough bands of colour too.
+  Heads came natural in 14 whole pictures of 16 with a crop of the person from another, accepted scene as the reference and the settled proportions in words (how high the headgear, how thick the scarf, the face's full length).
 - A thing or a patch of background misread at 4× (a small shape that turned into a letter or a skull) is generated again with the scene while it is unsettled, and mended by a masked inpaint once settled ([tool-notes.md](tool-notes.md) "Masked inpaint").
+  A small thing leaked from the style image is masked out of the picked result before that ([prompts-and-guides.md](prompts-and-guides.md) "The pictures that go in").
   No new shape is painted over it by script.
 - "Prettier", "more quality" and "more detail" are read with [a-word-back.md](a-word-back.md) before anything is added to the picture.
 - **A dark picture is not brightened whole**, which blurs its outlines: only the points whose eight neighbours are all dark are raised, so that outlines and inner lines stay; shown on one picture first.

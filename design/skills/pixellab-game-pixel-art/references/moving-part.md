@@ -67,7 +67,8 @@ Steps 2 and 6 follow from a trial on a made-up picture with stand-in frames, not
    The path goes from the band's top row to its bottom, at most one column aside from row to row, with the least summed cost (dynamic programming, as a seam is carved); each row takes the left part up to the path and the right part from it.
    No seam was seen.
 6. **Only the flames are taken from the motion, and laid on the ground.**
-   In that run the light on the walls jumped from frame to frame in the tool's frames, so the walls and what the fire burns on came from the stills; how the flames were cut out was not recorded.
+   In that run the light on the walls jumped from frame to frame in the tool's frames, so the walls and what the fire burns on came from the stills, but for coals and what chars.
+   How that kind of fire was cut in a game is "Cutting the flames out", at the end of this page; the rest of this step is the trial's.
    In the trial two ways failed: a mask of where a frame differs from its start took in the lit wall, and flames alone laid on a still showed that still's old flame wherever the fire had sunk.
    What held there: the flames told by their colours, listed from every key still, as each connected patch of pixels in those colours that holds a pixel brighter than any of the wall's, small holes inside a flame taken with it, inside a box round the fire's reach.
    The masks themselves are looked at, white on black, each beside its joined frame, for a brick taken as flame and for a flame left out: a count of changed pixels outside the masks proves only the writing out.
@@ -80,3 +81,18 @@ Other sizes, and more parts than two, are untried.
 
 The plan prices the ground's inpaint where one is needed, each key still as a scene's call with its seeds (prompts-and-guides.md "Seeds, and a fault that follows the guide") and each run between two stills as one call a part, read from `search_help(tool="animate_image_pixminimax")`.
 The first run between two stills is the probe: it is joined and watched at game speed before the other runs are spent.
+
+## Cutting the flames out
+
+One game's fire was cut out of its motion's frames by colour and by what touches what, with no mask drawn by hand.
+The numbers are that painting's, to show the shape; they are read anew from the stills of another.
+
+1. **The core**: bright orange to pale yellow (red 235 up, green 84 up).
+   On a wall the fire lights, green is asked higher, or the glow on the bricks counts as flame.
+2. **The rim**: the core grows one pixel at a time, three times, and only into the rim's colours (red 190 up, red less blue over 120).
+3. **The dark red veils round a tall fire**: it grows on into them where they touch it, some 14 steps; a low fire takes 2 or 3.
+   Red that touches no flame stays wall.
+4. **Coals under the flames** are kept from the motion and calmed: each pixel takes the middle one of its values in five neighbouring frames, flame pixels left out.
+5. **An object that stands before the fire** needs more than colour, since the motion reddens the object too.
+   A mask of the opening the fire burns in and of the object's edge, made for each frame, keeps the object's pixels from the still; only flames (green over 125) and what has charred come from the motion.
+   Where the object itself catches fire the join is looked at enlarged: its dark outline turns to ember there and small flames sit on it, or it reads as a paper cut-out.

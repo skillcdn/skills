@@ -26,10 +26,12 @@ So a thing to change is taken out of the picture, not asked away in words, and e
 |---|---|---|---|
 | Style image | Outline, colours, the share of darkness, how richly a picture is drawn | Its own things, place, hands and sizes, in their places | An accepted picture of another place or subject, whole, of the full picture's size, with whatever the new picture shows otherwise erased and filled from around it |
 | Reference | How a garment, a thing or a settled figure looks | Its pose, and whatever changed since it was drawn | Cropped to the part that is wanted; an old picture checked for a face or a mark since changed |
-| Composition guide | Where things stand and how large | Its seams, flaws and counts, redrawn almost exactly | Made from one generated draft or drawn by script; never from a picture that was sent back |
+| Composition guide | Where things stand and how large | Its seams, flaws and counts, redrawn almost exactly | Made from one generated draft, from one's own picture not yet shown ([scenes.md](scenes.md) "When it must change") or drawn by script; never from a picture that was sent back |
 
 - **A style image cropped to a face pulls the camera close**, and one cropped to another shape moves the framing: it goes in whole.
   A soft area in it comes back soft; a second one of an object, and a hand of the viewer's, came into scenes from their style images.
+  A small thing so brought was taken out of the picked result: one masked `inpaint_image` close round it, the words saying what stands there instead; the light it cast stays, and is looked at too.
+  A large one, or one that came again in picture after picture, was kept out by another style image that does not show it.
 - **One picture as both the style image and the reference comes back almost pixel for pixel** (three calls of three), flat shapes as flat as drawn.
   That is how each key still of a motion is drawn from one accepted picture ([moving-part.md](moving-part.md)), and what a guide whose every part is already as wanted is for; for a new composition the picture that gives the look is the style image alone.
 - **A flaw in a guide is corrected in the guide**, by script, before the call: a count asked in words alone was wrong in three of three, and painted into the guide (the old marks erased from the style image too) right in nine of nine.
