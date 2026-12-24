@@ -21,8 +21,8 @@ In the mobile layout the control may not show on hover: a real click at the righ
 
 ## Reading a slide
 
-Zoom into the post's image region on every slide; the region is the same for every slide of one post.
-Where the tools have no zoom, the slide's image is an element of the snapshot and its screenshot at a pixel ratio of 2 is the region, with the arrows and the dots lying over it; a slide that comes in has its id in a new snapshot (checked 2026-11).
+Zoom into the post's image box on every slide; the box is the same for every slide of one post, and follows the post's ratio as above.
+Where the tools have no zoom, the slide's image is an element of the snapshot and its screenshot at a pixel ratio of 2 is the box, with the arrows and the dots lying over it; a slide that comes in has its id in a new snapshot (checked 2026-11).
 The dots say how many slides there are, and the last slide is where a call to action or an information box sits.
 
 ## A video post
