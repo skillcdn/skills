@@ -35,10 +35,11 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   At 1.2 the keeper wrote a plan for an invented idea by the new pages, with no outside players and no date, and walked a second miss to the day's list; none of it was run with a build or a person.
   A fresh agent then walked 1.2 on paper for a request with two cores and one person deciding, as far as the day that person called the core wrong; the message of that day, the page with several cores and the row on time come from what it met (2026-12).
   Untried: all of 1.2 by an agent that has only the files, phase 6 with a real build, the build check and the tuning against a game, two cores side by side, `rules.md`, the measures page with real players, a go-ahead run, a run with no search tool, an earlier design page or a repository as the input, rows for the market, and the hand-off to `godot-game-production`.
-- `godot-game-production` (1.4): a fresh run of 1.0 through the `skillcdn` command set up a young game repository with no board and no Godot on the machine (2026-12).
+- `godot-game-production` (1.5): a fresh run of 1.0 through the `skillcdn` command set up a young game repository with no board and no Godot on the machine (2026-12).
   It wrote the production sheet, committed the agreement and four format pages on the word, and worked a week of tasks back from a thirty-second clip, written as a plan file since nothing tracked it.
   1.2 and 1.3 were read as changes and not run.
   At 1.4 its keeper walked a review and a handover (phase 5) from the checkout's files, on a scratch repository with no board and no Godot, as far as a red check sent the piece back (2026-12).
+  1.5 adds what a build check needs (two builds under one seed, a play at a person's pace, a thing on and off) and what makes a simulated player worth believing, from a report of one game's making, and was not run.
   Untried: a board on a console, with the hand-off to `console-agent-team-operations` and, for its tasks, to `console-agent-task-assignment`; a review on the game's screen, and a handover a next member took up; a clip recorded with Godot.
   What 1.3 says of the git host's workflow (the group a cancel is keyed by, what a path filter skips) is from the host's documentation, not from a run.
 - `pixellab-game-pixel-art` (1.11): a fresh run of 1.0 through the `skillcdn` command turned a game's picked hero to eight directions and walked it in four, priced by the free calls, and delivered sheets and specs in the game's format (2026-12).

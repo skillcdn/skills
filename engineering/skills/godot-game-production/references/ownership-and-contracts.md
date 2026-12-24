@@ -53,6 +53,24 @@ A reviewer is never the task's worker.
   The gap between the two is the measure that skill matters.
 - What the person disliked in a clip becomes a number every run reports, with its target on the task: for example the units alive on each side at set times, the median length of a match, how long a match lasts once one side is through, the share of a match spent at a limit.
 - A target met in the median and missed on the seed of the clip the person watched is reported with both.
+- A simulated player is believed only once it uses the game's core choice, and after a go or two of the person's own play was set beside its results: one that could not use it left a game far too easy for people.
+  A copy of it with one habit taken away (it never combines, never rerolls) shows where a player who has not learned that habit sticks.
+  When the core of the game changes, its judgment is written again for the new rules before any value is tuned with it.
+
+## What a build check needs
+
+Four things the game gives, each a development task where it lacks one, so that a build is checked before the person who decides plays it.
+How a design reads a build with them is the design skill's: [web-game-design-document-prototype-test-plan](/product/skills/web-game-design-document-prototype-test-plan/SKILL.md), its pages on a build's check and on tuning.
+
+- **The clip command**: a start screen, a seed and a length in, a video and stills at named seconds out, the same frames every time (godot-notes.md "Clips and screenshots").
+- **Two builds under one seed**: the same named moments recorded from the build before and from the new one, set side by side, each from a checkout of its own.
+  Every difference is written down, and one nobody asked for is put back: what had been settled and changed without a word is what was sent back most.
+- **A play at a person's pace**: a script that goes through the steps a player takes before the action (placing, buying, choosing) one input at a time with a person's pauses, and is recorded.
+  A simulated player finishes those steps in an instant, so what a person would see on the way never reaches a frame.
+  It is a tool of development, kept with the checks and out of the exported game.
+- **A thing on and off**: any ability, effect or rule can be switched off by a data value or an argument, so that the same seed is run with it and without it; the difference is what its text claims, and a thing that runs and changes nothing shows only so.
+
+A build is also started a second time in one session, and after a loss, before it is called ready: the second start is where state left over from the first shows.
 
 ## Art reaches the game by its id
 

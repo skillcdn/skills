@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git in the game's repository, a Godot project (another engine keeps the contracts and replaces the engine notes), and the board the team works on, a SkillCDN Console's through the `console` command where there is one. Recording clips needs Godot with a display. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.4"
+  version: "1.5"
   tools: godot
 skillcdn:
   translations:
@@ -83,7 +83,7 @@ Produces the **production sheet**, in one message:
 1. **Who decides what**: a row a kind of question (the direction, the scope and cost; how it looks; the story's words; a technical choice), with its person, and that a disagreement goes to the person who decides the direction.
 2. **Roles and folders**: a row a role (planning, art, development; art direction where a member other than the art worker holds it; operations where an account coordinates), its member, the folders it owns and changes directly, and what it asks of others as tasks.
 3. **The contracts**: for each one the game lacks or breaks (content as data, art by its id with a placeholder, the layout file, the look file), its file, its owner, its reader in the code, and the task that makes it, with the order that keeps the check green.
-4. **What every review stands on**: the one check command and when the git host runs it, the clip command with a start and a seed, the art's statuses, the headless runs that measure balance; for each the game lacks, the development task that makes it: this run writes none of the game's code.
+4. **What every review stands on**: the one check command and when the git host runs it, the clip command with a start and a seed, the art's statuses, the headless runs that measure balance, and what a build check needs beyond them (ownership-and-contracts.md "What a build check needs"); for each the game lacks, the development task that makes it: this run writes none of the game's code.
 5. **The review route**: who reviews each kind of task (the project's review rule, else ownership-and-contracts.md "Who reviews"), what goes to the person who decides the look and how it is recorded, and the handover rule.
 6. **The text** that will be written: the agreement's sections on the folder map, the owners, the contracts and the commands, whole; where the board is a console, the sheet as the project's page `guides/production`, linking the agreement, while who decides and reviews stays in the project's rules.
 
