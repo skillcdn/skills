@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the tools of the topic brief skill when the story is still to be researched (a web search tool, a page reader, a shell) and a way to start an agent with none of the session's context for the cold listen (a subagent tool, or a second session the user opens); a shell counts the spoken length where there is one. Works in any agent that can write files.
 metadata:
   author: skillcdn
-  version: "1.5"
+  version: "1.6"
   tools: web
 skillcdn:
   include:

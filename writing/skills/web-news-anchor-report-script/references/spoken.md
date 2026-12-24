@@ -27,7 +27,7 @@ The sections below are that test taken apart, and none of them is a fact check: 
   A reason given for a statement is a sentence of its own, after it.
 - **One breath.**
   A sentence the anchor cannot say in a breath is two.
-  Measure it when the length is counted, as the spoken count over the number of sentences: for Korean, about thirty syllables a sentence across the report, and a sentence past fifty is split (illustrative).
+  Measure it when the length is counted, as the spoken count over the number of sentences: for Korean, about thirty syllables a sentence across the report, and a sentence past fifty is split; for English, the same seconds at its pace, about fifteen words a sentence, and a sentence past twenty-five is split (illustrative).
 - **A subject sits close to its verb.**
   A long clause before the noun it describes is heard as words with no owner: split it in two, the noun in the first sentence and what is said of it in the next.
 

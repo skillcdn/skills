@@ -22,7 +22,7 @@ The skills that draft text link the set and read it before they draft.
 
 What a fresh run reached and what no run has, a skill each, kept as [the roadmap](../roadmap.md) says.
 
-- `web-news-anchor-report-script` (1.5): ten fresh runs of the served skill, from 1.0 to 1.4, each wrote a script of about ninety seconds in Korean with its cut sheet, checked for its facts, its form and its length and heard cold by fresh listeners (2026-11).
+- `web-news-anchor-report-script` (1.6): ten fresh runs of the served skill, from 1.0 to 1.4, each wrote a script of about ninety seconds in Korean with its cut sheet, checked for its facts, its form and its length and heard cold by fresh listeners (2026-11).
   They started from the bare request in four fields, the first running the research skill for its brief, and from briefs the user brought.
-  1.5 was not run.
-  Untried: a reference read for its form by the skill's own steps, a length other than ninety seconds, a language other than Korean, a host with no way to start a fresh agent, a video made from the cut sheet, which no skill of the pack does yet, and 1.5, which leaves rights to the user.
+  At 1.5 the pack's keeper wrote a report of sixty seconds in English on a story of the week named in the request, from four outlets' articles read in full, and a fresh listener heard it once and reported no stop; the pages gave no pace for English, which 1.6 adds (2026-12).
+  Untried: a reference read for its form by the skill's own steps, a host with no way to start a fresh agent, a video made from the cut sheet, which no skill of the pack does yet, and a fresh agent running 1.5 or 1.6 from its first message, with the research skill's own stops.

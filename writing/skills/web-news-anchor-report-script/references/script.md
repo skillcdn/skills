@@ -3,7 +3,6 @@
 How an anchor report is built so that a viewer follows it in one hearing: its thread, its lead, its parts, the links between its facts, its close and its length.
 How each sentence is said is [spoken.md](spoken.md), read before the first one is written.
 The pack's writing set ([readers.md](/docs/writing/readers.md), [sentences.md](/docs/writing/sentences.md), [facts.md](/docs/writing/facts.md)) holds what every text shares.
-These two pages are its sharper form for a spoken news script and win where they differ: the dates, the form that says how a thing is known, and the close.
 
 ## One hearing
 
@@ -103,7 +102,8 @@ Nothing follows it: a quote or a condition added after the outlook is a second e
 
 A report's length is its spoken length.
 Write the spoken form (every number, unit and symbol as it is said, the notes in parentheses dropped), count it in the unit the language is timed in (syllables for Korean and Japanese, words for English), and divide by the pace.
-The pace is the language's own for news reading with its pauses in it, so none are added: for Korean, 350 syllables a minute (illustrative); for another language, a figure from a source at hand, named in the checks.
+The pace is the language's own for news reading with its pauses in it, so none are added: for Korean, 350 syllables a minute, and for English, 180 words a minute (both illustrative); for another language, a figure from a source at hand, named in the checks.
+The English figure is the rate radio authors advise, as one study of news speed cites them; that study measured Spanish listeners on Spanish news, so it is no measure of English (Rodero, Media Psychology, 2016).
 A reference the user gave is counted and used in its place.
 Aim at the target: the twentieth either side is a reader's pace varying, not room to fill, and words a fix adds come out elsewhere.
 A script that runs long loses a sentence or a part; it is never packed tighter.
