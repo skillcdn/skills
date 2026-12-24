@@ -13,13 +13,14 @@ How words are matched and results are ranked is SkillCDN's specification, not re
   By meaning, something is always returned: the heading path and the excerpt say whether a result bears on the question.
   A close match says so after its name (`; a close match by words and meaning`), the loose ones follow the others with what counts against each, and where none is close the answer opens `No close match for "…"`.
 - A document result names the sections that matched, best first and at most two, each with its heading path, the `offset` and `limit` that read it with `read_repo_file`, and an excerpt.
-  A page holds five results by default; `limit` raises it to twenty-five, and `nextCursor` continues.
+  A page holds the first results, `limit` asks for more of them, up to the bound the tool's description, or the command's help, names, and `nextCursor` continues.
 - `path` scopes a search to a folder, which its first sentence names (`under design/`): the document set a map named.
   Scope first where a map puts the question in one set; a search over the whole pack ranks every set against every other.
 - A result that is the `README.md` of its folder is marked as the folder's overview: it is the map, and the document it names is the one to read.
 - A result marked `(made from other documents: quote what it points to)` is a note or a glossary made from the pack: what is quoted is the section its block quote links to, read there, never the note.
 - The connection's instructions name the page to read first, where the pack names one (`Start here, before a task: read_repo_file <path>.`): read it before the first search.
-  The pack's manifest is read when the question is about the pack itself: its front-matter says what the pack is and what it was made from, its body the rules for reading it.
+  The pack's manifest is read when the question is about the pack itself: its front-matter says what the pack is and who it is for, its body the rules for reading it.
+  What a document was made from is said by the document: its outline's `Original:` line, and the map of its set where the map names the originals.
   The instructions name it (`Manifest: read_repo_file SKILLCDN.md ...`) for a pack of documents alone; otherwise it is the `SKILLCDN.md` of the folder the connection mounts, by its path from the repository root, where there is one.
 
 ## Words
