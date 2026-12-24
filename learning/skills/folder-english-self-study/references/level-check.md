@@ -28,7 +28,7 @@ The guess is where measuring starts, not a result.
 
 ## The reading step
 
-1. Write a text of about 200 words at the guessed step, on one of the learner's interests and of the kind their goal names (an article for someone who reads articles, a story for a reader of stories, a notice for a traveller), and count its words: with a tool where the session can run one, else sentence by sentence.
+1. Write a text of about 200 words at the guessed step, on one of the learner's interests and of the kind their goal names (an article for someone who reads articles, a story for a reader of stories, a notice for a traveller, a meeting told in what people say for someone who will speak in one), and count its words: with a tool where the session can run one, else sentence by sentence.
 2. The learner reads it once, without a dictionary, and lists every word or phrase they were not sure of.
 3. Count: each different word once; a word guessed without being sure counts; a name does not.
    Unknown words in a hundred is that count divided by the text's words, times a hundred.
@@ -42,7 +42,7 @@ Up to five of the words the learner listed are the course's first cards.
 
 ## The writing sample
 
-1. One prompt from the learner's goal (the message they would send, their view of something they read), written in five minutes with no dictionary and no help.
+1. One prompt from the learner's goal (the message they would send, their view of something they read, what they would say in their meeting, written as they would say it), written in five minutes with no dictionary and no help.
    The learner times it.
 2. Count the words.
    Count the wrong places: every place a careful reader would correct as wrong, a slip of the keyboard left out, a phrase that is only less natural left out.

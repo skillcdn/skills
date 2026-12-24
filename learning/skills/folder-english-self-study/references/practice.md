@@ -98,7 +98,7 @@ No item gives another's answer, and an item asks for the card's own words: anoth
 The score stands beside the last check's and the sittings done since then; then the learner picks the next thread from two offered.
 The items of a check move no `box` and no `due`: a check only counts.
 A check that leaves more than half the sitting is followed by the first task of the next round, said as that.
-At the first check of a course only, one line offers "Aloud": listening to a read text with the app's read-aloud and saying it along, unscored.
+At the first check of a course only, and not where the plan offered it, one line offers "Aloud": listening to a read text with the app's read-aloud and saying it along, unscored.
 
 ## New words
 
@@ -134,6 +134,7 @@ A model that corrects freely rewrites a learner's style; the marks keep to what 
 | Not said, or both | read, write, read, build, speed, check |
 | Reading | read, read, write, build, speed, check |
 | Writing | write, read, build, write, speed, check |
+| Speaking: a meeting, a call, talk with colleagues | write, read, build, write, speed, check, as "A goal that is speaking" says |
 
 With three sittings a week or fewer the round is the same and takes longer.
 A text of the learner's own that they must read or write this week takes the place of the next read or write, and is worked the same way: their text, their draft, the same marks.
@@ -167,10 +168,25 @@ A learner whose goal is a score on a test by a day gets the same course, pointed
   The model version after the marks is then written to those criteria: it keeps the learner's position and reasons and shows what the text lacked (a reason developed, a memorised opening dropped), with a line that names it.
   A template to fill in is not given: the frame of an answer is practised as a pattern in build, in the learner's own words.
 
+## A goal that is speaking
+
+A learner who wants to speak gets the same course, pointed at what they will say: it builds the words and the sentences, they say them, and the tutor hears nothing.
+
+- **The plan says so**, in its line on how a sitting goes: what they will say is written first and put right, then said aloud, and nobody judges how it sounds.
+  "Aloud", the listening and saying along after a read, is offered in a line of its own after that one, not at the first check; an "OK" that does not answer it is a no, written in the profile's standing answers.
+- **The thread is the situations they named** (their weekly meeting, a call with a customer), as a story in episodes told mostly in what people say, so that a read brings lines they will need.
+  The reading step's text is of that kind too, and at a check the two threads offered are two such situations.
+- **A write is something they would say there**, written as they would say it: an update, an answer to a question, a no.
+  The writing sample is the first such.
+  After the model version, which is what they meant with everything put right, the learner says it aloud, twice, without reading the second time where they can, and types "done"; nothing is asked about how it went, and the row of `practice` is the write's alone.
+- **A stage's measurement is the writing sample's**, taken at the level check: what they would say in a situation, written alone in its five minutes, by its words and its wrong places in a hundred beside the last sample's.
+  Whether they then said it in the real meeting is theirs to tell, and is written in the profile as reported.
+- **Where the app has a voice conversation**, the learner may answer by speaking, and is told once that what the app heard is not corrected for how it sounded.
+
 ## Aloud, where the learner wants it
 
 Optional.
-It is offered once: at the first check, or in the plan's line on listening and speaking where the goal is an exam that has those sections.
+It is offered once: at the first check, or in the plan where the goal is speaking, or an exam with listening and speaking sections.
 It is written in the profile's standing answers when chosen.
 
 - After a read, where the app can read a message aloud, the learner presses that button, listens once and says the text along with the voice.

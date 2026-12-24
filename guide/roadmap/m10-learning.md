@@ -17,8 +17,10 @@ Every row below is a course in a working folder ([tools/folder.md](../tools/fold
 
 What a fresh run reached and what no run has, a skill each, kept as [the roadmap](../roadmap.md) says.
 
-- `folder-english-self-study` (1.2): at 1.0, eighteen sessions with four stand-in learners, a fresh agent in the learner's folder and a second answering as the learner, ran seven first sessions and eleven later sittings, and the folder alone carried every later sitting (2026-11).
+- `folder-english-self-study` (1.3): at 1.0, eighteen sessions with four stand-in learners, a fresh agent in the learner's folder and a second answering as the learner, ran seven first sessions and eleven later sittings, and the folder alone carried every later sitting (2026-11).
   A run of the served 1.0 through the pack's connection took one line of request through the first session and two later sittings.
   At 1.1 the check at the end of a round ran from the folder alone, Codex on a GPT model kept the round and found the skill through the pack's connection, and a stand-in for a phone app kept the course in the chat's own space from one day to the next (2026-11).
-  No run of 1.2 is recorded.
+  At 1.2 the pack's keeper, answering as the learner too, ran a first session in Korean for a learner whose goal was to speak in a weekly meeting, and the next day's sitting from the folder alone; the files said nothing of such a goal, which 1.3 adds as "A goal that is speaking" (2026-12).
+  A fresh agent then ran the first session of a draft of 1.3, twenty minutes a day toward a weekly meeting, and the next day's sitting, a write, from the folder alone, which never reached the saying aloud; the folder's "Write" now names it, and that was not run again (2026-12).
+  No fresh run of 1.2 is recorded.
   Untried: the phone app itself and how long it keeps a conversation's space, a document the app really keeps, what an app's memory really brings a new chat, a drive, a task the app really scheduled, an app's own tap-to-answer or page tool, a real practice test sat and reported, and weeks of use by a person: no run shows that anyone learned.

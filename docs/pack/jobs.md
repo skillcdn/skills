@@ -417,7 +417,7 @@ Every skill in the pack has a section here.
   For an exam it reads the test as it is today on its maker's pages, finds practice tests and sample questions on the web, and works on the reading and writing sections.
   The folder carries the routine, so "let's study English" goes on in a later chat with no skill at hand.
 - Skill: [`learning/skills/folder-english-self-study/`](/learning/skills/folder-english-self-study/SKILL.md)
-- Also asked as: "I want to get back into English", "check my English level and make me a study plan", "let's study English", "today's English session", "I want to keep up English on my own", "correct my writing and keep track of my mistakes", "a vocabulary plan with review", "get my TOEFL reading and writing up by March", "help me study TOEFL reading and writing every day".
+- Also asked as: "I want to get back into English", "check my English level and make me a study plan", "let's study English", "today's English session", "correct my writing and keep track of my mistakes", "a vocabulary plan with review", "get my TOEFL reading and writing up by March", "help me study TOEFL reading and writing every day", "I have to speak English in meetings".
 - Not this one when: you want one text translated or corrected once, which needs no skill; you want a folder for another kind of ongoing work (the working folder under Engineering, which this skill runs for its own); you want a conversation partner to speak with, which this course does not replace.
 
 ## Life

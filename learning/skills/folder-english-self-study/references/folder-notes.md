@@ -62,7 +62,9 @@ The headings of the folder's template, with these under them:
 "Every sitting" is written whole, in the folder's language.
 Every other section is written from the section of the same name in [practice.md](practice.md), whole and without its reasons: what is done in order, what is written, every limit and rule it states.
 "Exam" is written only where the goal is one, from "A goal that is an exam": the task types of the test, that a task is said to be real or written for today, that no score is predicted, what the model version shows.
-"Aloud" is written only once the learner chose it.
+"Speaking" is written only where the goal is speaking, from "A goal that is speaking", whole but for its line on the plan.
+A session reads only the section of today's kind, so "Write" then gains a step 4, "Then the saying aloud, as "Speaking" says", and "Read" and "Check" a first line, "The threads are those "Speaking" names".
+"Aloud" is written where the learner chose it in the plan, from "Aloud, where the learner wants it"; chosen later, at the first check, it is a standing answer of the profile, and its section is written then.
 A note that says less than its template has dropped a rule no later session will hear: once written, the note is held against the template, each line of "Every sitting" and each rule of a kind's section, and what is missing is written in.
 
 ```markdown
@@ -113,6 +115,10 @@ How a sitting goes in this folder. Read "Every sitting" and the section of today
 
 <only where the goal is an exam: from practice.md "A goal that is an exam">
 
+## Speaking
+
+<only where the goal is speaking: from practice.md "A goal that is speaking">
+
 ## New words
 
 <from practice.md>
@@ -120,6 +126,10 @@ How a sitting goes in this folder. Read "Every sitting" and the section of today
 ## Marking a text
 
 <from practice.md>
+
+## Aloud
+
+<only where the learner chose it in the plan: from practice.md "Aloud, where the learner wants it">
 ```
 
 ## notes/measuring.md

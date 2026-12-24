@@ -38,7 +38,8 @@ A row that says "one study" or "no study found" is a design choice, not a findin
 | Results beside the learner's own earlier ones | Self-referenced feedback and mastery goals (Pekrun et al. 2014, one experiment) |
 | The first guess from what the learner says they can do | Self-assessment r = .47 with performance, more when tied to real tasks (Li & Zhang 2021) |
 | No level promised in weeks | About 200 guided hours between two CEFR levels (Cambridge English), against 60 to 120 hours a year at ten to twenty minutes a day |
-| Listening and repeating as the only spoken part, unscored | Shadowing helps listening (Hamada 2018; Whitworth 2024); a general model scores pronunciation poorly (Wang et al. 2025) |
+| For a goal of speaking, what will be said is written, put right and then said aloud by the learner, unheard | No study read for it: an inference from task repetition (Liu & Tang 2025) and from the poor scoring below, and the first to test with a learner |
+| Listening and repeating, unscored, as the spoken part of every other course | Shadowing helps listening (Hamada 2018; Whitworth 2024); a general model scores pronunciation poorly (Wang et al. 2025) |
 | A light sitting after a week away, the recall's cap unchanged | No study found: an inference from the work on lapses and reserves |
 | How much the tutor says | No study of feedback length for model feedback: the rule rests on the learner's time, and on runs in which a plan of thirty lines was approved unread |
 | The recall as one list answered in one reply, the form set by the box | No study: a sitting of ten minutes has no room for a round trip an item, and a form that depends on the last sitting needs a record nobody keeps |

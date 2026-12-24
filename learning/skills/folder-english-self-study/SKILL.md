@@ -1,17 +1,17 @@
 ---
 name: folder-english-self-study
-description: "Runs a daily course of English self-study in the AI app a learner already uses, from a level check and a plan toward their goal to short sittings of reading, writing and vocabulary kept in a folder. Use when a user says \"help me study English on my own\", \"check my English level and make me a plan\", \"get my TOEFL reading and writing up by March\", \"let's study English\". One text translated or corrected once is no course; the folder is made by folder-ongoing-work-setup, which this skill runs. Asks four short questions, measures a reading step and a writing sample, plans stages and a round of sittings (read, write, build, speed, check), writes the routine into the folder so that a later session with no skill goes on, suggests a daily cue and an optional reminder, and measures again every four weeks beside the learner's own earlier result; for an exam it reads the test on its maker's pages and finds practice tests. Speaking is optional and unscored. Nothing is spent."
+description: "Runs a daily course of English self-study in the AI app a learner already uses, from a level check and a plan toward their goal to short sittings of reading, writing and vocabulary kept in a folder. Use when a user says \"help me study English on my own\", \"check my English level and make me a plan\", \"get my TOEFL reading and writing up by March\", \"I have to speak English in meetings\", \"let's study English\". One text translated or corrected once is no course; the folder is made by folder-ongoing-work-setup, which this skill runs. Asks four short questions, measures a reading step and a writing sample, plans stages and a round of sittings, writes the routine into the folder so that a later session with no skill goes on, suggests a daily cue, and measures again every four weeks beside the learner's own earlier result; for an exam it reads the test on its maker's pages and finds practice tests. For a goal of speaking, what will be said is written first, then said aloud, unscored. Nothing is spent."
 license: MIT
 compatibility: Needs an agent that can write files where a later session opens them again, which is a folder on the learner's computer, a cloud drive through the app's connection, or a file the learner keeps. A tool that makes a scheduled task, a way to run code, richer output than Markdown and a voice mode are optional. Works in a chat app, a desktop app or a coding agent.
 metadata:
   author: skillcdn
-  version: "1.2"
+  version: "1.3"
   tools: folder
 skillcdn:
   translations:
     ko:
       title: 매일 이어 가는 영어 자습 코스
-      description: "지금 쓰는 AI 앱에서 매일 하는 영어 자습 코스를 운영합니다. 수준 점검과 목표까지의 계획에서 시작해, 읽기, 쓰기, 어휘를 짧게 공부하는 매일의 세션을 폴더에 남기며 이어 갑니다. '영어 공부 혼자 꾸준히 하고 싶어', '내 수준에 맞게 영어 다시 시작하고 싶어', '내 영어 수준 점검하고 계획 짜 줘', '3월까지 토플 리딩이랑 라이팅 점수 올려야 해', '오늘 영어 공부하자'라고 할 때 쓰세요. 글 하나를 한 번 번역하거나 고치는 일은 코스가 아니어서 스킬이 필요 없고, 폴더는 이 스킬이 부르는 folder-ongoing-work-setup이 만듭니다. 짧은 질문 네 개를 하고, 읽기 단계와 쓰기 표본을 재고, 단계별 계획과 세션 순환(읽기, 쓰기, 패턴, 속도, 점검)을 잡고, 스킬이 없는 다음 세션도 이어 가도록 루틴을 폴더에 써 두고, 하루의 계기와 선택 사항인 알림을 제안하고, 4주마다 본인의 이전 결과와 나란히 다시 잽니다. 시험이 목표면 주관사 페이지에서 지금의 시험 형식을 읽고 연습 문제를 찾아 씁니다. 말하기는 선택이며 채점하지 않습니다. 비용은 들지 않습니다."
+      description: "지금 쓰는 AI 앱에서 매일 하는 영어 자습 코스를 운영합니다. 수준 점검과 목표까지의 계획에서 시작해, 읽기, 쓰기, 어휘를 짧게 공부하는 매일의 세션을 폴더에 남기며 이어 갑니다. '영어 공부 혼자 꾸준히 하고 싶어', '내 수준에 맞게 영어 다시 시작하고 싶어', '내 영어 수준 점검하고 계획 짜 줘', '3월까지 토플 리딩이랑 라이팅 점수 올려야 해', '회의에서 영어로 말해야 해', '오늘 영어 공부하자'라고 할 때 쓰세요. 글 하나를 한 번 번역하거나 고치는 일은 코스가 아니어서 스킬이 필요 없고, 폴더는 이 스킬이 부르는 folder-ongoing-work-setup이 만듭니다. 짧은 질문 네 개를 하고, 읽기 단계와 쓰기 표본을 재고, 단계별 계획과 세션 순환을 잡고, 스킬이 없는 다음 세션도 이어 가도록 루틴을 폴더에 써 두고, 하루의 계기를 제안하고, 4주마다 본인의 이전 결과와 나란히 다시 잽니다. 시험이 목표면 주관사 페이지에서 지금의 시험 형식을 읽고 연습 문제를 찾아 씁니다. 말하기가 목표면 할 말을 먼저 글로 쓰고 고친 뒤 소리 내어 말하며, 말한 것은 채점하지 않습니다. 비용은 들지 않습니다."
 ---
 # A daily course of English self-study
 
@@ -38,7 +38,7 @@ The learner came to study, not to read about studying: every message is short, a
 | A tool that makes a scheduled task | Named among the session's tools | The learner is given the line to say to their own app |
 | Output beyond Markdown: a question with options to tap, a page beside the chat | Named among the session's tools | The Markdown forms of display.md, which every app shows |
 
-Each page is read before the phase that needs it, and none arrives with the skill:
+No page arrives with the skill:
 
 | Page | Read before | For |
 |---|---|---|
@@ -62,7 +62,7 @@ Where neither can be reached, say which pages were not read and run the course f
 | Where they start | "Which is the hardest of these you can read without a dictionary and still follow? (a) none comfortably, (b) a short message from a colleague, (c) a news article, (d) a novel." Not said: (b) |
 | The anchor, and a reminder | Asked at the end of the first session, in one question (the end of phase 5) |
 | The first language | The language the learner writes in, unless they name another. Meanings and contrasts are given in it |
-| Everything else | Measured or derived, and written into the plan: the step, the writing sample's numbers, the days a week (as the request says, else five of seven), the stages, the round, the thread (a story in episodes on their interests; texts of the kind they want to write where the goal is writing), the recall's cap, the review day, the words that start a session |
+| Everything else | Measured or derived, and written into the plan: the step, the writing sample's numbers, the days a week (as the request says, else five of seven), the stages, the round, the thread (a story in episodes on their interests; texts of the kind they want to write where the goal is writing; the situations they will speak in where it is speaking), the recall's cap, the review day, the words that start a session |
 
 ## Workflow
 
@@ -76,7 +76,7 @@ Where neither can be reached, say which pages were not read and run the course f
 ### Phase 2: Ask and measure
 
 Produces the **first measure**.
-Read level-check.md and display.md, and where the goal is an exam, practice.md "A goal that is an exam", which is done before the first text is written.
+Read level-check.md and display.md, and where the goal is an exam or speaking, its section of practice.md ("A goal that is an exam", "A goal that is speaking") before the first text is written.
 The first message is the four questions of Inputs, a line each, and nothing else.
 What the learner does not answer takes its default and is not asked again today.
 Then the reading step, then the writing sample, each as one short task with one line of instruction.
@@ -139,13 +139,11 @@ What the apps offered when last read is in [places.md](/docs/folder/places.md); 
 ## A sitting
 
 A sitting follows the folder: the start page, then "Every sitting" and today's kind in `notes/sittings.md`.
-This skill is not needed for it.
 A session that has the skill loaded anyway follows the note, and answers what the note leaves open from practice.md and the study set.
 
 ## The level check
 
 On the plan's review day: read the folder's `notes/measuring.md` and level-check.md "The check on the review day".
-It is the whole sitting that day.
 Measure again in the same way, show the two results side by side with what the records count, decide with the learner (the stage, the round, the step), rewrite the plan and set the next review day.
 
 ## Verdicts
