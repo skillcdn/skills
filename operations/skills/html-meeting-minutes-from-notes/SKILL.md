@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Python 3 and a Chromium-family browser the agent can drive for the PDF (Playwright from Python with the Chrome or Edge already installed is what the helper script uses); without a browser the HTML is still delivered and the PDF is printed by the user. Works in any agent that can write files and run a shell.
 metadata:
   author: skillcdn
-  version: "1.3"
+  version: "1.4"
   tools: browser
 skillcdn:
   include:
@@ -18,7 +18,7 @@ skillcdn:
 # Minutes of a client meeting, in HTML and PDF, from notes
 
 Notes go in: what the person who sat in the meeting wrote down or remembers, in any shape (bullet points, a chat message, a transcribed voice memo), plus the facts the organization already holds about the meeting (its date and place, who attended, the project's name, the previous minutes).
-Out come one minutes file (JSON: the header table and the sections), one self-contained HTML page, one A4 PDF printed from it, and a preview the agent has looked at, in the folder where the organization keeps this client's minutes.
+Out come one minutes file (JSON: the header table and the sections), one self-contained HTML page and one A4 PDF printed from it, in the folder where the organization keeps this client's minutes, after a preview the agent has looked at.
 The minutes are a working document the client's own people use after the meeting, not a formality: decisions, questions and their answers, items to confirm, actions and the next meeting, each in one plain sentence, and nothing about why or how.
 The HTML opens anywhere and is what the next edit is checked against; the PDF is what gets sent.
 Nothing is spent.
@@ -90,11 +90,12 @@ The delivery names where it went.
 ### Phase 3: Render and check
 
 Run the helper, or write the HTML by hand from minutes-spec.md "Markup and style".
-The helper is `scripts/render.py` in this skill's directory: on disk in a copy or a plugin, and through SkillCDN read with `read_repo_file` at its path and saved in a tools folder of the run (the host's scratch folder), never in the client's folder, with `--out` pointing at the minutes folder.
+The helper is `scripts/render.py` in this skill's directory: on disk in a copy or a plugin, and through SkillCDN read with `read_repo_file` at its path and saved in the run's folder.
+The run has a folder of its own in the host's scratch or temporary space, outside the organization's records, with a `draft` folder in it for every render, so that no draft, no picture and no helper is written where the client's documents are kept; the minutes file alone is written in the client's folder, where its logo paths resolve.
 Run it with the Python that has Playwright:
 
 ```
-python render.py <minutes.json> --out <folder> --png
+python render.py <minutes.json> --out <draft folder> --png
 ```
 
 It refuses a file that fails the house-style check and lists each offending string with its path in the file (`$.sections[2].items[0].body`) and the character's name; fix the minutes file and run again (`--check-only` runs the check alone; `--no-check` renders a draft for a look, and the delivery never uses it).
@@ -115,8 +116,9 @@ Fix in the minutes file and render again until these hold:
 
 Show the preview, by its path or attached where the host attaches files (checkpoint).
 
-Deliver the HTML and the PDF by path, the minutes file beside them, the page count, the house-style verdict, the list of what stayed internal and where the organization's record was written, and what the user should confirm before sending: an attendee's title or a missing name, the place's official name, a date the notes left open, a time or a figure that rests on the notes alone.
-Remove the run's own files from the client's folder (the preview image, a copy of the helper): they are working files, not something sent.
+Copy the HTML and the PDF from the draft folder into the client's folder, beside the minutes file; a file already there that this run did not write is not written over without the user's word.
+Deliver the two by path, the minutes file beside them, the page count, the house-style verdict, the list of what stayed internal and where the organization's record was written, and what the user should confirm before sending: an attendee's title or a missing name, the place's official name, a date the notes left open, a time or a figure that rests on the notes alone.
+The preview, the sheet and the drafts stay in the run's folder: they are working files, not something sent.
 Then stop: sending and sharing are the user's word, as separate steps.
 
 ## Composition rules
