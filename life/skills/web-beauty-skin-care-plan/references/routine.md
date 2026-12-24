@@ -18,6 +18,7 @@ A medicine is used as its label says where that differs from this shape (twice a
 
 What the person already owns comes first.
 Each product from the products photo or the list gets one word and a reason: keep, move (to another time of day, or apart from what it clashes with), or drop (a duplicate, an irritant for this skin, something with no support for this concern).
+A product known only by its kind ("a toner") gets its word on a condition the person can read off its label: a sunscreen is kept if it says SPF 30 or more and broad spectrum in their country's way; on skin that is dry or reacts, a toner or an essence is dropped if its list holds an exfoliating acid, alcohol near the top or fragrance; a kind no such condition bears on (a moisturizer) is kept.
 A product is added only where a step has none.
 A routine that already holds the right things is told so, and the plan becomes its order and its patience.
 
@@ -116,6 +117,7 @@ Photos: <date, the views, and the light and distance as far as they show or were
 ```
 
 The table of what the photos show and the line on the photos are the record a second look compares against: a later session that has only this document can still say what changed.
+With no photos, that section is headed as what the person described, its photo line is left out, and the day to look again asks how it feels and, for what a photo would settle, the base three.
 On a second look that table gains two columns, the first reading with its date and the change, so that both stand side by side.
 
 ## Sources

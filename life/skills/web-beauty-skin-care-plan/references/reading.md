@@ -93,9 +93,10 @@ One word on every finding, with its reason wherever it is not "high":
 |---|---|
 | High | Sharp, evenly lit, seen in two views |
 | Medium | Sharp and evenly lit, but seen in one view only |
-| Low | At the edge of what the photo resolves; a flaw of photos.md's table touches it; or the person described it and no photo shows it |
+| Low | At the edge of what the photo resolves; a flaw of photos.md's table touches it; or the person described what a photo would show (a colour, a spot, a line, the outline) and no photo shows it |
 
 A limit is said once for a finding, in its confidence, and not again in other words.
+What only the person can know (how the skin feels, when it is worse, what it reacts to, how long it has been so) is no finding to grade: it is written "as you said" where a confidence would stand, and the plan rests on it as on a finding at high confidence, since no photo would show it better.
 A finding at low confidence does not carry a procedure or a purchase alone: the plan says what would follow if it holds and what would settle it (a retake, a clinic's look).
 
 ## The reading, as the person sees it
@@ -106,6 +107,8 @@ Short, and in this order:
 2. A table: the area, what shows there, how sure.
    The areas of the concern, and another area only where its finding changes the plan; one line says that nothing else of note shows.
 3. What these photos cannot tell, two or three items that bear on the concern, each with what would settle it (an answer, another photo, a clinic's lamp).
+
+With no photos, the same three parts are made from what was said: the table is headed as what they described, and the first of what cannot be told is what the base three photos would settle.
 
 Left out, always: a number or a score; a guess at their age, or how old they look; a word on how attractive anything is; a comparison with other people; praise and consolation.
 Plain words do the work: "moderate folds from the nose to the mouth, deeper on the left" is kinder than a paragraph that softens it.
