@@ -24,11 +24,13 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
 
 - `higgsfield-shorts-ad` (1.14): a fresh run with no reference reached the plan and cost checkpoint (2026-10).
   No version from 1.10 to 1.14 has been run, and none has spent: 1.11 and 1.13 were dry-read (2026-12).
+  At 1.14 its keeper read its requirements, its model page and its tool notes with no server connected: the server's own public pages name the catalog, the video estimate, the balance, the generation and the wait as the skill does, and print no list of its tools (2026-12).
   Untried: the production phases, the concept directions offered from `web-concept-variations` on the chosen reference, that a fresh agent reads each phase's pages when it reaches the phase, what a job is charged against an estimate's quote, a preset's notice from an estimate, and the sheet a character model returns.
 - `meta-ad-library-creative-research` (1.10): a fresh run on the US market reached the delivery, and one on the DE market, from a host with a shell and no browser tool, reached it by the page dump and ffmpeg (2026-10).
   A rerun at 1.5 read the reach of every shortlisted ad through the shell's scripted headless browser (2026-10).
   The last run was at 1.5: 1.7 was dry-read, and 1.8 to 1.10 had no run (2026-12).
-  Untried: the KR market, and a shell without ffmpeg.
+  At 1.10 its keeper proved the page-dump route on the KR market from a Mac with a shell: a keyword's first view, its most-recent sort, a date bound, an advertiser view and one ad by its id each gave a count and records, and nothing was read deeper (2026-12).
+  Untried: a KR run past the collection, and the deep read in a shell without ffmpeg.
 - `meta-ads-setup` (1.6): a fresh run wired a stand-in app without a token (2026-10): the pixel on public pages, the server events, attribution on the row and the order, the privacy switch, and the site deployed switched off.
   No version from 1.3 to 1.6 has had a fresh run: 1.6 was walked on paper against a ledger built locally, its one statement run on SQLite (2026-12).
   Untried: a run with a token (the datasets, the domain, a campaign created paused and activated, the spend sync, the review).
@@ -60,5 +62,6 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
 - `instagram-post-scheduling` (1.7): never run on the site from a fresh session; it was written from the record of one account booked this way for about two weeks.
   A fresh agent at 1.4 took a sample account through phases 1 to 5 as far as the first booking's button, the site's readings given in a file, and made every stop; three more signed in to a service made for the test from the browser set's sign-in page (2026-11).
   Nothing has been run since: 1.7 was dry-read (2026-12).
+  Its keeper read 1.7 with the pages it names, with no site opened, against the platform's help page on scheduling as it stood signed out (2026-12).
   Untried: anything on the site from a fresh session, typing the caption there, a sign-in at the site from `headless` or `window`, any of it on a Mac or Linux, which zone the dialog takes from a browser in another zone, and which other switches the caption step shows.
   Untried since 1.0: the plain-folder case, a PNG upload, an English interface, a file set over the upload tool's limit, and the one-day-per-sitting cap across sittings.

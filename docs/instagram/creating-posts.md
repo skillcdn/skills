@@ -93,6 +93,9 @@ A caption step with no such switch means the account cannot book from this dialo
 - All three time fields are set.
   The hour and the minute alone gave half past midnight where half past noon was meant, which the dialog refused as less than twenty minutes ahead (checked 2026-11-16).
 - A slot is at least twenty minutes after the moment the button is pressed; the dialog's own message gives the bound.
+- The platform's help pages give the far bounds of the day: a public account books up to 25 posts a day, up to 30 days ahead (up to a year on some plans of its paid subscription, Meta One),
+  and product tags, collaborative posts, sponsored posts and fundraisers do not go with a scheduled post (read 2026-12-24).
+  A slot beyond the page's bound is named in the schedule as left for a later sitting.
 - The calendar's rows shift from month to month.
   Find the day's number on a screenshot of the open calendar each time.
 - The zone of the fields is the one the dialog names beside them; where it names none, it is taken to be the zone of the browser, as a web page reads its clock there, which is the zone of the machine the browser runs on and not always the person's or the account's.
