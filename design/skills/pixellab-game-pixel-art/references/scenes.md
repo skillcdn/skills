@@ -51,6 +51,7 @@ The plan prices each scene as its drafts and three or four such calls on differe
 ## When it must change
 
 - A wrong composition is not patched, in the picture or in the draft: a new draft is generated, since a place moved or wiped by script in a draft came out as a stain, or the thing came twice.
+  A scene generated whole again, with a new draft in the call and nothing of the returned picture, was accepted.
 - **A face in a scene that came wrong** (dark, crushed, showing where it must not) is not redrawn alone: the whole scene is generated again and a result chosen whose face is right from the start.
   A masked redraw of the face alone came back crushed.
 - A thing or a patch of background misread at 4× (a small shape that turned into a letter or a skull) is generated again with the scene while it is unsettled, and mended by a masked inpaint once settled ([tool-notes.md](tool-notes.md) "Masked inpaint").
@@ -65,6 +66,7 @@ The plan prices each scene as its drafts and three or four such calls on differe
 - A part that moves in a settled scene goes by [moving-part.md](moving-part.md), from the finished scene and never from its draft.
 - Ask with the plan: "In <scene>, should the figures themselves move (breathe, shift), or only what is around them (steam, breath, light)?"
   One person wanted still bodies still, the breath shown only as vapour.
+- A hand that is doing something in the picture is in the motion's plan from the start: a plan that moved only the lamp missed the hand the person expected to move.
 - A loop takes the still as its first and its last frame; a change of pose has both ends fixed.
   Steam asked of the motion tool on a clean picture came as balls, rings and balloons in five of five: it is in the still first.
 

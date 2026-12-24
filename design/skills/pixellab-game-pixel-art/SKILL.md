@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a PixelLab account with an API token, reached through PixelLab's MCP server (or its REST API from a shell); a shell with Python and Pillow, or another image library, for the finishing scripts; a way to look at an image; the game's repository or asset folder. Running the game for the in-game look needs its engine. Works in any agent that can call MCP tools or HTTP and run a shell.
 metadata:
   author: skillcdn
-  version: "2.0"
+  version: "2.0.1"
   tools: pixellab
 skillcdn:
   translations:
