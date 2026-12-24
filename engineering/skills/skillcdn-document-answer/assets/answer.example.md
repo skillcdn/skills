@@ -9,17 +9,20 @@ Sent as the delivery, with the quotes in the pack's language. Angle brackets are
 
 Sources (read from commit <commit>):
 - "<the quote, word for word>" — <path>, <Heading> > <Subheading>, offset <n> limit <m>
+  <Where the quote is in another language than the user's:> (translation: <the quote in the user's language>)
 - "<the quote>" — <path>, <heading path>, offset <n> limit <m><; read for the earlier question, where it was><; commit <commit>, where it differs from the one above>
 
 <Where two documents differ:> <path A> says "<quote>" and <path B> says "<quote>"; the pack does not say which holds.
 
-<Where one section alone answers:> No other section read says the same.
+<Where a claim, or a rule about money, access or safety, rests on one section:> No other section read says the same.
 
 <Where the check dropped a quote:> One quote did not hold on the second read and was dropped.
 
 Not stated by the pack: <what the question wanted and no section states>. The nearest passage: "<quote>" — <path>, <heading path>, offset <n> limit <m>. <Where to look instead, when the pack names it.>
 
 <What to do next, where the pack names it.>
+
+<How it was reached, in one line: the sets, the searches, the sections read, the quotes that held.>
 
 <When the user wants it kept:> To keep this answer in the pack as a note for the next time, skillcdn-document-research writes it.
 ```
