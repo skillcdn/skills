@@ -125,7 +125,8 @@ Without a driver, the bare browser prints too: `"<browser>" --headless=new --dis
 checked 2026-11), and `--screenshot="<file>" --window-size=<w>,<h> --hide-scrollbars` takes the page at that window size; neither runs a script in the page, so a measurement of the layout needs one of the drivers above.
 The last rows of such a screenshot are not to be trusted: in most of some twenty shots of one page, the last 45 CSS pixels or so came out blank or, at times, filled with a second copy of the page's top, whatever the scale factor (Chrome 159 on macOS, checked 2026-12).
 Shoot a window some 200 pixels taller than what is wanted and cut the image back to its rows.
-A skill that prints takes the first route its host has, in this order: Playwright from Python, playwright-core from Node.js, the bare browser, and says which it took.
+A skill that prints takes the first route its host has ready, in this order: the driver of its helper's own language, the other driver, the bare browser; it says which it took.
+A skill that needs only the PDF and its page count takes the bare browser before a driver is installed for it: the count is read from the file's own page objects, which Chromium writes in the clear, and only a measurement of the layout needs a driver.
 
 ## Long runs
 
