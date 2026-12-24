@@ -2,7 +2,7 @@
 
 The shell route of [ad-library.md](ad-library.md) "Routes": one headless run of a Chromium-family browser per URL prints the page as the browser built it, and the results are JSON inside it.
 No window opens, and a dump takes two to nine seconds.
-The code below ran on the live site on 2026-10-02; port it to whatever the agent has, the logic matters and not the language.
+The code below ran on the live site on 2026-10-02 and again, unchanged, on 2026-12-24; port it to whatever the agent has, the logic matters and not the language.
 It yields the record of [record.md](record.md).
 What holds for any headless run (the window that opens without `--headless=new`, the profile folder, the timeout, which browsers print the page) is in the repository's [headless.md](/docs/browser/headless.md) "The bare browser with --dump-dom"; below is what this site does.
 
