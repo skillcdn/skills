@@ -69,7 +69,7 @@ Keeping a codebase one that an agent can keep working in: its documents true to 
 ## M7: Operations, support and data
 
 Running what was launched: the admin, the documents an office sends, the team of agent accounts at a console, the numbers and the customers.
-[The stage's rows](roadmap/m7-operations-support-and-data.md): 6 done, 3 next, 6 candidate.
+[The stage's rows](roadmap/m7-operations-support-and-data.md): 7 done, 3 next, 6 candidate.
 
 ## M8: Content
 

@@ -14,6 +14,7 @@ It also holds the skills for the team of agent accounts an organization runs at 
 | "Run this project with our agent team." | [`console-agent-team-operations`](../../operations/skills/console-agent-team-operations/) | operations | Console | done |
 | "Assign these tasks among our agents." | [`console-agent-task-assignment`](../../operations/skills/console-agent-task-assignment/) | operations | Console | next |
 | "Watch the machine our agents share." | [`console-agent-shared-machine-keeping`](../../operations/skills/console-agent-shared-machine-keeping/) | operations | Console | done |
+| "Review the code of our live site and tell me what to fix first." | [`git-live-site-code-review`](../../engineering/skills/git-live-site-code-review/) | engineering | Git | done |
 | "Give me this week's numbers." A readout from the product's analytics and the stores against last week, with what moved and why it might have. | | data | GA4 or PostHog, App Store Connect, Google Play Console | candidate |
 | "Answer the store reviews." Replies in the product's voice, grouped by what they report, with the bugs filed. | | support | App Store Connect and Google Play Console | candidate |
 | "Write the support macros." From the tickets that repeat. | | support | Intercom or Zendesk | candidate |
@@ -31,6 +32,9 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   Access was then enabled by the person, the secrets set, and the operator's sign-in seen in the audit log.
   No version from 1.4 to 1.7 has been run: 1.5 was dry-read as a change, and at 1.7 its keeper walked the guard, the actions and the refund control on paper against a ledger built locally, with nothing built (2026-12).
   Untried: restricted live keys, the ads panel with a token, and chat alerts.
+- `git-live-site-code-review` (1.0): written from one agent's review of several live sites in one day, with a finder an area and a refuter a batch (2026-12).
+  Before it was served, a fresh coordinator that had only its files ran it on one more, from the frame to the report: four finders and three refuters, then a round with one of each on what the first had left unread (2026-12); what it had to guess is mended.
+  Untried: a round granted after the report, a finder's token share, fixes on a public repository; a site that takes payments, with the vendor's test mode and a count in production records, by a run of the skill; a small site by one agent alone, and a host with no fresh agent; a sister site; low findings refuted by reading alone; the report read by an owner who is no programmer.
 - `html-meeting-minutes-from-notes` (1.4): a fresh run of the version first served, on a stand-in client, from thirteen lines of Korean notes with two internal remarks and a quoted figure, reached the delivery in two pages, both checkpoints as written and nothing sent (2026-10).
   At 1.3 its keeper ran it by the files on an invented client, from sixteen lines of English notes with two internal remarks and a figure, with no client logo held: two pages, the sheet with PyMuPDF, and one feedback round through the minutes file (2026-12, on a Mac).
   At 1.4 the helper was run with the draft folder outside an invented client's folder: the HTML landed in the draft folder and the minutes file alone stayed with the client, with no Playwright on that host and so no PDF (2026-12).

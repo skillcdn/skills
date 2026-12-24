@@ -58,6 +58,7 @@ Each line is a job the pack does end to end.
 | "Write a one-page game design document for our idea." | The game on one page, every line marked as your decision, a proposal or an open question, and what its prototype must show: the builds you play, what waits until the core passes, and the rule for going on, fixing or changing the core, fixed before a build is seen. |
 | **Engineering** | |
 | "Build me an app for this and put it online." | A web app live on your own domain or a free address; then, when you ask, payments, ads and an admin to watch them, each by a skill of its own that starts from the live app. |
+| "Review the code of our live site and tell me what to fix first." | A short report you decide from: whether anything must be stopped tonight, the fixes in an order with their days, every finding in what happens to a customer, each one disproved or checked before it reached you, and what nobody looked at. |
 | "Make these documents searchable for our agents." | A handbook or a body of specifications as a pack an agent searches and answers from, with checked citations. |
 | "Set up a repository for this project." | A repository laid out the way every agent expects, with its agreement, its check and its board; or a studio that keeps producing, with its know-how kept where the next session reads it. |
 | "Set up a folder so we can keep working on this next time." | A working folder your AI app opens again, for a course of study, a research question or a book: a start page, your profile, a plan, a log and the work's records, so that the next session goes on where this one stopped with no memory of the chat. |
@@ -133,7 +134,7 @@ Each area's README has the table of its skills, a row a skill; [docs/pack/jobs.m
 | [`marketing/`](marketing/) | Ads, ad research, promotional video, posting to social accounts. |
 | [`design/`](design/) | Slides and decks, card news posts and the formats they are built in, looks on a contact sheet, a game's pixel art. |
 | [`product/`](product/) | What is worth building before anything is built: markets, signals, a sourced brief, concept directions, a name, a game's design on one page and in pictures. |
-| [`engineering/`](engineering/) | Apps put live with payments, ads and an admin; repositories, studios and working folders set up; documents made searchable; skills made from work done; how a small team makes a game. |
+| [`engineering/`](engineering/) | Apps put live with payments, ads and an admin; a live site's code reviewed; repositories, studios and working folders set up; documents made searchable; skills made from work done; how a small team makes a game. |
 | [`media/`](media/) | Original video and audio content. |
 | [`operations/`](operations/) | The records a company and its clients' work keep day to day, and the team of agent accounts it works with. |
 | [`writing/`](writing/) | Text that is the result itself, read or heard as it is. |

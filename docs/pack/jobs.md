@@ -332,6 +332,17 @@ Every skill in the pack has a section here.
 - Not this one when: the site is not live on Cloudflare with a database yet (the deploy above); you want only yesterday's numbers in the team's chat (the daily report under Data).
   Without payments or ads it is still built, and those panels wait.
 
+### "Review the code of our live site and tell me what to fix first."
+
+- You get: a short report you decide from, for a website or web app that is live and has customers: whether anything must be stopped tonight, the fixes bundled in an order with their days and "this before that", every finding in what happens to a customer or the business,
+  what one look at a setting would settle, what to fix before a switched-off feature is switched on, what was checked and holds, and what nobody looked at.
+  Each finding was carried from what a person can do to the bad result, another agent tried to disprove it, and the weighty ones were checked by hand; no code is changed, and the live site is not touched.
+  The plan says how many agents it takes and waits for your word.
+- Skill: [`engineering/skills/git-live-site-code-review/`](/engineering/skills/git-live-site-code-review/SKILL.md)
+- Also asked as: "is anything wrong with our site before we spend on ads", "audit our web app", "find the bugs that cost us customers", "is our checkout safe", "can anyone see what is private on our service".
+- Not this one when: you want one change or pull request reviewed, which needs no skill; you want the faults fixed, which are tasks of their own after the report; you want payments built (the payments above) or the money watched day by day (the admin dashboard above);
+  you do not hold the site's code.
+
 ### "Set up how our team makes this game."
 
 - You get: a production sheet for a small 2D game in Godot (who decides the direction and the look, which folder each discipline owns, the data files the game reads for content, art, the screen layout and the look values, the check and the clip command every review stands on,

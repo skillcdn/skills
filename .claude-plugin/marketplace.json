@@ -22,7 +22,7 @@
     {
       "name": "engineering",
       "source": "./engineering",
-      "description": "Software development and the tooling an agent works with: a web app built and put live on Cloudflare, then payments with Stripe, Meta ads and the operator's dashboard; a team's repository, a studio that keeps producing, a member's desk or one person's working folder set up; documents turned into a pack an agent searches through SkillCDN, with research in it and answers from it; skills made from work done and verified from a fresh session; how a small team makes a game in Godot.",
+      "description": "Software development and the tooling an agent works with: a web app built and put live on Cloudflare, then payments with Stripe, Meta ads and the operator's dashboard; the whole code of a live site reviewed for what to fix first; a team's repository, a studio that keeps producing, a member's desk or one person's working folder set up; documents turned into a pack an agent searches through SkillCDN, with research in it and answers from it; skills made from work done and verified from a fresh session; how a small team makes a game in Godot.",
       "license": "MIT"
     },
     {

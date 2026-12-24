@@ -50,6 +50,12 @@ The set's studio pages are read by agents at work in a studio long after the set
 The scripts are dependency-free text the studio owns once copied: a change to one is tried on a throwaway studio (the new command, a change of state, the file command, the check with a broken link, an orphan page and an oversized page, the gallery and the local address) before it is committed.
 A studio skill is written as an extension, and the template for it is a fenced block in the skill's `references/templates.md`, since a link in a template names a file of another repository.
 
+## The review skill
+
+`git-live-site-code-review` builds nothing and reads none of the set: it reads a repository somebody else made, at the commit that is live, and its family is git because the pinned checkout, the history and a sister site's list of fixes are what it works from.
+Its briefs for the finder and the refuter are pages handed over whole, so each says its own rules with the owner's reason for each and links nothing; the question lists are one section an area, and an area's sentence holds for any site or it stays out.
+It is tested where the owner of the code asked for the review, by a coordinator that has only the files: a run is read for what the refuter threw out and why, for the questions of an area no finder took, and for whether the report's order holds every finding of medium and above.
+
 ## Keeping every repository the same
 
 - One layout.
