@@ -6,11 +6,11 @@ A question answered once is answered for everyone who asks it next, when the ans
 
 A document set named `notes` under the pack's document roots (`docs/notes/` where `docs` is the root), with a map, declared in the manifest like any set.
 A pack of several areas keeps a notes set per area where the questions belong to one area.
-The next run's phase 1 searches it first, scoped with `path`, before searching the pack.
+The next run's phase 1 searches it first, scoped with `path`, before searching the pack, and reads the note it finds.
 
 ## The shape of a note
 
-One file per question, named by the question in a few words (`refund-timing.md`), with the front-matter every document carries, `derived` naming what it was made from (the format's derived documents), and five parts:
+One file per question, named by the question in a few words (`refund-timing.md`), with the front-matter every document carries, `derived` naming what it was made from (`from` is one path, or a list of them for a note made from several documents), and five parts, their labels in the pack's language:
 
 ```markdown
 ---
@@ -41,7 +41,8 @@ derived:
 ```
 
 - The description says what the note answers, in the words someone would ask with: it is what a search ranks.
-- Every quote is a block quote of the section's own words, `…` for words left out, its last line a link to the section: the root-relative path and a fragment, the heading's first words in lower case joined by hyphens.
+- Every quote is a block quote of the section's own words, `…` for words left out, its last line a link to the section: the root-relative path and a fragment, the heading's first words in lower case joined by hyphens, as many as tell it from the other headings (`#2.1` for "2.1 Refunds and credit notes").
+  A table's row is quoted as its cells' words; a sentence that holds a relative link is left out with `…`, since the link names no file from the notes folder and the check reports it.
   The check holds each quote against that section word for word, so a note the pack changed under is found.
 - A question asked again updates its note: the answer, the evidence and the date change; the file does not multiply.
 
