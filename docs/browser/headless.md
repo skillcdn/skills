@@ -123,6 +123,8 @@ The CSS declares `@page { size: <w> <h>; margin: 0 }` and gives every page eleme
 Background graphics are off by default: set them on, or every tint disappears.
 Without a driver, the bare browser prints too: `"<browser>" --headless=new --disable-gpu --no-first-run --user-data-dir="<a folder kept for the run>" --no-pdf-header-footer --print-to-pdf="<file>" "<file url>"` honors the CSS page size (Chrome and Edge on Windows printed 13.333in by 7.5in pages at 960 by 540 points;
 checked 2026-11), and `--screenshot="<file>" --window-size=<w>,<h> --hide-scrollbars` takes the page at that window size; neither runs a script in the page, so a measurement of the layout needs one of the drivers above.
+The last rows of such a screenshot are not to be trusted: in most of some twenty shots of one page, the last 45 CSS pixels or so came out blank or, at times, filled with a second copy of the page's top, whatever the scale factor (Chrome 159 on macOS, checked 2026-12).
+Shoot a window some 200 pixels taller than what is wanted and cut the image back to its rows.
 A skill that prints takes the first route its host has, in this order: Playwright from Python, playwright-core from Node.js, the bare browser, and says which it took.
 
 ## Long runs

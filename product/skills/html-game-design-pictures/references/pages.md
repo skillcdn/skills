@@ -162,6 +162,7 @@ An arrow that has to cross the picture is a sign that two boxes should sit close
 ## The draw
 
 `draw` builds every page, then shoots the ones named with the browser's own headless screenshot, at the width `pictures.json` gives and at the page's full height ([headless.md](/docs/browser/headless.md) has the flags and what a host does differently).
+It shoots a window 200 CSS pixels taller than the page and cuts the PNG back to the page's rows, since the last rows of such a shot cannot be trusted (headless.md "PDF").
 It prints the counts by mark for each picture and for the set.
 
 - **The build stops**, naming the page and the place, on: an entry the data lacks; a `holds` that fails; an unknown mark; a box with a label and no mark, a mark and no label, or neither; a label on two boxes; a label of the ledger that is on no page and not retired; a retired label on a box; art named at a path with no file.
@@ -203,5 +204,5 @@ It:
 4. keeps the ledger: a label is given once, a member of the data keeps its label by its key, and the build stops where a label vanished without being retired or a retired one came back;
 5. wraps the boxes with the title, the question, a legend that counts the marks, the sources, the commit and the day;
 6. draws the arrows from the boxes' places once the page is laid out;
-7. shoots the page with a headless Chromium-family browser at a fixed width and the page's full height, which a script in the page reports for the builder to read from the browser's dump of the page ([headless.md](/docs/browser/headless.md) "The bare browser with --dump-dom");
+7. shoots the page with a headless Chromium-family browser at a fixed width and the page's full height, which a script in the page reports for the builder to read from the browser's dump of the page ([headless.md](/docs/browser/headless.md) "The bare browser with --dump-dom"), in a window taller than the page, the PNG then cut to the page's rows;
 8. reads back, the same way, the boxes whose text spills, the boxes that overlap, the arrows that cross a box, and the images that did not load.

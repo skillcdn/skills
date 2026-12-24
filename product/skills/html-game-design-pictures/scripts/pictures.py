@@ -51,9 +51,11 @@ import os
 import re
 import shutil
 import string
+import struct
 import subprocess
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
 MARKS = ("built", "decided", "open", "proposed")
@@ -657,6 +659,7 @@ def browser_env():
 
 
 class Camera:
+    SPARE = 200  # CSS pixels of window under the sheet, shot and then cut off
     NAMES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge", "chrome", "msedge")
     PLACES = {
         "darwin": ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -700,9 +703,36 @@ class Camera:
         target.parent.mkdir(parents=True, exist_ok=True)
         if target.exists():
             target.unlink()
-        self.open(url, "--window-size=%d,%d" % (width, height), "--force-device-scale-factor=%s" % scale, "--screenshot=%s" % target)
+        # The last rows of a headless shot are not to be trusted (cut short of the window, or filled with a second copy
+        # of the page's top: Chrome 159, 2026-12), so the window is taller than the sheet and the picture is cut back.
+        self.open(url, "--window-size=%d,%d" % (width, height + self.SPARE), "--force-device-scale-factor=%s" % scale, "--screenshot=%s" % target)
         if not target.is_file():
             raise Halt("the browser wrote no picture to %s" % target)
+        keep_rows(target, int(height * scale + 0.5))
+
+
+def keep_rows(path, rows):
+    """Cut a PNG to its first rows. A row is filtered from the rows above it alone, so none is decoded."""
+    data, at, head, body, rest = path.read_bytes(), 8, None, b"", []
+    while at < len(data):
+        size, kind = struct.unpack(">I4s", data[at:at + 8])
+        chunk, at = data[at + 8:at + 8 + size], at + 12 + size
+        if kind == b"IHDR":
+            head = list(struct.unpack(">IIBBBBB", chunk))
+        elif kind == b"IDAT":
+            body += chunk
+        elif kind != b"IEND":
+            rest.append((kind, chunk))
+    if not head or head[6] or rows >= head[1]:  # interlaced, or already no taller: left as the browser wrote it
+        return
+    channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[head[3]]
+    line = 1 + (head[0] * channels * head[2] + 7) // 8
+    head[1] = rows
+
+    def piece(kind, chunk):
+        return struct.pack(">I", len(chunk)) + kind + chunk + struct.pack(">I", zlib.crc32(kind + chunk) & 0xffffffff)
+    path.write_bytes(data[:8] + piece(b"IHDR", struct.pack(">IIBBBBB", *head)) + b"".join(piece(*one) for one in rest)
+                     + piece(b"IDAT", zlib.compress(zlib.decompress(body)[:rows * line], 6)) + piece(b"IEND", b""))
 
 
 def shoot(pictures, pages, small):
