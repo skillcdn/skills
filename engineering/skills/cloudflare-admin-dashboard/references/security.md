@@ -83,6 +83,7 @@ CREATE TABLE admin_nonces (nonce TEXT PRIMARY KEY, used_at TEXT NOT NULL);
 ```
 
 Written by every action, by every sync (actor `cron`), by every automated rule, by a refused email, and by a sign-in seen for the first time in a day (actor, action `signin`).
+A refund's row is inserted before its call, `result` `pending` and `ok` 0, and takes its result after ([panels.md](panels.md)); a row left pending, whose call's end is not known, keeps counting against the day's cap until the operator has looked at Stripe.
 Each row is also written as one JSON line to the Worker's logs, which the shared database cannot alter.
 Never deleted by the admin.
 The system panel lists it newest first with a filter by actor and action.

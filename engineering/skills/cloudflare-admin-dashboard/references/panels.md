@@ -38,6 +38,10 @@ subscriptions when they exist, with status, period, cancellation, and the counts
 Webhook health: the last events in `payment_events` and the time since the last one, and the endpoint's status from Stripe read with the read key.
 The refund control, when the plan has it: from an order's row, the confirmation with the amount (full or partial, in the currency's minor units, within the order's unrefunded amount and the day's cap), the call (`POST /v1/refunds` with `payment_intent`, `amount`, `reason` and an `Idempotency-Key` equal to the confirmation's nonce), the result;
 the webhook does the bookkeeping, and the row shows it when the event lands.
+`orders.refunded_amount` rises only when the site's webhook lands, so the caps count this admin's own refund rows in the audit log too.
+The unrefunded amount is the order's amount less the larger of `orders.refunded_amount` and the sum of this admin's refund rows for the order, never less both, which would count a refund twice once its event lands; what is still missed, Stripe refuses beyond the charge.
+The day's total has no such backstop: before the call the action inserts its audit row as pending, in one statement conditional on the day's rows, pending and successful, staying within the cap with it, so that two confirmations at one moment cannot both pass;
+it writes the result into that row after (`INSERT … SELECT … WHERE (SELECT COALESCE(SUM(…), 0) …) + ? <= ?`; no row inserted means the cap is reached; ran on SQLite, 2026-12, not on D1).
 
 ## Ads
 
