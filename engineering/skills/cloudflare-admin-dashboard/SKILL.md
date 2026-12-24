@@ -37,7 +37,7 @@ The design closes by construction the usual weaknesses of an admin built inside 
 | What | Used for |
 |---|---|
 | A shell with Node.js (the project's major), npm, git and curl, in a checkout with `node_modules` installed | Building, testing and deploying the Worker |
-| The project on Cloudflare Workers with a D1 database ([cloudflare-deploy](/engineering/skills/cloudflare-deploy/SKILL.md) put it there): its Wrangler configuration with the database id, its `DEPLOY.md` | The binding the admin shares, the account, the names |
+| The project on Cloudflare Workers with a D1 database ([cloudflare-deploy](/engineering/skills/cloudflare-deploy/SKILL.md) put it there): its configuration file (Wrangler's, or the typed `cloudflare.config.ts`) with the database id, its `DEPLOY.md` | The binding the admin shares, the account, the names |
 | The Cloudflare API token of the deploy skill (`.cf-token`), with Access: Apps and Policies Read added ([tokens.md](/engineering/docs/cloudflare/tokens.md)) where the agent is to read the AUD tag itself | Deploying the Worker, its secrets, the build connection; reading the Access application |
 | A person with the dashboard | Enabling Access on the Worker once, and the Zero Trust organization the first time ([access.md](/engineering/docs/cloudflare/access.md)); creating the read-only keys |
 | Optional: `docs/payments.md` from [stripe-payments](/engineering/skills/stripe-payments/SKILL.md), `docs/ads.md` from [meta-ads-setup](/engineering/skills/meta-ads-setup/SKILL.md) | The payments and ads panels; without them those panels wait |
@@ -54,7 +54,7 @@ What the tools did in runs is [tool-notes.md](references/tool-notes.md).
 
 | Input | Source |
 |---|---|
-| The project | The current directory, or the path the user names: its Wrangler configuration (the Worker's name, the database binding and id), `migrations/` (the tables the panels read), `DEPLOY.md` (the account, the addresses, who holds which secret), `docs/brief.md`, `docs/payments.md` (its mode, its tables, its panel spec) and `docs/ads.md` (its tables, the account mapping, its panel spec) when they exist, the local secrets example file |
+| The project | The current directory, or the path the user names: its configuration file, of either generation (the Worker's name, the database binding and id), `migrations/` (the tables the panels read), `DEPLOY.md` (the account, the addresses, who holds which secret), `docs/brief.md`, `docs/payments.md` (its mode, its tables, its panel spec) and `docs/ads.md` (its tables, the account mapping, its panel spec) when they exist, the local secrets example file |
 | The operators | Asked: the email addresses that may open the admin; one at least; the same list goes into the Access policy and into the Worker's allowlist |
 | The moments | Asked when the project does not make them obvious: the three to five steps from a first visit to the paid step, which become the funnel's columns, mapped to the tables and columns the inventory found |
 | The controls | Asked: whether the admin may refund orders (when payments exist), with a daily refund cap (default three times the highest price); whether it may pause, resume and re-budget ads (when ads exist); each control brings its own key |
@@ -109,7 +109,7 @@ OK?"
 ### Phase 3: Build
 
 Produces the **admin Worker** under `admin/`, as [build.md](references/build.md) says, each file shown as it lands:
-the Wrangler configuration bound to the same database with its own migrations table, a cron and the production flag, the guard that verifies Access's token and the list and fails closed, the audit log and the nonce table, the confirmation and origin checks,
+the admin's own Wrangler configuration, whichever the site carries, bound to the same database with its own migrations table, a cron and the production flag, the guard that verifies Access's token and the list and fails closed, the audit log and the nonce table, the confirmation and origin checks,
 the pages and the panels of the plan with their queries (the payments panel on the Stripe set's [ledger.md](/engineering/docs/stripe/ledger.md),
 the ads panel on the Meta set's [monitoring.md](/engineering/docs/meta-marketing-api/monitoring.md) and [campaigns.md](/engineering/docs/meta-marketing-api/campaigns.md)), the charts, the syncs, the alerts, the local development switch, the tests, and the project's check extended to the admin.
 `npm run check` passes before the phase ends.

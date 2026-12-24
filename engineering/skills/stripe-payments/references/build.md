@@ -9,7 +9,7 @@ The facts behind each piece are in [checkout.md](/engineering/docs/stripe/checko
 
 `src/config/pricing.ts`, the one place a price lives; its shape as data is [pricing.example.json](../assets/pricing.example.json):
 
-- `PROJECT`: the Worker's `name` from the Wrangler configuration, the prefix of Stripe product ids (`<project>-<product id>`).
+- `PROJECT`: the Worker's name from the project's configuration (`name` in a Wrangler file, `worker.name` in the typed one), the prefix of Stripe product ids (`<project>-<product id>`).
 - `PRODUCTS`: one entry per thing sold, with `id` (lowercase, stable), `kind` (`once`, or `recurring` with `interval` `month` or `year`), `grant` (`{ type: 'unlock' }`, `{ type: 'credits', amount: 10 }`, `{ type: 'period' }`), `trialDays` when the plan asked for one, `prices` per currency as whole units (`{ USD: 10, JPY: 1000 }`), and `listPrices` per currency when a struck-through price is shown.
 - `PRODUCT_COPY`: the name and description per locale, typed with the project's `Dict` so that a missing locale fails the typecheck; the name is what the buyer sees on Stripe's page.
 - `lookupKey(productId, currency)`: `<productId>-<currency lowercase>-<once | month | year>`.
@@ -275,10 +275,10 @@ The hooks are where other integrations attach: the ads integration adds an attri
 
 The project's local secrets example file gains the names with comments: `STRIPE_SECRET_KEY` (the sandbox's key locally, the restricted runtime key on the Worker), `STRIPE_WEBHOOK_SECRET` (the CLI listener's locally, the endpoint's on the Worker), `STRIPE_MODE` (`sandbox` locally; on the Worker a var in the Wrangler configuration, `sandbox` until the live switch sets `live`).
 When the Wrangler configuration declares `secrets.required`, the two secret names are added there, since local development loads only the listed names.
-On a typed project (`cloudflare.config.ts`, what `cloudflare-new-app` writes) the two secrets are declared with `bindings.secret()` and the mode is `STRIPE_MODE: bindings.text("sandbox")` ([platform.md](/engineering/docs/cloudflare/platform.md) "The configuration file"), `PROJECT` is its `worker.name`, and the secrets go to the Worker by automation.md's `cf` form;
+On a typed project (`cloudflare.config.ts`, what `cloudflare-new-app` writes) the two secrets are declared with `bindings.secret()` and the mode is `STRIPE_MODE: bindings.text("sandbox")` ([platform.md](/engineering/docs/cloudflare/platform.md) "The configuration file"), and the secrets go to the Worker by automation.md's `cf` form;
 its dev server handed a local webhook route the declared names alone (seen 2026-12; the text binding was not run).
 `DEPLOY.md`'s secrets section and `docs/payments.md` list them.
-No key goes into `wrangler.jsonc`'s `vars`.
+No key goes into the configuration's plain variables (`vars`, or `bindings.text` in the typed file).
 
 ## The sync script
 

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js, npm, git and curl in a checkout of the project with its dependencies installed, a Stripe account the user can create keys for, network access to api.stripe.com, and the Stripe CLI (installed with npm) for local webhook tests. The live phase needs the project deployed with cloudflare-deploy. A browser the agent drives is optional, for the test payments. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.7"
+  version: "1.8"
   tools: stripe
 skillcdn:
   include:
@@ -99,7 +99,9 @@ First, as shown changes, the key files' names (`.stripe-live-setup-key`, `.strip
 Then read the key from the local secrets file into the environment (never printed), call `GET /v1/account` and `GET /v1/payment_method_configurations` as [access.md](/engineering/docs/stripe/access.md) "Verify" says.
 A `permission_error` names the row the user must add; say so now.
 Confirm `stripe --version`.
-Find where the project loads local secrets (`.dev.vars` or `.env`, [platform.md](/engineering/docs/cloudflare/platform.md) "Bindings and secrets in code") and whether its Wrangler configuration declares `secrets.required`, which would hide a name not listed there.
+Find where the project loads local secrets (`.dev.vars` or `.env`, [platform.md](/engineering/docs/cloudflare/platform.md) "Bindings and secrets in code") and which configuration it carries, a Wrangler file or the typed `cloudflare.config.ts` (the same page, "The configuration file", whose table gives each key in both):
+a Wrangler file's `secrets.required`, like the typed file's declared secrets, would hide a name not listed there.
+Where a later step names a Wrangler key or command, a typed project takes the key from that table and the command from automation.md's `cf` form; a `wrangler secret` command there adds `--name <worker>`, since Wrangler does not read the typed file.
 
 ### Phase 2: Plan
 
