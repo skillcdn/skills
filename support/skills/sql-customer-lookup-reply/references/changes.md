@@ -21,7 +21,7 @@ A row with no such column, such as a usage record's messages, goes with the row 
 
 ## The rule comes first
 
-The change follows the operator's rule for its kind: their privacy policy, a rule kept with the lookup map from an earlier case, or their word now.
+The change follows the operator's rule for its kind: their privacy policy, a rule kept with the lookup map from an earlier case, the erasure rule the app's own documents state (`docs/orders.md` in an app the pack's new-app skill built to take orders), put to the operator to confirm, or their word now.
 With none, ask for it in one message before any plan, naming every table and store above: "There is no rule yet for <the kind of change>.
 For each of these, should I delete it, keep it and cut its link to the person, or keep it as it is? <Each table, with what it holds; each store, with the files it keeps for them.> How long are payment records kept, and under which law?
 Should their address go on your marketing opt-out list, which keeps it so that no campaign reaches them?
@@ -34,6 +34,7 @@ The plan says how this requester was confirmed under it.
 
 - Payment records (the orders, the payment events) are kept for the period the law of the seller's country sets for transactions; the rule names the law and the period.
   They stay, and their link to the account is cut: the member id emptied, the rest of the row as the rule says.
+  A kept row's own personal columns are named in the rule's question one by one, in the pack's schema the order's `buyer_email` and its `attribution` (the buyer's IP, browser and click ids): a row kept with them still names the person.
   Where the app moves rows to an account at sign-in by a device id or an address (the guest path the pack's new-app skill builds), the device id of a kept row is emptied too, and the rule says whether its address stays, since a later sign-in with that address may claim the row again.
 - A subscription that is still active bills again whatever the app's rows say: the plan waits until the operator has cancelled it at the payment provider, which is theirs to do.
   Its row cannot be unlinked where `member_id` may not be empty (`subscriptions` in the pack's schema): the rule deletes it or keeps it as it is.
@@ -59,7 +60,7 @@ Below the statements, the stored objects by store and key, each marked found or 
 The plan is the phase's checkpoint, with each account it reaches and its tie ("What it reaches"), how the requester was confirmed, what is kept and why, and nothing is written before the operator says yes to it.
 
 A table where no index reaches the person's rows, neither by the person's columns nor by the id of a row already in the plan, is a line of its own marked not reachable by a key, with no count and nothing run on it:
-in the pack's schema `entitlements` by `order_id` and a usage table by a device id no index holds (a guest's grants are reached on the owner index as `member_id IS NULL AND device_id = ?`; SQLite 3.54, 2026-12).
+in the pack's schema `entitlements` by `order_id` and a usage table by a device id no index holds (an order's own grant is read by its primary key, `ent_<order id>`, and a guest's grants on the owner index as `member_id IS NULL AND device_id = ?`; SQLite 3.54, 2026-12).
 The operator decides each such line: a scan at a quiet hour they choose, counted by the same `WHERE` first; an index the app's keeper adds first; or the rows left, said in the record.
 `subscriptions`, whose `member_id` no index holds, goes by the payment provider's ids ("What a deletion keeps").
 

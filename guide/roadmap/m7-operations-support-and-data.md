@@ -56,9 +56,10 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   What keeps a runner was read from `runner.kept` (1.5) for the six accounts of that Mac, each kept by the machine's service (2026-12); one that a login or nothing keeps was not met.
   Untried: a restart that cuts the keeper's turn under a runner that brings it back, the watch installed from these pages on a machine that has none, an owner asked and a process ended on a word, an install with a login open at the screen, a runner moved,
   Linux beyond the script's paths on made-up files, Windows, and a machine with no console.
-- `sql-customer-lookup-reply` (1.2): never run by a fresh agent, and never on a live service.
+- `sql-customer-lookup-reply` (1.3): never run by a fresh agent, and never on a live service.
   It was written from a member's account of three lookups and replies done on a live app with a SQL database, Stripe and Meta ads (2026-12).
   The statements' plans were read on a made-up SQLite schema, six fresh agents dry-read 1.0 with their findings tested on that schema and against local stand-ins for Wrangler, the D1 endpoint and curl, and the lines of 1.1 and 1.2 that keep tokens and values out of the process list were run in zsh and bash against a local server (2026-12).
+  At 1.3 its keeper read the plans of the lookup's statements and of a guest's deletion on a local database built from the payments skill's own migration, for a buyer charged twice for one result; no reply was drafted and no change run (2026-12).
   Untried: a fresh agent's run, a live D1 or another live database, the payment provider's search for a guest's order, a real Graph API read of an ad's copy, a change run on any database, and the stored-object and key-value checks on a live store.
   Also untried: Wrangler's log settings on a live run, the secrets folder on another machine, the admin screens as the only route, the standing answers kept across cases, and a customer in another language.
 - `cloudflare-d1-daily-numbers-report` (1.0): never run by a fresh agent, and never on a live database.

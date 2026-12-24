@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs read access to the app's live database (for Cloudflare D1 an API token with D1 Read; for another database a read-only role) and a shell with its client. A checkout of the app's code helps to read what columns mean and to check plans locally; without one the schema is read from the database. Naming the ads needs the ad platform's read-only token; without it the report gives the ids. A deletion needs write access for that step, or the operator runs the statements.
 metadata:
   author: skillcdn
-  version: "1.2"
+  version: "1.3"
   tools: sql
 skillcdn:
   translations:
