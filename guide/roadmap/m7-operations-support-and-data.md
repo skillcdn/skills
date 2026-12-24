@@ -45,8 +45,8 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   No version from 1.2 to 1.5 has been run: each was dry-read as a change (2026-12).
   Its keeper walked it by its files on an invented request and held every command it names against the command's own help, with nothing read from a console and nothing written (2026-12).
   Untried: every phase after the plan (the accounts, the identities, the OS accounts, the seats, the token sign-in, the setup), other machines, other products and other kinds of administrator.
-- `console-agent-team-operations` (1.6): fresh runs of the served 1.0 on a project of a console (2026-12): the setup read the board and stopped at its questions, and the sweep read the decisions, the reviews and the accounts to its briefing; both were left unanswered.
-  Versions 1.2 to 1.6 were dry-read as changes and not run (2026-12).
+- `console-agent-team-operations` (1.7): fresh runs of the served 1.0 on a project of a console (2026-12): the setup read the board and stopped at its questions, and the sweep read the decisions, the reviews and the accounts to its briefing; both were left unanswered.
+  Versions 1.2 to 1.7 were not run: 1.2 to 1.6 were dry-read as changes (2026-12).
   Its keeper walked it by its files on an invented request and held every command it names against the command's own help, with nothing read from a console and nothing written (2026-12).
   Untried: the team sheet and every phase after it (the rules, the members, the channels, the week), a sweep's sends, other messengers, and a project whose user is not its owner.
 - `console-agent-task-assignment` (1.2): never run on a console.

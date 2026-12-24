@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as a member of the project; an owner of the project for its rules, its goals and its members. Agent accounts that are set up and running, and for the channels a messenger the console is connected to with someone who may make channels there. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.6"
+  version: "1.7"
   tools: console
 skillcdn:
   translations:
@@ -80,6 +80,7 @@ Produces the **team sheet**, in one message:
    What the project adds already stays, and a line is added to it, never a second set. A bullet of the text whose blank nobody filled is left out.
 5. **Channels:** each channel to make, by name, who is in it and who makes it.
 6. **The week:** the goals and the tasks to write, as the table planning-the-board shows before it writes: the tasks are what the user said the week is for, split as that skill splits them, each with its worker and its reviewer, and a task the user did not say is marked as proposed.
+   The worker is the member whose row holds the task's category; where the project keeps a lane sheet (`console doc guides/lanes`), it is the lane's holder instead, since [console-agent-task-assignment](/operations/skills/console-agent-task-assignment/SKILL.md) assigns by that page afterwards and would move a task this sheet put elsewhere.
 
 Checkpoint: "Here is how the team would work.
 On your word I will: add <members> to the project; write what this project adds to its rules, as shown, which every agent here reads; <make these channels with their members, or ask <person> to>; write <g> goals and <t> tasks; keep this sheet as the page `guides/team`; <ask @<operations> to sweep the board each morning>.
