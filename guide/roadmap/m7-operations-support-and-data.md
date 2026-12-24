@@ -62,9 +62,10 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   At 1.3 its keeper read the plans of the lookup's statements and of a guest's deletion on a local database built from the payments skill's own migration, for a buyer charged twice for one result; no reply was drafted and no change run (2026-12).
   Untried: a fresh agent's run, a live D1 or another live database, the payment provider's search for a guest's order, a real Graph API read of an ad's copy, a change run on any database, and the stored-object and key-value checks on a live store.
   Also untried: Wrangler's log settings on a live run, the secrets folder on another machine, the admin screens as the only route, the standing answers kept across cases, and a customer in another language.
-- `cloudflare-d1-daily-numbers-report` (1.0): never run by a fresh agent, and never on a live database.
+- `cloudflare-d1-daily-numbers-report` (1.1): never run by a fresh agent, and never on a live database.
   It was written from the job done once on a made-up SQLite database in the shape [`stripe-payments`](../../engineering/skills/stripe-payments/) and [`meta-ads-setup`](../../engineering/skills/meta-ads-setup/) leave, with the platform's side as a fixture and the counts equal to a count of every row on three pairs of days (2026-12).
   A fresh agent dry-read it once, and its findings were tested on the same database (2026-12).
+  At 1.1 its keeper followed the files through the proof on a typed scaffold's database built from the payments skill's migration and the ads columns: 1,100 made-up sessions in two locales over 24 days, 55 statements each light, the fold equal to a count of every row, tags with shell and chat markup kept as text; the platform's side was not read (2026-12).
   Untried: a fresh agent's run, a live D1 (Wrangler, `cf` or the query endpoint with a D1 Read token, the cost D1 returns with a statement, `sqlite_master` read live), a real insights read, an ad account in another zone than the business day, the chat send and the schedule on any host, the admin Worker route, and an app of another shape.
 
 ## Jobs with no skill yet

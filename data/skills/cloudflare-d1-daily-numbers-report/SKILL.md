@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs sqlite3, curl for D1's query endpoint (or Node.js for the project's Cloudflare CLI), Python 3.9 or later or Node.js to write the request bodies, a checkout of a project whose live database is Cloudflare D1, a read token for it and network access to the Cloudflare API. The ad platform's side needs its read-only token and its reporting API; without it the report carries the site's side alone. A morning schedule needs a host that starts the agent at an hour and a chat it posts in.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: cloudflare
 skillcdn:
   translations:
