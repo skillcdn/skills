@@ -34,6 +34,7 @@ A dry read of a changed skill before its push catches most of what a fresh run w
 The service serves the default branch, so the skill is pushed before the run: commit the skill's files and its listings, `git pull --rebase`, push.
 Then wait until the commit is served, as [serving.md](/engineering/docs/skillcdn/serving.md) says: the mount route's `commit` and `newest` name what is served, and that page says how long serving takes and what a status that stays not ready means.
 Do not push again while a fresh agent is loading the skill: its continuation cursors stop matching.
+A fork whose remote no service reads has nothing to wait for: `npx @skillcdn/cli@latest skill <a clone of the remote> <area>/skills/<name>/SKILL.md` prints what a connection would hand the fresh agent, the brief names that command in the connection's place, and the delivery says the skill was run unserved.
 
 ### The runner
 

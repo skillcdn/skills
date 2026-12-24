@@ -71,7 +71,7 @@ A rule is read before every costly step, so there are few and each is short.
 |---|---|
 | A correction the user made twice, or once with emphasis | Yes, in the form the correction gave it |
 | A rule the user stated as a rule | Yes |
-| A spend or a safety fact: what is preflighted, what is confirmed before the push | Yes, as the specific form a repository rule takes in this skill |
+| A spend or a safety fact: what is priced before it runs, what is confirmed before the push | Yes, as the specific form a repository rule takes in this skill |
 | A `feedback` note in memory about the job | Yes, as above |
 | A single slip of one run | No; it goes in the report |
 | A preference about language or tone | No; the repository's manifest says to speak the user's language |
@@ -150,6 +150,8 @@ Read the draft as a fresh agent, and fix:
 ## What not to do
 
 - Fit the skill to the run: a rule that makes sense only for this product, a phase order that only this reference required.
+- Write past the run: a threshold, a branch or a phase the run never met is a guess every later run inherits.
+  Where the run is silent the skill has the value derived at run time and shown, and a short job makes a short skill.
 - Shout: "always", "never" and "must" in capitals in place of the reason.
 - Narrate: "in the second run", "the first time"; a knowledge page says what holds now.
 - Assume the authoring session's knowledge: a fresh agent did not see the run.

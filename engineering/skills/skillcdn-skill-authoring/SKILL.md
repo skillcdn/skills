@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git and Node.js in a checkout of the target repository, and the host's transcripts and memory where the user points to earlier sessions. The tool the new skill drives is needed for the test run. The example script needs Python; a transcript can be read without it. Works in any agent that can read files and run a shell.
 metadata:
   author: skillcdn
-  version: "1.10"
+  version: "1.11"
   tools: skillcdn
 skillcdn:
   translations:
@@ -55,7 +55,6 @@ None arrives with the skill; read each when its phase comes, in the checkout or 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
 What to read in the checkout, and when.
-The format is SkillCDN's and is not restated here:
 [the format](skill://gh/skillcdn/skillcdn/docs/specs/skill-repo.md) and its page for authors, [writing skills](skill://gh/skillcdn/skillcdn/docs/guide/write-skills.md), are files of the pack `skillcdn/skillcdn` (on the git host, under `github.com/skillcdn/skillcdn/blob/main/docs/`), read when the checkout's agreement asks for it or a check reports what the guide does not explain.
 `AGENTS.md` is the working agreement for every change: in the agent's context in this checkout, read first elsewhere.
 `guide/adding.md` has the steps for an area, a tool family and a document set, and the root `README.md` the list of areas: read in phase 1.
@@ -100,6 +99,7 @@ Produces the **frame**: the job as one line of each kind ("You say", "You get"),
    The test is the "You get" line: the same deliverable from the same family is the same job, and the run improves that skill ("Improving a skill from a run", below); a different deliverable from the same tool is a new skill, with the seam written in the one that needs the other's result.
    The design checkpoint says which it is.
 3. The family is the tool the run drove: an MCP server, a website, a CLI, a document tool.
+   A run that drove no tool but files takes its family from what it made, as the skills nearest to it are named (a page it wrote: `html-`), and its `metadata.tools` from `guide/tools/<family>.md` where that page gives one.
    The area is the people who do this work, by the area manifests' descriptions in the checkout; none fits: a new area, named and added as `guide/adding.md` says.
    The name is `<family>-<job>`, lowercase letters and hyphens, the job said as the user would say it.
    Where the family, or a capability the run used beside it (a browser it drove, a page it rendered, a variation it made), has a document set in the checkout already (`docs/<family>/` at the root or `<area>/docs/<family>/`, listed in the README of that `docs/`), its pages are what the new skill includes or links, and nothing they say is written again in the skill; the design names them.
@@ -141,7 +141,7 @@ Produces the **draft**: the skill directory, its rows in the catalogs, its row i
    `metadata.author` as the repository's manifest has it; `version` starts at "1.0"; a `translations` entry in the user's language when it is not English, and in each language the neighbouring skills carry.
 3. The listings `guide/adding.md` names for a skill, an area's first skill and a new family: where a README holds its skill table between `<!-- skillcdn:catalog -->` marks, `npx @skillcdn/cli@latest catalog --write <file>` writes the table from the descriptions and no row is written by hand.
    Then the skill's section in the jobs index `docs/pack/jobs.md` (the sentence a user says, what comes back, the skill's path, the other phrasings, the look-alike skill and when it is the better choice), and the skill's row on its milestone's page under `guide/roadmap/` with the status `next`.
-4. `node scripts/check.mjs` until it reports nothing; then `npx @skillcdn/cli@latest check` until it prints `ok: no index diagnostics` and lists the skill under the extension with no warnings.
+4. `node scripts/check.mjs` until it reports no problem and ends `ok:`; then `npx @skillcdn/cli@latest check` until it prints `ok: no index diagnostics` and lists the skill under the extension with no warnings.
    Read the skill's `context:` line there, against 16,384 bytes of instructions and included files, and any `page N ends` line under it: cut the body or link what one phase reads, and split the block a page breaks.
    Without npm or the network, say so and go on with the first check alone.
 5. Self-review by distillation.md "Before the draft is shown"; fix what it finds.
@@ -219,8 +219,6 @@ Notes the skills' users left for whoever keeps the pack, read together, are not 
 | Checkpoint | A stop where the user is consulted; one word continues. |
 | Verdict | The condition on which a result is accepted, accepted with a change, or redone. |
 | Discovery | The instruction that finds a value at run time, in place of the value. |
-| Preflight | A cost call that prices a step before it runs; the shape of a spend checkpoint. |
-| Reserve | The part of an estimate kept for retries, so that a redo does not exceed what was approved. |
 | Fresh agent | An agent with none of the authoring session's context, given only the request. |
 | Dry read | A fresh agent reading the files without running them, for every place it would guess. |
 | Fresh run | A fresh agent running the pushed skill through the service, its checkpoints answered as the user would. |

@@ -13,10 +13,11 @@ Skills about the skills: how work already done becomes a skill, and how a skill 
 
 What a fresh run reached and what no run has, a skill each, kept as [the roadmap](../roadmap.md) says.
 
-- `skillcdn-skill-authoring` (1.10): a fresh run of a version before 1.4 reached the push checkpoint.
-  No version from 1.4 on was run; 1.7 to 1.10 were each dry-read (2026-12).
-  Untried: the push, the fresh run and the fold-in as a fresh agent does them; the skill as it reads the shared pages; the skeleton that 1.4 writes, and an existing family set read before the skill's own notes; whether an agent follows the "read before this phase" sentences that 1.6 put in place of the included references.
-  Untried too: a keeper under a standing word answering the checkpoints and pushing after a clean dry read, and a keeper changing a manifest's rule that a dry read or a run shows wrong (1.8 to 1.10).
+- `skillcdn-skill-authoring` (1.11): a fresh run of a version before 1.4 reached the push checkpoint.
+  A fresh run of 1.10 made a skill from an earlier session's transcript and its results in a fork whose remote no service reads: the sheet, the design, the draft in the skeleton with its listings, both checks, a dry read and a fresh run by subagents, the fold-in and the ship (2026-12).
+  1.11 was not run.
+  Untried: the wait for a served commit and a fresh run through the connection; an existing family set read before the skill's own notes; a skill improved from a run; a rerun after the fold-in.
+  Untried too: a keeper under a standing word answering the checkpoints and pushing after a clean dry read, and a keeper changing a manifest's rule that a dry read or a run shows wrong.
 - `skillcdn-skill-verification` (1.14): a fresh run of 1.3 verified the deck skill from one line in a console-bound checkout, from the dry read by a subagent and the target run as a nested subagent with a feedback round to the fold-in, the push and a rerun that confirmed it (2026-11).
   A fresh run of the pack review on the served 1.8, from one line, found the skills changed in its range, read them with fresh readers and reported unsafe steps and gaps (2026-11).
   The release review was made with 1.8 by a session and one fresh reader, for a release of SkillCDN and of the console.
