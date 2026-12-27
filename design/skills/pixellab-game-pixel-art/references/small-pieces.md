@@ -11,7 +11,8 @@ Tool facts were seen in 2026-12.
   A next size is made from the words of the piece that was picked, not from the first words.
   Each sits centred, its margins equal left and right, and above and below.
 - **A small piece takes the silhouette and the size of the piece in its style image**, over the words: in `create_image_pro` a paper ticket styled on a round coin came near square, 64 results of 64, against "wider than tall".
-  A piece whose silhouette no settled piece has gets a rough of its own, drawn by script at its shape and size in a few flat colours (the set's outline colour round it, the piece's own colour filling it, one darker line along the bottom, its few marks), and that one picture goes in as both `style_image_url` and a reference: 64 of 64 came at the rough's exact size (14 × 9 on a canvas of 20 × 20), the shading added by the tool.
+  A piece whose silhouette no settled piece has gets a rough of its own, drawn by script at its shape and size in a few flat colours (the set's outline colour round it, the piece's own colour filling it, one darker line along the bottom, its few marks).
+  That one picture goes in as both `style_image_url` and a reference: 64 of 64 came at the rough's exact size (14 × 9 on a canvas of 20 × 20), the shading added by the tool.
   The settled piece is not in that call, so the result is laid beside the set before it is taken.
   The rough keeps at least 3 px clear on every side, more where the shape is not the canvas's: a rough as wide as its canvas lost its side outlines in 64 results of 64.
 - **Small regular marks** (ticks, pips, a count of dots) come wrong in number or smeared at each new generation: the right count is painted into the guide and the old marks erased from the style image ([prompts-and-guides.md](prompts-and-guides.md) "The pictures that go in").
