@@ -9,8 +9,14 @@ Tool facts were seen in 2026-12.
 - **A set of small pieces** (icons, chips, badges): one settled piece of each kind as the style image, and for every piece a whole description of its own, the shared words written out again each time.
   Fourteen pieces came from eight calls so.
   A next size is made from the words of the piece that was picked, not from the first words.
-  Each sits centred with the same margin on every side.
+  Each sits centred, its margins equal left and right, and above and below.
+- **A small piece takes the silhouette and the size of the piece in its style image**, over the words: in `create_image_pro` a paper ticket styled on a round coin came near square, 64 results of 64, against "wider than tall".
+  A piece whose silhouette no settled piece has gets a rough of its own, drawn by script at its shape and size in a few flat colours (the set's outline colour round it, the piece's own colour filling it, one darker line along the bottom, its few marks), and that one picture goes in as both `style_image_url` and a reference: 64 of 64 came at the rough's exact size (14 × 9 on a canvas of 20 × 20), the shading added by the tool.
+  The settled piece is not in that call, so the result is laid beside the set before it is taken.
+  The rough keeps at least 3 px clear on every side, more where the shape is not the canvas's: a rough as wide as its canvas lost its side outlines in 64 results of 64.
 - **Small regular marks** (ticks, pips, a count of dots) come wrong in number or smeared at each new generation: the right count is painted into the guide and the old marks erased from the style image ([prompts-and-guides.md](prompts-and-guides.md) "The pictures that go in").
+  Marks of 7 to 16 px came as many as painted (three dice of three); at 2 to 3 px, two dice of five came with other counts, one of them impossible (two faces in view that add up to seven).
+  So they are counted enlarged in every result, the one in the middle of a face too, and a wrong one is generated again.
 - **A symmetric piece** is asked for as one ("perfectly symmetrical shape, centred, light from upper left"), several candidates, the straightest picked by its alpha mask against the mask mirrored.
   Mirroring half of a generated piece copies its shading, so the light comes from both sides: the person saw it at once.
 - **A rigid turn** (a cog, a wheel) came clean from `animate_image` on the settled sprite with 8 frames and "spins clockwise steadily, a quarter turn, rigid rotation, crisp outline"; 16 frames went muddy, and a rotation computed by script read as jagged.
@@ -49,6 +55,6 @@ A picture of a game screen with something new in it, made so that the person can
   A mock-up whose HUD came from an old clip, and on which two existing pieces had been redrawn unasked, was turned down.
 - **Scale from the frame**: measure the sprites in that frame and size the new part against them; a size taken from a document put figures at about half the height the game's own sprites measure.
 - **A figure behind furniture** is generated in the room, not laid over it: a figure cut from its portrait and placed on a separately generated room read as a portrait-size figure against room-size shelves.
-  Generate the room with the figure in it, the figure given as a reference and the furniture's height said against the figure ("the counter top at the figure's waist").
+  Generate the room with the figure in it, the figure given as a reference and the furniture's height said against the figure ("the counter top at the figure's waist"); where words do not give it, a joined guide does ([prompts-and-guides.md](prompts-and-guides.md) "How large a figure comes").
 - **Its UI** is the game's own where it exists; a new screen's is made as "UI pieces" says.
 - Where no build runs, the mock-up is composed by script at the screen's size and whole-number scale from the game's sprites, and is said to be one.

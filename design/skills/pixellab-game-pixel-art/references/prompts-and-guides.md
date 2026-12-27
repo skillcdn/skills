@@ -10,7 +10,7 @@ What is here was seen in 2026-12 on the models PixelLab served then, most of it 
 2. Decide which of three it is: a new picture, a masked mend of a thing or a background, or a change made from a settled picture ([settled-pictures.md](settled-pictures.md)).
    "Draw it again" is always the first, with no earlier picture in any role.
 3. Start small: a scene by its drafts ([scenes.md](scenes.md)); a new design at the size it will be drawn; a set with one piece end to end before the rest.
-4. One accepted picture goes into every call as the style image where the tool takes one, whole, at its own pixel size and no smaller than the result ([tool-notes.md](tool-notes.md) "Scenes and single pictures"), so that every result is already of the set.
+4. One accepted picture goes into every call as the style image where the tool takes one, whole, at its own pixel size and no smaller than the result ([tool-notes.md](tool-notes.md) "Scenes and single pictures"), so that every result is already of the set; a small piece drawn from its own rough is the exception (small-pieces.md).
    A picture the person named as the look they want is that picture, as its file: described in words instead, it gave a set turned down twice.
 5. Look at each result before the next call, at 3× and at 8× on doorways and small shapes, and roll again only what a look says is wrong.
 6. Record each call in `notes.md` with its words, pictures, seed, generations and result id, so that a candidate is generated again from its own call; the ids open downloads without a sign-in, so the notes stay private.
@@ -26,23 +26,27 @@ So a thing to change is taken out of the picture, not asked away in words, and e
 |---|---|---|---|
 | Style image | Outline, colours, the share of darkness, how richly a picture is drawn | Its own things, place, hands and sizes, in their places | An accepted picture of another place or subject, whole, of the full picture's size, with whatever the new picture shows otherwise erased and filled from around it |
 | Reference | How a garment, a thing or a settled figure looks | Its pose, and whatever changed since it was drawn | Cropped to the part that is wanted; an old picture checked for a face or a mark since changed |
-| Composition guide | Where things stand and how large | Its seams, flaws and counts, redrawn almost exactly | Made from one generated draft, from one's own picture not yet shown ([scenes.md](scenes.md) "When it must change") or drawn by script; never from a picture that was sent back |
+| Composition guide | Where things stand and how large | Its seams, flaws and counts, redrawn almost exactly | Made from one generated draft, from one's own picture not yet shown ([scenes.md](scenes.md) "When it must change"), drawn by script, or joined from pieces generated apart ("How large a figure comes"); never from a picture that was sent back |
 
 - **A style image cropped to a face pulls the camera close**, and one cropped to another shape moves the framing: it goes in whole.
   A soft area in it comes back soft; a second one of an object, and a hand of the viewer's, came into scenes from their style images.
   A small thing so brought was taken out of the picked result: one masked `inpaint_image` close round it, the words saying what stands there instead; the light it cast stays, and is looked at too.
   A large one, or one that came again in picture after picture, was kept out by another style image that does not show it.
-- **One picture as both the style image and the reference comes back almost pixel for pixel** (three calls of three), flat shapes as flat as drawn.
+- **One picture as both the style image and the reference comes back almost pixel for pixel** (three calls of three), flat shapes as flat as drawn; a small rough gained shading and kept its shape and size ([small-pieces.md](small-pieces.md) "Emblems, marks and icons").
   That is how each key still of a motion is drawn from one accepted picture ([moving-part.md](moving-part.md)), and what a guide whose every part is already as wanted is for; for a new composition the picture that gives the look is the style image alone.
-- **A flaw in a guide is corrected in the guide**, by script, before the call: a count asked in words alone was wrong in three of three, and painted into the guide (the old marks erased from the style image too) right in nine of nine.
+- **A flaw in a guide is corrected in the guide**, by script, before the call: a count asked in words alone was wrong in three of three, and painted into the guide (the old marks erased from the style image too) right in nine of nine, but for marks of 2 to 3 px ([small-pieces.md](small-pieces.md)).
   A face that a draft drew covered, and that must show, is surer from a new draft that shows it: a cheek painted roughly into the guide came out as that stain in two calls of two; a thin limb painted into a guide came through only in half the results.
+  A wrong figure in a draft that nobody sent back, where the game has its sprite, is covered with that sprite at its native pixel size, by script: right in three results of three, where paint on the figure, and words alone, had failed.
+- **What is erased from a style image or a draft is filled with plain texture copied from beside it**, nothing recognisable in the patch: a gap filled with a flat strip or rectangle came back as one.
 - **A guide holds wide areas and roads as flat colours, each shape painted as what it stands for.**
   Small houses drawn into it one by one came back as a row of the same house.
   Figures come 5 to 10% larger than the guide has them at each redraw: they go in at 85 to 90%.
   A composition moved down or shrunk in the guide came back some 12 px toward where it was: the result is measured, not the guide.
-- **A draft goes in as it is, its usage "the layout".**
+- **A draft goes in as it is, but for a flaw corrected as above, its usage "the layout".**
   Never reduced to a blurred sketch: a blurred guide came out blurred in three calls of four, and none made so was accepted.
   Never a picture that was sent back, in any form, nor its draft: two scenes redrawn from theirs were both turned down as not new.
+- **A reference shows its subject whole, or is cropped on purpose.**
+  A foot or a tail that its edge cut off came back cut off in three results of four.
 - **A reference stays at its native pixel size.**
   One scaled by a fraction has unevenly doubled pixels, and the result copies them: blocky, outlines lost, hands as blobs.
   An area doubled by whole pixels is copied too, drawn at 2 px inside a 1 px result ([pixel-size-and-detail.md](pixel-size-and-detail.md)).
@@ -98,6 +102,8 @@ Written one way, it came another:
   For a set height, generate on a flat background colour, lift the figure off it by a fill from the border, then clear the background enclosed between arms and legs.
 - In a scene the style image sets the size of what it shows more than the guide or the words do; past about 130 px a figure's design drifts from its reference.
 - On a small canvas figures came near 30 px tall whatever the words asked: a small draft does not show the game's scale.
+- One thing's size against another's ("the ladder is taller than the man who carries it") failed in words three times.
+  Generate each alone, join the two by script at the sizes wanted, and give that as the composition guide, never as the picture shown: the sizes then came right.
 
 ## Camera and closeness
 

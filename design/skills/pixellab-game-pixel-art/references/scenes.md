@@ -26,6 +26,7 @@ The order below is the order of the work; what is here was seen in one game's sc
 
 - A scene starts as small drafts in the tool's cheapest band of its shape (344 × 192 for a 640 × 360 scene), two or three compositions a scene, each one `create_image_pro` call.
   Six drafts cost 60 generations, where two scenes drawn large at once had cost 365 and came back for their composition; from drafts it was chosen in the third round (illustrative).
+- Where the scene hangs on an unusual size of one thing against another (a load taller than its carrier), the drafts get a guide joined from the two, generated apart, and the plan prices those pieces ([prompts-and-guides.md](prompts-and-guides.md) "How large a figure comes").
 - The drafts carry the same style image as the full picture, and colour: a person chose compositions from coloured drafts; drafts without colour were not tried there, and are an option where only the layout is asked.
 - **The game's box is laid on every draft**, by script, and each is shown with it; the one picture with the box on it was enough to choose by.
 - A draft does not show the game's scale ([prompts-and-guides.md](prompts-and-guides.md) "How large a figure comes"), and a draft is not the picture: enlarged or set moving as it is, it was sent back.
@@ -52,6 +53,7 @@ The plan prices each scene as its drafts and three or four such calls on differe
 ## When it must change
 
 - But for the case two points below, a wrong composition is not patched, in the picture or in the draft: a new draft is generated, since a place moved or wiped by script in a draft came out as a stain, or the thing came twice.
+  One wrong figure alone is covered with the game's own sprite ([prompts-and-guides.md](prompts-and-guides.md) "The pictures that go in").
   A scene generated whole again, with a new draft in the call and nothing of the returned picture, was accepted.
 - **For "draw it again" with the composition kept**, what gave a new picture at the first try: the composition in words alone (who is where, seen from which side, what lies in the middle, what closes the view), an accepted scene of another place as the style image, the settled pictures for the people.
   Laid beside the old one at 160 × 90, it passes as the same scene in other lines; where the two still look like one drawing, it is generated again before anything is shown.
