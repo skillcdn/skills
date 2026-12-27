@@ -12,7 +12,7 @@ A sentence that restates a command's help or a runner's behavior is cut, since b
 `npx @skillcdn/cli@latest check --references` asks whether each linked file is still there.
 
 What the console does by itself is not done again around it.
-A step that stands in for something the console does not do yet (a word at the messenger that a task is up for review, a request that an account hear a channel) is taken out with the release that makes the console do it: every account that meets such a step pays a turn for it.
+A step that stands in for something the console does not do yet (a word at the messenger that a task is up for review, say) is taken out with the release that makes the console do it: every account that meets such a step pays a turn for it.
 The text a skill writes into a project's rules is read whole by every session that takes a task (a take prints it unless given its mark), so a line there is paid again and again; it holds what changes what an agent does, and nothing the board does or says itself.
 
 A step that is one agent product's own (a token sign-in, a permission mode) names the product and the month, and says where the other products a console runs were not seen.

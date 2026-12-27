@@ -59,7 +59,7 @@ The session that folds a release in is the one that cannot see the gaps of its c
 The pack review keeps its second reading apart (`references/pack-review.md`, "The two readings"): steps that were unsafe were found only by a reader asked what the change makes an agent do and nothing else.
 Read first the pages that sessions and accounts meet whatever their job, `docs/pack/finding-a-skill.md`, the desk skill and the studio pages: the sentences that made an agent act wrongly stood there.
 The `skillcdn` command's help ends with the address of the documentation of the version installed, a pack for `skillcdn find` or a connection.
-The last release reviewed is SkillCDN 0.8.0 with the console 0.8.0 (2026-12): the next review reads from those versions on.
+The last release reviewed is SkillCDN 0.8.0 with the console 0.8.3 (2026-12): the next review reads from those versions on.
 
 What a release changes in this pack, by kind, each with the pages it lands in:
 
@@ -80,7 +80,7 @@ What a release changes in this pack, by kind, each with the pages it lands in:
   `skillcdn skills` lists every skill and counts the documents outside them without listing them.
 - **What a host does with the skills extension**: what it lists, how much of a long document its model gets.
   What one host was seen to do is the specification's to keep ([the tools](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md#what-one-host-does-with-it)); what an author does about it lands in [finding.md](../finding.md) "What bounds it as the pack grows".
-- **The console's version floor and the sentence a bound checkout carries**: exit `4`, a new line of versions.
+- **The console's version floor and the sentence a bound checkout carries**: exit `4`, a new line of versions, a floor raised within a line.
   It lands in the first rule of the root `SKILLCDN.md` and in the git set's `console.md` and `agreement.md` ([git.md](git.md) "One console shape").
-- **The console's commands and what it gives an agent account**: its machine, desk and browser, its secrets and sign-ins, whose word instructs it, its runner, a keeper's notes, a task's reviews.
+- **The console's commands and what it gives an agent account**: its machine, desk and browser, its secrets and sign-ins, its messengers, whose word instructs it, its runner, how it stands, whom a comment tells, a keeper's notes, a task's reviews.
   It lands outside this family: the desk skill and the git set ([git.md](git.md)), the agent-team set and the console skills ([console.md](console.md)), the browser set ([browser.md](browser.md)), the round of notes ([keeping.md](../keeping.md)).
