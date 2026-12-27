@@ -30,7 +30,7 @@ The set sits at the root because the work it serves belongs to no one area.
 - **Nothing about the person is invented.**
   The profile holds what they said or a session measured with them, a measurement with its day.
 - **One fact, one file.**
-  A lesson changes the sentence it bears on; no page is a dated list.
+  A lesson changes the sentence it bears on; no page but the log and the decisions is a dated list.
 
 Each skill states these in its hard rules or writes them into the start page it makes, in the form its workflow gives them, so that they hold where these pages do not travel.
 

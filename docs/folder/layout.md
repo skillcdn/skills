@@ -29,7 +29,7 @@ The folder is written in one language, the person's, since they read it and corr
 | `profile.md` | Every session | The goal with its day, where the person stands, what limits them (time, money, tools), their standing answers | What was done, the records, anything nobody said or measured |
 | `plan.md` | Every session | The stages in order with the one in progress, this stage's plan, the next session's first step, what is open, the day the plan is looked at whole | What was done (the log's), a second copy of a record |
 | `log.md` | Its last ten lines, every session | `2026-11-29 · <what was done> · next: <what comes next>`, newest last | Detail a record holds, a lesson (a note's) |
-| `decisions.md` | Before a choice is reversed | `2026-11-29 · <decision> · <why>`, newest last; a later line supersedes, none is deleted | The debate |
+| `decisions.md` | Before a choice is reversed | `2026-11-29 · <decision> · <why>`, newest last; a later line supersedes, none is deleted, since a folder may keep no history | The debate |
 | `notes/<topic>.md` | When the step it is about comes up | What holds now about one topic, a procedure in the imperative and a fact as a statement | A dated entry, an account of a session |
 | A record | By a question, never whole once it is longer than a screen | One row per thing kept | Prose |
 | What is made | When it is worked on again | The thing itself: a text, a draft, a sheet | |
