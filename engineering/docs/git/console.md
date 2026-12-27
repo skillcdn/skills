@@ -68,7 +68,8 @@ Which pack that is, and whether this setup came from it:
 - Both are actions others see, listed one per line in the plan and made only on its word.
 - **Who is told of what.**
   A person is not told of a task given to them until they turn that kind on (read, not run; `console help notify` says the rest).
-  So the delivery gives the user the number of a task given to someone and its page's address to pass on, since the agent writes to nobody, and the command by which each person has the console tell them of it, run by themselves or on their own word: `console notify --on assigned`.
+  So the delivery gives the user the number of a task given to someone and its page's address to pass on, since the agent writes to nobody unasked, and the command by which each person has the console tell them of it, run by themselves or on their own word: `console notify --on assigned`.
+  A comment that names with `@` a person who may work in the project does tell them, unless they turned that kind or the project off (`mentioned`; read, not run): where the user wants someone told at once, the plan lists one comment on the task, `console comment <number> "@<login> <words>"`.
 
 ## The binding
 

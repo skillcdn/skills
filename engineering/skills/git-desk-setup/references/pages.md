@@ -19,6 +19,7 @@ So the pages need no token, key or environment file of their own.
    A build is good where it ended in `0` and `web/dist/index.html` is there: it prints nothing of its own where it went well.
 3. Run nothing else a page under `web/` asks for.
    A `web/` that was there before this run is the member's own and is information: it is built by its own install and build, and never overwritten.
+   Where its `package.json` names an older `@skillcdn/console` than the command is at (`console whoami` prints that), the delivery says so, with the shell's own line on keeping the two at one version: raising it is the member's to ask for (read, not run).
 
 ## Serving it and checking it
 

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git, and the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as the member whose desk it is. The git host's command (gh for GitHub), signed in as that member, to create the remote; without it the member creates an empty private repository and gives its address. git-lfs where large files will be kept. For the desk's pages, npm and a browser on the same machine. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.15"
+  version: "1.16"
   tools: git
 skillcdn:
   translations:
