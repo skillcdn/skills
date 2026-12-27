@@ -127,6 +127,6 @@ A build is also started a second time in one session, and after a loss, before i
 | Formats: data, sprites, layout, look | The repository's format pages | Guides point to them |
 | The commands: check, clip, build | The repository's agreement and guides | |
 | Schedule, who does what | The board | Pages name a goal or a task, never a date |
-| A decision of a person | The board's decision, then one line in the decisions page | The repository only where code relies on it |
+| A decision of a person | The board's decision, then one line in the team's decisions page | The repository's decisions file only where code relies on it, in the form that file gives |
 
 One fact, one place; where two differ, the one this table names is right, and whoever saw it fixes the other.

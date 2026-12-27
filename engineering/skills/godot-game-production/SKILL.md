@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git in the game's repository, a Godot project (another engine keeps the contracts and replaces the engine notes), and the board the team works on, a SkillCDN Console's through the `console` command where there is one. Recording clips needs Godot with a display. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.6"
+  version: "1.7"
   tools: godot
 skillcdn:
   translations:
@@ -86,6 +86,7 @@ Produces the **production sheet**, in one message:
 4. **What every review stands on**: the one check command and when the git host runs it, the clip command with a start and a seed, the art's statuses, the headless runs that measure balance, and what a build check needs beyond them (ownership-and-contracts.md "What a build check needs"); for each the game lacks, the development task that makes it: this run writes none of the game's code.
 5. **The review route**: who reviews each kind of task (the project's review rule, else ownership-and-contracts.md "Who reviews"), what goes to the person who decides the look and how it is recorded, and the handover rule.
 6. **The text** that will be written: the agreement's sections on the folder map, the owners, the contracts and the commands, whole; where the board is a console, the sheet as the project's page `guides/production`, linking the agreement, while who decides and reviews stays in the project's rules.
+   Where the sections would take `AGENTS.md` past the size its repository holds it to (8 KiB where it names none), parts move out to pages under `docs/agreement/` in the order [agreement-growth.md](/engineering/docs/git/agreement-growth.md) gives, never the map or the commands: of these sections the contracts first, and the checkpoint lists that page with the format pages.
 
 Checkpoint: "Here is how the game would be made.
 On your word I will write <these sections> into `AGENTS.md` and the format pages <list>, committed to <branch> and <pushed or not, as the agreement says or you say>, <n> tasks for the contracts the game lacks, and the page `guides/production`.
