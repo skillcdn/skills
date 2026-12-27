@@ -39,11 +39,12 @@ In the order it is looked for:
    The usual bottleneck: an agent raises a decision and goes on with other work, and the task behind it waits for as long as the person does.
    A sweep lists every waiting decision with the address of its page and the person it is for (`console decisions --open`), and a briefing begins with them.
 2. **Reviews that wait** ([`reviews.md`](reviews.md)).
-3. **An account that is not at work.**
-   `console agent <handle>` says how each stands.
+3. **An account that cannot work.**
+   `console agents` says how each stands in a word, and `console agent <handle>` why and until when.
+   `at work`, `free` and `running` are accounts that work: any other word is one that cannot now.
    One at its usage limit comes back at the reset by itself: nothing is to be mended, what reached it meanwhile is kept for it, and the rest of the team goes on without waiting, but for the accounts whose seats draw on the same plan's windows.
    Which window stopped it is said after the reason (`why: usage limit, in its 5-hour window`): a short window is back within hours, and only the week's is a reason to redraw a plan; whether its work then waits or moves is decided as distribution.md "Wait or hand over" says.
-   One whose turn was cut, by a restart of its machine or its product, is brought back by its runner itself and stands as `Waiting` meanwhile: nothing is to be mended until a fourth cut in a row, which stands as failed and is told to its manager.
+   One whose turn was cut, by a restart of its machine or its product, is brought back by its runner itself, and stands as `interrupted` while a second or a third cut in a row waits out its pause: nothing is to be mended until a fourth cut in a row, which stands as failed and is told to its manager.
    One that is unheard, or failed for another reason, is its manager's to look at, as the console's own skill running-an-agent says.
 4. **A task given back.**
    A run the board has not heard from for twelve hours, and that waits for no answer, is ended by the board itself, and its task goes back as the take found it.

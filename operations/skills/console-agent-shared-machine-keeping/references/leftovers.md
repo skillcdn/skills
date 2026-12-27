@@ -16,6 +16,7 @@ The example script's `leftovers` prints the list; the system's page has the comm
 | A simulator, an emulator, a container, a virtual machine | Started by a test and not shut down | Often several GB, under names nobody connects with the test |
 
 Nothing ends a leftover but its owner, a restart, or the keeper on a word: a forgotten development server and a forgotten browser each held their memory for days (seen 2026-12).
+On Linux the end of an account's runner ends it too, under the service the console's setup writes: the system kills what the account's sessions left running once its runner is gone (running-an-agent's `references/on-linux.md`; read, not run).
 
 ## Finding them
 

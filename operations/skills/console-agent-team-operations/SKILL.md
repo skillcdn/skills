@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as a member of the project; an owner of the project for its rules, its goals and its members. Agent accounts that are set up and running, and for the channels a messenger the console is connected to with someone who may make channels there. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.7"
+  version: "1.8"
   tools: console
 skillcdn:
   translations:
@@ -17,7 +17,7 @@ skillcdn:
 
 What goes in: a project of a SkillCDN Console, the agent accounts and the people who work in it, and what its owner wants the team to reach.
 What comes out, the first time: a team sheet (who does what, who decides what, who reviews what), that sheet written into what the project adds to its rules, the channels the team talks in, and a week of goals and ready tasks, each naming its reviewer.
-And any day after: a sweep of the board, which names every decision that waits with its person and every review that waited with its judge, counts the plan against the real pace and says which account is not at work.
+And any day after: a sweep of the board, which names every decision that waits with its person and every review that waited with its judge, counts the plan against the real pace and says which account cannot work.
 
 ## How the user is involved
 
@@ -34,11 +34,11 @@ And any day after: a sweep of the board, which names every decision that waits w
 | The `console` command, signed in as a member of the project | Reading the board; tasks, comments and pages |
 | An owner of the project, the user or someone they name | What the project adds to its rules, its goals, its members |
 | The console's own skills planning-the-board and working-the-board (`console whoami` prints where) | How goals and tasks are written, and how a verdict is given |
-| The messenger the console is connected to, and someone who may make channels there | The channels, in the setup |
+| A messenger the workspace names, and someone who may make channels there | The channels, in the setup |
 
 Before the first message: `console whoami` (who acts, in which project) and `console projects` (what the user is in each), both read-only.
 Where the command is missing or signed out, say how it is had (`npm install -g @skillcdn/console`, then `console login --url <the console's address>`) and stop.
-Accounts the team needs that are not made or not running are set up first, by [console-agent-accounts-setup](/operations/skills/console-agent-accounts-setup/SKILL.md): this skill takes over the accounts its checklist calls set up, and names the others in the team sheet as not at work yet.
+Accounts the team needs that are not made or not running are set up first, by [console-agent-accounts-setup](/operations/skills/console-agent-accounts-setup/SKILL.md): this skill takes over the accounts its checklist calls set up, and names the others in the team sheet as not set up yet.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
 
@@ -98,7 +98,7 @@ Then `console rules` once more, to read back what stands.
 
 ### Phase 4: Channels
 
-Produces the **channels**, each made at the messenger by whoever the sheet named (the user where this session has no tool for it) with the sheet's members in it, accounts as people: membership is all an account needs (channels-and-pages.md "Channels").
+Produces the **channels**, each made at the messenger by whoever the sheet named (the user where this session has no tool for it) with the sheet's members in it, accounts as people, at Discord each named there once (channels-and-pages.md "Channels").
 Phase 5 does not wait for them.
 
 ### Phase 5: The board
@@ -137,7 +137,7 @@ A plan with no days or no goals cannot be counted, and the briefing says so.
 ### Phase S3: Briefing
 
 Produces the **briefing**, in this order: the decisions that wait, each with its person, its question in a line, since when and its address, for the user to answer or pass on; the reviews older than a day, by judge, with the task numbers, a person's beside the decisions and another reviewer proposed where an account judging is away past the day;
-the accounts not at work, with why and until when where the console says; the signs that work is with the wrong account, which the skill console-agent-task-assignment mends; the count and the proposal.
+the accounts that cannot work, with why and until when where the console says; the signs that work is with the wrong account, which the skill console-agent-task-assignment mends; the count and the proposal.
 
 Checkpoint: "Here is where the team stands.
 On your word I will: name <member> reviewer of <numbers>; <post this briefing in the channel you named>; keep the count as a new version of `notes/pace`.

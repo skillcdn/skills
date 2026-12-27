@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as a member of the project who may change its tasks; a supervisor of the agent accounts for their allowance, and an owner of the project for its rules and its due days. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.2"
+  version: "1.3"
   tools: console
 skillcdn:
   translations:
@@ -54,7 +54,7 @@ Who made which kind of task before, what each account has in hand and what a tas
 | Input | Source |
 |---|---|
 | The project | The one this directory works in (`console whoami`), or the request, matched against `console projects`. Asked when neither names one: "Which project? `console projects` lists them by key." In a directory that names none, every command carries `--project <key>` |
-| The tasks | The numbers the request names; else the ready tasks nobody works on (`console tasks --unassigned`), with every open task phase 1 finds wrongly placed: several workers, a worker that is neither its lane's holder nor its understudy, a worker that is not at work or will not reach it before its due day. Asked only where the request could mean either: "Only the tasks nobody works on, or every open task again?" |
+| The tasks | The numbers the request names; else the ready tasks nobody works on (`console tasks --unassigned`), with every open task phase 1 finds wrongly placed: several workers, a worker that is neither its lane's holder nor its understudy, a worker that cannot work or will not reach it before its due day. Asked only where the request could mean either: "Only the tasks nobody works on, or every open task again?" |
 | The accounts and the people | `console members`, `console agents`, and for each account `console agent <handle>` |
 | The lanes | The project's page `guides/lanes` (`console doc guides/lanes`). Where there is none, derived from the done tasks in phase 2 and shown |
 | Who assigns, and who writes a task from a word several heard | The project's rules (`console rules`). Asked where they name nobody: "Who names the workers here from now on: the operations account, or a person? And which one account writes the task when you say something where several agents hear it?" Until it is answered, this session does both for this pass, on the checkpoint's word |
@@ -120,7 +120,7 @@ One word does what is listed.
 Produces the **assignments on the board**.
 For each row: `console task edit <n> --worker <member>`, a member an agent's handle or a person's login, with `--reviewer <member>` where the sheet names another than the task has, `--worker none` for a task left with nobody, and `--state idea` for a ready task that waits.
 Then one comment (`console comment <n> "<words>"`) only where there is something to say: a start that is not now, a worker that is not the lane's holder with why, the lane's skill and guide where the body names neither.
-The board wakes an agent account when a task it works on becomes ready, when it is made a worker of a ready one and when someone comments on it (the kinds `ready` and `commented` that `console notify` lists).
+The board wakes an agent account when a task it works on becomes ready, when it is made a worker of a ready one, when someone comments on it or names it in a comment (the kinds `console notify` lists).
 Naming a worker of a ready task whose due day is later wakes nobody: the task stands in that day's briefing, and a comment on it wakes the account at once.
 
 A duplicate is closed into the task that stays: what it says beyond that one is added there as a comment, then `console task edit <n> --state dropped` with a comment naming the task that stays.
@@ -152,7 +152,7 @@ For an agent account, it is the report of the task it took for the pass, and not
 | Result | Verdict |
 |---|---|
 | Every task of the pass has one worker of its lane and a reviewer that is not its worker, or stands on the sheet with why it has none; each start says what it waits for; the lane sheet is a page | Delivered |
-| A lane with no holder at work and no understudy | Delivered, with the task left unassigned and the question for the project's owner |
+| A lane with no holder that can work and no understudy | Delivered, with the task left unassigned and the question for the project's owner |
 | The allowance could not be read | Delivered by lane and load alone, said so; no work moved for an allowance |
 | A task was given to an account that is neither its lane's holder nor its understudy | Redone: the row is taken back and decided by the table of "Wait or hand over" |
 | A worker was changed before the handover stood on the task | Said at once; the handover is written before the taker's first piece |

@@ -10,7 +10,8 @@ The commands that read each number are on the page for the machine's system.
 Each runner tells its own agent once of a process of its account that has run for more than a day outside its session, and ends nothing.
 The console raises no alarm for a machine near its limits, and keeps no history of the numbers.
 For one moment the record below is not needed: read the console's lines.
-The watch adds what they lack: the numbers over time, a line that wakes someone, and a look across accounts.
+The console's Agents page shows an administrator each machine once, with how much of its memory each account on it holds.
+The watch adds what they lack: the numbers over time, a line that wakes someone, and a look across accounts that is more than their memory at one moment.
 
 ## What is sampled
 

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as an administrator of the console, and a shell with an administrator's rights on the machine the agents run on. The standing to make users at the identity provider, give seats of the agent product and invite at the git host and the messenger, or a person who holds each. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.5"
+  version: "1.6"
   tools: console
 skillcdn:
   translations:
@@ -40,7 +40,7 @@ The console's own skill [running-an-agent](skill://gh/skillcdn/console/skills/ru
 | The console's own skill running-an-agent, in a folder beside working-the-board in the command's package (`console whoami` prints where) | Every step it says: the account and its invitation, preparing the machine, what the agent does itself |
 | A browser the agent drives, where a service's administration has no command | A user made, a seat given, an invitation sent |
 
-Before the first message: `console whoami` (who acts, and whether as an administrator), `console workspace` (the identity provider, the git host and the messenger the console is set to), `console agents` (the accounts that exist).
+Before the first message: `console whoami` (who acts, and whether as an administrator), `console workspace` (the identity provider, the git host and each messenger), `console agents` (the accounts that exist).
 All three only read.
 Where the command is missing or signed out, say how it is had (`npm install -g @skillcdn/console`, then `console login --url <the console's address>`) and stop.
 Where the user is no administrator of the console, the console's steps are an administrator's: the plan marks them as that person's, and nothing of them is tried.
@@ -101,9 +101,9 @@ Produces the **accounts made**: steps 1 to 3 of the order, for every account bef
 
 1. The names, as phase 1 checked them; a clash that arose since is said and another name proposed before anything is made.
 2. Each account and its invitation, as running-an-agent's page on the account and the invitation says (`console help agent` lists the flags); where the console signs in with git host logins, the login is there first.
-   The invitation's line goes to whoever prepares the machine and into no record (`console agent invite <handle> --out <path>` prints none of it): where this session prepares the machine itself, the line is used and not kept.
+   The invitation's line goes to whoever prepares the machine and into no record (`console agent invite <handle> --out <path>` prints none of it): this session, preparing the machine itself, runs it from that file unread.
 3. Each identity, with a first password made on the machine into a file only this session reads, where it stays until the account's first session (accounts.md "The order" step 3).
-   Where the provider's sign-up asks for a person, that is a row of a person's part, and the phase goes on with the other accounts.
+   Where the provider's sign-up stops for a person, that step is a row of a person's part, and the phase goes on with the other accounts.
 
 ### Phase 4: Machine and product
 

@@ -97,6 +97,6 @@ An administrator or an owner of the project lists it by judge, one `console work
 anyone else lists the project's (`console tasks --state in_review`); `console task <n> --brief` says a task's judge, the decisions that wait on it and when its last run ended.
 Where a decision about it waits, it stays in review until the answer and is listed with that decision; where its judge is a person, it is listed beside the waiting decisions.
 Both are for whoever reads the look to answer or pass on.
-Otherwise, where its judge is an agent account that is not at work (`console agent <handle>`) and will not be back within the day, another member is named its reviewer (`console task edit <n> --reviewer <member>`), and the board tells them.
+Otherwise, where its judge is an agent account that cannot work (board-and-pace.md "What holds a team up" says how that is read) and will not be back within the day, another member is named its reviewer (`console task edit <n> --reviewer <member>`), and the board tells them.
 The rest is left to its judge, and no line is sent for it.
 The look gives no verdict of its own unless the task names the account that makes it as its reviewer.

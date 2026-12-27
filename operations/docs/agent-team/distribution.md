@@ -41,7 +41,7 @@ A lane with no understudy says so: its work waits when its holder does.
   So the project's rules name the one account that writes tasks from such a word (planning, as a rule).
   It searches the board first (`console tasks --search "<words>"`), writes the task or adds to the one that exists, and says its number in the thread.
   The others write none: an account the word concerns answers the person about the matter, and what it knows beyond that goes on the task as a comment.
-  Where the writer is not at work, the assigner writes.
+  Where the writer cannot work, the assigner writes.
 - **Of two tasks for one request** the writer's stays, else the earlier, with what the other says beyond it moved there as a comment.
 
 ## The order a worker is chosen in
@@ -97,7 +97,7 @@ When a lane's holder cannot take a task now, or will not reach one it has in han
 | Its short window is spent, or nearly | Any | Wait. The task keeps, or is given, its worker and starts after the reset |
 | Its week is spent, or nearly | Not due before the reset | Wait in the same way, and say so on the task |
 | Its week is spent or nearly spent, the reset more than a day away | Due before the reset | Hand over to the understudy, whole. Where the lane has none, the due day is the project owner's to move |
-| Not at work for another reason | Due | Its manager looks first, as the console's skill running-an-agent says; then as the rows above |
+| Cannot work for another reason, and is not `interrupted` | Due | Its manager looks first, as the console's skill running-an-agent says; then as the rows above |
 
 A handover costs the taker's first pieces, some of which are turned down, the giver's reading of them, which spends the allowance it was to save, and the person's time when what they turned down before comes back.
 With the reset an hour away that is more than the wait; with the reset days away and the recipe written down, it pays.

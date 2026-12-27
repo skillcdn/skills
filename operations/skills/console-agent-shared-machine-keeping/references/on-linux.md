@@ -68,7 +68,7 @@ Either goes into the record of what runs.
   Security fixes that install by themselves with no restart are worth keeping; the restart is the keeper's, in its hour.
   Whether a management service of the organization can force more has no one reading: the machine's person is asked.
 - **Services that still run old code** after an install with no restart: `needrestart` lists them.
-  A runner among them is restarted by its account, in its own quiet moment.
+  A runner among them is restarted by its account, in its own quiet moment: what its sessions left running ends with its runner.
 - **Who can install:** an administrator: `id -nG <account>` names the group `sudo` or `wheel`.
 - **Restarting:** `sudo systemctl reboot`, which by its manual does not wait for open sessions when an administrator runs it.
   With lingering on, every runner comes back with nobody logged in; with a disk that asks for a passphrase at start, a person is there.

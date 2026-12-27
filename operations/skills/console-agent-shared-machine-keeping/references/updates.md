@@ -12,7 +12,7 @@ Three things can restart a machine without the keeper, and the plan says which a
 |---|---|---|
 | The system's own automatic install | On the machine | Off for installs that restart, where the keeper installs them itself; the small protective updates that install without a restart stay on |
 | A deadline from device management, where the machine is enrolled | At the management service, by its administrator, a person: not on the machine, and the machine's own switch does not hold it off | Read whether one stands, where the system's page says how, and ask what it requires and by when: a deadline that falls in working hours restarts the machine and cuts every agent at once (seen 2026-12). Where the keeper installs within the days the organization allows, the person removes the forcing or sets it past those days; every other setting of that service is left alone, since the machine may reach its network by one of them |
-| A fault: the power, the kernel, the process that draws the screen | Nowhere | The runners must come back by themselves ([runners.md](runners.md)), and each then brings back an agent whose turn the fault cut and wakes none that was at rest; the record's gap says how long it took |
+| A fault: the power, the kernel, the process that draws the screen | Nowhere | The runners must come back by themselves ([runners.md](runners.md)), and each then brings back an agent whose turn the fault cut, and wakes one that was at rest only for what was sent to it meanwhile; the record's gap says how long it took |
 
 ## Choosing when
 
@@ -29,7 +29,7 @@ Three things can restart a machine without the keeper, and the plan says which a
   As an illustration, on one machine the quiet ran from two to six in the morning at 0.7 of a core, and the day from nine to ten at night at twice that and more (2026-12).
   With no record yet, the early morning of the organization's time zone, asked once.
 - **Not while a turn is under way that someone waits on.**
-  Just before, read each account's state at the console and its processor share on the machine.
+  Just before, read each account's state at the console (`console agents` says `at work` or `free` of each that runs) and its processor share on the machine.
   The plan says, as the person's own choice, which it is for an account found at work: the install waits an hour, or goes on and the account's runner brings it back to its turn once the machine is up.
 - **One restart where the system allows it.**
   What needs a restart is installed together, and a restart that waits from an earlier install is taken in the same hour.
@@ -77,7 +77,7 @@ Three things hold everywhere:
 - The restart cuts the keeper's turn like any other, and the keeper's runner brings it back: once the machine is up, a runner hands an agent whose turn was cut one message, which says when and by what it was cut and names the last command it ran.
   So the keeper stays in its turn until the machine goes down: the command that restarts is the last that changes anything, and after it the keeper only reads the installer's state, a minute apart.
   Brought back, it runs nothing again before the first check of "Once it is back" has said whether the update is installed.
-  A runner brings back a turn that was cut and nothing else: a keeper at rest when the machine goes down is not woken.
+  A runner brings back a turn that was cut, and hands on what was sent to its account meanwhile: a keeper at rest when the machine goes down is not woken for the update.
   Where its turn will have ended by then, or its runner is older, a wake set before the command is the way back (`console agent wake me "<machine> is back: the checks of <folder>/notes.md" --in <twice the minutes away> --key machine-back`).
   Until the notes say that its runner brought the keeper back on this machine after a restart, the wake is set at every update as well, whatever the runner's version.
   A runner was seen to bring back a turn it was ended in, and not yet one that a restart of the machine cut (2026-12).
@@ -95,7 +95,7 @@ In the keeper's first turn after the restart, whether its runner or its wake beg
    The minutes go into the notes, for the next plan.
 3. Every runner: its service says it runs, and the console has heard from it since the restart (`console agent <handle>`).
    One that is not back is read at its service's log, and by running-an-agent's page for the system, whose last section is for a machine that is back.
-   An account the console shows as `Waiting` was cut more than once in a row, as in an hour with two restarts, and its runner goes on with it at the moment shown: nothing is to be mended.
+   An account the console shows as `interrupted` was cut more than once in a row, as in an hour with two restarts, and its runner goes on with it at the moment shown: nothing is to be mended.
 4. Every entry of the record of what runs: there, and ran since.
 5. The sampler writes again, and the alarm's job ended well.
    `stays.txt` loses its lines that are process ids, since every id is new: what an owner started again is asked about at the next look.

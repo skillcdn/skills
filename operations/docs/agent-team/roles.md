@@ -41,7 +41,7 @@ Operations keeps the board rather than a part of the product.
 It writes the week's goals and tasks from what the owner said, names every task's worker by its lane and its reviewer ([`distribution.md`](distribution.md)), looks over what has waited, sets up accounts and their memberships, and says to the team what changed.
 Its main session stays free for people and for the board, which a session deep in a long task of its own is not.
 
-Operations does not stand between two members who can reach each other: a worker asks the member who knows, and the board tells whoever is next.
+Operations does not stand between two members who can reach each other: a worker asks the member who knows, in a comment on the task that names them with `@`, and the board tells whoever is next.
 What operations passes on, it passes once it is settled, in one message that says what holds from now on, and where nothing is to be done at once as a word that waits (`console agent tell <handle> "<words>" --waits`, a supervisor's).
 It asks for an answer only where the answer changes what it does next.
 
