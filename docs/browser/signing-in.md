@@ -24,6 +24,7 @@ A site's family set that names the browser for its sign-in holds for that site.
 A sign-in made in `chrome` stays in that browser's own profile, so the work at the service is done there too.
 A check that the account is a person is carried through as [walls.md](walls.md) "A check that the visitor is a person" says.
 Beside these, a person is asked only for a sign-in the account does not hold (driven-browser.md "A person's sign-in") and for what only a person can give (an approval on another device, a code that reaches them alone).
+The approval that a refused frame's link asks for is the manager's, a person or an agent account ("Typing a secret").
 
 ## The page first
 
@@ -46,10 +47,11 @@ The calls are on the console's page ("A secret that goes into a page's field"); 
   The button that signs in is a real click, and a snapshot after it says whether the step was taken, the value shown as `[secret <name>]`.
   A refusal says the next step.
 - **In `chrome` on a Mac:** the product's own key tool pastes from the system's clipboard with the paste key (seen 2026-11).
-- **A field in a frame** is at the frame's host, and the relay types into it only where every page around it is at that host or at a domain above it.
-  A snapshot does not open a frame hidden from assistive technology (seen on Windows, 2026-11), so its field is named by `selector` and `frame`, as the console's page says.
+- **A field in a frame** is at the frame's host, and the relay types into it where every page around it is at that host or at a domain above it, is one beside it that the frame's own service names, or is one a supervisor of the account approved.
+  A snapshot does not open a frame hidden from assistive technology (seen on Windows, 2026-11), so the field of a frame of the page's own host is named by `selector` and `frame`, as the console's page says; for a frame of another host that page names the snapshot that gives its fields ids.
   Where a refusal names the page around the frame, the frame's own address, read from its element by a script, is opened as a page and the sign-in made there; in `chrome` a field in a frame is pasted into only so.
-  Where the service signs in only inside the page around it, that step is the manager's.
+  Where the service signs in only inside the page around it, the account, having come to that page by the service's own address, sends the refusal's link whole to its manager, who approves that page for that secret.
+  Once the console wakes it, it opens the page again and fills from a new snapshot; in `chrome`, where nothing refuses and no link comes, that step stays the manager's.
 
 ## Codes
 
