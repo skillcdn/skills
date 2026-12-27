@@ -85,10 +85,12 @@ the rules fire on the thresholds and not below; no log line and no rendered page
 
 ```markdown
 ## Admin
-Worker `<project>-admin` at https://<name>-admin.<subdomain>.workers.dev, bound to the same D1. Protected by Cloudflare Access (per-Worker setting; policy `<project>-admin - Production`, the operators' emails, kept out of this file); the Worker verifies the token (secrets ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_OPERATORS) and serves nothing without them.
+Worker `<project>-admin` at https://<name>-admin.<subdomain>.workers.dev, bound to the same D1.
+Protected by Cloudflare Access (per-Worker setting; policy `<project>-admin - Production`, the operators' emails, kept out of this file); the Worker verifies the token (secrets ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_OPERATORS) and serves nothing without them.
 Secrets (set with `npx wrangler secret bulk <file> --config admin/wrangler.jsonc`, mirrored in `admin/.dev.vars` except the Access pair): <names, generated or from where>.
 Migrations: `admin/migrations/`, applied with `npm run db:migrate:admin:remote` before deploying code that needs them.
-Deploys: <Workers Builds connection for admin/ | `npm run deploy:admin`>. Cron: hourly syncs, digest at <hour> <zone>.
+Deploys: <Workers Builds connection for admin/ | `npm run deploy:admin`>.
+Cron: hourly syncs, digest at <hour> <zone>.
 Operators: the Access policy (Workers & Pages > the Worker > the Access tab > Manage Access) and the secret `ADMIN_OPERATORS` on the admin Worker, kept the same; the addresses are not written in the repository.
 ```
 

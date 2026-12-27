@@ -53,7 +53,11 @@ The daily digest and the immediate alerts of monitoring.md "Alerts", sent throug
 Markets: <market: locale, currency, time zone of the account>.
 
 ## Measurement
-Datasets: <market: dataset id (public)>. Domain verification: <tag set, verified on <day> | waiting on the click>. Events: PageView, ViewContent (browser, public pages: <paths>); Lead at <moment>, InitiateCheckout at order creation, Purchase at settlement (server). Tokens: <market: dataset token generated on <day> | not yet, events off>. Test: `node scripts/meta/test-event.mjs <market> Lead <code>`.
+Datasets: <market: dataset id (public)>.
+Domain verification: <tag set, verified on <day> | waiting on the click>.
+Events: PageView, ViewContent (browser, public pages: <paths>); Lead at <moment>, InitiateCheckout at order creation, Purchase at settlement (server).
+Tokens: <market: dataset token generated on <day> | not yet, events off>.
+Test: `node scripts/meta/test-event.mjs <market> Lead <code>`.
 
 ## Accounts
 | Market | Account | Currency | Time zone | Status | Counts from | Page |
@@ -61,13 +65,22 @@ Datasets: <market: dataset id (public)>. Domain verification: <tag set, verified
 ## Campaigns
 | Campaign | Market | Ad set | Creative | Daily budget | Optimizes | Activated | Paused | Why |
 
-Specs: `scripts/meta/campaigns/*.json`. Create: `node scripts/meta/campaign.mjs <spec> --apply`; activate after the word with `--activate`.
+Specs: `scripts/meta/campaigns/*.json`.
+Create: `node scripts/meta/campaign.mjs <spec> --apply`; activate after the word with `--activate`.
 
 ## Rules
-<the parameters of src/config/ads.ts in plain words, and the review date>. Review: `node scripts/meta/review.mjs`. Sync: `node scripts/meta/sync-spend.mjs --remote` (the dashboard's cron runs it hourly once it exists); the employee token and the account mapping live in the local secrets file and on the dashboard Worker, never on the public site.
+<the parameters of src/config/ads.ts in plain words, and the review date>.
+Review: `node scripts/meta/review.mjs`.
+Sync: `node scripts/meta/sync-spend.mjs --remote` (the dashboard's cron runs it hourly once it exists); the employee token and the account mapping live in the local secrets file and on the dashboard Worker, never on the public site.
 
 ## Operator panel (spec)
-Campaign table (spend, impressions, clicks, CTR, CPC, frequency, learning status, site sessions, leads, orders, revenue, cost per order, ROAS on site revenue, Meta's purchases and ROAS beside them), per day and per market; the recommendations with their evidence and an apply button (pause, resume, budget within the step and the cap), confirmed and audited; the attribution funnel by campaign; the integration status (datasets and their last event from the dataset's stats, accounts with currency, time zone and status, the API version with its end date, the day each dataset token was generated as this file records it); the sync's last run and a sync button. The test event is sent from the shell with the script above, not from the panel, which holds no dataset token. A read-only token for the figures; the management token only where the panel changes campaigns.
+Campaign table (spend, impressions, clicks, CTR, CPC, frequency, learning status, site sessions, leads, orders, revenue, cost per order, ROAS on site revenue, Meta's purchases and ROAS beside them), per day and per market;
+the recommendations with their evidence and an apply button (pause, resume, budget within the step and the cap), confirmed and audited;
+the attribution funnel by campaign;
+the integration status (datasets and their last event from the dataset's stats, accounts with currency, time zone and status, the API version with its end date, the day each dataset token was generated as this file records it);
+the sync's last run and a sync button.
+The test event is sent from the shell with the script above, not from the panel, which holds no dataset token.
+A read-only token for the figures; the management token only where the panel changes campaigns.
 
 ## Done by a person
 <Page and payment method, the domain's Verify click, the dataset tokens, revoking the admin token when the campaign work from this machine ends, with the Business settings paths of the day>

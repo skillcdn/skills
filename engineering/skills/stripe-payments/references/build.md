@@ -305,7 +305,11 @@ the orders route refuses an unlocked subject and a member with an active plan, a
 ```markdown
 # Payments
 
-Stripe account <id, country, settlement currency>; API version <from the probe>. Mode: <sandbox only | sandbox and live>. Seller of record: <the business | Stripe (Managed Payments)>. Refund policy: <the policy>. Site tag: <tag>; account shared with: <no other site | the sites>.
+Stripe account <id, country, settlement currency>; API version <from the probe>.
+Mode: <sandbox only | sandbox and live>.
+Seller of record: <the business | Stripe (Managed Payments)>.
+Refund policy: <the policy>.
+Site tag: <tag>; account shared with: <no other site | the sites>.
 
 ## What is sold
 | Product | Kind | Grants | Prices | Lookup keys |
@@ -313,17 +317,29 @@ Stripe account <id, country, settlement currency>; API version <from the probe>.
 
 ## Stripe objects
 Sandbox: products <ids>, prices <ids>, promotion code <code> (test, free); webhook: the CLI listener locally, endpoint <id> at <url> while the deployed site ran on the sandbox key.
-Live: products <ids>, prices <ids>, webhook endpoint <id> at <url>. Keys: the runtime key on the Worker; the setup key rolled on <day>. Live check: <a real purchase of <product> and its refund on <day> | declined on <day> | not offered yet>.
+Live: products <ids>, prices <ids>, webhook endpoint <id> at <url>.
+Keys: the runtime key on the Worker; the setup key rolled on <day>.
+Live check: <a real purchase of <product> and its refund on <day> | declined on <day> | not offered yet>.
 Sync: `node scripts/stripe/sync.mjs` with the mode's key in `STRIPE_API_KEY` (creates or updates by id and lookup key).
 
 ## Flow
-Buy button on <page> -> POST /api/orders -> Stripe Checkout -> /pay/success -> POST /api/payments/confirm; backup and refunds through POST /api/webhooks/stripe (events: ...). The deployment's mode is STRIPE_MODE; nothing of the other mode settles.
+Buy button on <page> -> POST /api/orders -> Stripe Checkout -> /pay/success -> POST /api/payments/confirm; backup and refunds through POST /api/webhooks/stripe (events: ...).
+The deployment's mode is STRIPE_MODE; nothing of the other mode settles.
 
 ## Money
-Orders table: the funnel, with the checkouts that expired and the failed attempts' decline codes, which say why buyers did not pay; an order whose dispute took the money (a chargeback open or lost, not an inquiry) counts as refunded until the dispute is won. Settled revenue: Stripe's balance transactions (see the ledger page of the pack); the operator panel syncs them. Zero-amount orders are excluded from the numbers. On a shared account the ledger is read by this site's tag.
+Orders table: the funnel, with the checkouts that expired and the failed attempts' decline codes, which say why buyers did not pay; an order whose dispute took the money (a chargeback open or lost, not an inquiry) counts as refunded until the dispute is won.
+Settled revenue: Stripe's balance transactions (see the ledger page of the pack); the operator panel syncs them.
+Zero-amount orders are excluded from the numbers.
+On a shared account the ledger is read by this site's tag.
 
 ## Operator panel (spec)
-Orders list (search by email or id, status, amounts, discount, refund and dispute state, a paid order whose subject an earlier paid order already unlocked marked as paid twice, failed attempts, the PaymentIntent id linked to Stripe's dashboard page); checkouts started, expired and failed by day, with the decline codes; a refund action that calls POST /v1/refunds with the order's payment key, confirmed and audited; revenue by day and market from the ledger; webhook health (last events, the endpoint's status); subscriptions with status and period. A key with Balance Transactions Read, Charges Read, PaymentIntents Read and Webhook Endpoints Read for the figures; a key with Refunds Write and PaymentIntents Read only where the panel refunds.
+Orders list (search by email or id, status, amounts, discount, refund and dispute state, a paid order whose subject an earlier paid order already unlocked marked as paid twice, failed attempts, the PaymentIntent id linked to Stripe's dashboard page);
+checkouts started, expired and failed by day, with the decline codes;
+a refund action that calls POST /v1/refunds with the order's payment key, confirmed and audited;
+revenue by day and market from the ledger;
+webhook health (last events, the endpoint's status);
+subscriptions with status and period.
+A key with Balance Transactions Read, Charges Read, PaymentIntents Read and Webhook Endpoints Read for the figures; a key with Refunds Write and PaymentIntents Read only where the panel refunds.
 
 ## Done by a person
 <the dashboard checklist with the menu paths of the day, ticked as GET /v1/account shows them set>

@@ -54,11 +54,19 @@ Whoever edits a document reads it there, so that no other session pays for it:
 ## How a document is written
 
 - A fact is written once, in the document it belongs to, and the others link to it.
+  A copy met on the way is deleted in the change at hand, and a link left in its place.
+  The root `README.md` is the one summary kept on purpose: what the product is, and the commands the agreement's table also holds.
 - Prose is one sentence per line.
   The page renders the same, a search returns the sentence, and a diff shows the one that changed.
+- A sentence past 400 characters is broken where a clause ends, and a row of a table stays within 500.
+  The search an agent uses leaves a matching line past 500 characters out of its answer.
 - A table is only for what is looked up by a key and compared across rows.
   A cell holds a phrase, and what needs more goes in a list under the table.
+- A guide or a specification whose readers come for one part of it becomes a first page and a folder of its name.
+  The first page holds what every reader needs and a table of what each page answers, where the pages have their rows; a page holds one subject whole.
 ```
+
+The bound of a row is the one the console's own repository holds, and its reason was seen once: Claude Code's search answered a matching row of some 800 characters as an omitted line (2026-12).
 
 `docs/decisions.md` opens with its own rule:
 
@@ -72,6 +80,7 @@ A decision is expensive to undo, or something someone would reasonably propose t
 Behavior (a limit, a default, a wording) is written once, in the document that states it or, where none does, in the code.
 Its reason is in the commit, and in a comment beside it where the next editor would undo it.
 A change of behavior gets an entry all the same when you turned down an alternative the next person would try.
+An entry stays a few sentences, with no behavior in detail, no history and no measurements.
 
 Past 16 KiB the entries move to a page per area, `docs/decisions/<area>.md`, and this file lists the pages.
 
@@ -121,7 +130,7 @@ A file is added when its first content exists, never as an empty placeholder:
 | `SKILLCDN.md`, `studio.json`, `skills/<job>/`, `docs/start.md`, `docs/policy.md`, `docs/trials.md`, `formats/`, the unit's folder, the ledger, `scripts/` | The repository is a studio, one that keeps producing one kind of thing, running one kind of round, or both ([studio.md](studio.md)) | `git-studio-setup` |
 | `.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml` | The user asks for the skills in their tools through a connection of the host's own (agreement.md "The skills section") | `git-repo-setup`, on request |
 
-Each document added gets a row in `docs/README.md` (the pages of `docs/agreement/` one row together, since the agreement's last table names each) and, when it changes how work is done, a line in the agreement's documentation protocol, in the same commit.
+Each document added gets a row in `docs/README.md` (the pages of `docs/agreement/` one row together, since the agreement's last table names each, and the pages of a document that became a folder in its first page's table) and, when it changes how work is done, a line in the agreement's documentation protocol, in the same commit.
 
 ## What stays out
 

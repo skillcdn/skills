@@ -107,7 +107,7 @@ The operator's screen (cloudflare-admin-dashboard) and a support lookup read the
   Name it on the brief's line of what is kept, so that those runs, which read the project's documents and never this page, find it.
 - The test data: the rows of `results`, `mails`, the step counts and the lost-link attempts made while the deploy skill keeps the site closed.
   `docs/orders.md` lists them with their query.
-  The handover of phase 6 adds, in the deploy skill's terms, that `DEPLOY.md`'s Launch line names `docs/orders.md` beside `docs/payments.md` as the list of this test data, so that the opening (the deploy skill's launch page), a later run with no handover, finds them and cleans them with the payments' sandbox rows.
+  The handover of phase 6 adds, in the deploy skill's terms, that `DEPLOY.md`'s Launch section names `docs/orders.md` beside `docs/payments.md` as the list of this test data, so that the opening (the deploy skill's launch page), a later run with no handover, finds them and cleans them with the payments' sandbox rows.
 
 ## Checks
 

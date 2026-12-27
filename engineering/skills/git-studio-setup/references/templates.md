@@ -79,7 +79,10 @@ One per unit, at the path its entry names, outside the unit's folder, which the 
 ```markdown
 # <What the studio has made | tried | read>
 
-One row per <unit> from the moment it is started. `npm run new` adds the row and `npm run file` writes its state; `keys` are <two to four specific names of what is made | one name that joins the object with the change | one name that joins the scope with the period>, and a <unit> that holds a key of another row is made only on <the approver>'s word, kept in `note`. Search this table for a name; do not read it whole. The table ends this file.
+One row per <unit> from the moment it is started.
+`npm run new` adds the row and `npm run file` writes its state; `keys` are <two to four specific names of what is made | one name that joins the object with the change | one name that joins the scope with the period>, and a <unit> that holds a key of another row is made only on <the approver>'s word, kept in `note`.
+Search this table for a name; do not read it whole.
+The table ends this file.
 
 | slug | state | what | keys | who | note |
 |---|---|---|---|---|---|
@@ -155,11 +158,17 @@ skillcdn:
 ---
 # <The job, in the studio's words>
 
-One <unit> of <the studio>, from <its input> to `<the state this job ends in>`. This skill extends [<pack skill>](skill://<pack>/<area>/skills/<pack skill>/SKILL.md): load it first, every part, then apply what differs below. It holds only what this studio answers and does differently.
+One <unit> of <the studio>, from <its input> to `<the state this job ends in>`.
+This skill extends [<pack skill>](skill://<pack>/<area>/skills/<pack skill>/SKILL.md): load it first, every part, then apply what differs below.
+It holds only what this studio answers and does differently.
 
 ## Before anything
 
-Load the pack skill as served, every part, through the connection this session has to the pack: `console skill <area>/skills/<pack skill>/SKILL.md` in a checkout a console binds, `load_skill` where the host has the pack's connection, else `npx @skillcdn/cli@latest skill gh/<owner>/<pack> <area>/skills/<pack skill>/SKILL.md`. <Or, where this job uses one phase of it: read the pack's rules, the skill's hard rules and its phase "<name>", each as a section, as studio-know-how.md "A studio skill extends a pack skill" says.> Run it as written, with the answers and the differences below. Where it and this page disagree, this page holds for what it states. Where the pack skill no longer has what an answer names, say so and mend this page in the same session.
+Load the pack skill as served, every part, through the connection this session has to the pack: `console skill <area>/skills/<pack skill>/SKILL.md` in a checkout a console binds, `load_skill` where the host has the pack's connection, else `npx @skillcdn/cli@latest skill gh/<owner>/<pack> <area>/skills/<pack skill>/SKILL.md`.
+<Or, where this job uses one phase of it: read the pack's rules, the skill's hard rules and its phase "<name>", each as a section, as studio-know-how.md "A studio skill extends a pack skill" says.>
+Run it as written, with the answers and the differences below.
+Where it and this page disagree, this page holds for what it states.
+Where the pack skill no longer has what an answer names, say so and mend this page in the same session.
 
 ## Standing answers
 
@@ -184,7 +193,9 @@ Load the pack skill as served, every part, through the connection this session h
 
 ## The record
 
-Starts from `<state>`, written by `npm run new`. Sets `<state>` when <what is done>, and never `<person state>`. `npm run file` after each change of state.
+Starts from `<state>`, written by `npm run new`.
+Sets `<state>` when <what is done>, and never `<person state>`.
+`npm run file` after each change of state.
 ```
 
 ## docs/policy.md

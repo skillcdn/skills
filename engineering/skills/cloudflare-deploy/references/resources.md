@@ -175,7 +175,9 @@ which makes and deploys a new version from the active code and is followed by th
 ```markdown
 # Deploy
 
-Cloudflare account: <account name> (id in the configuration or the environment). Worker: `<name>`. Configuration: `<wrangler.jsonc or cloudflare.config.ts>`, CLI `<wrangler or cf>`.
+Cloudflare account: <account name> (id in the configuration or the environment).
+Worker: `<name>`.
+Configuration: `<wrangler.jsonc or cloudflare.config.ts>`, CLI `<wrangler or cf>`.
 Addresses: https://<name>.<subdomain>.workers.dev; https://<domain> (apex and www, or the one hostname) once attached, after which workers.dev is off.
 
 | Resource | Name | Binding | Notes |
@@ -185,19 +187,27 @@ Addresses: https://<name>.<subdomain>.workers.dev; https://<domain> (apex and ww
 
 ## Secrets
 Set with `npx wrangler secret bulk <file>` from a file outside the repository (the first deploy used `--secrets-file`), mirrored in `.dev.vars` (never committed).
-Required: <NAME> (generated), <NAME> (from <provider>; steps: ...). Unset for now: <NAME>.
+Required: <NAME> (generated), <NAME> (from <provider>; steps: ...).
+Unset for now: <NAME>.
 After a CLI secret change, check `npx wrangler deployments status`; rerun the build if the active version is older than the last build.
 
 ## Deploys
-Push to `main` builds and deploys (Workers Builds; build `npm run build`, deploy `<the deploy command>`, Node <major>). Any other branch gets a preview. Build variables: <NAMES>.
+Push to `main` builds and deploys (Workers Builds; build `npm run build`, deploy `<the deploy command>`, Node <major>).
+Any other branch gets a preview.
+Build variables: <NAMES>.
 Roll back: `npx wrangler rollback`, or the dashboard's Deployments tab.
 
 ## Launch
-`LAUNCH_STATE` in the configuration: <closed | open>. Routes that pass while closed: <list>. The operator's pass: the form at <path>, the key in <the file above the project>. To open: run the deploy skill again; its launch page says the order, and `docs/payments.md` whether the live check is done.
+`LAUNCH_STATE` in the configuration: <closed | open>.
+Routes that pass while closed: <list>.
+The operator's pass: the form at <path>, the key in <the file above the project>.
+To open: run the deploy skill again; its launch page says the order, and `docs/payments.md` whether the live check is done.
 
 ## Observe
-Logs: `npx wrangler tail <name>`, or the Worker's Logs tab. Analytics: Web Analytics in the dashboard.
+Logs: `npx wrangler tail <name>`, or the Worker's Logs tab.
+Analytics: Web Analytics in the dashboard.
 
 ## Token
-The local Cloudflare token lives in `.cf-token` (gitignored) and is exported as `CLOUDFLARE_API_TOKEN`; its permissions are the "always" list in the skill's tokens page. Rotate it from My Profile > API Tokens when a machine is lost.
+The local Cloudflare token lives in `.cf-token` (gitignored) and is exported as `CLOUDFLARE_API_TOKEN`; its permissions are the "always" list in the skill's tokens page.
+Rotate it from My Profile > API Tokens when a machine is lost.
 ```
