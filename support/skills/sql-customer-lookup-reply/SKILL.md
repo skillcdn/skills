@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs read access to the app's live database (for Cloudflare D1 an API token with D1 Read; for another database a read-only role) and a shell with its client. A checkout of the app's code helps to read what columns mean and to check plans locally; without one the schema is read from the database. Naming the ads needs the ad platform's read-only token; without it the report gives the ids. A deletion needs write access for that step, or the operator runs the statements.
 metadata:
   author: skillcdn
-  version: "1.4"
+  version: "1.5"
   tools: sql
 skillcdn:
   translations:
@@ -47,8 +47,8 @@ Without read access, give the steps for it and wait; the report cannot be made f
 Without the ad token, lookups.md says what the report gives instead.
 
 **Run live in part.**
-On a live app its reads by D1's query endpoint, the search for a guest's order at Stripe by time and amount, the reply after the three answers and one corrected result have held (2026-12).
-Not yet run live: the search at Stripe by address, the read of an ad's copy, a deletion and the check of stored objects, tested on a made-up SQLite schema and against local stand-ins alone; another database than D1 and the restricted Stripe key, not tested at all.
+On a live app its reads by D1's query endpoint, the search for a guest's order at Stripe by time and amount, the reply after the three answers, a few deletions under the operator's rule and one corrected result have held (2026-12).
+Not yet run live: the search at Stripe by address, the read of an ad's copy and the check of stored objects, tested against local stand-ins alone; another database than D1 and the restricted Stripe key, not tested at all.
 The first run of one of them says in its report whether it held.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
@@ -124,7 +124,8 @@ A corrected result goes by changes.md "A corrected result", which has its own pl
 Read [changes.md](references/changes.md) before this phase.
 Produces the **change record**: the rule the operator set for this kind of change, or set now when there is none; the plan over every table changes.md finds, statement by statement in its order, each with the rows it will change counted now, and the references and triggers it reads;
 one that reaches a kept table stops the plan there; stored objects are checked and listed for the operator to delete.
-Then stop: "This changes the live database and cannot be undone. <Each account it reaches, how it is tied to the requester, how they were confirmed.> <Per table: rows, deleted or unlinked; each table no key reaches, for you to decide; per store: the objects found or not, for you to delete at the dashboard afterwards.> <What is kept, why, for how long.> <The opt-out, where the rule has one.> OK?"
+Then stop: "This changes the live database and cannot be undone. <Each account it reaches, how it is tied to the requester, how they were confirmed.> <Per table: rows, deleted or unlinked; each table no key reaches, and each delete that reads a whole table, for you to decide;
+per store: the objects found or not, for you to delete at the dashboard afterwards.> <What is kept, why, for how long.> <The opt-out, where the rule has one.> OK?"
 Then one statement at a time, each one's changed rows checked against its count; an error stops everything.
 
 ### Phase 6: The reply
@@ -162,7 +163,7 @@ A defect the operator agreed to is filed where the app's work is tracked, with t
 | An order found by time and amount alone, with a second paid one that fits | Not the customer's until something tells the two apart (lookups.md); none is reported as theirs |
 | "No money reached us", with the attempt not matched by its id | Not said; the report says what was looked for |
 | A complaint that the result is wrong, and the result not checked against another source | No conclusion suggested; checked first, or said to be unchecked |
-| A statement whose plan scans a table, or searches an index without the key | Not sent; rewritten, or the route changed (lookups.md); in a change plan, a line no key reaches, for the operator |
+| A statement whose plan scans a table, or searches an index without the key | Not sent; rewritten, or the route changed (lookups.md); in a change plan, a line no key reaches, or a delete that scans a table referencing it, for the operator (changes.md) |
 | A read whose own duration passes about two seconds | Reading stops; the report says what was found and what was not |
 | A change statement that errors, or whose changed rows differ from its count | Everything stops; the operator is told which statement did what |
 | A change plan with a cascade, a trigger or a reference that reaches a kept table | Stopped there; the operator decides |
