@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git and the site's repository, and what the site needs to run locally. A browser the agent drives walks the screens; a way to start a fresh agent (a subagent tool, or a second session) gives the finders and the refuters, and without one the agent works alone in passes. Where the site takes payments, the vendor's test mode, with a test key of the person's, reproduces a finding about money. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: git
 skillcdn:
   translations:

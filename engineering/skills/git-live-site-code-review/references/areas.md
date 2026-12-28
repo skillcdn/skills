@@ -40,8 +40,9 @@ Follow each thing sold from the price on the screen to the row that unlocks it, 
 List what opens what: each way to sign in, each session, token, key and link, and for each what it is good for, for how long, and how it ends.
 
 - Does every route ask who is calling and whether this thing is theirs, the seldom used ones too: an export, a download, an older version of an API?
-- The same thing under another address: an encoded form, a trailing character, an old name, a second route.
+- The same thing under another address: an encoded form, a trailing character, another letter case or Unicode form, an old name, a second route.
   Does each layer (a proxy, a cache, the router, the database, the storage) read it the same way?
+  A rule that compares names letter by letter (a block list, a private path) misses one that the storage behind it takes for the same: ask for a blocked one in another case.
 - A token: wider than its purpose, never ending, alive after sign-out, a password change or the member's removal; shown in an address or a log.
 - A cached permission: how long does what was taken away still open, and is a cached answer keyed by who asked?
 - Sharing: what a link, an invitation or a role gives, to whom it can be passed on, how it is taken back.
