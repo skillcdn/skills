@@ -2,6 +2,7 @@
 
 A change to a customer's data is apart from the lookup: it runs only where the customer asked for it, under a rule the operator set, on the operator's word, one statement at a time.
 A withdrawal with deletion is the usual case; correcting an address, or moving a purchase to the account the customer now uses, goes the same way.
+Putting a right result in the place of a wrong one has its own, shorter way: "A corrected result" below.
 
 ## What it reaches
 
@@ -72,9 +73,36 @@ The object goes to `/dev/null`, never into a file.
 A key not found is listed as not found and never said to be deleted; any other status, such as an authentication error's, lists it as unknown, with the status; a key that fails its check is listed for the operator to look for.
 Another store is asked for by its own commands, read on the day, its values passed from files in the same way.
 
+## A corrected result
+
+Where the result the app gave was wrong, by a fault of the app's or an input the customer mistyped, and the operator grants a right one, the customer's page is mended without ever standing empty.
+No rule is asked for, only the operator's yes to this one row.
+
+1. **Made outside the live system**, into a file of the case folder, in the exact shape the old one has: by hand from the source that proved the old one wrong (lookups.md "A result the customer says is wrong"), or by a local copy of the app with the fault mended there first and its local database in the case folder.
+   A model's call that costs is estimated and asked first.
+   Never by deleting the old one so that the app makes it again: the customer's page is empty until it does, and for good where it fails.
+2. **Checked there:** against that source (with none, the stop says "on your word, not checked" in its place), and, where there is a local copy, on its page, in the customer's language, beside the old one.
+3. **The old one kept:** the whole row as it was, in a file, and each value the write replaces in a file of its own (`jq -j`).
+   They are kept until the customer is content or a day the operator names (two weeks in the one live run), and past the close they move to a folder of their own, `mkdir -p -m 700`, outside any repository and any temporary folder, which a system clears by itself.
+   The same statement with the values exchanged puts the old one back, with write access asked for again.
+4. **Then stop**, with whichever of the three answers is still open: "This replaces <what> on the customer's page: <old, in short> becomes <new, in short>, checked against <source>.
+   One row, and I keep the old one until <the day>, in a private folder on this machine, to put it back if needed.
+   OK?"
+5. **Swapped in one guarded write**, by "Running it" below: `UPDATE <usage table> SET <result column> = ? WHERE id = ? AND <result column> = ?`, its body made with the old value to the letter, only the other two losing a last line break:
+   `jq -n --rawfile sql swap.sql --rawfile n new.txt --rawfile i id.txt --rawfile o old.txt '{sql: $sql, params: [($n | sub("[\r\n]+\\z"; "")), ($i | sub("[\r\n]+\\z"; "")), $o]}' > body.json`.
+   An old value that is NULL is `IS NULL` in the statement, with no parameter.
+   Where the input was wrong too, input and result change in the one statement, each with its old value in the `WHERE`; a column that says the row is being made at this moment goes there too, with the value it has at rest.
+   1 changed row is right; 0 is a row that is no longer the one read: read it again, and ask again.
+6. **Read again** by its id: the new value stands and every other column is as in the kept row.
+   The operator looks at the page, by its link or the admin's view of it in the direct message, before the reply says it is mended.
+
+A result that lies in several rows, or in a stored object, is not swapped so: whoever keeps the code says how the app makes one again.
+
 ## Running it
 
-- Write access for this step alone: the write token of lookups.md "The secrets", made for it and deleted when it ends; or the operator runs the statements from the plan.
+- Write access for this step alone, asked for with the yes: "To run it I need a D1 Edit token for this step, which you delete afterwards; or I give you the statements in a file to paste into the database's console at the dashboard."
+  The token is `.cf-write-token` of lookups.md "The secrets".
+  A statement the operator runs has its values written in by jq, each as `"\u0027" + ($n | gsub("\u0027"; "\u0027\u0027")) + "\u0027"`, SQL's quoted text, and the operator is asked for the number of changed rows the console shows.
 - One statement at a time, by the route of lookups.md "The read route" with the write token (on D1 its header, at the query endpoint), each statement and its values from their files as lookups.md "Values, files and logs" says.
   The changed rows the database returns (`meta.changes` in D1's answer; not `meta.rows_written`, which counts the index writes too) equal the line's count, or everything stops and the operator is told which statement changed what.
 - The stored objects are the operator's to delete, at the dashboard, once the statements have run, and a suppression list the rule names theirs to add the address to: the message after the last statement lists them again by store and key, with the list, and the operator says which were deleted and whether the address was added.
@@ -82,7 +110,7 @@ Another store is asked for by its own commands, read on the day, its values pass
   A write that timed out or lost its connection is unknown, not failed: its rows are counted again, by a read, before the operator is told ([d1.md](/engineering/docs/cloudflare/d1.md) "Writes are not retried for you").
 - Afterwards, count again: no row of the person left in any table above where the rule deletes; the kept rows with no link; the address in the app's own opt-out table where the rule put it there, and on a service's list as the operator said.
   Each line marked not reachable by a key is named with what the operator decided for it, and its rows are said to be not counted unless the scan they chose ran.
-- Nothing here is undone by this skill.
+- Nothing here is undone by this skill, but for a corrected result, whose old row is kept.
   D1 itself offers Time Travel: a restore of the whole database to a minute within the last 30 days (7 on the Workers Free plan), which overwrites everything written since, every other customer's writes too (D1's documentation, read 2026-12).
   Whether to use it is the operator's; no step here relies on it.
 

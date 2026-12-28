@@ -75,7 +75,7 @@ Each secret is one line in a file of its own there, saved by the person or given
 | `.cf-read-token` | Read the D1 databases of the app's account | Steps 1 to 4 of [tokens.md](/engineering/docs/cloudflare/tokens.md) "The steps the user takes" with no template and one row, Account, D1, Read, on the app's account |
 | `.cf-check-token` | Read the R2 or KV objects a change plan lists, for that check alone | Steps 1 to 4 with one row, Account, Workers R2 Storage, Read, or Account, Workers KV Storage, Read, on the app's account, made only once a change plan lists objects in that store ([changes.md](changes.md)); deleted by the person at the token page when the case closes, and its file removed |
 | `.cf-write-token` | Write them, for a change alone | Steps 1 to 4 with one row, Account, D1, Edit, on the app's account, and no other; deleted by the person at the token page when the step ends, and its file removed |
-| `.stripe-read-key` | Read Checkout Sessions | A restricted key the operator creates at Stripe's dashboard with Checkout Sessions Read alone, for a guest's order (not tried by this skill) |
+| `.stripe-read-key` | Read Checkout Sessions, and the attempts at a payment where a case needs them | A restricted key the operator creates at Stripe's dashboard with Checkout Sessions Read alone, for a guest's order; with Payment Intents Read and Charges Read too, for "A payment with no address, or one the app does not show" (the live runs read these lists with another key, so neither set is tried) |
 | `.meta-read-token` | Read the ads (`ads_read`) | As "Ad ids to names and copy" says, where the app's local secrets file does not hold one |
 
 Step 5 there saves a token as `.cf-token` in the app's folder; these are saved instead as `<secrets>/<file>` of this table, never as `.cf-token`, which is the app's deploy token and would be overwritten.
@@ -148,6 +148,75 @@ a guest's orders are said to be none only after the last page (the calls were se
 What was paid is `amount` less `discount_amount`: the pack's schema keeps the price in whole units and the discount apart, and the unit `refunded_amount` is kept in is read in the code that writes it.
 An order with `livemode` 0 is a test order and is said so.
 
+## A payment with no address, or one the app does not show
+
+A message often holds a card's or a wallet's notice and no address.
+The time and the amount are asked for where it lacks one of them, and the payment is looked for at the payment provider first; the database is read only then, by the order's key.
+Never the other way round: the orders have no index on a time and an amount, so that search would scan them.
+
+`since.txt` and `until.txt` hold the earliest and the latest moment the notice allows, in UTC (`2026-03-05T06:30:00Z`): the same moment twice where it shows the minute, the hour's or the day's two ends where it shows no more.
+A "today" is the day of the mail, and a time with no zone is read in the operator's, said so in the report.
+`amount.txt` holds the amount as the provider counts it: in the currency's smallest unit, whole for a currency without decimals (Stripe's API reference, read 2026-12).
+A Checkout Session is created when the checkout opens, before the payment, so the window begins well before the notice:
+
+```sh
+jq -Rj 'fromdateiso8601 - 7200' since.txt > from.txt
+jq -Rj 'fromdateiso8601 + 600' until.txt > to.txt
+printf 'Authorization: Bearer %s\n' "$(tr -d '\r\n ' < <secrets>/.stripe-read-key)" | curl -sG https://api.stripe.com/v1/checkout/sessions -H @- --data-urlencode "created[gte]@from.txt" --data-urlencode "created[lte]@to.txt" -d limit=100 | jq --rawfile a amount.txt '{error, has_more, last: .data[-1].id, hits: [(.data // [])[] | select(.amount_total == ($a | gsub("[^0-9]"; "") | tonumber)) | {id, created, currency, status, payment_status, payment_intent, order: (.client_reference_id // .metadata.order_id)}]}' > window-1.json
+```
+
+- The window holds other customers' payments: jq keeps the ones of that amount, without a name or an address, and nothing else of the answer is saved or shown.
+- An `error` that is not null is Stripe's, and says what is missing.
+  While `has_more` is true, `jq -j .last window-<n>.json > after.txt` and the same call with `--data-urlencode "starting_after@after.txt"` read the next page.
+- A live run searched so with a script (2026-12); these lines themselves, and the ones below, were run against a local server and made-up answers alone.
+- With another provider, its own list of payments by time is read in its documentation on the day and filtered in the same way; without a key, the operator searches its dashboard by the time and the amount and gives the payment's id.
+
+What the hits say:
+
+- **One `paid` session:** its `order` is the order to read.
+  Paid there and paid in the app, the case goes on as any other.
+  Paid there and `pending` or missing in the app, the money reached the seller and the customer got nothing: the product's fault (a webhook missed, an order left open), and the report's first line.
+  Mending that order is not a write of this skill: the app's keeper has the provider send its event again, or settles the order the app's own way; a refund is the operator's.
+  Where the result is wrong too, it is corrected first: opening the order may make its paid part at once, from the same fault.
+- **Two or more `paid`:** none is the customer's until something tells them apart: the minute, the product they name, or the card's last four digits or the wallet's name, which the attempts below give, joined by `payment_intent`.
+  Where nothing does, the operator asks the customer; a reply about the wrong one tells a customer of another's order.
+- **None `paid`, some `open` or `expired`:** the attempts below.
+  A checkout opened twice leaves a session each time, so several of these may be one customer's.
+- **No hit:** the window is widened once, to a day before; a customer who paid in another currency than the app's saw another amount than `amount_total`.
+  Then the attempts below are read, since a payment made outside Checkout has no session: a charge there that `succeeded` reads as a paid session.
+  With nothing there either, stop: "I found no payment of <amount> between <from> and <to>, <zone>.
+  Could you ask them for the address they signed in or paid with, the link to their result, or the payment's number on the notice?"
+
+The report says the order was found by its time and amount, not by the writer's address: whether the writer is the buyer is the operator's to judge.
+
+The attempts are the same window at `/v1/payment_intents`, with the last charge of each beside it, which says by what they paid and why it failed:
+
+```sh
+printf 'Authorization: Bearer %s\n' "$(tr -d '\r\n ' < <secrets>/.stripe-read-key)" | curl -sG https://api.stripe.com/v1/payment_intents -H @- --data-urlencode "created[gte]@from.txt" --data-urlencode "created[lte]@to.txt" -d "expand[]=data.latest_charge" -d limit=100 | jq --rawfile a amount.txt '{error, has_more, last: .data[-1].id, hits: [(.data // [])[] | select(.amount == ($a | gsub("[^0-9]"; "") | tonumber)) | {id, created, currency, status, charge: (.latest_charge | .payment_method_details as $m | {id, created, status, failure_code, method: $m.type, last4: $m[$m.type // ""].last4})}]}' > attempts-1.json
+```
+
+- A session with no attempt is a checkout that was opened and left: it shows in the list of sessions alone.
+- A charge that `failed`, from a wallet the customer opened and never approved, is written as expired about an hour after the wallet was opened (seen on a live account, 2026-12; Stripe's pages name the codes and not the hour).
+  Its `created` less that hour is when the customer was at the wallet, and is what is compared with the time they give.
+- "No money reached us" is said only of an attempt matched by its id: written to a file and sent as `payment_intent` to the list of sessions, it gives the session and its order.
+  That order is theirs only where it, or the usage record it names, agrees with something they wrote (the product, what they entered): an expired charge of about the right time and amount may be another customer's.
+
+## A result the customer says is wrong
+
+Where the complaint is that the result itself is wrong, what the rows hold cannot answer it: they show what the app computed, not whether it is right.
+Before any conclusion, compute it again from what the customer entered, by a source that is not the app's: a published table, another library, the rule worked by hand.
+A result written by a model is checked in what can be checked: the facts and figures it was given, and whether the text agrees with them.
+
+- Check first that the input stored is the input the customer means.
+  Where their message does not say, the report gives what was stored, for the operator to ask: "The app has <what was stored>.
+  Is that what they meant to enter?"
+  An input the app read wrongly is the app's fault; one they mistyped is not, and a result for the right one is the operator's to grant.
+- Where the two agree, the report says so with the source; where they differ, it says which is right and why, and for which other inputs the same fault would show, since every customer with one of those has it too.
+- Where schools of the craft differ, name the one the app follows and whether it says so to its customers.
+- Where no such source is at hand, the report says the result was not checked.
+
+A result the operator wants mended is [changes.md](changes.md) "A corrected result"; the fault in the product is filed for whoever keeps the app.
+
 ## From the orders to what they did
 
 ```sql
@@ -160,13 +229,14 @@ SELECT role, content, created_at FROM <message table> WHERE <usage id column> = 
 - Gather the usage records of every order, and of the member where an index on the usage table's member column serves it, and read each by its id.
 - Select the columns the question needs: what was entered, what it produced, how they came, a lock, how far it was used.
   Not a column of click ids, addresses or an IP (`orders.attribution`): no reply needs them.
+  Only a corrected result reads a whole row, to keep it ([changes.md](changes.md)).
 - Count a usage record's messages before reading them, and read those the question needs.
 - Two orders stand side by side: what differs between them (often one field of the input) and how much of each was used (how far it was read, how many messages).
 
 ## The pace
 
 - One statement at a time, a second or two apart.
-  A statement whose own duration (`meta.duration` on D1, in milliseconds by D1's documentation, read 2026-12, not yet seen in a live answer by this skill) passes about two seconds, 2,000 there, ends the reading;
+  A statement whose own duration (`meta.duration` on D1, in milliseconds, in the endpoint's `result[0]`, seen live 2026-12) passes about two seconds, 2,000 there, ends the reading;
   the command is not timed, since the network's time is in it and Wrangler's start alone takes seconds: the report says what was found and what was not, and the statement is not tried again in another form on the live database.
 - Small statements, each on one table by its key, rather than one wide join: a wide join run for an analysis once kept a live database busy until customers' requests failed.
 - D1 returns what a statement cost with its rows (`meta.rows_read` and `meta.duration`, as D1's documentation names them; read the answer's own field names).

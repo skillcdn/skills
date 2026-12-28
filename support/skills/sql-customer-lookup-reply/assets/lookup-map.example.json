@@ -31,7 +31,7 @@
       "table": "<usage table>",
       "byId": "SELECT <columns> FROM <usage table> WHERE id = ?",
       "byMember": "SELECT id FROM <usage table> WHERE member_id = ?",
-      "columns": ["<input>", "<result>", "utm_source", "utm_campaign", "campaign_id", "adset_id", "ad_id", "<lock>", "<how far used>"]
+      "columns": ["<input>", "<result>", "utm_source", "utm_campaign", "campaign_id", "adset_id", "ad_id", "<lock>", "<being made>", "<how far used>"]
     },
     "message": {
       "table": "<message table>",
@@ -44,6 +44,7 @@
       "payment_events": "order_id; idx_payment_events_order"
     }
   },
+  "paymentProvider": "<e.g. stripe; .stripe-read-key; where a session carries the order id; the unit its amounts are in>",
   "references": "<each REFERENCES clause on these tables, with its ON DELETE or ON UPDATE action or none, and each trigger; or none>",
   "stores": {
     "<binding, e.g. BUCKET>": "<bucket name>, <its jurisdiction where the binding has one>: <each key form and the column or id it is made from, e.g. uploads/<usage id>.png from <usage table>.image_key>; listed for the operator to delete, never deleted by the agent"
@@ -58,6 +59,7 @@
     "platform": "meta",
     "tokenFiles": [".meta-read-token"]
   },
+  "hears": "<the report before each reply | the finished reply alone where the standing answers cover the case>",
   "standingAnswers": {
     "<kind of case>": {
       "conclusion": "<grant | refuse | comfort only>",

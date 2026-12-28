@@ -460,11 +460,13 @@ Every skill in the pack has a section here.
 
 ### "Look this customer up and draft the reply."
 
-- You get: from a customer's message (a screenshot of their mail, a forwarded mail, pasted text), a short report from your live app's own database, its finding in the first line:
+- You get: from a customer's message (a screenshot of their mail, a forwarded mail, pasted text, or only a card's or wallet's notice), a short report from your live app's own database, its finding in the first line:
   which account and orders are theirs, what they entered and received and how much of it they used (two orders side by side), how they came (the ad, its campaign and the words it said), the money and what a refund would take back, and what bears on your decision though you did not ask.
   Then three questions before a word is drafted: the conclusion (grant, refuse, comfort only), the tone (explain, ask understanding, apologize) and what not to say, the reply saying nothing of their records having been read unless you choose it.
   Then a reply ready to paste and send, in the customer's language with its meaning in yours.
   A deletion they asked for is its own step, under your rule: every account and table it reaches named for your yes, counted before and checked statement by statement, payment records kept or unlinked and the address put on the opt-out list as the rule says, the files it stores and other services' copies listed for you to clear.
+  A result that proves wrong against another source is put right on your yes, the old one kept for a while to put back.
+  Once you have answered for a kind of case, you may have the finished reply alone.
   The customer's files are removed at the end.
   Nothing is sent by the agent, and every read is a light one by an index.
 - Skill: [`support/skills/sql-customer-lookup-reply/`](/support/skills/sql-customer-lookup-reply/SKILL.md)

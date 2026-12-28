@@ -45,7 +45,7 @@ A change to those tables (a column, an index, a status, how a time is written) i
 
 ## The support lookup's seam
 
-`support/skills/sql-customer-lookup-reply` reads one customer's rows in the tables the engineering skills leave (`members` from the new-app skill, `orders` from `stripe-payments`, the ad columns `meta-ads-setup` adds to the usage row) and changes them only in a deletion the customer asked for.
+`support/skills/sql-customer-lookup-reply` reads one customer's rows in the tables the engineering skills leave (`members` from the new-app skill, `orders` from `stripe-payments`, the ad columns `meta-ads-setup` adds to the usage row) and changes them only where the customer asked for a deletion or a correction, or a result proved wrong.
 It links `d1.md` and `tokens.md` from the phases that read them and names those tables, their indexes and the one that is missing (`orders.buyer_email`) in its own `references/lookups.md`.
 A change to those tables (a column, an index, how an address is written) is mirrored there in the same change, since the lookup's statements are planned against that shape.
 
