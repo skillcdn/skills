@@ -24,7 +24,7 @@ An ordinary account reads all of these but the two marked.
 | Sleep, restart after a power failure | `pmset -g` | `sleep 0` with what prevents it (each runner keeps a `caffeinate`), `autorestart 1` |
 | Disk lock at a restart | `fdesetup status` | With FileVault on, a person unlocks the disk at the machine after every restart, before anything runs |
 | Device management | `profiles status -type enrollment` | Whether the Mac is enrolled: a service that can then force an update ("Updates") |
-| Who is at the screen | `who`; `stat -f %Su /dev/console` | A `console` line is a graphical login; `root` owns `/dev/console` when the Mac waits at its login window. Each account but `root` that owns a `loginwindow` process has a graphical login |
+| Who is at the screen | `who`; `stat -f %Su /dev/console` | A `console` line is a graphical login; `root` owns `/dev/console` when the Mac waits at its login window. Each account but `root` that owns a `loginwindow` process has a graphical login. That process decides who is there now: `who` still named a login that had ended two days before (2026-12) |
 | Who was at the screen | `last console` | Each graphical login with its start and end. It can name one that was none: after an update's restart it showed a login of three days for an account that never had more than 156 processes, where a login made it 400 to 550. It can also end one that is still open, when the screen passes to another account. The record's process count decides |
 | Automatic login | `defaults read /Library/Preferences/com.apple.loginwindow autoLoginUser` | The account's name where it is on; an error that the key is not found where it is off |
 
@@ -48,6 +48,14 @@ As an illustration, by the example script's `leftovers` on a Mac of 24 GB (resid
 A login at the screen nobody uses is therefore the first thing to give back on a Mac that is short of memory.
 It ends by logging out at the screen, which a person does, or with a restart; it takes along whatever was started in it.
 Once every runner is a daemon, no account needs one, and automatic login is turned off by the machine's person (System Settings, Users & Groups).
+
+With nobody logged in at the screen, a Mac may be busy for nothing: on one Mac `audiomxd` and `configd` took a core between them on macOS 27.2 and 27.3, by its record in every stretch with no login and in no other (2026-12).
+Others report the same in [Apple's forum](https://developer.apple.com/forums/thread/865453), with no answer from Apple when it was read (2026-12).
+It shows as a rest row that never falls, and the process table names the two.
+Restarting `audiomxd` or the Mac did not end it; a login at the screen did, for more memory than it was worth.
+Where the load stays over the cores for it, an administrator, on the yes of the machine's person, moves `audiomxd` to the background class: `sudo taskpolicy -b -p <pid>`.
+It then takes as much processor time as before, but at the lowest priority (4, from `ps -o pri`), so that it yields to the agents' work, until it starts anew.
+Else it stays, with a dated line in the notes, and is looked at again after the next system update.
 
 ## What keeps a runner
 
@@ -137,7 +145,7 @@ An account that never logged in at the screen has never answered the system's pr
 - **A locked disk.**
   With FileVault on, the person who unlocks it is part of the plan, once for each restart.
   `sudo fdesetup authrestart` restarts once without the unlock; it was not run here, and whether the installer's own restart can use it was not seen.
-- **After:** `sw_vers` for the version, `last reboot` for the times, `launchctl print system/<label>` for each runner, `softwareupdate -l` for nothing left, `who` for nobody at the screen.
+- **After:** `sw_vers` for the version, `last reboot` for the times, `launchctl print system/<label>` for each runner, `softwareupdate -l` for nothing left, no `loginwindow` process but `root`'s for nobody at the screen.
 
 ## The watch without a console
 
