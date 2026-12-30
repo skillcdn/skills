@@ -89,7 +89,7 @@ The **window** runs from the comparison day less the lookback to the end of the 
    The lookback starts at seven days; the first report sets it from the paid statement's rows, which carry both times: the smallest number of days that covers the session-to-order gap of nearly all of last week's paid orders.
    A shorter lookback moves one bound and no plan; the local count is run once more with it, and the fold notes each paid order that fell outside.
 5. **Paid, once for the eight days ending with the day.**
-   `SELECT o.id, o.status, o.paid_at, o.created_at, o.amount, o.discount_amount, s.created_at, s.locale, <the session's columns> FROM orders o LEFT JOIN sessions s ON s.id = o.subject_id WHERE o.status IN (?, ?, ?) AND o.paid_at >= ? AND o.paid_at < ? AND o.livemode = ? LIMIT <max_rows_per_statement + 1>`, and an answer that reaches the limit stops the run.
+   `SELECT o.id, o.status, o.paid_at, o.created_at, o.amount, o.discount_amount, s.created_at AS session_at, s.locale, <the session's columns> FROM orders o LEFT JOIN sessions s ON s.id = o.subject_id WHERE o.status IN (?, ?, ?) AND o.paid_at >= ? AND o.paid_at < ? AND o.livemode = ? LIMIT <max_rows_per_statement + 1>`, and an answer that reaches the limit stops the run.
    One statement serves the day, the comparison day and the seven days of the ratio; each row is put in its business day by its own `paid_at`.
    `status IN (...)` searches the index once per status; `status != 'pending'` scans the table.
 6. **Sent marks.**
@@ -137,6 +137,7 @@ an ad with sessions and no sale on the day; a campaign stopped two days before t
 The platform's side is a file in the shape of its answer, never a call.
 On the local database a statement runs from its `.sql` file (`sqlite3 -json <database> < <n>.sql`) and its answer is saved as `<n>.out.json` in a CLI's shape, `[{"results": <the rows, [] where sqlite3 prints nothing>}]`, which the script's `rows` and `fold` read;
 the migrations read needs the bookkeeping table (`d1_migrations`: `id`, `name`, `applied_at`), made by hand with the files' names, since `sqlite3` keeps none.
+A shell with no `sqlite3` builds the database, prints each plan and writes each answer in that shape with Node's own SQLite ([d1.md](/engineering/docs/cloudflare/d1.md) "A shell without sqlite3 or jq, and Git for Windows").
 
 ## The live route
 
@@ -147,7 +148,7 @@ It is set on each call alone, so that neither an exported deploy token nor a CLI
 The account and database ids come from the spec and are checked as ids (hexadecimal and hyphens) before they go into a URL.
 
 One statement a call, sent from its numbered file; files are named by number, never by a key.
-The run folder the spec names holds them: made private once (`mkdir -m 700 <run folder>`), with a new folder in it for each read, since `files` refuses one that holds answers.
+The run folder the spec names holds them: made private once (`mkdir -m 700 <run folder>`; on Git for Windows, where that command exits 1, as d1.md "A shell without sqlite3 or jq, and Git for Windows" says), with a new folder in it for each read, since `files` refuses one that holds answers.
 What a command logs stays there too: Wrangler writes its debug log, the `--json` answers in it, to a folder of its own and keeps it 30 days unless `WRANGLER_WRITE_LOGS=false` (from 4.91; an older Wrangler keeps it without end and knows only `WRANGLER_LOG_PATH`, from 3.17, which puts it where it names;
 changelog, checked 2026-12), and npm logs each `npx` command line, values and all, under `~/.npm/_logs` (both checked 2026-12), so every `npx` line carries `WRANGLER_WRITE_LOGS=false WRANGLER_LOG_PATH=<run folder> npm_config_logs_dir=<run folder>`; never `npm_config_logs_max=0`, which deletes the user's own npm logs.
 The routes, the first the default, a CLI where curl is missing or the endpoint refuses the token:

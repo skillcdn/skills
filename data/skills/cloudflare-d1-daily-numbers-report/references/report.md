@@ -19,7 +19,7 @@ while IFS=: read -r n market rest; do
   id=${rest%%@*}; from=; case $rest in *@*) from=${rest#*@};; esac
   printf %s "$id" | grep -Eqx 'act_[0-9]+' || { echo "account $n: not act_ and digits, not read"; continue; }
   since=$(printf '%s\n' <comparison day> "$from" | sort | tail -n 1)
-  mkdir -m 700 <read folder>/$n.part; ok=1
+  mkdir <read folder>/$n.part; ok=1    # inside the run folder, which is private already
   if [ "$(printf '%s\n' <day> "$since" | sort | tail -n 1)" != <day> ]; then
     printf '{"data": []}' > <read folder>/$n.part/0.json    # counts for the project from after the day
   else
@@ -108,7 +108,7 @@ In the file, a cell that begins with `=`, `+`, `-`, `@`, a tab or a carriage ret
 ## What is kept
 
 In the project: the spec, the script where Python is there, and `docs/daily-numbers.md`.
-Outside the repository, in the run's own folder, made private (`mkdir -m 700`): each day's numbers as JSON, its rows as CSV and what each statement read (`cost-<day>.json`, the next morning's `PREVIOUS.json`), which are the record a later question ("what did Tuesday show") is answered from without reading the database again, and the next morning's comparison.
+Outside the repository, in the run's own folder, made private as reads.md "The live route" says: each day's numbers as JSON, its rows as CSV and what each statement read (`cost-<day>.json`, the next morning's `PREVIOUS.json`), which are the record a later question ("what did Tuesday show") is answered from without reading the database again, and the next morning's comparison.
 A held report (`held-report-<day>.md`) is kept there and never sent.
 Answers of single statements, the insights pages and Wrangler's and npm's logs there are removed once folded.
 

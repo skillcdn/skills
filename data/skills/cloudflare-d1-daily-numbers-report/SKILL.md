@@ -2,10 +2,10 @@
 name: cloudflare-d1-daily-numbers-report
 description: Sends a team each morning yesterday's numbers from a live web app's own database, by ad source, campaign and ad, sessions, checkouts and paid orders against the same weekday a week earlier. Use when a user says "send the team yesterday's numbers every morning", "a daily report for the marketers", "sessions, checkouts and sales by ad", "compare the purchases Meta reports with our orders" or "why does the ad platform show more sales than we have". Reads the tables cloudflare-new-app, stripe-payments and meta-ads-setup leave in a D1 database. An operator's screens and digest are cloudflare-admin-dashboard; deciding on ads from the platform's figures is meta-ads-setup. Each statement is proven on a local copy of the schema to stay on an index before it touches the live database, counts are checked another way, the platform's purchases stand beside the site's as a ratio, and the agent's own schedule posts to the team chat. Nothing in the app changes but on the admin route the user picks; no paid service is used.
 license: MIT
-compatibility: Needs sqlite3, curl for D1's query endpoint (or Node.js for the project's Cloudflare CLI), Python 3.9 or later or Node.js to write the request bodies, a checkout of a project whose live database is Cloudflare D1, a read token for it and network access to the Cloudflare API. The ad platform's side needs its read-only token and its reporting API; without it the report carries the site's side alone. A morning schedule needs a host that starts the agent at an hour and a chat it posts in.
+compatibility: Needs sqlite3 or Node.js, curl for D1's query endpoint (or Node.js for the project's CLI), Python 3.9 or later or Node.js to write the request bodies, a checkout of a project whose live database is Cloudflare D1, a read token for it and network access to the Cloudflare API. The ad platform's side needs its read-only token and its reporting API; without it the report carries the site's side alone. A morning schedule needs a host that starts the agent at an hour and a chat it posts in.
 metadata:
   author: skillcdn
-  version: "1.1"
+  version: "1.2"
   tools: cloudflare
 skillcdn:
   translations:
@@ -34,11 +34,11 @@ The database serves customers while it is read, so every statement is proven to 
 | What | Used for |
 |---|---|
 | A checkout of the project with its migrations, its Cloudflare configuration (a Wrangler file, or the typed `cloudflare.config.ts`) and the records the pack's skills leave (`DEPLOY.md`, `docs/payments.md`, `docs/ads.md`) | The inventory: tables, columns, indexes, the database's name and id, the locales and markets |
-| A shell with `sqlite3` | The local database the statements are proven on |
+| `sqlite3`, or Node.js (reads.md) | The local database the statements are proven on |
 | A Cloudflare API token with D1 Read on the one account and nothing else, made as reads.md "The live route" says from the token page of [tokens.md](/engineering/docs/cloudflare/tokens.md), kept in `.cf-read-token`, apart from the deploy token. The project's `.gitignore` lists `.cf-token` alone: add `.cf-read-token` to it, as a shown one-line change, before the token is asked for | Every live statement |
 | curl for D1's query endpoint, the default route; else Node.js for the project's CLI (`npx wrangler`, or `npx cf` on a typed project) | Sending the statements |
 | The ad platform's read access: for Meta the employee system user's token, `ads_read` alone ([access.md](/engineering/docs/meta-marketing-api/access.md)), and the account mapping, where meta-ads-setup leaves them: `META_ADS_ACCESS_TOKEN` and `META_AD_ACCOUNT_IDS` in the project's local secrets file | The platform's purchases, names and spend per ad and day |
-| A host that starts the agent at a set hour, and a chat the agent can post in | The morning run and its delivery |
+| A host that starts the agent at a set hour, and a chat it posts in | The morning run and its delivery |
 | Python 3.9 or later (on Windows with `python -m pip install tzdata`) for [daily_numbers.example.py](scripts/daily_numbers.example.py): the statements, their request bodies, the checks and the fold; else Node.js writes the bodies, and the rest is done by hand from reads.md and [report.md](references/report.md) | Writing and checking the reads |
 
 Check these before the first message.

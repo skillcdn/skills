@@ -70,7 +70,7 @@
     "chat": "<the channel the readers chose>",
     "hour": "<HH:MM in the zone>",
     "language": "<the readers' language>",
-    "run_folder": "<the folder outside the repository, made with mkdir -m 700, where the statements, their answers, each day's numbers and each statement's rows read are kept>"
+    "run_folder": "<the folder outside the repository, made private as the live route of reads.md says, where the statements, their answers, each day's numbers and each statement's rows read are kept>"
   },
   "proven": {
     "migrations": ["<every migration file the proof was built from, by its name as d1_migrations lists it: 0001_init.sql, no folder>"],
