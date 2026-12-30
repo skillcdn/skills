@@ -69,6 +69,21 @@ Fetch fonts while a take renders.
 - `loudnorm` on a joined file stops with "Cannot select channel layout" until the layout is stated on both sides of it: `aformat=channel_layouts=stereo` before the filter and `-ac 2` on the output.
   Program loudness: -16 LUFS integrated, -1.5 dB true peak.
   The takes' audio comes at 32 kHz; resample to 48 kHz.
+- `loudnorm` in one pass is for the joined program, not for a single spoken clip of a few seconds, which it lands off the target by another amount each clip:
+  clips of 3.6 seconds holding one word came out 1 to 2.3 dB above -16 LUFS and a line of 4.8 seconds 0.4 below (ffmpeg 7.1 on macOS, checked 2026-12), and short words came 4 to 5 dB quiet in clips of three to six seconds (ffmpeg 6.1, a fork's report, 2026-12).
+  A single clip is levelled by its own measure and one static gain to the program's target, at the rate and the layout it is joined in:
+  `ffmpeg -hide_banner -nostats -i clip.wav -af "aresample=48000,aformat=channel_layouts=stereo,ebur128=peak=true" -f null -` prints `I:` under "Integrated loudness" and `Peak:` under "True peak",
+  and `ffmpeg -i clip.wav -af "aresample=48000,aformat=channel_layouts=stereo,volume=<-16 less I>dB" -c:a pcm_s16le clip.level.wav` writes the clip, which landed six spoken clips on -16.0 LUFS.
+  Where `Peak:` plus the gain passes -1.5 dB the gain alone clips: a clip with one loud transient (-24.1 LUFS, peak -4.3) took +8.1 dB to a true peak of 0.1 dB and -16.8 LUFS.
+  There a limiter follows the gain, `ffmpeg -i clip.wav -af "aresample=48000,aformat=channel_layouts=stereo,volume=<gain>dB,alimiter=limit=-1.5dB:level=false" -c:a pcm_s16le clip.level.wav`,
+  and the clip is measured again and the gain raised by what is short: -17.9 LUFS at first, then -16.4 and -16.1, the true peak at -1.5 each time.
+  The measure follows the stereo step because the ways to stereo differ: ffmpeg's own upmix of a mono clip kept its -17.5 LUFS, each side 3 dB down (true peak -3.1, then -6.1), and the same channel copied to both sides (`pan=stereo|c0=c0|c1=c0`) read -14.5.
+  Under 0.4 seconds `ebur128` prints -70.0 LUFS, which is no reading: such a clip is measured looped (`-stream_loop 3` before `-i`), where clips of 0.30 and 0.39 seconds read -18.5 and -18.3 LUFS and the same word cut at 0.41 seconds, read as it is, -18.4.
+  The joined program is measured by the same line, and one that reads on the target with its true peak under -1.5 dB is left as it is:
+  six clips levelled so read -16.2 LUFS joined with gaps, and one pass of `loudnorm` over them moved the whole by 0.1 LU and the clips against each other, most by up to 0.7 dB and one of 0.3 seconds by 2.9.
+  `loudnorm` stays for a program that is off the target (every figure of this point ffmpeg 7.1 on macOS, checked 2026-12, unseen in the sandbox).
+- `loudnorm` hands on about the last three seconds of its input, and the whole of a shorter clip, as one audio frame, and a filter timed with `enable` after it then does nothing over that stretch, with no error:
+  a `volume=0` timed inside a 2.9-second clip left it at full level, and muted it once `asetnsamples=1024` stood between the two (ffmpeg 7.1 on macOS, checked 2026-12; a fork's report on 6.1; unseen in the sandbox, like the levels above).
 - A take generated with audio off (`generate_audio: false`) has no audio stream at all.
   Give it room tone or silence (`anullsrc`, or sox noise low-passed) before concatenation, or the concat drops audio.
 - Text is drawn from files with `drawtext` and `expansion=none`, which avoids escaping punctuation in non-Latin text; multi-line layouts are composed as PNG with Pillow and overlaid; a logo is rasterized from its SVG with `rsvg-convert`.
@@ -94,3 +109,10 @@ The agent cannot play video.
 A master passes when its duration matches the plan within a second, it has one video and one audio stream at the intended size and rate, per-second loudness (`asetnsamples=16000,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=loudness.txt`) shows speech only in the planned windows,
 a contact sheet shows every shot in order, and frames sampled at every text moment show the text whole, inside safe zones and over no face.
 Regions the edit changed (a flash, a replaced take) are decoded again ([`decodes.md`](decodes.md)).
+
+Two faults pass a contact sheet, and are looked for in each take before a cut is shown (both lines on ffmpeg 7.1 on macOS, checked 2026-12, after a fork's report; unseen in the sandbox):
+
+- A jump inside a take: `ffmpeg -hide_banner -nostats -i take.mp4 -an -vf "select='gte(scene,0)',metadata=print:file=scene.txt" -f null -` writes a scene score for every frame.
+  Each score is read against the frames beside it, not against a cut's threshold: on a moving test pattern a jump of 0.6 seconds scored 0.08 among frames at 0.001 to 0.008, and a cut 0.49 (in the fork's, 0.025 among 0.001 to 0.003, and a cut about 0.5).
+- A picture that stops moving: `ffmpeg -hide_banner -nostats -i take.mp4 -an -vf "fps=10,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=motion.txt" -f null -` writes the mean difference from each tenth of a second to the next.
+  A test clip read 4.8 to 6 while it moved and under 0.01 once it held (3.2 to 3.9, then 0, in the fork's).
