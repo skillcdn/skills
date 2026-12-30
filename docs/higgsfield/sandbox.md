@@ -110,9 +110,12 @@ A master passes when its duration matches the plan within a second, it has one v
 a contact sheet shows every shot in order, and frames sampled at every text moment show the text whole, inside safe zones and over no face.
 Regions the edit changed (a flash, a replaced take) are decoded again ([`decodes.md`](decodes.md)).
 
-Two faults pass a contact sheet, and are looked for in each take before a cut is shown (both lines on ffmpeg 7.1 on macOS, checked 2026-12, after a fork's report; unseen in the sandbox):
+Three faults pass a contact sheet, and are looked for in each take before a cut is shown (the lines on ffmpeg 7.1 on macOS, checked 2026-12, after a fork's report; unseen in the sandbox):
 
 - A jump inside a take: `ffmpeg -hide_banner -nostats -i take.mp4 -an -vf "select='gte(scene,0)',metadata=print:file=scene.txt" -f null -` writes a scene score for every frame.
   Each score is read against the frames beside it, not against a cut's threshold: on a moving test pattern a jump of 0.6 seconds scored 0.08 among frames at 0.001 to 0.008, and a cut 0.49 (in the fork's, 0.025 among 0.001 to 0.003, and a cut about 0.5).
 - A picture that stops moving: `ffmpeg -hide_banner -nostats -i take.mp4 -an -vf "fps=10,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=motion.txt" -f null -` writes the mean difference from each tenth of a second to the next.
   A test clip read 4.8 to 6 while it moved and under 0.01 once it held (3.2 to 3.9, then 0, in the fork's).
+- A take that darkens over its last fraction of a second, a word still spoken: `ffmpeg -hide_banner -nostats -i take.mp4 -an -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=luma.txt" -f null -` writes the mean brightness of every frame.
+  Each is read against the frames before it: a test clip read 123 to 126 throughout, and one dimmed over its last 7 frames fell by about 5 a frame, to 87.
+  A fall nobody asked for is trimmed off, or the take made again, before the cut is shown (a fork saw it in one take).
