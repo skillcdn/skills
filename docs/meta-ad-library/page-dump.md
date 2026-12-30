@@ -2,7 +2,7 @@
 
 The shell route of [ad-library.md](ad-library.md) "Routes": one headless run of a Chromium-family browser per URL prints the page as the browser built it, and the results are JSON inside it.
 No window opens, and a dump takes two to nine seconds.
-The code below ran on the live site on 2026-10-02 and again, unchanged, on 2026-12-24; port it to whatever the agent has, the logic matters and not the language.
+The code below ran on the live site on 2026-10-02 and again on 2026-12-31; port it to whatever the agent has, the logic matters and not the language.
 It yields the record of [record.md](record.md).
 What holds for any headless run (the window that opens without `--headless=new`, the profile folder, the timeout, which browsers print the page) is in the repository's [headless.md](/docs/browser/headless.md) "The bare browser with --dump-dom"; below is what this site does.
 
@@ -183,8 +183,10 @@ def record(rank, group, today):
         "video_hd": video and video.get("video_hd_url"),
         "poster": video and video.get("video_preview_image_url"),
         "image": image and (image.get("resized_image_url") or image.get("original_image_url")),
+        "image_full": image and image.get("original_image_url"),
         "cards": [{"title": c.get("title"), "body": (c.get("body") or "")[:300], "landing": c.get("link_url"),
-                   "video": c.get("video_sd_url"), "image": c.get("resized_image_url") or c.get("original_image_url")}
+                   "video": c.get("video_sd_url"), "image": c.get("resized_image_url") or c.get("original_image_url"),
+                   "image_full": c.get("original_image_url")}
                   for c in cards[:10]],
     }
 

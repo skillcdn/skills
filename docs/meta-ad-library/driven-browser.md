@@ -2,7 +2,7 @@
 
 The route of [ad-library.md](ad-library.md) "Routes" for a browser the agent operates, or a headless one a script of the run's own drives ([headless.md](/docs/browser/headless.md) "Driving a page from a script", where each reader below runs through `page.evaluate`): navigate to a URL, then read the embedded results with a script in the page, else the cards, else the page text or a screenshot.
 It reaches what the page dump cannot (more results, the ad details, the advertiser's About tab, video frames) and yields the record of [record.md](record.md).
-The code below ran on the live site on 2026-10-02; the readers hold on to the JSON keys in the page and to the visible English labels, which is why every URL carries `locale=en_US`, and never on a class name, which the site generates.
+The code below ran on the live site on 2026-10-02, the embedded-results reader again on 2026-12-31; the readers hold on to the JSON keys in the page and to the visible English labels, which is why every URL carries `locale=en_US`, and never on a class name, which the site generates.
 When a label changes, read one card's text and adjust the pattern.
 What any driven browser does and does not do (a window in the background, zoom, script clicks against real clicks, dialogs, data embedded in a page) is in the repository's [driven-browser.md](/docs/browser/driven-browser.md); below is what it does on this site.
 
@@ -60,8 +60,8 @@ The same script reads a page opened by `id`.
       title: templated(s.title) ? c.title || null : s.title,
       body: ((templated(s.body?.text) ? c.body : s.body.text) || "").slice(0, 1500),
       video: v ? v.video_sd_url || v.video_hd_url : null, video_hd: v ? v.video_hd_url || null : null, poster: v ? v.video_preview_image_url : null,
-      image: im ? im.resized_image_url || im.original_image_url : null,
-      cards: (s.cards || []).slice(0, 10).map((x) => ({ title: x.title, body: (x.body || "").slice(0, 300), landing: x.link_url, video: x.video_sd_url, image: x.resized_image_url || x.original_image_url })),
+      image: im ? im.resized_image_url || im.original_image_url : null, image_full: im ? im.original_image_url || null : null,
+      cards: (s.cards || []).slice(0, 10).map((x) => ({ title: x.title, body: (x.body || "").slice(0, 300), landing: x.link_url, video: x.video_sd_url, image: x.resized_image_url || x.original_image_url, image_full: x.original_image_url || null })),
     };
   });
   if (pick) return ads.filter((a) => pick.includes(a.id));
@@ -74,6 +74,8 @@ The same script reads a page opened by `id`.
 
 Results that arrived by scrolling are not in the embedded JSON.
 Read them from the cards; this needs the English labels, so the URL must carry `locale=en_US`.
+The card reader returns no image address, and a result that arrived by scrolling, an image's or a carousel's, may show a blurred placeholder in place of its creative, which only a screenshot shows (a fork's report, 2026-12).
+A still is therefore judged from its record's address, on a page whose embedded results list the ad (its own `id` page, or an advertiser view), never from a result that arrived by scrolling.
 
 ```js
 (() => {
