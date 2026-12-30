@@ -76,13 +76,14 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   Its keeper made a week's look by the served 1.6 on that Mac, with the example script's leftovers: nothing to ask of anyone, and two things its Mac page lacked, folded in as 1.7 (2026-12).
   Untried: a restart that cuts the keeper's turn under a runner that brings it back, the watch installed from these pages on a machine that has none, an owner asked and a process ended on a word, an install with a login open at the screen, a runner moved,
   Linux beyond the script's paths on made-up files, Windows, and a machine with no console.
-- `sql-customer-lookup-reply` (1.5): run by one agent for a few customers of a live app, D1 read by its query endpoint and Stripe by a script; never by a fresh agent from the served files.
+- `sql-customer-lookup-reply` (1.6): run by one agent for a few customers of a live app, D1 read by its query endpoint and Stripe by a script; never by a fresh agent from the served files.
   It was written from a member's account of three lookups and replies done on a live app with a SQL database, Stripe and Meta ads (2026-12).
   The statements' plans were read on a made-up SQLite schema, six fresh agents dry-read 1.0 with their findings tested on that schema and against local stand-ins for Wrangler, the D1 endpoint and curl, and the lines of 1.1 and 1.2 that keep tokens and values out of the process list were run in zsh and bash against a local server (2026-12).
   At 1.3 its keeper read the plans of the lookup's statements and of a guest's deletion on a local database built from the payments skill's own migration, for a buyer charged twice for one result; no reply was drafted and no change run (2026-12).
   Those live runs held in the reads by an indexed address, a guest's order found by time and amount, the reply after the operator's answers, a few deletions under the operator's rule, counted before and checked statement by statement, and one corrected result swapped in by a guarded write (2026-12).
   1.4 folds in what they lacked; its two calls to Stripe as written were run against a local server and made-up answers alone (2026-12).
   1.5 adds what the deletions showed: a delete whose referencing table has no index scans it, read in the plan of a made-up schema too (2026-12).
+  1.6 names Node.js for a shell with no `jq` or `sqlite3` and what is private on Git for Windows, from a fork's report; only the request body and the plan were made that way, on a Mac (2026-12).
   Untried: a fresh agent's run, a live database other than D1, the restricted key and the search by address at Stripe, a real Graph API read of an ad's copy, and the stored-object and key-value checks on a live store.
   Also untried: an operator who hears the finished reply alone, Wrangler's log settings on a live run, the secrets folder on another machine, the admin screens as the only route, the standing answers kept across cases, and a customer in another language.
 - `cloudflare-d1-daily-numbers-report` (1.2): never run by a fresh agent, and never on a live database.

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs read access to the app's live database (for Cloudflare D1 an API token with D1 Read; for another database a read-only role) and a shell with its client. A checkout of the app's code helps to read what columns mean and to check plans locally; without one the schema is read from the database. Naming the ads needs the ad platform's read-only token; without it the report gives the ids. A deletion needs write access for that step, or the operator runs the statements.
 metadata:
   author: skillcdn
-  version: "1.5"
+  version: "1.6"
   tools: sql
 skillcdn:
   translations:
@@ -36,7 +36,7 @@ where the customer asked for their data to be deleted or changed, that change ma
 |---|---|
 | The customer's message, as the operator has it | The address, what they ask, their language |
 | Read access to the live database by a route of [lookups.md](references/lookups.md) "The read route": for D1 a token that reads alone, never the deploy token | Every read of the customer's records |
-| A shell with the database's client (for D1 `curl` and `jq`) and `sqlite3` | The reads, and each statement's plan on a local copy |
+| A shell with the database's client (D1: `curl` and `jq`) and `sqlite3`, or Node.js (lookups.md) | The reads, and each statement's plan on a local copy |
 | Optional: a checkout of the app's code with its migrations | What a column means, the indexes, the local copy; without it the schema is read from the database |
 | A search of the payment provider, at its dashboard or through its API (lookups.md); optional where the message has an address and no payment is missing | A guest's order, where no index serves the orders' address; the order of a message that holds only a payment's notice, by time and amount |
 | Optional: the ad platform's read-only token (for Meta `ads_read`), one per business whose ads may have brought the customer, as lookups.md "The secrets" says | The names and the copy of the ad that brought them |
@@ -59,7 +59,7 @@ The area's rules take this form here: the operator's three answers are asked at 
 
 | Input | Source |
 |---|---|
-| The customer's message | Given; read for the address, the ask, the language and the dates it names |
+| The customer's message | Given; read in phase 1 |
 | Their address | The message; else, where it holds no payment's notice, asked: "The message shows a name but not the address it came from. Which email address did they write from? The app finds people by address, and the name on a mail is often not the account's." |
 | The payment's time and amount, where there is no address or a payment does not show | A card's or a wallet's notice in the message; else, where the operator has no address to give or the address finds no such payment, asked: "When was the payment, to the minute if the notice shows it, and for how much? With both I can find it at the payment provider." |
 | What the operator wants to know | The request ("did they buy the wrong one", "where did they come from"); else what the customer asks |
@@ -70,7 +70,7 @@ The area's rules take this form here: the operator's three answers are asked at 
 
 ### Phase 1: The case
 
-Produces the **case** and the **case folder**: a scratch folder outside any repository, made private (`mktemp -d`, or `mkdir -m 700`), that holds the message, every result read, the drafts and every tool's log (lookups.md "Values, files and logs").
+Produces the **case** and the **case folder**: a private scratch folder outside any repository (`mktemp -d`; on Git for Windows named by what `cygpath -m` prints), that holds the message, every result read, the drafts and every tool's log (lookups.md "Values, files and logs").
 Read from the message: the address it came from; the name it is signed with, which is not a key; what they ask for, in their words, and what they do not ask for; their language; the dates and products they name; from a card's or a wallet's notice, the time with its zone, the amount and the currency.
 A request to delete or change their data marks phase 5 for this case.
 

@@ -62,6 +62,11 @@ Every tool a case runs keeps its log in the case folder or writes none, since a 
 
 So a Wrangler command of a case is `WRANGLER_WRITE_LOGS=false WRANGLER_LOG_PATH=<case folder> npm_config_logs_dir=<case folder> CLOUDFLARE_ACCOUNT_ID=<account id> CLOUDFLARE_API_TOKEN=$(tr -d '\r\n ' < <secrets>/<token file>) npx wrangler …`, run in the case folder, its answer saved there.
 
+A shell with no `jq` or no `sqlite3` (the bash of Git for Windows has neither) takes Node.js for them: the plan and the request body as [d1.md](/engineering/docs/cloudflare/d1.md) "A shell without sqlite3 or jq, and Git for Windows" gives them, both made so on Node 26 (checked 2026-12),
+and every other jq line of this skill, [changes.md](changes.md)'s too, as a Node script that reads the same files or the same standard input and prints or writes what the line does, saving only the fields the jq line keeps, no value among its arguments (untried).
+On Git for Windows the skill's `mkdir -p -m 700` exits 1 with its folder made (a fork's report, 2026-12).
+That section says what is private there, and by which name a folder is given to a file tool or a script.
+
 ## The secrets
 
 Every secret of this skill is kept in one folder per app and nowhere else: `~/.config/sql-customer-lookup-reply/<app>/`, written `<secrets>` in the lines below.
