@@ -44,6 +44,12 @@
       "license": "MIT"
     },
     {
+      "name": "people",
+      "source": "./people",
+      "description": "The papers between an organization and the people who work for it: an employment contract or an offer letter with its confidentiality agreement and consents, written from the terms by the law in force where the person works.",
+      "license": "MIT"
+    },
+    {
       "name": "writing",
       "source": "./writing",
       "description": "Text that is the result itself, read or heard as it is: the script of a news anchor report from a sourced story, written to be heard once.",

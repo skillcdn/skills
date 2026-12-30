@@ -35,12 +35,12 @@ The deck skill writes it into the deck file alone.
 
 ## How it is checked
 
-The deck skill, the product deck skill, the minutes skill and the quotation skill each have a helper that checks the strings of the document's file against a set of characters and lists each offending string with where it is.
+The deck skill, the product deck skill, the minutes skill, the quotation skill and the employment contract skill each have a helper that checks the strings of the document's file against a set of characters and lists each offending string with where it is.
 The file is fixed and rendered again; a draft rendered without the check is for a look, never a delivery.
 
 All read the same shape and apply the same default:
 
-- The check runs where the document leaves the organization: a minutes file and a product deck unless they say `external: false`, a deck only where it says `external: true`, a quote file always, over what its customer reads.
+- The check runs where the document leaves the organization: a minutes file and a product deck unless they say `external: false`, a deck only where it says `external: true`, a quote file and an employment paper always, over what their readers see.
 - With no style in the file, the usual set.
   `usual: true` starts from the usual set and the file's `forbidden` adds to it; without it, `forbidden` is the whole set.
 - `forbidden` maps a character, or a string of characters checked one by one, to its name.

@@ -51,8 +51,8 @@ jobs:
           npx --yes @skillcdn/cli@latest catalog
           --check data/README.md --check design/README.md --check engineering/README.md
           --check learning/README.md --check life/README.md --check marketing/README.md
-          --check media/README.md --check operations/README.md --check product/README.md
-          --check support/README.md --check writing/README.md
+          --check media/README.md --check operations/README.md --check people/README.md
+          --check product/README.md --check support/README.md --check writing/README.md
 
   secrets:
     name: Secret scan

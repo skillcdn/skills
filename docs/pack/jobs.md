@@ -407,6 +407,18 @@ Every skill in the pack has a section here.
 - Also asked as: "how many agents fit on this machine", "what is eating the memory on the agents' machine", "clean up what the agents left running", "install the OS update on the agents' machine", "all the agents stopped at once", "make the runners survive a logout".
 - Not this one when: the accounts are not set up yet (the accounts above); an agent looks after its own runner on a machine of its own (the console's own skill running-an-agent, shipped with its command); the question is what waits on the board and not on the machine (the team above); a deployed app's health is to be watched (the admin dashboard under Engineering).
 
+## People
+
+### "Make the employment contract for our new hire."
+
+- You get: the papers a hire signs, as PDFs, by the law of the place they work: in Korea the contract with its privacy notice and consents, a confidentiality pledge and a personnel card as asked, in the United States (federal, Texas and California) an offer letter and a confidentiality and invention assignment agreement;
+  with a table of the law, each provision read at its source that day and marked with how it was read, a plan that gives each clause its ground, what was refused with what stands in its place, and what is left for you to decide.
+  The next contract with the same person is made the same way, from the earlier one.
+  A term, a personal detail or a consent nobody gave is asked for, never invented, and it is no legal advice.
+- Skill: [`people/skills/html-employment-contract-from-terms/`](/people/skills/html-employment-contract-from-terms/SKILL.md)
+- Also asked as: "renew this contract with next year's salary", "write an offer letter for our hire in Texas", "a confidentiality agreement for our employees", "a consent form for employees' personal data", "is this clause in our contract still allowed".
+- Not this one when: a dismissal or a dispute is to be judged, wages are to be calculated or a contract translated (no skill does), or the contract is with a client or a supplier (no skill writes it).
+
 ## Writing
 
 ### "Write an anchor report on this."

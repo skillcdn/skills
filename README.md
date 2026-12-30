@@ -68,6 +68,8 @@ Each line is a job the pack does end to end.
 | "Make episode one of a short drama from this premise." | A vertical episode, every line spoken by the video model and checked by speech-to-text, with the credits estimated before anything is generated. |
 | "Write up today's client meeting from my notes." | The minutes as a PDF to send the same day: what was decided, what is open, who does what by when. |
 | "Write an anchor report on this." | A news script from a sourced story, written to be heard once. |
+| **People** | |
+| "Make the employment contract for our new hire." | A contract or an offer letter with its confidentiality agreement and consents, for Korea or a US state: the law read at its source that day and shown in a table, each clause with its ground, and what the law does not allow refused with what can be done instead. |
 | **Learning** | |
 | "Help me study English on my own, at my level." | A course you keep up: a level check, a plan toward your goal, and a short daily sitting of reading, writing and vocabulary that the next chat goes on with. |
 | **Data** | |
@@ -137,13 +139,14 @@ Each area's README has the table of its skills, a row a skill; [docs/pack/jobs.m
 | [`engineering/`](engineering/) | Apps put live with payments, ads and an admin; a live site's code reviewed; repositories, studios and working folders set up; documents made searchable; skills made from work done; how a small team makes a game. |
 | [`media/`](media/) | Original video and audio content. |
 | [`operations/`](operations/) | The records a company and its clients' work keep day to day, and the team of agent accounts it works with. |
+| [`people/`](people/) | The papers between a company and the people who work for it: employment contracts and offer letters first. |
 | [`writing/`](writing/) | Text that is the result itself, read or heard as it is. |
 | [`learning/`](learning/) | Learning something yourself over weeks and months, a short sitting on most days. |
 | [`life/`](life/) | Your own everyday matters, with advice that says how well it is supported: skin and face care first. |
 | [`data/`](data/) | What a product's own records say, put before the people who decide on the numbers: a daily report from a live app's database first. |
 | [`support/`](support/) | A product's customers answered for the operator who speaks to them: a customer looked up in a live app's records and the reply drafted first. |
 
-Areas to come, each with its first skill: sales, finance, legal, people.
+Areas to come, each with its first skill: sales, finance, legal.
 What is planned is in [guide/roadmap.md](guide/roadmap.md).
 
 ## Document sets

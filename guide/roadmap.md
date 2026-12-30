@@ -94,3 +94,8 @@ A person's own everyday matters, in the AI app they already use: beauty and skin
 
 A small team's game, from its design on a page to its demo video and the words for its store page, the jobs in the order a team first meets them.
 [The stage's rows](roadmap/m12-games.md): 5 done, 2 next, 6 candidate, one of the done a skill whose own row is in M2 and one of the next a skill whose own row is in M7.
+
+## M13: People
+
+The papers and the steps between an organization and the people who work for it, by the law of the place.
+[The stage's rows](roadmap/m13-people.md): 1 done.

@@ -32,6 +32,7 @@ One topic has one page, and these are not repeated here.
 | A slide of a deck | `html-deck-from-outline`: the deck's spec, its two registers and its reviewer's notes |
 | A slide of a product deck | `html-product-deck`: the storyboard page (titles that hook, copy in the buyer's words) and its hard rules |
 | The minutes of a meeting | `html-meeting-minutes-from-notes`: the composition rules and the review notes |
+| An employment contract, an agreement, a consent | `html-employment-contract-from-terms`: the clause page (only what was agreed, one name and one period for one thing, short lists) and the brief of its fresh reader |
 | A card news slide and its caption | `html-card-news-from-brief`: the script page, checked sentence by sentence against the format's spec |
 | A sourced brief | `web-card-news-topic-brief`: the facts table and the angle |
 | An answer from documents | `skillcdn-document-answer`: the answer's shape and its citations |
