@@ -9,12 +9,13 @@ The Meta Ad Library, the public website the creative research and the rising pro
 The skills drive the Marketing API through `fetch` in Node scripts and in the Worker, with a system user's token the user creates in Business settings; the few steps the API does not offer (the business, the app, the system user, the Page, the payment method, the domain's Verify click, the dataset's own token) are the person's, given as the dashboard paths of the day.
 Endpoints, fields and enum values are named exactly; menu names, defaults that changed (Advantage+ audience required on creation), version end dates and limits carry the month they were checked, because the API's versions live about a year and the dashboards move faster.
 Budgets, minimums, currencies and time zones are never written as facts: the account answers them at run time.
+The unit of an amount is the one exception, since no account answers it: `campaigns.md` gives Meta's offsets with their day and the page they are read from again.
 
 ## What is shared and what stays in the skill
 
 | In `engineering/docs/meta-marketing-api/` | In the skill |
 |---|---|
-| `access.md`: the pieces, the access tiers, the system user and the token, the dataset's token, the version, the probe | What the skill asks the user for and when |
+| `access.md`: the pieces, the access tiers and the app's mode, the system user and the token, the dataset's token, the version, the probe | What the skill asks the user for and when |
 | `measurement.md`: the dataset, the domain, the pixel's rules, the Conversions API, attribution, privacy signals, one dataset per market | The code the skill writes (`references/wiring.md`) and its tests |
 | `campaigns.md`: the objects and the settings a working account runs, uploads, creation order, activation, what resets learning | The campaign recipe (`references/campaign.md`): the spec, the script, the estimate, the stop |
 | `monitoring.md`: the insights call, time zones, the spend cache, the second source, the review method, the rules and their reasons | The parameters, the sync and review scripts, the panel spec (`references/optimization.md`) |

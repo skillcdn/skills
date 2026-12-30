@@ -27,8 +27,20 @@ The budget sits at one level:
 | Campaign budget (CBO) | `daily_budget` and `bid_strategy=LOWEST_COST_WITHOUT_CAP` on the campaign, none on the ad sets | Running proven creatives together and letting delivery shift budget to what converts |
 
 The reference accounts run both at once: ABO campaigns named for a market and a test batch, and one or two CBO campaigns per market that hold the winners (observed 2026-10).
-`spend_cap` on a campaign is the hard ceiling for a new market's first weeks: the plan sets it at twice the first week's total (Meta's minimum is about 100 USD in the account currency; checked 2026-10).
-`daily_budget` is in the account currency's minor units (whole units for a zero-decimal currency, hundredths otherwise); the account's `min_daily_budget` is the floor.
+`spend_cap` on a campaign is the hard ceiling for a new market's first weeks: the plan sets it at twice the first week's total, or at Meta's minimum, about 100 USD in the account currency, where that is more (checked 2026-12); the ad account names its own as `min_campaign_group_spend_cap` (a field of Meta's Python SDK, 2026-12, not read on a live account).
+It caps what the campaign spends in all, not in a week or a month: the reference gives it no period (checked 2026-12), and it counted everything a campaign had spent since it was made (a fork's report, 2026-12).
+Once the spend reaches it, every ad set under the campaign stops delivering and nothing says so: the campaign, its ad sets and its ads still read `ACTIVE`, and `issues_info` is empty (a fork's report, 2026-12).
+So the day the cap fills, the cap divided by the daily total, is written down when the campaign is made and again whenever its daily total changes; a campaign that is to run past that day has its cap raised, `POST /<campaign id>` with the new `spend_cap`,
+or removed, the same call with `spend_cap=922337203685478` (campaign reference "Updating", checked 2026-12), on the user's word, since either is a spend.
+What is left of it: `GET /<campaign id>?fields=spend_cap`, in the unit below, against `GET /<campaign id>/insights?fields=spend&date_preset=maximum`, a decimal amount of the currency (`maximum` reaches 37 months back; reference, checked 2026-12).
+The ad account can carry a cap of its own, at which all its delivery stops: `GET /act_<id>?fields=spend_cap,amount_spent`, where a `spend_cap` of 0 means none, read in the currency's basic unit (cents for USD), and `amount_spent` is what counts against it (ad account reference, checked 2026-12).
+The access probe reads both, in a call of their own ([access.md](access.md) "Proving access, read-only"), and what is left of an account's cap is said beside the campaign's before anything is turned on.
+
+`daily_budget`, a campaign's `spend_cap` and the account's `min_daily_budget`, which is the floor, are whole numbers in Meta's own unit for the account's currency, which is neither ISO 4217's minor unit nor a payment provider's:
+the Marketing API's Currencies page (`developers.facebook.com/docs/marketing-api/currencies`) gives each currency an offset, 100 for hundredths and 1 for whole units, and names bids by it, and the Budgets page puts budgets at the same level as bids (both checked 2026-12).
+A `spend_cap` in a currency of offset 1 is not tried: on such an account the person reads the cap Ads Manager shows on the paused campaign and confirms the amount before anything is turned on.
+Offset 1 stood for CLP, COP, CRC, HUF, IDR, ISK, JPY, KRW, PYG, TWD and VND, and 100 for every other currency (2026-12-31).
+COP, CRC, HUF, IDR and TWD have two decimals in ISO 4217, so an amount helper written for payments makes a budget and a cap a hundred times too large on an account in one of them: the offset is read from that page on the day, never taken from such a helper.
 
 ## Ad set
 
@@ -68,6 +80,8 @@ The video's own `picture` field is a generated thumbnail when nothing better exi
 ```
 
 An image ad uses `link_data` with `image_hash`, `link`, `message`, `name` (the headline) and the same `call_to_action`.
+A token whose app is still in Development mode is refused here and at no earlier call: it created the campaign, the ad sets, the video and image uploads and the previews, and the creative answered error 100, subcode 1885183 (a fork's report, 2026-12),
+which Meta's error reference words as "Ads creative post was created by an app that is in development mode. It must be in public to create this ad." (checked 2026-12); the switch to Live is [access.md](access.md) "Access tiers and the app's mode".
 The call-to-action type is one of the API's enum (`LEARN_MORE`, `SIGN_UP`, `SHOP_NOW`, `GET_OFFER`, `SEE_DETAILS` is what the reference ads carry); the allowed set depends on the objective.
 `url_tags` on the creative adds the attribution parameters to every link click without putting them in the link:
 
@@ -94,6 +108,8 @@ Such a setting is changed by creating a new creative and pointing the ad at it, 
 ## Ad
 
 `POST /act_<id>/ads` with `name`, `adset_id`, `creative={"creative_id":"<id>"}`, `status=PAUSED`.
+On an ad account with no payment method the call answered an error saying the account has none, under a paused ad set and after the campaign, its ad sets and its creatives were made (a fork's report, 2026-12).
+The ad account reference says otherwise, that such an account still creates ads, which get no delivery (`funding_source`, checked 2026-12); on either reading the access probe reads the payment method before anything is created ([access.md](access.md) "Proving access, read-only").
 Tracking specs for the dataset are added by Meta from the ad set's promoted object.
 The ad's `effective_status` and the campaign's `WITH_ISSUES` are where a rejected creative shows; `GET /<ad id>?fields=effective_status,issues_info` names the policy reason.
 
@@ -109,7 +125,7 @@ The dashboard reads the market from the name's second token when the account map
 2. Upload the videos, wait for `ready`; upload the thumbnails.
 3. Campaign, then one ad set per creative, then one creative and one ad per ad set, all paused; `execution_options=["validate_only"]` on a first try validates a body without creating it.
    Each creative is read back against the spec (its features and `contextual_multi_ads`); one that differs is replaced by a new creative while the ad is still paused, and an `OPT_IN` Meta dropped as ineligible is recorded, not replaced.
-4. Show the plan with the daily total (`ad sets × daily budget`), the first week's spend, the spend cap and the exact objects created; on the word, set `status=ACTIVE` on the ads, then the ad sets, then the campaign.
+4. Show the plan with the daily total (`ad sets × daily budget`), the first week's spend, the spend cap with the day it fills and the exact objects created; on the word, set `status=ACTIVE` on the ads, then the ad sets, then the campaign.
    Delivery starts within hours; the first day spends a fraction of the budget.
 5. Where the person turns it on by hand instead: set `status=ACTIVE` on the ads alone and tell them which switches are left (each ad set, and the campaign when it is new).
    Once they say it is done, read each ad's `effective_status`: `ACTIVE` is on; `PAUSED`, `ADSET_PAUSED` or `CAMPAIGN_PAUSED` names the switch still off; a review status is read as "Ad" says.

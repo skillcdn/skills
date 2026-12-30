@@ -72,5 +72,7 @@ An automated rule, where the operator turns one on, may pause and lower, never r
 
 ## Alerts
 
-Daily, in the operator's chat tool: yesterday's spend, sessions, paid orders, revenue, ROAS and net profit per market, against the previous week's same weekday; the ad sets the rules flag; a sync that failed; an ad `WITH_ISSUES`.
-At once: an account whose status leaves 1 (disabled or unsettled), spend above the day's cap, a dataset that received no event for a day while ads run.
+Daily, in the operator's chat tool: yesterday's spend, sessions, paid orders, revenue, ROAS and net profit per market, against the previous week's same weekday; the ad sets the rules flag; a sync that failed; an ad `WITH_ISSUES`; a campaign whose `spend_cap` fills within a week at its daily total.
+At once: an account whose status leaves 1 (disabled or unsettled), spend above the day's cap, a dataset that received no event for a day while ads run, an ad set that reads `ACTIVE` at every level and showed no impression for a day.
+Such a silent ad set is read in this order before anything is rebuilt: the caps, the campaign's and the account's, since a filled cap stops delivery with every status still `ACTIVE` ([campaigns.md](campaigns.md) "Campaign"), and the account's payment method ("Ad" there);
+then its fields beside those of an ad set that delivers, or beside what it was created with where none delivers yet; the creative last.

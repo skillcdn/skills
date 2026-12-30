@@ -16,9 +16,14 @@ The dataset's `stats` edge (`GET /<pixel_id>/stats` with an aggregation by event
 
 ## Domain verification
 
-Business settings > Brand safety and suitability > Domains > Add > the site's domain, method Meta-tag: the person adds the domain and sends the `content` value of the `<meta name="facebook-domain-verification">` tag the screen shows;
-the value goes into the site's configuration (a public value) and is rendered in the head of every page; after the deploy, the person presses Verify on the same screen (checked 2026-10).
-The DNS TXT record and the HTML file are the alternatives when the agent can change DNS or the site's root.
+Business settings > Brand safety and suitability > Domains > Add > the site's root domain, method Meta-tag: the person adds the domain and sends the `content` value of the `<meta name="facebook-domain-verification">` tag the screen shows;
+the value goes into the site's configuration (a public value) and is rendered in the head of every page, the home page's being the one Meta reads (Meta's domain verification guide, checked 2026-12); after the deploy, the person presses Verify on the same screen (checked 2026-10).
+The DNS TXT record, set at the root (host `@`), and the HTML file in the site's root directory are the alternatives; whichever verified stays in place, since Meta checks it again from time to time (the guide, checked 2026-12).
+By DNS the person sends the TXT value the screen shows, the record is added by the agent where the root's zone is in the project's Cloudflare account ([automation.md](/engineering/docs/cloudflare/automation.md), its DNS row) and else by whoever keeps the root's DNS, and Verify is pressed once the record answers a query, with no deploy.
+The screen takes a root domain alone (`example.com`, `example.co.kr`), never a host below it (a fork's report, 2026-12), so a site on a subdomain that does not serve the root's home page verifies nothing with its own tag.
+So the person is asked first what the screen shows for the root, which is in one of three states: verified by this business, with nothing left to do; verified by another business, which is asked to share it (the guide has the owner's business share access, checked 2026-12);
+or the business's own and unverified, verified by the tag where the site serves the root's home page and else by the TXT record, which leaves the root's site untouched.
+A root that cannot be verified now is left so, the reason recorded, and the ads run unverified meanwhile.
 Verification needs a domain the business owns: a free `workers.dev` address is not the business's domain, so a site without a custom domain runs its ads unverified (Meta warns on the ads and the conversions still count for optimization) and verifies when the domain comes.
 Verification lets the business edit link previews of ads to its domain and is what Meta asks for conversion events of a domain to be used fully for optimization.
 
