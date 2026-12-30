@@ -26,10 +26,11 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   No version from 1.10 to 1.14 has been run, and none has spent: 1.11 and 1.13 were dry-read (2026-12).
   At 1.14 its keeper read its requirements, its model page and its tool notes with no server connected: the server's own public pages name the catalog, the video estimate, the balance, the generation and the wait as the skill does, and print no list of its tools (2026-12).
   Untried: the production phases, the concept directions offered from `web-concept-variations` on the chosen reference, that a fresh agent reads each phase's pages when it reaches the phase, what a job is charged against an estimate's quote, a preset's notice from an estimate, and the sheet a character model returns.
-- `meta-ad-library-creative-research` (1.10): a fresh run on the US market reached the delivery, and one on the DE market, from a host with a shell and no browser tool, reached it by the page dump and ffmpeg (2026-10).
+- `meta-ad-library-creative-research` (1.11): a fresh run on the US market reached the delivery, and one on the DE market, from a host with a shell and no browser tool, reached it by the page dump and ffmpeg (2026-10).
   A rerun at 1.5 read the reach of every shortlisted ad through the shell's scripted headless browser (2026-10).
   The last run was at 1.5: 1.7 was dry-read, and 1.8 to 1.10 had no run (2026-12).
   At 1.10 its keeper proved the page-dump route on the KR market from a Mac with a shell: a keyword's first view, its most-recent sort, a date bound, an advertiser view and one ad by its id each gave a count and records, and nothing was read deeper (2026-12).
+  1.11 has the deep read take a still's full-size address where its type is small, and in a driven browser the ad's own page, as the record's page now gives them; no run (2026-12).
   Untried: a KR run past the collection, and the deep read in a shell without ffmpeg.
 - `meta-ads-setup` (1.8): a fresh run wired a stand-in app without a token (2026-10): the pixel on public pages, the server events, attribution on the row and the order, the privacy switch, and the site deployed switched off.
   No version from 1.3 to 1.8 has had a fresh run: 1.6 was walked on paper against a ledger built locally, its one statement run on SQLite (2026-12).

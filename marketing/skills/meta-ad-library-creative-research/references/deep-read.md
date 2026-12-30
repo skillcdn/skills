@@ -81,7 +81,9 @@ Then the beats with their seconds: where the problem, the product, the proof, th
 The caption style (burned-in subtitles, stickers, a look copied from native posts), the length, the aspect.
 
 **Still image.**
-Look at it (the `image` address downloaded into `work/` and opened with the file reader, where there is a shell; the card, in a driven browser): the headline inside the image, the layout (product hero, before and after, review screenshot, comparison, meme, a note that looks native), how much text.
+Look at it: where there is a shell, the `image` address downloaded into `work/` and opened with the file reader, and `image_full` in its place where the type in the picture is too small to read;
+in a driven browser, the ad on its own `id` page, never a result that arrived by scrolling, which may show a blurred placeholder ([driven-browser.md](/docs/meta-ad-library/driven-browser.md) "Cards on the page").
+Read from it: the headline inside the image, the layout (product hero, before and after, review screenshot, comparison, meme, a note that looks native), how much text.
 
 **Several versions** (`DCO`, `CAROUSEL`).
 Read the record's `cards`: what varies between versions (the headline, the image, the offer) is what the advertiser is testing; versions that differ only in shape are placements, not tests.
