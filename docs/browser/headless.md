@@ -108,6 +108,7 @@ One run per URL prints the page as the browser built it, with the page's embedde
 
 - Before a screenshot or a PDF: wait for the network to go idle (`waitUntil: "networkidle"`, Python `wait_for_load_state("networkidle")`), then for `document.fonts.ready`, then about 300 milliseconds for images to finish decoding.
   Without the fonts wait a web font falls back and the render is wrong.
+  The wait resolves for a font that failed to load too: how an export finds that out is [rendering-html.md](rendering-html.md) "Fonts".
 - A page that loads its content by script: wait for an element the content has (`waitForSelector`), never for a fixed time alone.
 
 ## Screenshots

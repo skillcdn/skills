@@ -26,10 +26,10 @@ The page's design (its slide types, its blocks, its tokens) is the skill's; this
 
 ## PNG at the canvas size
 
-For each unit: a page with the viewport at the canvas size and `deviceScaleFactor: 1`, navigate to the served page in export mode, wait for the network to be idle and for `document.fonts.ready`, pause about 300 milliseconds for the images, then a screenshot clipped to the canvas, saved as `out/<name>-<NN>.png`.
+For each unit: a page with the viewport at the canvas size and `deviceScaleFactor: 1`, navigate to the served page in export mode, wait for the network to be idle and for `document.fonts.ready`, check the fonts ("Fonts"), pause about 300 milliseconds for the images, then a screenshot clipped to the canvas, saved as `out/<name>-<NN>.png`.
 The clip at scale 1 gives a file of exactly the canvas size.
 Export every unit every time rather than one, so that a fix to a shared class is seen on every unit; the whole run takes seconds.
-The card-news build skill carries this as [`export.example.mjs`](/design/skills/html-card-news-from-brief/scripts/export.example.mjs), driven by `BASE`, `SLIDES`, `PREFIX`, `WIDTH` and `HEIGHT` in the environment.
+The card-news build skill carries this as [`export.example.mjs`](/design/skills/html-card-news-from-brief/scripts/export.example.mjs), driven by `BASE`, `SLIDES`, `PREFIX`, `WIDTH` and `HEIGHT` in the environment; its check of the fonts is the one "Fonts" gives.
 
 ## PDF at a declared page size
 
@@ -43,8 +43,18 @@ The deck skill's helper, [`render.py`](/design/skills/html-deck-from-outline/scr
 - Load a web font in the head from the family's documented path: for a family on Google Fonts its `css2` URL with the weights, checked to return `@font-face` rules; otherwise the path in the family's own README.
   A face served as a single `.woff` file takes an `@font-face` rule, and a static server that serves a local copy must know the `.woff` type (checked 2026-10).
   Every stack ends in a system fallback that has the script's letters (a Korean-capable sans for Korean).
-- `document.fonts.ready` after the network went idle was enough for CDN fonts to render (checked 2026-10).
+- `document.fonts.ready` after the network went idle is the wait, and no proof that a font loaded: it resolves once loading has ended, a face that failed among it, with `document.fonts.status` reading `loaded` and nothing thrown, so an export that only awaits it shoots fallback text without a word (Chrome 159, checked 2026-12).
+  So an export writes no file for a unit while a stylesheet or a font it asked for did not arrive (the request failed or answered 400 or more), and then asks the browser what drew the text:
+  CDP's `CSS.getPlatformFontsForNode` names the fonts of each shown element, `isCustomFont` telling the page's own from the machine's. Text drawn in another font than the first of its stack is a misspelt family, a file that is no font, or letters the face lacks; it is said and looked at, since a stack may mean it.
+  Text at 600 or more over a family whose heaviest face is under 600 is drawn from that face thickened, and the browser reports nothing.
+  In `[...document.fonts]` a face stays `unloaded` where no shown text needs it, which is no fault, reads `error` where it was needed and is no font, or is a `local()` font the machine lacks, and its `weight` reads `normal`, `bold`, a number or a range (`100 900`).
+  The card-news export script is this check (Chrome 159 on macOS, checked 2026-12).
+  `document.fonts.check()` is no test: it answered `true` for a family no rule declared.
+- A page given to the browser as a string (`setContent`) stays at `about:blank` and has no origin: a `file://` font is refused there (the console says "Not allowed to load local resource"), and a font over HTTP loads only where its server sends `Access-Control-Allow-Origin`;
+  the same font as a data URL loads, and so does the font of a page served from its own folder (Chrome 159 on macOS, checked 2026-12).
 - A monospaced face with no Korean glyphs falls back for the Korean syllables alone and keeps its own wide spaces between the words, which read as gaps: tighten with `word-spacing: -0.3em` on that block, or give it a Korean-capable face (checked 2026-10).
+- Many Korean web fonts hold no hanja, and each one is then drawn from the next face of the stack that has it: two hanja in a line of a display face came from the stack's generic serif (Chrome 159 on macOS, checked 2026-12).
+  A page that may carry hanja names, before the system fallback, a second face of the same class that holds them.
 - A Korean sans with no italic renders a synthetic slant where italic is asked for, which reads as a mistake: set the text upright unless the face has a true italic (checked 2026-10).
   A condensed width is `font-stretch` where the face supports it, else `transform: scaleX()` on the block.
   A heavy outline around display type is `-webkit-text-stroke` with `paint-order: stroke fill`, so that the stroke sits behind the fill and does not thin the letters.
