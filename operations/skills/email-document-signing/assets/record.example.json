@@ -1,0 +1,15 @@
+{
+  "number": "EXAMPLE-2027-001",
+  "title": "Services agreement",
+  "lang": "en",
+  "organization": "Example Studio LLC",
+  "sender": "Example Studio LLC",
+  "original": "services-agreement.pdf",
+  "receivedBy": "mx.google.com",
+  "zone": "America/Chicago",
+  "page": "Letter",
+  "signers": [
+    {"as": "company", "role": "Managing member", "name": "<name>", "address": "<their own address>"},
+    {"as": "contractor", "role": "Contractor", "name": "<name>", "address": "<their own address>"}
+  ]
+}

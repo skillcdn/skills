@@ -67,6 +67,7 @@ Each line is a job the pack does end to end.
 | **Media, operations, writing** | |
 | "Make episode one of a short drama from this premise." | A vertical episode, every line spoken by the video model and checked by speech-to-text, with the credits estimated before anything is generated. |
 | "Write up today's client meeting from my notes." | The minutes as a PDF to send the same day: what was decided, what is open, who does what by when. |
+| "Get this contract signed by email." | A signed copy with no paid service: each signer asked for a sentence by email, each reply held to its address, its mail authentication and the document's number, then a certificate page and a time-stamp seal that shows any later change. |
 | "Write an anchor report on this." | A news script from a sourced story, written to be heard once. |
 | **People** | |
 | "Make the employment contract for our new hire." | A contract or an offer letter with its confidentiality agreement and consents, for Korea or a US state: the law read at its source that day and shown in a table, each clause with its ground, and what the law does not allow refused with what can be done instead. |
@@ -138,7 +139,7 @@ Each area's README has the table of its skills, a row a skill; [docs/pack/jobs.m
 | [`product/`](product/) | What is worth building before anything is built: markets, signals, a sourced brief, concept directions, a name, a game's design on one page and in pictures. |
 | [`engineering/`](engineering/) | Apps put live with payments, ads and an admin; a live site's code reviewed; repositories, studios and working folders set up; documents made searchable; skills made from work done; how a small team makes a game. |
 | [`media/`](media/) | Original video and audio content. |
-| [`operations/`](operations/) | The records a company and its clients' work keep day to day, and the team of agent accounts it works with. |
+| [`operations/`](operations/) | The records a company and its clients' work keep day to day, a document signed by email, and the team of agent accounts it works with. |
 | [`people/`](people/) | The papers between a company and the people who work for it: employment contracts and offer letters first. |
 | [`writing/`](writing/) | Text that is the result itself, read or heard as it is. |
 | [`learning/`](learning/) | Learning something yourself over weeks and months, a short sitting on most days. |
@@ -189,6 +190,7 @@ Through SkillCDN the rules in [SKILLCDN.md](SKILLCDN.md), the area's rules and t
 | Web | The open web read for a story, a market or the evidence behind advice: search, pages read in full, public statistics, app stores. | Nothing: a web search tool and a page reader or a driven browser. |
 | DART | The Korean Financial Supervisory Service's disclosure system, read for a company's audited figures. | Nothing for the public website; a free OpenDART key if you have one. |
 | Browser (HTML) | A Chromium-family browser that renders a page the agent wrote to PNG or PDF. | Nothing: an installed Chrome, Edge or Chromium. |
+| Email | A mailbox and its raw messages: the request sent, and each reply with what the receiving host found about its sender. | A mail tool of your agent's, or your own mail program and the messages saved as files. |
 | Figma | Figma Design and Figma Slides, written through the Figma MCP server. | The Figma MCP server, signed in to an account that can edit the file. |
 | Cloudflare | Workers with D1, R2, KV, custom domains, builds, the Registrar and mail. | A Cloudflare account and an API token you create with the steps the skills give. |
 | Stripe | Checkout, products and prices, webhooks, refunds, subscriptions, the balance ledger. | A Stripe account and a restricted key, sandbox first. |

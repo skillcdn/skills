@@ -10,6 +10,7 @@ It also holds the skills for the team of agent accounts an organization runs at 
 | "Give me an admin to watch sales and ads." | [`cloudflare-admin-dashboard`](../../engineering/skills/cloudflare-admin-dashboard/) | engineering | Cloudflare | done |
 | "Write up today's client meeting from my notes and make the minutes to send." | [`html-meeting-minutes-from-notes`](../../operations/skills/html-meeting-minutes-from-notes/) | operations | Browser | done |
 | "Make the quote for this request." | [`html-korean-quotation-from-request`](../../operations/skills/html-korean-quotation-from-request/) | operations | Browser | done |
+| "Get this contract signed by email." | [`email-document-signing`](../../operations/skills/email-document-signing/) | operations | Email | done |
 | "Set up these agent accounts." | [`console-agent-accounts-setup`](../../operations/skills/console-agent-accounts-setup/) | operations | Console | done |
 | "Run this project with our agent team." | [`console-agent-team-operations`](../../operations/skills/console-agent-team-operations/) | operations | Console | done |
 | "Assign these tasks among our agents." | [`console-agent-task-assignment`](../../operations/skills/console-agent-task-assignment/) | operations | Console | next |
@@ -45,6 +46,12 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   Left to the agent's judgment: which of two names in a signature is the recipient, where a lump that belongs to no heading stands, whether a size from the price list is wanted under every name, and what the groups of a flat list are called.
   Untried: a go-ahead with no preview, a quote from a spreadsheet or a scan, the routes without Playwright or without a browser, the fonts of Windows and Linux, an organization's own typeface, a house style other than the usual set, and the 1.3 rows read by a fresh agent.
   Untried on the effort sheet: a request that names kinds of cost to show, a line that is goods, and a customer who asks for the cost guide's columns.
+- `email-document-signing` (1.0): a fresh agent took three Korean employment papers of an invented company to three sealed copies, two signers and one approval, with the mails written as raw files by the person who played the user and the signers (2026-12, on a Mac).
+  It refused a PDF sent back drawn on, another address, a new message, a failed authentication and a wrong number, asked once more, and took the reply that came with a greeting; of two copies that came back it told the one with a byte changed from the one untouched.
+  Another, set to break it, took an agreement in English and a Korean pledge to sealed copies and tried a hundred made-up replies and changed files on the helper: what got through (a condition in or under the quote or in the HTML alone, a forged result in a comment, a term changed in the filled copy, a copy changed and stamped again) is refused or shown since.
+  What both had to guess is folded in; a third read those lines alone and tried some fifty ordinary replies as the common mail programs write them, none refused.
+  The helper's tests ran on made-up messages too: quotes in the forms common mail programs write, a sentence broken inside a word, one reply for several documents, a reply to a reminder.
+  Untried: a real mailbox (the headers follow Gmail's form; Exchange Online's was read alone), a mail tool that sends, more than two signers, a PDF reader's own view of the seal, and a time-stamp service other than the default.
 - `console-agent-accounts-setup` (1.6): fresh runs of the served 1.0 and 1.1, on requests for several accounts on one machine, reached the plan by reading alone and were left unanswered, so that nothing was made (2026-12).
   No version from 1.2 to 1.6 has been run: each was dry-read as a change (2026-12).
   What the agent-team set says of an account at Discord is read from the console's pages and its messenger plugin's skills: no account was set up at Discord with this skill.

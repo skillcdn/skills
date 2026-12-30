@@ -374,6 +374,15 @@ Every skill in the pack has a section here.
 - Also asked as: "write a quotation from this customer's mail", "an estimate for this job as a PDF", "a quote with a cover sheet and a detail sheet", "the same quote with VAT included", "move our spreadsheet quote to a PDF form", "the customer wants the M/M behind the quote we sent, for their outsourcing review", "add a detail sheet with person-months to the quote".
 - Not this one when: you want a tax invoice or a transaction statement issued, or a cost statement worked out for a public tender (no skill does), a deck that argues for the work (the decks under Design), or the minutes of the meeting where the price was discussed (the minutes above).
 
+### "Get this contract signed by email."
+
+- You get: the signed copy of a PDF you bring, with no paid e-signature service: the document given a number and a hash, your own responsible person's reply first, each signer asked by email for one sentence, and each reply held to its address, its mail authentication, the request it answers and the words before it counts;
+  then one PDF with the document, a certificate page of who signed from where and when, and the original attached, sealed with a public time stamp and checked.
+  Each message is shown before it goes, and nobody is signed for.
+- Skill: [`operations/skills/email-document-signing/`](/operations/skills/email-document-signing/SKILL.md)
+- Also asked as: "get this signed without DocuSign", "send this agreement out for signature", "collect e-signatures on this PDF", "does this reply count as a signature", "has this signed PDF been changed since".
+- Not this one when: the paper itself is not written yet (the employment contract under People writes one kind; no skill writes the others), the law wants it by hand, before a notary or with a certificate of its own (the skill says which, and stops), or a quotation is only to be sent (the quote above).
+
 ### "Set up these agent accounts."
 
 - You get: several agent accounts of your SkillCDN Console set up from the administrator's side: a plan with every person's part first; each account made, with its identity, its own user on the machine, its seat of the agent product and its runner; and a checklist an account, each line read from a command, with what still waits and on whom.
@@ -417,7 +426,7 @@ Every skill in the pack has a section here.
   A term, a personal detail or a consent nobody gave is asked for, never invented, and it is no legal advice.
 - Skill: [`people/skills/html-employment-contract-from-terms/`](/people/skills/html-employment-contract-from-terms/SKILL.md)
 - Also asked as: "renew this contract with next year's salary", "write an offer letter for our hire in Texas", "a confidentiality agreement for our employees", "a consent form for employees' personal data", "is this clause in our contract still allowed".
-- Not this one when: a dismissal or a dispute is to be judged, wages are to be calculated or a contract translated (no skill does), or the contract is with a client or a supplier (no skill writes it).
+- Not this one when: the papers are done and need signatures (the signing under Operations), a dismissal or a dispute is to be judged, wages are to be calculated or a contract translated (no skill does), or the contract is with a client or a supplier (no skill writes it).
 
 ## Writing
 

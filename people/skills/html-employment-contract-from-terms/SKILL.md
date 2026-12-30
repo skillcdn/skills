@@ -1,6 +1,6 @@
 ---
 name: html-employment-contract-from-terms
-description: "Makes employment papers (a contract or an offer letter, a confidentiality agreement, consents, a personnel card) as PDFs from the terms, by the law in force where the person works: Korea, a US state. Use when a user says \"make the employment contract for our new hire\", \"renew this contract with next year's salary\", \"draft an offer letter and confidentiality agreement for our new hire in Texas\", \"write an NDA for our employees\" or \"is this clause in our employment contract still allowed\". Reads each provision at its source that day and shows a law table with how each was read, plans every clause with its ground, asks for what nobody decided, refuses what the law does not allow with what can be done instead, has a reader who saw nothing else check the drafts, and renders the final papers. Not for judging a dismissal, a lawsuit, payroll or translating a contract, and not legal advice. Nothing is spent."
+description: "Makes employment papers (a contract or an offer letter, a confidentiality agreement, consents, a personnel card) as PDFs from the terms, by the law in force where the person works: Korea, a US state. Use when a user says \"make the employment contract for our new hire\", \"renew this contract with next year's salary\", \"draft an offer letter and confidentiality agreement for our new hire in Texas\", \"write an NDA for our employees\" or \"is this clause in our employment contract still allowed\". Reads each provision at its source that day and shows a law table with how each was read, plans every clause with its ground, asks for what nobody decided, refuses what the law does not allow with what can be done instead, has a reader who saw nothing else check the drafts, and renders the final papers. Signatures by email are email-document-signing's. Not for judging a dismissal, a lawsuit, payroll or translating a contract, and not legal advice. Nothing is spent."
 license: MIT
 compatibility: Needs a web search or page reader, and a shell with Python 3 and a Chromium-family browser for the PDF (the helper uses Playwright from Python with the Chrome or Edge already installed); without them the papers are delivered as HTML to print. Works in any agent that can write files and run a shell.
 metadata:
@@ -11,7 +11,7 @@ skillcdn:
   translations:
     ko:
       title: 조건으로 만드는 근로계약서와 딸린 문서
-      description: 정해진 조건으로 근로계약서(미국은 오퍼 레터), 비밀유지 서약서, 개인정보 동의서, 인사기록카드를 일하는 곳의 현행 법에 맞춰 PDF로 만듭니다. 한국과 미국(텍사스, 캘리포니아)을 다룹니다. "새로 들어오는 분 근로계약서 만들어 줘", "내년 연봉으로 재계약서 뽑아 줘", "텍사스 직원에게 줄 오퍼 레터랑 비밀유지 계약서 써 줘", "비밀유지 서약서 만들어 줘", "우리 계약서 이 조항 지금도 괜찮아?"라고 할 때 쓰세요. 법 조문을 그날 원문으로 확인해 확인 수준과 함께 표로 보여 드리고, 조항마다 근거를 붙이고, 정하지 않은 것은 지어내지 않고 묻습니다. 법이 허용하지 않는 요구는 까닭과 대안을 말하고, 처음 보는 눈으로 다시 읽힌 뒤 최종본을 드립니다. 해고가 정당한지의 판단, 소송 서류, 급여 계산, 계약서 번역에는 쓰지 않으며 법률 자문이 아닙니다. 비용은 들지 않습니다.
+      description: 정해진 조건으로 근로계약서(미국은 오퍼 레터), 비밀유지 서약서, 개인정보 동의서, 인사기록카드를 일하는 곳의 현행 법에 맞춰 PDF로 만듭니다. 한국과 미국(텍사스, 캘리포니아)을 다룹니다. "새로 들어오는 분 근로계약서 만들어 줘", "내년 연봉으로 재계약서 뽑아 줘", "텍사스 직원에게 줄 오퍼 레터랑 비밀유지 계약서 써 줘", "비밀유지 서약서 만들어 줘", "우리 계약서 이 조항 지금도 괜찮아?"라고 할 때 쓰세요. 법 조문을 그날 원문으로 확인해 확인 수준과 함께 표로 보여 드리고, 조항마다 근거를 붙이고, 정하지 않은 것은 지어내지 않고 묻습니다. 법이 허용하지 않는 요구는 까닭과 대안을 말하고, 처음 보는 눈으로 다시 읽힌 뒤 최종본을 드립니다. 이메일로 서명을 받는 일은 email-document-signing의 몫입니다. 해고가 정당한지의 판단, 소송 서류, 급여 계산, 계약서 번역에는 쓰지 않으며 법률 자문이 아닙니다. 비용은 들지 않습니다.
 ---
 # Employment papers from the terms, by the law of the place
 
@@ -138,7 +138,7 @@ For signatures by email, also settle:
 
 - the address each signer signs from: theirs alone, and for someone hired not one an earlier employer keeps;
 - the date the papers carry: a day on which all can reply, since a changed date is a new paper; where no one day fits the set they carry none, and the certificate gives the times;
-- each paper's document number, by the organization's own scheme, else `<short name>-<year>-<three digits>`, written as `number` before the final render.
+- each paper's document number, by the organization's own scheme, else by the signing skill's, written as `number` before the final render.
 
 Write what they answered and nothing else; no answer is an open value, and a consent refused is `false` and changes nothing it need not.
 On paper, the consents and the blanks may be left for the person's own hand.
@@ -153,9 +153,9 @@ Then what to hand over beside them and what the company does itself, by the plac
 Where a day on which laws often start, such as 1 January, lies between the reading and the signing, offer to read those rows once more.
 Say in this message what hard rule 9 asks.
 
-For signatures by email, hand over the PDFs with their numbers, each signer's name, role and address, and which of them marked consents in a paper.
-The employer's responsible person replies first: with a signature, and on a paper only the employee signs, with an approval. Say so.
-After the last reply, write the times as `signed` into a copy of the document file and render the filled copy.
+For signatures by email, [email-document-signing](/operations/skills/email-document-signing/SKILL.md) takes the PDFs with their numbers, each signer's name, role and address, and which of them marked consents in a paper.
+There the employer's responsible person replies first: with a signature, and on a paper only the employee signs, with an approval. Say so.
+After the last reply it gives the times: write them as `signed` into a copy of the document file and render the filled copy it asks for.
 
 ## Verdicts
 

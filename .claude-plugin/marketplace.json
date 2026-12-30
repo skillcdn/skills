@@ -40,7 +40,7 @@
     {
       "name": "operations",
       "source": "./operations",
-      "description": "Running the company's and its clients' work day to day: the minutes of a client meeting and a Korean quotation as PDFs to send; and the team of agent accounts at a SkillCDN Console: accounts set up, a project run with them, tasks given out among them, and the machine they share kept.",
+      "description": "Running the company's and its clients' work day to day: the minutes of a client meeting and a Korean quotation as PDFs to send, and signatures on a PDF collected by email; and the team of agent accounts at a SkillCDN Console: accounts set up, a project run with them, tasks given out among them, and the machine they share kept.",
       "license": "MIT"
     },
     {

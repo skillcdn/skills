@@ -42,19 +42,19 @@ Weighed and left aside, each for what it costs:
 ## What bounds it as the pack grows
 
 - **The connection instructions: 2,000 characters, and this pack fills them.**
-  The areas' lines are cut first, the longest to one length ([Connection and prompt](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md#connection-and-prompt)): with twelve areas at 90 characters, which takes the end of `design/`, `engineering/`, `operations/` and `product/`, and some 40 lower for the minutes in which a new commit is indexed, when the first line says so (2026-12).
+  The areas' lines are cut first, the longest to one length ([Connection and prompt](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md#connection-and-prompt)): with twelve areas at 89 characters, which takes the end of `design/`, `engineering/`, `operations/` and `product/`, and some 40 lower for the minutes in which a new commit is indexed, when the first line says so (2026-12).
   Every area added, and every word added to a line, moves the cut down for all.
   `npx @skillcdn/cli@latest check` prints the length and the lines much as a client gets them: it names the pack by the checkout's folder and says that the search matches words alone, where the service's line is longer, so the live cut is tighter than the one it prints (by 14 characters with eleven areas, 2026-12).
   Say in the change that adds an area what it then prints, and read the live instructions once the commit is served.
   The root description is cut at 240 characters of its own, and for the areas only last, after every other cut, which has not come here.
 - **The kinds a console reads: 1,500 characters**, a line for each area that holds skills, the first sentence of its description.
-  Once they do not all fit, every line is cut to one length, which hides what a long sentence names past the cut; the twelve stand whole at 962 characters, their sentences cut to nouns (2026-12).
+  Once they do not all fit, every line is cut to one length, which hides what a long sentence names past the cut; the twelve stand whole at 976 characters, their sentences cut to nouns (2026-12).
   A skill that no described area holds is a line of its own, so an area with neither a manifest nor a README that describes it costs a line a skill.
 - **What one host shows its model: 250 characters.**
   Codex 0.179 shows the first 250 of the connection's first line and nothing more until the model looks for the tools; that line begins with the pack's name and its description.
   Claude Code gives its model the whole instructions.
 - **What a host lists of a mount itself: 4,000 characters of names and descriptions**, every skill or none ([serving.md](../engineering/docs/skillcdn/serving.md) "What each way of receiving a skill brings").
-  This pack comes to some 51,000, so connected at its root it stands in no host's list and every session finds a skill through the tools, as every round of [finding-rounds.md](finding-rounds.md) does.
+  This pack comes to some 52,000, so connected at its root it stands in no host's list and every session finds a skill through the tools, as every round of [finding-rounds.md](finding-rounds.md) does.
   The larger areas stay over the bound on purpose: a description short enough to fit gives up words the search needs.
   Seven of the twelve areas hold one skill and `marketing/` three, 2,815 characters: connected by its own address such an area is named whole, and Claude Code (2.1.354) loaded a listed skill with its own skill tool in the first request of the task ([tools.md](https://github.com/skillcdn/skillcdn/blob/main/docs/specs/tools.md), "What one host does with it").
 - **`finding-a-skill.md`: under 3,000 bytes**, the method only ([how it and the jobs index are kept](../docs/pack/README.md)).
