@@ -31,9 +31,10 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   The last run was at 1.5: 1.7 was dry-read, and 1.8 to 1.10 had no run (2026-12).
   At 1.10 its keeper proved the page-dump route on the KR market from a Mac with a shell: a keyword's first view, its most-recent sort, a date bound, an advertiser view and one ad by its id each gave a count and records, and nothing was read deeper (2026-12).
   Untried: a KR run past the collection, and the deep read in a shell without ffmpeg.
-- `meta-ads-setup` (1.7): a fresh run wired a stand-in app without a token (2026-10): the pixel on public pages, the server events, attribution on the row and the order, the privacy switch, and the site deployed switched off.
-  No version from 1.3 to 1.7 has had a fresh run: 1.6 was walked on paper against a ledger built locally, its one statement run on SQLite (2026-12).
+- `meta-ads-setup` (1.8): a fresh run wired a stand-in app without a token (2026-10): the pixel on public pages, the server events, attribution on the row and the order, the privacy switch, and the site deployed switched off.
+  No version from 1.3 to 1.8 has had a fresh run: 1.6 was walked on paper against a ledger built locally, its one statement run on SQLite (2026-12).
   The ended hook of 1.7 runs that statement and was not run.
+  1.8 takes the day a spend cap fills and the step that raises it, the account's own cap, Meta's own unit for an amount, the app's mode and the state of the root domain, from a fork's reports and a fresh reader's read of the change, held against Meta's pages with no call to an account (2026-12).
   Untried: a run with a token (the datasets, the domain, a campaign created paused and activated, the spend sync, the review).
 - `instagram-card-news-format-study` (1.21): fresh runs, local and served, studied named accounts to the delivery and read every post visible without signing in, with a browser tool and, from 1.5, by the headless route, through 1.14 (2026-11); two at 1.9 wrote a genre's common form from four and five accounts (2026-10).
   At 1.21 a post another account made is left out of the spec, after a signed-out profile showed three such tiles among twelve (read in a browser, 2026-12); no study was run at 1.21.

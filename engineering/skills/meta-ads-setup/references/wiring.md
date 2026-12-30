@@ -84,6 +84,7 @@ In a market the plan marks consent-first, the loader and the attribution module 
 The privacy page's measurement paragraph, per locale, rendered only when at least one dataset id is set: that the site sends to Meta the fact of a page view on public pages, of a lead, a checkout and a purchase, with the IP address, the browser, the click id and, for a purchase, the hashed email and the amount;
 never a name or the content; that a browser's Global Privacy Control signal stops it; and, for a US market, that Limited Data Use applies to California.
 The policy's section on what the site keeps names the attribution columns and the IP address and browser stored with an order for the purchase event, and does not say that only visitors who arrive from an ad are measured, since every visitor is.
+Where the plan names a page the app's switch to Live lacks (access.md "Access tiers and the app's mode": the terms, the privacy policy, or in it the place that tells a person how to have their data deleted), it is written in this phase, in the site's own form and per locale, and after the phase's deploy the person is given the three addresses and asked for the switch.
 
 ## Local development and testing
 

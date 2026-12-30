@@ -1,5 +1,5 @@
 {
-  "_comment": "A campaign spec as scripts/meta/campaign.mjs reads it. Values are placeholders. Amounts are in the ad account's currency, minor units as the API takes them (cents for USD). The script fills `created` when it runs with --apply. `enhancements` names every feature key the Advantage+ Creative reference lists for the creative's format, each OPT_IN or OPT_OUT; the three here are a part of them.",
+  "_comment": "A campaign spec as scripts/meta/campaign.mjs reads it. Values are placeholders. Amounts are whole numbers in the unit the API takes for the account's currency: hundredths for USD, whole units for a currency Meta's Currencies page gives offset 1 (campaigns.md, Campaign). The script fills `created` when it runs with --apply. `enhancements` names every feature key the Advantage+ Creative reference lists for the creative's format, each OPT_IN or OPT_OUT; the three here are a part of them.",
   "market": "us",
   "account_id": "act_<id>",
   "dataset_id": "<dataset id>",
