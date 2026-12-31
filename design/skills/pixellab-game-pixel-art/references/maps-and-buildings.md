@@ -32,6 +32,22 @@ Tool facts were seen in 2026-12 and are read again from `search_help` before the
 - **A floor is not mended tile by tile**: seams stayed, and it read too busy or too plain by turns.
   What was accepted: single stones cut from a few generated pictures of the ground and set cell by cell, the brightness laid over them as one soft plane, the buildings untouched.
 
+## A whole map on a given plan, in one call
+
+For a map that fits one `create_image_pro` ([tool-notes.md](tool-notes.md) "Scenes and single pictures") and must keep the roads and places of a plan.
+Five calls for one city map at 640 × 360 showed this (2026-12), the words and the plan changing between them; the person took none of the results, so it is how a plan is followed, not how a map pleases.
+
+- **The plan alone**: the flat-colour plan as the one reference, no picture of the same place as the style image, the look in the words.
+  Its usage line says that it gives the exact position and course of every road and place, and that its flat colours only mark the quarters and are not to be copied.
+  Its roads came back in place and the drawing was even; a few small roads it did not have came too, so every road is held against the plan.
+  A picture of another subject that the person named as the look goes in as the style image, as always; on a map that was not tried.
+- **A style image of the same place at the result's size brought its own streets** instead of the plan's.
+  A piece cut from that result (208 × 236, put in as cut) let the plan stand, in a call whose words also changed, to "finish the plan": which of the two did it is not known.
+  The map came back 6 to 8 percent larger than the plan, with several of its fields left bare.
+- **A result off the plan is rolled again from the plan**, made clearer where it was misread, and not repaired into a draft.
+  One fitted back to the plan and patched with pieces of earlier pictures, then given as both the reference and the style image, kept the roads; every scrap in it was copied (a mirrored edge, half a house, a white bar), and its maker laid the untidy houses to the patches.
+- **A printed frame is drawn by script over the finished map**: asked for in the words it did not come in two calls, once although the plan had it.
+
 ## A painted backdrop larger than a call
 
 Separate `create_image_pro` pieces of one layout guide do not join: neighbours put a road and a waterway some 50 px apart at the seams.

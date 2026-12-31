@@ -10,7 +10,8 @@ What is here was seen in 2026-12 on the models PixelLab served then, most of it 
 2. Decide which of three it is: a new picture, a masked mend of a thing or a background, or a change made from a settled picture ([settled-pictures.md](settled-pictures.md)).
    "Draw it again" is always the first, with no earlier picture in any role.
 3. Start small: a scene by its drafts ([scenes.md](scenes.md)); a new design at the size it will be drawn; a set with one piece end to end before the rest.
-4. One accepted picture goes into every call as the style image where the tool takes one, whole, at its own pixel size and no smaller than the result ([tool-notes.md](tool-notes.md) "Scenes and single pictures"), so that every result is already of the set; a small piece drawn from its own rough is the exception (small-pieces.md).
+4. One accepted picture goes into every call as the style image where the tool takes one, whole, at its own pixel size and no smaller than the result ([tool-notes.md](tool-notes.md) "Scenes and single pictures"), so that every result is already of the set.
+   Two are the exception: a small piece drawn from its own rough (small-pieces.md), and a map drawn on a given plan, which takes no picture of the same place ([maps-and-buildings.md](maps-and-buildings.md) "A whole map on a given plan, in one call").
    A picture the person named as the look they want is that picture, as its file: described in words instead, it gave a set turned down twice.
 5. Look at each result before the next call, at 3× and at 8× on doorways and small shapes, and roll again only what a look says is wrong.
 6. Record each call in `notes.md` with its words, pictures, seed, generations and result id, so that a candidate is generated again from its own call; the ids open downloads without a sign-in, so the notes stay private.
