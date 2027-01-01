@@ -91,17 +91,18 @@ const DOCUMENTS_MAX = 20;
 const EXCLUDE_MAX = 100;
 const INCLUDE_MAX = 20;
 const TRANSLATIONS_MAX = 32;
-// What SkillCDN refuses as text no reader sees (`hasForbiddenCodePoint` of @skillcdn/core, 0.7.0): C0 and C1
-// controls (except tab, LF, CR), the soft hyphen, the combining grapheme joiner, the Hangul fillers, the Mongolian
-// vowel separator, zero-width and directional marks, the BOM, the interlinear annotation marks, the tag characters,
-// and a variation selector that follows another or nothing.
-// Built from code points on purpose: some editing tools decode escape sequences in source files, and an
-// invisible character in this file is exactly what the check exists to catch.
+// What SkillCDN refuses as text no reader sees (`hasForbiddenCodePoint` of @skillcdn/core, 0.9.0): C0 and C1
+// controls (except tab, LF, CR), the separators of lines and paragraphs, the interlinear annotation marks, every
+// character Unicode says a reader is shown nothing for (Default_Ignorable_Code_Point: the soft hyphen, the fillers,
+// zero-width and directional marks, the BOM, the tag characters and the rest), and a variation selector that follows
+// another or nothing.
+// The ranges are built from code points on purpose: some editing tools decode escape sequences in source files, and
+// an invisible character in this file is exactly what the check exists to catch. A property is named in words.
 const cp = (n) => String.fromCodePoint(n);
 const range = (a, b) => `${cp(a)}-${cp(b)}`;
-const SELECTORS = `${range(0xfe00, 0xfe0f)}${range(0xe0100, 0xe01ef)}`;
 const INVISIBLE_RE = new RegExp(
-  `[${range(0x00, 0x08)}${cp(0x0b)}${cp(0x0c)}${range(0x0e, 0x1f)}${range(0x7f, 0x9f)}${cp(0xad)}${cp(0x34f)}${cp(0x115f)}${cp(0x1160)}${cp(0x180e)}${range(0x200b, 0x200f)}${range(0x2028, 0x202e)}${range(0x2060, 0x2069)}${cp(0x3164)}${cp(0xfeff)}${cp(0xffa0)}${range(0xfff9, 0xfffb)}${range(0xe0000, 0xe007f)}]|(?:^|[${SELECTORS}])[${SELECTORS}]`,
+  `[${range(0x00, 0x08)}${cp(0x0b)}${cp(0x0c)}${range(0x0e, 0x1f)}${range(0x7f, 0x9f)}${range(0x2028, 0x2029)}${range(0xfff9, 0xfffb)}]` +
+    String.raw`|(?!\p{Variation_Selector})\p{Default_Ignorable_Code_Point}|(?:^|\p{Variation_Selector})\p{Variation_Selector}`,
   "u",
 );
 const TEXT_RE = /\.(md|markdown|mdx|json|ya?ml|mjs|js|py|html|css|txt)$/i;
@@ -154,13 +155,17 @@ function unquote(value) {
 }
 
 // The indexer reads front-matter with a real YAML parser. A plain (unquoted) scalar that YAML cannot parse
-// is reported and the skill is not served. The two ways a prose value breaks YAML are a colon followed by
-// a space and a space followed by a hash; a value that starts with an indicator character is the third.
+// is reported and the skill is not served: a colon followed by a space, or a value that starts with an
+// indicator character. A space followed by a hash opens a comment, and the value is served cut there.
 function checkPlainScalar(file, key, raw) {
   const v = raw.trim();
   if (!v) return;
   const q = v[0];
-  if (q === '"' || q === "'") {
+  const quoted = q === '"' || q === "'";
+  // The line's own test lets a selector pass after the space or the quote before a value; the indexer reads the
+  // value, which the selector then opens.
+  if (/^\p{Variation_Selector}/u.test(quoted ? v.slice(1) : v)) fail(file, `${key}: a value cannot open with a variation selector`);
+  if (quoted) {
     if (v.length < 2 || !v.endsWith(q)) fail(file, `${key}: unbalanced quotes`);
     return;
   }
