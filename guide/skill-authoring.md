@@ -40,9 +40,10 @@ This page adds what this repository asks on top of the spec, and how to write th
 - What goes into a skill is weighed by who reads the repository: rule 2 of `AGENTS.md`, with its rows in [keeping.md](keeping.md) "What the pack keeps".
   A placeholder is plainly one (`<url>`, `<token>`): a fake-looking secret trips the secret scanner as a real one does.
 - `license` is `MIT` unless stated, and it decides whether SkillCDN serves the skill in full or only describes it: keep it a license the indexer recognizes as permissive, with `LICENSE.md` at the root, and read the license `npx @skillcdn/cli@latest check` prints for each skill.
+  A skill that includes a shared page under a restrictive license is served under the page's, whatever its own says, so a public repository the deployment has not verified has it described only, and the check names the page: an area whose pages skills include keeps a license that lets them travel.
   `metadata.tools` names the tool family.
   Quote a `version` so it stays text, and keep `metadata` flat.
-  Quote a `description` that holds a colon followed by a space, or a space followed by a hash: unquoted, either leaves the whole `SKILL.md` unreadable and the skill unserved, which the check fails.
+  Quote a `description` that holds a colon followed by a space, or a space followed by a hash: unquoted, the first leaves the whole `SKILL.md` unreadable and the skill unserved, and the second is served with the description cut at the hash; `scripts/check.mjs` fails both, and the indexer's check fails the first and warns of the second.
 - What SkillCDN adds to the front-matter lives under `skillcdn`: `include` lists the files every run needs, the skill's own relative to its directory and a shared page under `docs/` by its root-relative path, so that `load_skill` and the MCP skills extension return them with the skill (the rest stay linked from the phase that needs them and are read when it comes);
   `translations` carries a `title` and a `description` per language tag for people who read the page in that language, and for a query written in it in another script than the pack's, which finds the skill by them.
   The `name` and the `description` stay in English, the language the root manifest declares; agents read those.

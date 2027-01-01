@@ -48,7 +48,7 @@ This family:
 
 - The authoring skill is exercised by making a skill from a job and having its fresh agent run it.
 - The verification skill is exercised by verifying a skill that is already served, with a request that costs nothing to run where one exists, to the end.
-- The document research and the question-answering skills are exercised on a pack that is public, with a question in the pack's language, one in another, and one the pack does not answer, and the citations are opened.
+- The question-answering skill is exercised on a pack that is public, with a question in the pack's language, one in another, and one the pack does not answer, and the citations are opened.
 - The round of notes, the verification skill's mode for a pack's keeper ([keeping.md](../keeping.md)), is exercised with a keeper's own notes.
 - What a run has reached of each skill is in the coverage notes of [M0](../roadmap/m0-making-skills.md) and [M4](../roadmap/m4-engineering-documents-and-continuous-development.md).
 
@@ -59,12 +59,12 @@ The session that folds a release in is the one that cannot see the gaps of its c
 The pack review keeps its second reading apart (`references/pack-review.md`, "The two readings"): steps that were unsafe were found only by a reader asked what the change makes an agent do and nothing else.
 Read first the pages that sessions and accounts meet whatever their job, `docs/pack/finding-a-skill.md`, the desk skill and the studio pages: the sentences that made an agent act wrongly stood there.
 The `skillcdn` command's help ends with the address of the documentation of the version installed, a pack for `skillcdn find` or a connection.
-The last release reviewed is SkillCDN 0.8.0 with the console 0.8.3 (2026-12): the next review reads from those versions on.
+The last release reviewed is SkillCDN 0.9.0 with the console 0.9.0 (2027-01): the next review reads from those versions on.
 
 What a release changes in this pack, by kind, each with the pages it lands in:
 
 - **What a pack of documents may hold**: originals and pictures, a document made from others, a section fragment in a link, the layout of a long original, how many links a file may hold, what stays out by who may see the repository.
-  It lands in the document-pack skill's `references/layout.md`, a sentence of each reading skill, and `searching.md`.
+  It lands in the document-pack skill's `references/layout.md`, a sentence of the question-answering skill, and `searching.md`.
 - **The words a client is told on connect**: how the folders' lines are shortened, the page a manifest's `start` names, the kinds of work.
   It lands in `serving.md` "The two checks", `searching.md` "What a search does", [finding.md](../finding.md) "What bounds it as the pack grows" and "An area's description".
 - **Where a page of a skill ends**: between which blocks, how many pages it says follow, what a part read through a command ends with, what a skill includes and what its served digest follows.
@@ -73,8 +73,14 @@ What a release changes in this pack, by kind, each with the pages it lands in:
 - **How a search reads a query and ranks**: a skill's lift over a document, identifiers matched as written, a name joined by capitals, a close match and `No close match`, a query in another script, what waits for its embedding.
   It lands in `searching.md`, `serving.md` "How long serving takes", a sentence of each document skill, `docs/pack/finding-a-skill.md`, and the [search examples](../finding-rounds.md#search-examples), asked again.
   A skill is boosted over a document once, where the ranks are fused into one order (SkillCDN's ADR-0095, `docs/adr/search.md`, read 2026-12).
-- **What the indexer's check prints or refuses**: the `context:` line and its notes, what is not served and why, references to other packs, characters no reader sees.
+- **What the indexer's check prints or refuses**: the `context:` line and its notes, what is not served and why, references to other packs, characters no reader sees, the folders whose skills fit a host's list.
   It lands in `serving.md` "The two checks", [skill-authoring.md](../skill-authoring.md), [adding.md](../adding.md), [gotchas.md](../agreement/gotchas.md), and `scripts/check.mjs` where this repository's check holds the same rule.
+- **How a license is read**: which texts and names count as restrictive, and what a skill takes from a shared page it includes.
+  It lands in [skill-authoring.md](../skill-authoring.md) on `license`, the root README's "Make it yours", and the document-pack skill's `references/layout.md`.
+- **A key a manifest gains**: `listings`, a pack's pages in the directories of AI apps.
+  It lands in the manifest that takes it once the pack has such a page, and in [listing/README.md](../listing/README.md).
+- **What a deployment bounds**: how much index it keeps, how much it embeds of a repository its operator does not list.
+  It lands in `serving.md` "How long serving takes" and `searching.md` "What a search does".
 - **What a command prints and takes**, `skillcdn` and a console's reads of a pack: a listing with the documents counted, a page that ends with the command for the next, how a bare word is read, `--path`, `--kinds`, `skillcdn catalog`.
   It lands in `docs/pack/finding-a-skill.md` "Through a console's command", [finding.md](../finding.md) "Through a console", and every command a README or `AGENTS.md` shows, each run again.
   `skillcdn skills` lists every skill and counts the documents outside them without listing them.

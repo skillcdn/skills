@@ -14,7 +14,7 @@ A stack's tools (a test runner, a linter) are named as defaults with the way to 
 | In `engineering/docs/git/` | In the skill |
 |---|---|
 | `layout.md`: the tree, who reads what, the architecture's index, how a document and a decision are written, the languages, what other skills add later | What the skill asks, in which words, and what it derives |
-| `agreement.md`: `AGENTS.md` section by section, its size, the binding sentence, the skills section (the project's pack through the console; a host's own connection on request), the agents' settings; `agreement-growth.md`: what moves out past the size, a folder's own `AGENTS.md` | The order of the phases, its stops, its verdicts |
+| `agreement.md`: `AGENTS.md` section by section, its size, the binding sentence, the skills section (the project's pack through the console; a host's own connection on request); `agreement-growth.md`: what moves out past the size, a folder's own `AGENTS.md` | The order of the phases, its stops, its verdicts |
 | `console.md`: the project, the binding, the project's rules, the first goal and tasks, what lives where | How the setup task is written and taken, and what is handed in |
 | `readme-guide.md`, `testing.md`: the README and the test structure | What a skill that builds adds to them (a web app's sections, its rules, its secret files) |
 | `studio.md`, `studio-know-how.md`, `studio-operating.md`: what a repository that keeps producing adds, how it keeps what it learns as a small pack of its own, who works in it and how | The studio skill's questions and plan, its templates and the scripts it ships as text |
@@ -40,7 +40,7 @@ Nothing of this section stands in the set's own README, which a run may read.
 `git-desk-setup` makes a member's own desk a repository.
 The desk's files and the shell of its pages are the console's, written by `console desk` and `console agent setup`, and what a desk keeps and shows is the console's own skill keeping-a-desk, which this one hands over to;
 so the skill carries only its method (what it asks, the checks before the first commit, the private remote) and one reference for building and serving the pages' shell, which only a run that builds it reads; it reads none of the set, since a desk has no layout of the pack's and is bound to no project.
-What the console's command prints and writes changes with its version: the skill names the command and what it is for, and quotes of its output only the sentence it prints for a person to say to their agent, which is how a request for the skill arrives.
+What the console's command prints and writes changes with its version: the skill names the command and what it is for, and quotes of its output only the sentence it prints for a person to say to their agent, which is how a request for the skill arrives, and the words of `console whoami` a step turns on (`project <key>, named by`, `no project named here`, `Not signed in`).
 An agent account's desk is made a repository by `console agent setup` itself, its git set to take the account's token from its store: the skill reads how the desk stands before it changes anything, and carries that setting only for a desk that has none, which the console's own skill does not give.
 
 ## The studio skill

@@ -52,23 +52,23 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   What both had to guess is folded in; a third read those lines alone and tried some fifty ordinary replies as the common mail programs write them, none refused.
   The helper's tests ran on made-up messages too: quotes in the forms common mail programs write, a sentence broken inside a word, one reply for several documents, a reply to a reminder.
   Untried: a real mailbox (the headers follow Gmail's form; Exchange Online's was read alone), a mail tool that sends, more than two signers, a PDF reader's own view of the seal, and a time-stamp service other than the default.
-- `console-agent-accounts-setup` (1.6): fresh runs of the served 1.0 and 1.1, on requests for several accounts on one machine, reached the plan by reading alone and were left unanswered, so that nothing was made (2026-12).
-  No version from 1.2 to 1.6 has been run: each was dry-read as a change (2026-12).
+- `console-agent-accounts-setup` (1.7): fresh runs of the served 1.0 and 1.1, on requests for several accounts on one machine, reached the plan by reading alone and were left unanswered, so that nothing was made (2026-12).
+  No version from 1.2 to 1.7 has been run: each was dry-read as a change (2026-12, 2027-01).
   What the agent-team set says of an account at Discord is read from the console's pages and its messenger plugin's skills: no account was set up at Discord with this skill.
   Its keeper walked it by its files on an invented request and held every command it names against the command's own help, with nothing read from a console and nothing written (2026-12).
   Untried: every phase after the plan (the accounts, the identities, the OS accounts, the seats, the token sign-in, the setup), other machines, other products and other kinds of administrator.
-- `console-agent-team-operations` (1.8): fresh runs of the served 1.0 on a project of a console (2026-12): the setup read the board and stopped at its questions, and the sweep read the decisions, the reviews and the accounts to its briefing; both were left unanswered.
-  Versions 1.2 to 1.8 were not run: 1.2 to 1.6 and 1.8 were dry-read as changes (2026-12).
+- `console-agent-team-operations` (1.9): fresh runs of the served 1.0 on a project of a console (2026-12): the setup read the board and stopped at its questions, and the sweep read the decisions, the reviews and the accounts to its briefing; both were left unanswered.
+  Versions 1.2 to 1.9 were not run: 1.2 to 1.6, 1.8 and 1.9 were dry-read as changes (2026-12, 2027-01).
   Its keeper walked it by its files on an invented request and held every command it names against the command's own help, with nothing read from a console and nothing written (2026-12).
   Untried: the team sheet and every phase after it (the rules, the members, the channels, the week), a sweep's sends, other messengers, and a project whose user is not its owner.
-- `console-agent-task-assignment` (1.3): never run on a console.
-  Two fresh sessions dry-read 1.0 from the files alone, each on an invented board with the commands' output given (2026-12): as a person's agent on a project with no lane sheet, and as an agent account on a standing word with an account stopped at its week's limit; 1.1 and 1.3 were dry-read as changes.
+- `console-agent-task-assignment` (1.4): never run on a console.
+  Two fresh sessions dry-read 1.0 from the files alone, each on an invented board with the commands' output given (2026-12): as a person's agent on a project with no lane sheet, and as an agent account on a standing word with an account stopped at its week's limit; 1.1, 1.3 and 1.4 were dry-read as changes.
   It stays next until a run on a console, which waits for a project whose owner asks for its tasks to be given out.
   Its keeper walked it by its files on an invented request and held every command it names against the command's own help, with nothing read from a console and nothing written (2026-12).
   Untried: every command and every write on a console, the lane sheet derived from a real board, and a rehearsal by an understudy.
-- `console-agent-shared-machine-keeping` (1.7): written from some weeks of one account keeping a Mac that several agent accounts shared; the Linux and Windows pages are written from the manuals and the console's own pages.
+- `console-agent-shared-machine-keeping` (1.9): written from some weeks of one account keeping a Mac that several agent accounts shared; the Linux and Windows pages are written from the manuals and the console's own pages.
   On that Mac two fresh agents worked from the served files, reading only: one made a look, and one used 1.1 for a week's look, a capacity sheet and the checks before an update on a real record (2026-12).
-  Its keeper installed a system update from these pages, with one restart and every runner and job back (2026-12).
+  Its keeper installed a system update from these pages, with one restart and every runner and job back (2026-12), and at 1.8 kept the weekly look and the look for an update as wakes that come again (2027-01); 1.9 was dry-read as a change.
   The way back a runner gives a turn the restart cut (1.4, from console 0.8.0) was dry-read by a fresh agent, on a runner that has it and on an older one; nothing was installed with it.
   What keeps a runner was read from `runner.kept` (1.5) for the six accounts of that Mac, each kept by the machine's service (2026-12); one that a login or nothing keeps was not met.
   What 1.6 says of an account's standing, of what a runner hands on once it is back and of what ends with a runner on Linux is read from the console's pages and was dry-read as a change (2026-12).
