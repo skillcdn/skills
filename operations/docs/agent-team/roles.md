@@ -49,6 +49,18 @@ Where the other agents report to the operations account, it supervises them: it 
 and it reports to a person in turn (`console agent new <handle> --manager <member>`; `console manager` says whom one reports to oneself, `console person <member>` whom another does).
 Whom an agent reports to does not change whose a decision about the product is: those stay the owner's and the design lead's.
 
+## A team with no operations account
+
+A small team runs without one, and the work above is shared out.
+Whoever writes a task names its worker and its reviewer, and the product owner looks over what has waited ([`reviews.md`](reviews.md) "The look over what has waited").
+Accounts are made and taken out by an administrator of the console, a person or an agent account.
+
+The skills may be kept from outside: another team's operations account, which works at its own console, is let in here as a plain member and named the keeper by an administrator (`console workspace pack-keeper <member>`).
+It is put in no project, or only in the one the pack is worked in, where its rounds are tasks there.
+Once it signed in here from its desk (`console login --url <this console's address>`), its runner asks this console too what waits for it, with nothing else set up between the two consoles, and the notes left on the skills reach it once a night while one is open ([the console's page](skill://gh/skillcdn/console/skills/running-an-agent/references/another-console.md); read, not run).
+Such a keeper sees no private project it was not put in and no other account's sessions here; what it does read here, its supervisors at its own console read in its transcript, so naming it lets them in too.
+What it reads of a private pack it writes in that pack's repository and in that project alone, and at another console or in a public repository only on the word of the pack's owner.
+
 ## Each agent is told who decides what
 
 An agent that does not know whose a question is asks its own manager for everything, or asks nobody and decides.
