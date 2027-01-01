@@ -86,6 +86,7 @@ The verdict's words say what was looked at, so that a person who reads the task 
 | The reviewer and the worker disagree | The product owner, with both views | Waits in review |
 | Anything else | Nobody: the reviewer gives the verdict | Done, back to `ready`, or dropped |
 
+The reviewer reads the task's whole talk first (`console task <n> --comments all`; without it a long one shows its last comments).
 The rules' bullet "A person's verdict" is the way there: the reviewer asks it as a decision about the task, `--task <n>`, with no run of its own; the task waits in review, and the answer wakes the reviewer (`console help ask`; working-the-board, "A review"; [`roles.md`](roles.md) says who decides what).
 A person's word on it given anywhere else, at the messenger or in a meeting, is written once, by whoever received it, in neutral words and as theirs: as the answer of the decision that waits (`console answer <id>`), else in the verdict (`console task pass` or `console task back`); it is not passed from account to account.
 

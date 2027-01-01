@@ -126,7 +126,7 @@ Produces the **standing**:
 1. The decisions that wait: `console decisions --open`, each with whom it is for, since when and the address of its page (`console decision <id>`).
 2. The tasks in review, each with its judge, the decisions that wait on it and when its last run ended, read as reviews.md "The look over what has waited" says.
 3. Each account: `console agent <handle>`, for how it stands, when it was last heard from and, for a supervisor, how much of each usage window is used; where the user supervises none, the briefing says the allowance was not read.
-4. The plan: `console goals`, and under each goal its tasks done and open (`console tasks --goal <id>`), and the ready tasks nobody works on (`console tasks --unassigned`).
+4. The plan: `console goals`, and under each goal its tasks done and open (`console tasks --goal <id> --all`), and the ready tasks nobody works on (`console tasks --unassigned`).
 
 ### Phase S2: Count
 

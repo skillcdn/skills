@@ -67,7 +67,7 @@ Which pack that is, and whether this setup came from it:
 - On the git host each teammate is a collaborator of a private repository, invited when the remote is made; the invitation waits for them to accept it.
 - Both are actions others see, listed one per line in the plan and made only on its word.
 - **Who is told of what.**
-  A person is not told of a task given to them until they turn that kind on (read, not run; `console help notify` says the rest).
+  A person is not told of a task given to them until they turn that kind on (read, not run; `console notify` lists each kind, on or off).
   So the delivery gives the user the number of a task given to someone and its page's address to pass on, since the agent writes to nobody unasked, and the command by which each person has the console tell them of it, run by themselves or on their own word: `console notify --on assigned`.
   A comment that names with `@` a person who may work in the project does tell them, unless they turned that kind or the project off (`mentioned`; read, not run): where the user wants someone told at once, the plan lists one comment on the task, `console comment <number> "@<login> <words>"`.
 
@@ -98,7 +98,7 @@ The console's rules always hold, and nobody edits them.
 An organization adds to them and a project to both: what a project adds holds over what the organization adds, and both over the console's, except for what the console's rules say never happens.
 A project adds what differs in it and nothing else, in at most the five things of the template below, a section only where it has something to say, so that a project set up by this pack and one set up by hand read alike.
 
-Before the plan, `console rules --project <key>`: its first line, `Rules <mark>:`, says whether the project adds anything and in how many characters, and what it adds stands first, under `What this project adds`, with its version.
+Before the plan, `console rules --project <key>`: its first line, `Rules <mark>:`, says whether the project adds anything, and what it adds stands first, under `What this project adds`, with its version.
 A project that adds something gains a line there, never a new set.
 For a new project, its owner writes what it adds from the bound checkout, `console rules write --file <path> --base 0`, which is refused where rules are already there, because the user asked for the setup and the checkpoint listed it; every agent at work in the project reads it with each task it takes.
 It is in English, like everything agents read, and holds nothing secret.
@@ -154,7 +154,7 @@ What the console's rules already say, which `console rules` prints, is not said 
   Where the take fails after the task was written, the way on is `console take <number>`, never a second `task new`.
   Its body says what to make (the layout, the agreement, the check, the binding), where (the repository by its name, the folder, the remote to be), and the milestones (the files, the push, the hand-in).
   Then `console report --file <path>` at the end of the files, `console hand-in <commit url> --label "<words>"`, `console finish --summary "<what was done, what is left>"`.
-  With another run of the person's open in the project, each of these takes `--run <id>`, as `console take` says.
+  With another run of the person's open in the project, each of these takes `--task <n>`, as `console take` says.
 - **The next tasks** come from what the user said comes next and from what the answers left open (a first-version scope not yet decided is a task to decide it), one per piece a run can finish, each written with `--file`, `--state ready` (a task without it is only an idea) and `--goal <id>` where there is a goal.
   A body has five parts, each under a heading of its own, in the board's language: what to make, where (the repository by its name), the milestones, what to ask a person, what to read first.
   A category only where the workspace already keeps a fitting one (`console categories`); `--parent` only for a part of another task, since a list is not an order.

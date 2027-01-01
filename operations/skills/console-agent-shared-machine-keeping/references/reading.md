@@ -19,9 +19,7 @@ It reads the columns its own `sample` writes, and names them where it finds none
 
 ## Reading it now
 
-A keeper with a watch first sets the wake for the next look, a week on: `console agent wake me "the week's look at <machine>" --on <YYYY-MM-DD> --at <HH:MM> --key machine-look`.
-Set at the start, it holds when a restart or a usage limit cuts this look; the hour is the start of the keeper's own day.
-A look somebody asks for in between leaves that wake as it stands.
+The weekly look's wake comes again by itself ([watch.md](watch.md) "Proving it"): a keeper with a watch sees in `console agent wake me --list` that `machine-look` stands with its next time, and sets it where it does not; where it stands for one day alone, the same command with `--every` takes its place.
 A look with no watch sets none.
 
 1. The machine's line first: room, swap, pressure, load against cores, free disk of each volume.

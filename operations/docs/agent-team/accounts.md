@@ -43,11 +43,11 @@ Several go through them side by side, a step for every account before the next s
 1. **The names,** before the plan is shown.
    A handle never changes, so each is checked against the people and the accounts at the console (`console people`), the display names at the messenger where they can be read, and the users of the machine (on a Mac, `dscl . -list /Users`).
    A handle spelled as another member's login is a clash too: wherever the command names a member, a worker, a manager or whom a decision is for, a bare word is read as a login first, so the account would be named there only with its `@`, while `console agent` itself takes the handle first.
-   The console refuses a handle that is one of its own words, which `console help agent new` lists.
+   The console refuses a handle that is one of its own words, and says so.
    Where the workspace names its git host (`console workspace`), the agent's login there is made from that service's template, by default the organization's short name and the handle (`acme-mira`), and the console's first message tells the account to sign in as it.
    That login is checked at the host too; where it is taken, whoever makes the account chooses another, with a number after it, and the account is told which.
    Where the workspace names none, the login is the account's own to choose, in its own session, unless the console signs in with git host logins (step 2).
-2. **The console account and its invitation,** as running-an-agent's page on the account and the invitation says (`console help agent` lists the flags).
+2. **The console account and its invitation,** as running-an-agent's page on the account and the invitation says (`console help agent new` and `console help agent invite` list the flags).
    First, because work can be assigned to the account from then on, and the console's first message to it waits on its record.
    Where the console signs in with git host logins, the login is made before this step, since the console account waits on it.
 3. **The identity,** made at the provider with a temporary password generated on the machine into a file only the session that runs the setup reads.
@@ -104,7 +104,7 @@ A messenger added to the workspace's services wakes every account to set itself 
 ## An agent product signed in with nobody logged in
 
 A runner the machine starts has no login keychain, so a product that keeps a subscription's sign-in there is signed in by a token instead.
-For Claude Code, running-an-agent's page on a Mac names the command under "A Mac nobody is logged in at" (`references/on-a-mac.md`; `claude setup-token`), the secret it becomes and the line of `runner.json` that hands it to a session.
+For Claude Code, running-an-agent's page on a Mac names the command under "A Mac nobody is logged in at" (`references/on-a-mac.md`; `claude setup-token`), the secret it becomes and the account's setting that hands it to a session.
 What driving that command for another account's OS user adds (Claude Code, checked 2026-12):
 
 - **The address is taken from the command, not from the screen.**

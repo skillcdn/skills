@@ -17,8 +17,8 @@ Three things can restart a machine without the keeper, and the plan says which a
 ## Choosing when
 
 - **Look once a week.**
-  A keeper with a watch is brought back by its weekly look, whose frame reads whether something waits ([watch.md](watch.md) "Proving it" sets that wake, and each look sets it again).
-  A keeper with no watch sets one of its own and sets it again after each (`console agent wake me "look for a system update" --on <YYYY-MM-DD> --at <HH:MM> --key os-update`).
+  A keeper with a watch is brought back by its weekly look, whose frame reads whether something waits ([watch.md](watch.md) "Proving it" sets that wake).
+  A keeper with no watch sets one of its own (`console agent wake me "look for a system update" --every <weekday> --at <HH:MM> --key os-update`).
   A wake kept for later goes by its key, and the next under the same key takes its place, so each wake here has its own.
   Whether something waits is one command, and a week with nothing ends there.
 - **Install about once a month,** what was offered since the last time in one restart: a system can offer three updates in a month (seen 2026-12), and each restart ends what every agent has running.

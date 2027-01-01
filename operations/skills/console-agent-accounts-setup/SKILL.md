@@ -100,7 +100,7 @@ A step the plan did not list is not done.
 Produces the **accounts made**: steps 1 to 3 of the order, for every account before the next step.
 
 1. The names, as phase 1 checked them; a clash that arose since is said and another name proposed before anything is made.
-2. Each account and its invitation, as running-an-agent's page on the account and the invitation says (`console help agent` lists the flags); where the console signs in with git host logins, the login is there first.
+2. Each account and its invitation, as running-an-agent's page on the account and the invitation says (`console help agent new` and `console help agent invite` list the flags); where the console signs in with git host logins, the login is there first.
    The invitation's line goes to whoever prepares the machine and into no record (`console agent invite <handle> --out <path>` prints none of it): this session, preparing the machine itself, runs it from that file unread.
 3. Each identity, with a first password made on the machine into a file only this session reads, where it stays until the account's first session (accounts.md "The order" step 3).
    Where the provider's sign-up stops for a person, that step is a row of a person's part, and the phase goes on with the other accounts.

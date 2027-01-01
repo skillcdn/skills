@@ -96,7 +96,7 @@ The setup left two things to this run, which keeps the remote; phase 7 does them
    without the git host's command, the user invites them on the repository's settings page, and the first run of continuous integration is named as not watched.
    The delivery tells each to accept the invitation.
 2. **The setup task**, where there is a console.
-   On the board, with `--run <the setup's run id>` where another run of the person's is open: the commit of phase 5 handed in by its address on the remote (`console hand-in <commit url> --label "<words>"`), a last report with the check, the first run of continuous integration (`gh run watch <id> --exit-status`;
+   On the board, with `--task <the setup task's number>` where another run of the person's is open: the commit of phase 5 handed in by its address on the remote (`console hand-in <commit url> --label "<words>"`), a last report with the check, the first run of continuous integration (`gh run watch <id> --exit-status`;
    a red run is fixed before the delivery, the fix pushed once the user confirms it, since a push deploys) and the live address, then `console finish --summary "<what was done, what is left>"`.
    The delivery names the setup task's page and whose verdict it waits for, as `console finish` said, and what waits for the project's owner or an administrator (letting a teammate into the workspace, the owner's task the setup wrote).
 

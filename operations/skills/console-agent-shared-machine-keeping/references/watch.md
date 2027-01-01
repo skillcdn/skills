@@ -150,8 +150,8 @@ Steps 1 to 3 change nothing on the machine and may come before the plan's yes.
 4. After the yes: copy the script, add the two entries to `jobs`, write `notes.md` and `runs.json`, set a wake (`console agent wake me "read the watch's two jobs" --in 15 --key machine-watch`), and end the turn.
    A wake kept for later has a name, `--key`, and a second one under the same name takes the first one's place: each wake of this skill carries its own.
 5. In the turn that wake begins: `console agent <handle>` lists both jobs with a last run that ended well, the day's file has a row for each minute since, and no wake came from either.
-   Then the delivery, and a wake for the first week's look (`console agent wake me "the week's look at <machine>" --on <YYYY-MM-DD> --at <HH:MM> --key machine-look`).
-   A wake is raised once: every look begins by setting it again for a week on, under the same key, and that is what keeps the weekly look coming.
+   Then the delivery, and the weekly look's wake (`console agent wake me "the week's look at <machine>: this skill's look, from <folder>/notes.md" --every <weekday> --at <HH:MM> --key machine-look`).
+   It comes each week until it is taken away, and a session it reaches may know nothing but its words.
 
 ## The record of what runs
 
