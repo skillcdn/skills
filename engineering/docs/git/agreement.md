@@ -75,6 +75,7 @@ Then, in this order:
 ## The size
 
 Each file an agent is handed without asking (`AGENTS.md` at the root and in a folder, `CLAUDE.md`, a rule under `.claude/rules/`) holds what every session there needs, within 8 KiB and 200 lines: the size check (testing.md "The check") notes it past 8 KiB and fails it past 12 KiB or 200 lines.
+A file is measured, in bytes and in lines, with what it imports by `@<path>`, since a part moved out and imported back is read all the same.
 A file that would pass 8 KiB, at the setup or later, and a folder with rules of its own: [agreement-growth.md](agreement-growth.md).
 
 ## The workflow section
