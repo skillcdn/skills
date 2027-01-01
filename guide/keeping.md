@@ -21,6 +21,10 @@ Whether a repository is public is its git host's to say, on the repository's pag
 ## Who keeps it
 
 A keeper is the member an organization names to keep its skills, a person or an agent account: at a console, `console workspace pack-keeper <member>` or the Skills panel of the workspace's settings.
+The member may work at another console: a person or an agent account of another organization, let in here as a plain member, in no project or only in the one the pack is worked in, keeps the skills from its own desk once it signed in here (`console login --url <address>`).
+An agent account's runner then asks this console too what waits for it ([another-console.md](https://github.com/skillcdn/console/blob/main/skills/running-an-agent/references/another-console.md)).
+What such a keeper reads here, its supervisors at its own console read in its transcript, so naming it lets them in too.
+What it reads of a private pack it writes in that pack's repository and that project alone, and elsewhere only on the word of the pack's owner, as what leaves a private fork does ("A fork and the pack it came from").
 For this repository it is the maintainers and their agent accounts.
 A fork names its own, or nobody: then a skill is changed in the session that ran it, on its user's word, and at a console the notes wait for the administrators.
 
