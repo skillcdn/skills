@@ -17,9 +17,9 @@ metadata:
 
 **Bound to a console?**
 Before the first step, run `console whoami`, which only reads: when it names a project, or `.skillcdn-console.json` is in the checkout, work the task through that SkillCDN console (its answer says how).
-Where it names none, or there is neither a `console` command nor that file, the skill runs as written.
-On exit `4`, run the update of the command it prints and check once more.
-Where it is refused, the update fails or is the console's own, `4` comes back, or the file is there with no `console` command to read it, say what was printed and do not start the task, never as if there were no console.
+Where it says `no project named here`, whatever projects it lists, or `Not signed in` with no such file in the checkout, or there is neither a `console` command nor that file, the skill runs as written and says of a console only what its own steps do.
+On exit `4` with `Update the command:`, run the line it prints and check once more.
+Where it is refused otherwise, the update fails, `4` prints anything else or comes back, or the file is there with no `console` command to read it, say what was printed and do not start the task, never as if there were no console.
 
 **Ask only what cannot be derived.**
 A skill asks for the inputs it cannot get from the request, in one short message, and derives everything else from those inputs and sensible defaults.
