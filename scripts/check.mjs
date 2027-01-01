@@ -33,7 +33,8 @@
 //      the AGENTS.md files from the root down to a folder stay within 32 KiB together, where Codex stops
 //      joining them. What does not fit moves to a page the file links, with when to read it.
 //   9. Prose is written one sentence per line (guide/agreement/docs.md, "Lines and tables"): a line of prose
-//      stays within 400 characters, and a row of a table, which cannot be broken, within 800. Front matter and
+//      stays within 400 characters, and a row of a table, which cannot be broken, within 800, with a note of
+//      how many rows pass the 500 a new row is written within. Front matter and
 //      fenced code are not measured, and neither are the files of item 8, whose lines are counted, the license,
 //      and a skill's assets, which are data.
 //  10. Where guide/roadmap.md says how many rows of a stage's page stand at each status, the page's own
@@ -492,6 +493,10 @@ function listedIn(catalog, needle) {
 // breaks paragraphs that were written long, with a Markdown parser this script does not have).
 const PROSE_LINE_MAX = 400;
 const TABLE_ROW_MAX = 800;
+// A row a search returns whole is quoted or left out whole: a new row is written within this, and the rows past it
+// are counted in a note, which the count of a page rewritten brings down.
+const TABLE_ROW_AIM = 500;
+const longRows = new Map();
 const LINES_LEFT_OUT_RE = /(^|\/)(AGENTS|AGENTS\.override|CLAUDE|LICENSE)\.md$|\/assets\//;
 // Without a parser: front matter is the block between the first line's `---` and the next, a fence opens and
 // closes on a run of one marker wherever it is indented, a row is a line that begins with a bar, and every
@@ -520,7 +525,7 @@ function checkLineLengths(file, text) {
     if (/^[ \t>]*\|/.test(line)) {
       if (characters > TABLE_ROW_MAX) {
         fail(file, `line ${i + 1}: a table row of ${characters} characters, over the ${TABLE_ROW_MAX} allowed; a cell keeps a clause, and the rest stands under the table in a list keyed by the row`);
-      }
+      } else if (characters > TABLE_ROW_AIM) longRows.set(file, (longRows.get(file) ?? 0) + 1);
     } else if (characters > PROSE_LINE_MAX) {
       fail(file, `line ${i + 1}: ${characters} characters of prose, over the ${PROSE_LINE_MAX} allowed; write one sentence per line, and break a longer sentence where a clause ends`);
     }
@@ -830,4 +835,8 @@ if (crossAreaLinks.length) {
   console.log(`note: ${crossAreaLinks.length} link(s) from a skill into another area's documents, read through the repository connection only:\n${crossAreaLinks.map((l) => `  - ${l}`).join("\n")}`);
 }
 if (agentFileNotes.length) console.log(`note: a file handed to every session is growing long:\n${agentFileNotes.map((l) => `  - ${l}`).join("\n")}`);
+if (longRows.size) {
+  const rows = [...longRows.values()].reduce((sum, n) => sum + n, 0);
+  console.log(`note: ${rows} table row(s) in ${longRows.size} file(s) pass the ${TABLE_ROW_AIM} characters a new row is written within; a page rewritten brings its own under it`);
+}
 console.log(`ok: ${areaDirs.length} area(s), ${skillDirs.length} skill(s), ${documentSets} document set(s), ${files.length} file(s) checked`);

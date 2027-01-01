@@ -49,6 +49,7 @@ Prose is written one sentence per line.
 A line break inside a paragraph is a space to every reader of Markdown, so the page looks the same; a search then answers with the sentence and not its paragraph, an edit quotes one sentence, and a diff shows the sentence that changed.
 
 - `node scripts/check.mjs` holds a line of prose to 400 characters and a row of a table, which cannot be broken, to 800.
+  A new row is written within 500, since a search returns a row whole and an agent's search was seen to leave one of some 800 out of its answer (2026-12): the check notes how many rows pass 500, and a page that is rewritten brings its own under it.
   A sentence longer than that is broken where a clause ends, after a colon, a semicolon or a comma.
   The check measures length alone: that a line holds one sentence is read in review.
 - A line added inside a list costs its indent, and a skill is read in pages.
