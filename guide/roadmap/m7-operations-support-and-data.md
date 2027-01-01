@@ -58,9 +58,10 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   Its keeper walked it by its files on an invented request and held every command it names against the command's own help, with nothing read from a console and nothing written (2026-12).
   Untried: every phase after the plan (the accounts, the identities, the OS accounts, the seats, the token sign-in, the setup), other machines, other products and other kinds of administrator.
 - `console-agent-team-operations` (1.9): fresh runs of the served 1.0 on a project of a console (2026-12): the setup read the board and stopped at its questions, and the sweep read the decisions, the reviews and the accounts to its briefing; both were left unanswered.
-  Versions 1.2 to 1.9 were not run: 1.2 to 1.6, 1.8 and 1.9 were dry-read as changes (2026-12, 2027-01).
+  A fresh run of the served 1.9 read a project with several accounts, each account's settings among it, and reached the team sheet and its checkpoint, behind a guard that let the command read and refused every write (2027-01): the sheet named nobody for what costs, since the user administers and so answers it already.
+  Versions 1.2 to 1.8 were not run: 1.2 to 1.6 and 1.8 were dry-read as changes (2026-12).
   Its keeper walked it by its files on an invented request and held every command it names against the command's own help, with nothing read from a console and nothing written (2026-12).
-  Untried: the team sheet and every phase after it (the rules, the members, the channels, the week), a sweep's sends, other messengers, and a project whose user is not its owner.
+  Untried: every phase after the team sheet (the rules, the members, the channels, the week), an account somebody must be named for to answer what costs, a sweep's sends, other messengers, and a project whose user is not its owner.
 - `console-agent-task-assignment` (1.4): never run on a console.
   Two fresh sessions dry-read 1.0 from the files alone, each on an invented board with the commands' output given (2026-12): as a person's agent on a project with no lane sheet, and as an agent account on a standing word with an account stopped at its week's limit; 1.1, 1.3 and 1.4 were dry-read as changes.
   It stays next until a run on a console, which waits for a project whose owner asks for its tasks to be given out.
