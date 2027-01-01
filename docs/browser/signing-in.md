@@ -21,6 +21,7 @@ Which browser a sign-in is made in, and when a person is asked, is the console's
 under a runner in no login the window opens unseen, and a sign-in that stays stopped there, or a step that needs a person at the window, takes an administrator and the account logged in at the screen, asked of the manager ([on-a-mac.md](skill://gh/skillcdn/console/skills/running-an-agent/references/on-a-mac.md) "A Mac nobody is logged in at").
 The runner starts the browser `runner.json` names once the turn is over, so before ending it the account keeps a wake to go on by (`console agent wake me "<what for>" --in <minutes>`), unless a person's answer will wake it.
 A site's family set that names the browser for its sign-in holds for that site.
+All of this is an account's on a machine: one that works in its product's cloud is started with no browser of the runner's ([driven-browser.md](driven-browser.md) "An agent account's browser").
 A sign-in made in `chrome` stays in that browser's own profile, so the work at the service is done there too.
 A check that the account is a person is carried through as [walls.md](walls.md) "A check that the visitor is a person" says.
 Beside these, a person is asked only for a sign-in the account does not hold (driven-browser.md "A person's sign-in") and for what only a person can give (an approval on another device, a code that reaches them alone).

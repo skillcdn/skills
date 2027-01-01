@@ -26,6 +26,7 @@ A browser the agent cannot drive at all is not replaced by a fetch tool where th
 
 An agent account of a SkillCDN Console is started with the browser its desk's `runner.json` names as `browser`, a headless one where it names none: under Claude Code, under Codex and under a product behind the Agent Client Protocol alike.
 Which name it uses is the account's own to choose, as the job needs it, and the runner takes the change between two turns; nobody may tell it to but someone whose word instructs the account, as its session's first words say who that is.
+An account that works in its product's cloud is started with none: the runner says nothing of a browser there, and what that environment has is the product's own (read, not run); the rest of this section is about an account on a machine.
 
 | `browser` | What the account drives |
 |---|---|
