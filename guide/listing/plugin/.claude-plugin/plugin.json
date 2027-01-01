@@ -1,11 +1,11 @@
 {
   "name": "skillcdn-pack",
   "displayName": "SkillCDN Pack",
-  "version": "1.0.0",
-  "description": "Expert skills for the AI you already use. Say the job in your own words (a short video ad, card news for Instagram, a deck, a market report, a web app, meeting minutes), and your AI finds the skill for it and makes the result the way an expert would, checked before you see it. The connection only reads, with no sign-in; your AI does the work.",
+  "version": "1.0.1",
+  "description": "Step-by-step instructions for a small company's everyday work: outlining a presentation, testing a business idea, drafting meeting minutes and more. Claude finds the skill for your request in the public SkillCDN Pack, reads it and follows it with the tools your conversation has. The connection is read-only, with no sign-in. It returns text and makes no file, picture or video itself; a video or pixel art workflow needs a separate service and your own account there.",
   "author": {
-    "name": "SkillCDN",
-    "url": "https://skillcdn.ai"
+    "name": "KDX Labs",
+    "url": "https://kdxlabs.com"
   },
   "homepage": "https://skillcdn.ai/gh/skillcdn/skills",
   "repository": "https://github.com/skillcdn/skills",
@@ -24,7 +24,7 @@
     "documents",
     "skillcdn"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://skillcdn.ai/gh/skillcdn/skills",
   "supportUrl": "https://github.com/skillcdn/skills/issues",
   "privacyPolicyUrl": "https://skillcdn.ai/privacy",

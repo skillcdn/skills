@@ -36,9 +36,10 @@ How SkillCDN reads and serves a pack is the standard's to say: [the format](http
   Material derived from private projects is read by a review agent before each push, told that the reader does not know the source and must not learn it, and once more on the fixes.
   It catches what no scanner flags (a dated incident readable as a policy breach, a list of weaknesses that doubles as an attack checklist, vocabulary that names the product category, a price pair copied from a real list, a referrer policy that leaks private URLs).
 
-## Pictures and brand files
+## Pictures, brand files and the listing
 
 - The lockup at the top of the root README and the symbol at the top of every area's README are the brand files of `skillcdn/skillcdn`, linked by their raw URLs on its default branch (`packages/brand/`), because rendered files stay out of here (rule 3).
   A file renamed or moved there goes blank here: check the URLs with a request after a release of SkillCDN.
-- The three pictures of `guide/listing/plugin/assets/` are copies, since a directory of AI apps reads a plugin's folder by its path and takes no link; the check allows those three by name.
+- The pictures of `guide/listing/` are copies, since a directory of AI apps reads the folder or the ZIP it is given and takes no link; the check allows those four by path.
+- A directory refuses a plugin's folder for a file that is not its own to take, the other format's connection among them, while the product's own `validate` command passes the same folder: each format of a listing keeps a folder of its own ([the listing's page](../listing/README.md)).
 - The indexer skips the HTML block when it takes a README's introduction, so the first Markdown paragraph after it is what the explorer shows.

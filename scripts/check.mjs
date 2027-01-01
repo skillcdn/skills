@@ -16,7 +16,7 @@
 //      its workflow and rules stay inside. A served document links only to what an agent can reach through the mount:
 //      skills, manifests, document directories, and the README of a served folder. A link or an include that
 //      starts with `/` is resolved from the repository root, as the indexer resolves it.
-//   5. No rendered media or binaries but the pack's picture and the three pictures of its listing; JSON
+//   5. No rendered media or binaries but the pack's picture and the four pictures of its listing; JSON
 //      parses; text carries no control or invisible characters, and a character that NFKC normalization
 //      turns into another names its code point (Markdown) or is an escape.
 //   6. Every area is listed in the root README, every skill in its area's README and every document set in
@@ -107,16 +107,19 @@ const INVISIBLE_RE = new RegExp(
 const TEXT_RE = /\.(md|markdown|mdx|json|ya?ml|mjs|js|py|html|css|txt)$/i;
 const MARKDOWN_RE = /\.(md|markdown|mdx)$/i;
 const INCLUDABLE_RE = /\.(md|markdown|mdx|json)$/i;
-const MEDIA_RE = /\.(mp4|mov|mkv|webm|wav|mp3|m4a|aac|flac|png|jpe?g|gif|webp)$/i;
+const MEDIA_RE = /\.(mp4|mov|mkv|webm|wav|mp3|m4a|aac|flac|png|jpe?g|gif|webp|avif|bmp|ico|heic|tiff?|pdf|zip)$/i;
 // The pack's own picture, named by the root manifest's `image` and shown by the explorer and
 // the page of the address (AGENTS.md, rule 3). Kept small, since every clone and every page load carries it.
 const PACK_PICTURE = "assets/banner.webp";
 const PACK_PICTURE_MAX_BYTES = 200 * 1024;
-// And the three pictures the pack is listed with in the directories of AI apps (guide/listing/README.md): SkillCDN's
-// symbol as the package @skillcdn/brand gives it, kept in the plugin's folder because a directory reads that folder
-// by its path. The same bound holds each.
+// And the four pictures the pack is listed with in the directories of AI apps (guide/listing/README.md): SkillCDN's
+// symbol as the package @skillcdn/brand gives it, three with the portable files, which go to a directory as one ZIP,
+// and one of them again as the icon of the plugin's folder, which a directory reads by its path. The same bound holds
+// each. The icon stands in a hidden folder, which the walk below leaves out, so it is measured on its own.
 const LISTING_PLUGIN = "guide/listing/plugin";
-const LISTING_PICTURES = new Set(["icon.png", "logo.png", "logo-dark.png"].map((name) => `${LISTING_PLUGIN}/assets/${name}`));
+const LISTING_PORTABLE = "guide/listing/chatgpt";
+const LISTING_ICON = `${LISTING_PLUGIN}/.claude-plugin/icon.png`;
+const LISTING_PICTURES = new Set(["icon.png", "logo.png", "logo-dark.png"].map((name) => `${LISTING_PORTABLE}/assets/${name}`));
 const SECRET_RE = /(^|\/)(\.env(\..*)?|.*\.(pem|key|p12|pfx))$/;
 
 function walk(dir, out = []) {
@@ -611,7 +614,7 @@ for (const file of files) {
   const rel = toPosix(file);
   if (MEDIA_RE.test(rel)) {
     if (rel !== PACK_PICTURE && !LISTING_PICTURES.has(rel)) {
-      fail(file, `rendered media and images must not be committed (but the pack's own picture, ${PACK_PICTURE}, and the listing's three under ${LISTING_PLUGIN}/assets)`);
+      fail(file, `rendered media and images must not be committed (but the pack's own picture, ${PACK_PICTURE}, the listing's three under ${LISTING_PORTABLE}/assets and its icon, ${LISTING_ICON})`);
     } else if (statSync(file).size > PACK_PICTURE_MAX_BYTES) {
       fail(file, `${rel === PACK_PICTURE ? "the pack's picture" : "a picture of the listing"} must be at most ${PACK_PICTURE_MAX_BYTES / 1024} KiB`);
     }
@@ -676,6 +679,23 @@ for (const dir of documentDirs) {
     const item = join(dir, entry.name);
     if (!listedIn(join(dir, "README.md"), `${entry.name}/`)) fail(item, `document set not listed in ${toPosix(dir)}/README.md`);
   }
+}
+
+// What the walk leaves out is committed all the same: a picture in a hidden folder is refused as anywhere
+// else, but for the listing's icon, which is held to the same bound. `.data` is the ignored folder of a local run.
+function hiddenMedia(dir, inHidden = false, out = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if ([".git", ".data", "node_modules"].includes(entry.name) || entry.isSymbolicLink()) continue;
+    const path = join(dir, entry.name);
+    const hidden = inHidden || entry.name.startsWith(".");
+    if (entry.isDirectory()) hiddenMedia(path, hidden, out);
+    else if (hidden && MEDIA_RE.test(entry.name)) out.push(path);
+  }
+  return out;
+}
+for (const file of hiddenMedia(root)) {
+  if (toPosix(file) !== LISTING_ICON) fail(file, `rendered media and images must not be committed (the listing's icon is ${LISTING_ICON})`);
+  else if (statSync(file).size > PACK_PICTURE_MAX_BYTES) fail(file, `a picture of the listing must be at most ${PACK_PICTURE_MAX_BYTES / 1024} KiB`);
 }
 
 // The Claude Code marketplace: one plugin per area with skills, named after the area, sourcing its folder; and the

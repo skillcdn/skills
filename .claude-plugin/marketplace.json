@@ -1,7 +1,8 @@
 {
   "name": "skillcdn",
   "owner": {
-    "name": "SkillCDN"
+    "name": "KDX Labs",
+    "url": "https://kdxlabs.com"
   },
   "metadata": {
     "description": "The SkillCDN pack as plugins: skills for an AI agent to do real company work, one plugin per area of work, and the whole pack as one connection (skillcdn-pack). The same folders are served live through SkillCDN at skillcdn.ai/gh/skillcdn/skills."
@@ -82,7 +83,7 @@
     {
       "name": "skillcdn-pack",
       "source": "./guide/listing/plugin",
-      "description": "The whole pack as one connection: say the job in your own words, and your AI finds the skill for it and reads it as it stands today, with nothing copied to your computer. Read-only, with no sign-in.",
+      "description": "The whole pack as one read-only connection: your AI finds the skill for a job you describe and reads its instructions as they stand today, with no skill installed on your computer. No sign-in. The connection returns text; your AI does the work with its own tools, and a video or pixel art workflow needs a separate service and your own account there.",
       "license": "MIT"
     }
   ]

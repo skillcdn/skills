@@ -27,7 +27,7 @@ A change to the root `AGENTS.md`, a manifest's rule or the check is committed an
 
 More on a row, by its first cell:
 
-- **The badge, the brand files the READMEs link, or the pack's picture**: the picture is one file, `assets/banner.webp`, encoded to stay under the check's limit; the three pictures of `guide/listing/plugin/assets/` are the brand package's own files, copied again when it changes ([the listing's page](../listing/README.md)).
+- **The badge, the brand files the READMEs link, or the pack's picture**: the picture is one file, `assets/banner.webp`, encoded to stay under the check's limit; the pictures of `guide/listing/` (three under `chatgpt/assets/`, and one of them again as `plugin/.claude-plugin/icon.png`) are the brand package's own files, copied again when it changes ([the listing's page](../listing/README.md)).
 - **How skills are written or checked, beyond the spec**: no package manager, build or framework; a rule one script cannot check belongs in SkillCDN's indexer, and a change to the format itself in SkillCDN's spec, not here.
 
 ## One fact, one place
