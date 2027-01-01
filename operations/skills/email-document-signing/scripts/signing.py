@@ -38,6 +38,7 @@ import sys
 import unicodedata
 
 TSA = "http://timestamp.digicert.com"
+CLOCKS = datetime.timedelta(minutes=2)  # what two machines' clocks may differ by
 TEXT = {
     "en": dict(
         statement="I have read document {number} ({title}) and agree to it. I sign it electronically with this reply. {name}",
@@ -50,7 +51,8 @@ TEXT = {
         ask="{name},\n\nAttached for your signature:\n\n{files}\n\nPlease read it to the end. To sign, press reply on this message, from this address, and "
             "write the following in the reply itself{all}:\n\n{statement}\n\nThose words in the reply are the signature{mixed}. Please do not write or draw anything "
             "on the PDF, and do not send it back. To change something, or not to sign, reply and say so in place of those words. Nothing is signed "
-            "until you send them.\n\nWhen everyone has signed, each of you receives the signed copy.\n\n{sender}\n",
+            "until you send them.\n\nWhen everyone has signed, each of you receives the signed copy. Its certificate shows all of you the address each signer signed from and how we confirmed "
+            "that it was them.\n\n{sender}\n",
         again="{name},\n\nThank you for your reply. It does not count as a signature yet, because the signature is the sentence itself, in a reply from this address. "
               "Nothing is needed on the file.\n\nPlease press reply on this message and send just the following{all}, as it stands and with no attachment:\n\n{statement}\n\n"
               "To change something, or not to sign, say so in place of those words.\n\n{sender}\n",
@@ -82,7 +84,8 @@ TEXT = {
         subject_approve="승인 요청: {title} ({number})",
         ask="{name} 님,\n\n서명하실 문서를 첨부하여 보내 드립니다.\n\n{files}\n\n문서를 끝까지 읽고, 서명하려면 이 메일에 이 주소로 회신하면서 본문에 다음과 같이 {all}그대로 "
             "적어 주세요.\n\n{statement}\n\n회신 본문에 적은 이 문장이 서명입니다.{mixed} PDF에는 아무것도 쓰거나 그리지 말고, 파일을 다시 첨부하지 않아도 됩니다. 고칠 내용이 있거나 "
-            "서명하지 않으려면 문장 대신 그렇게 적어 주세요. 회신하기 전에는 서명한 것이 되지 않습니다.\n\n모두 서명하면 서명본을 각자에게 보내 드립니다.\n\n{sender}\n",
+            "서명하지 않으려면 문장 대신 그렇게 적어 주세요. 회신하기 전에는 서명한 것이 되지 않습니다.\n\n모두 서명하면 서명본을 각자에게 보내 드립니다. "
+            "서명본의 확인서에는 서명한 분마다 메일 주소와 본인 확인 방법이 적히며, 서명본을 받는 분은 누구나 이 내용을 볼 수 있습니다.\n\n{sender}\n",
         again="{name} 님,\n\n회신해 주셔서 감사합니다. 서명은 이 주소에서 보내는 회신 본문의 문장이라서, 보내 주신 메일로는 아직 서명이 되지 않았습니다. 파일에는 아무것도 하지 않으셔도 됩니다."
               "\n\n이 메일에 답장을 눌러 파일 없이 아래 문장만 모두 그대로 적어 보내 주세요.\n\n{statement}\n\n고칠 내용이 있거나 서명하지 않으려면 문장 대신 그렇게 적어 주세요.\n\n{sender}\n",
         remind="{name} 님,\n\n{at}에 보내 드린 요청에 아직 회신이 없어 다시 알려 드립니다. 문서는 그 메일에 첨부되어 있습니다.\n\n문서를 끝까지 읽으신 뒤, 이 메일에 이 주소로 회신하면서 "
@@ -193,6 +196,9 @@ class Record:
 
     def time(self, when):
         return when.astimezone(self.zone()).strftime("%Y-%m-%d %H:%M:%S")
+
+    def moment(self, at):
+        return datetime.datetime.strptime(at, "%Y-%m-%d %H:%M:%S").replace(tzinfo=self.zone())
 
     def request_set(self):
         """The records of the documents sent in one message with this one, this one among them, in the order they are named."""
@@ -471,6 +477,17 @@ def cmd_open(r, a):
     return 0
 
 
+def signed_before(docs):
+    """(name, when they replied) of everyone who signs before this signer, in any document of the message: nobody is asked before all of them have."""
+    out = []
+    for x, y in docs:
+        for before in x.d["signers"][:x.d["signers"].index(y)]:
+            if not before.get("reply"):
+                raise Stop(f"{before['name']} ({before['role']}) signs {x.d['number']} before {y['name']} and has not: the request waits for that signature")
+            out.append((before["name"], x.moment(before["reply"]["at"])))
+    return out
+
+
 def once_more(r, s, docs):
     """What goes out after a request: to someone whose reply was no signature, and to someone who has not replied."""
     every = r.w["all"].format(n=len(docs)) if len(docs) > 1 else ""
@@ -489,9 +506,7 @@ def cmd_ask(r, a):
         x.bound()
         if y["address"].casefold() != s["address"].casefold():
             raise Stop(f"{y['name']} has another address in {x.d['number']}: one message goes to one address")
-        for before in x.d["signers"][:x.d["signers"].index(y)]:
-            if not before.get("reply"):
-                raise Stop(f"{before['name']} ({before['role']}) signs {x.d['number']} before {y['name']} and has not: the request waits for that signature")
+    signed_before(docs)
     approves = [x.d["number"] for x, y in docs if y.get("approves")]
     kind = "_approve" if len(approves) == len(docs) else ""
     subject = r.w["subject" + kind]
@@ -517,6 +532,7 @@ def cmd_sent(r, a):
     s, msg, problems = r.signer(a.signer), message(a.file), []
     if s.get("reply"):
         raise Stop(f"{s['name']} already {'approved' if s.get('approves') else 'signed'} at {s['reply']['at']}, by the request recorded before that")
+    earlier = signed_before([(x, y) for x in r.request_set() for y in [x.signer(a.signer)] if not y.get("reply")])
     went, (texts, files) = addresses(msg, "To", "Cc", "Bcc"), contents(msg)
     if went != [s["address"].casefold()]:
         problems.append(f"it went to {', '.join(went) or 'nobody'}, not to {s['address']} alone")
@@ -529,6 +545,11 @@ def cmd_sent(r, a):
     when = email.utils.parsedate_to_datetime(str(msg["Date"])) if msg.get("Date") else None
     if when is None:
         problems.append("it has no date")
+    else:
+        when = when if when.tzinfo else when.replace(tzinfo=datetime.timezone.utc)
+        for name, at in earlier:
+            if when < at - CLOCKS:
+                problems.append(f"it went out at {r.time(when)}, before {name} signed at {r.time(at)}: send the request anew, and record that one")
     if problems:
         raise Stop("not the request:\n  - " + "\n  - ".join(problems))
     if s.get("request"):
@@ -575,7 +596,7 @@ def cmd_reply(r, a):
     figures = others if written and not re.search(r"[^\W\d_]", r.d["number"]) else set()  # a number of digits alone looks like a phone number too: read, not refused
     others = others - figures
     named = nfc(r.d["number"]).casefold() in {n.casefold() for n in seen}
-    when, asked = arrived(msg), datetime.datetime.strptime(s["request"]["at"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=r.zone())
+    when, asked = arrived(msg), r.moment(s["request"]["at"])
     used = [x["name"] for x in r.d["signers"] if x is not s and x.get("reply", {}).get("messageId") in ids(msg.get("Message-ID"))]
     tests = [
         ("address", sender == [address], f"from {', '.join(sender)}; the signer's address is {address}"),
@@ -583,7 +604,7 @@ def cmd_reply(r, a):
         ("answers the request", s["request"]["messageId"] in answers, "its In-Reply-To and References " + ("name the request" if s["request"]["messageId"] in answers else "do not name the request")),
         ("document number", named and not others, "the signer's own words name " + (", ".join(sorted(seen)) or "no document number") + f"; the document is {r.d['number']}"),
         ("signing sentence", written, "written as asked" if written else "not in the signer's own words above the quoted request"),
-        ("time", when is not None and when >= asked - datetime.timedelta(minutes=2), f"arrived {r.time(when) if when else 'at no time the headers give'}; asked {s['request']['at']}"),
+        ("time", when is not None and when >= asked - CLOCKS, f"arrived {r.time(when) if when else 'at no time the headers give'}; asked {s['request']['at']}"),
         ("used once", not used, f"already counted for {', '.join(used)}" if used else "first use"),
     ]
     for name, ok, why in tests:

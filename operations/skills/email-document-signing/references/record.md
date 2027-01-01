@@ -8,7 +8,7 @@ The shape of a record (`signing.json`, or `<number>.json` where several document
 | Key | Says |
 |---|---|
 | `number`, `title` | The document number (in the names of the files, `-` stands for what a file name cannot hold; with a year or a longer prefix, since one as short as `B-12` is taken for an address in a signature block), and the document's name as the messages and the certificate give it |
-| `lang` | `en` or `ko`: the words of the messages and the certificate. For another language give `statement`, write the messages by hand in it, and say that the certificate is in English |
+| `lang` | `en` or `ko`: the words of the messages and the certificate. For another language give `statement`, write the messages by hand in it as [readers.md](/docs/writing/readers.md) "The language" says, and say that the certificate is in English |
 | `organization`, `sender` | Whose certificate it is; the name that closes the messages |
 | `original` | The PDF, beside the record |
 | `receivedBy` | The mail host that receives the replies, as it names itself at the start of the `Authentication-Results` header of a message in that mailbox: `mx.google.com` at Gmail and Google Workspace; `no-id` where the header begins with the results themselves, as Exchange Online writes it (read, not run) |
@@ -42,7 +42,7 @@ The commands write the rest (`sha256`, `pages`, each signer's `request`, `reply`
 | `check --mail <test.eml>` | With no record: tries the tools, and says what the receiving host wrote on the test message and the name for `receivedBy` |
 | `open` | Writes the PDF's hash and page count. Refuses a file that changed after it was given its number |
 | `ask <signer>` | Prints the recipient, the subject, the file and the text of the request. Refuses while an earlier signer has not signed, in any document of the message. `--again` prints the message that asks once more, or the reminder where no reply came, with the sentences and no file |
-| `sent <signer> <file.eml>` | Reads the copy from the sent folder: one recipient, copies counted, the right file by its hash, the sentence, the Message-ID the reply must name |
+| `sent <signer> <file.eml>` | Reads the copy from the sent folder: one recipient, copies counted, the right file by its hash, the sentence, the Message-ID the reply must name. Refuses, as `ask` does, while an earlier signer has not signed, and refuses a request that went out more than two minutes (two clocks) before they had: it is sent anew |
 | `reply <signer> <file.eml>` | The tests of [replies.md](replies.md). `--read "<what the other words say>"` after they were read |
 | `confirm <signer> --how "..." --at "2027-03-02 14:13"` | The confirmation by another way, after the reply, with the seconds only where they are known. `--how` is printed on the certificate, which every signer gets: who asked and by which way ("phone call by A. Kim to a number known before"), never the number itself |
 | `make --png` | The bound file with the certificate, and a picture of each page; of a filled copy, what each field became, and the original's picture of each page that is drawn otherwise |

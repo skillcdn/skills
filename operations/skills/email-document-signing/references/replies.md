@@ -5,7 +5,8 @@ What the message to a signer carries, how a reply is tested and why each test is
 ## The request
 
 One message goes to one recipient, with the PDF attached and not a link to it; several documents go in one only as [record.md](record.md) "Signers" says.
-It says which document, that it is for signature, the sentence to reply with, the number and the SHA-256 of the file, that a change or a refusal is answered in place of the sentence, and that a signed copy follows.
+It says which document, that it is for signature, the sentence to reply with, the number and the SHA-256 of the file, and that a change or a refusal is answered in place of the sentence.
+A request for a signature adds that a signed copy follows, and that everyone who gets it reads on its certificate each signer's address and how they were confirmed.
 It says plainly that the sentence in the body of the reply is the signature and that nothing is written or drawn on the PDF: an empty signature box invites a signer to draw in it on a phone and send the file back.
 It does not press: no deadline nobody set, no "as agreed", no word on what is in the document.
 
@@ -22,6 +23,7 @@ Where the document has consents, the sentence of whoever marked them says so too
 Each address that will reply needs a domain whose mail can be told from a forgery.
 For the sender's own domain see to it before anyone is asked; for a signer's own small domain look, and ask for another address where it has none.
 A large mail provider's address has all three.
+Where there is no `dig`, as on Windows, `nslookup -type=TXT <name>` shows the same lines.
 
 | Record | Look | Enough |
 |---|---|---|
@@ -30,7 +32,7 @@ A large mail provider's address has all three.
 | DMARC | `dig +short TXT _dmarc.<domain>`, `v=DMARC1` | `p=none` is enough for the receiving host to write a result |
 
 Then one message from the responsible person's address to the mailbox that will receive the replies, saved raw as `mail/test.eml`: its `Authentication-Results` must pass the test "Authenticity" below, and the name at its start is the record's `receivedBy` (`check --mail` reads both).
-A message someone sends to themselves shows no result, so the test, like the requests, goes between two mailboxes, and the requests go out from one that is no signer's own; SKILL.md "Requirements" says what someone with one mailbox does.
+A message someone sends to themselves shows no result, so the test, like the requests, goes between two mailboxes, and the requests go out from one that is no signer's own; SKILL.md "Questions" says what someone with one mailbox does.
 
 ## The tests
 

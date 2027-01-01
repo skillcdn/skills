@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a mailbox the agent or the user sends from, whose messages can be had as raw .eml files, and a shell with Python 3 (pyHanko, PyMuPDF, Playwright with Chrome or Edge) for the certificate, the seal and the check; without the shell the replies are checked by hand and the copy is not sealed.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: email
 skillcdn:
   translations:
@@ -24,9 +24,10 @@ What holds is what was sent, to whom, what came back from that account, and that
 
 - **Questions:** one message, for what the request leaves open: "Who signs, for which side, in which order (name, role, email address each signs from)?
   Who on your side is responsible for this document and signs first?
-  Which mailbox do the requests go out from, one that is no signer's own, and who sends, you or I?
+  Which mailbox do the requests go out from, one that is no signer's own (with only one, send from it and sign from a second address; a free one is enough), and who sends, you or I?
   How can I confirm each signer another way: a phone number you already have, a messenger, in person?
   Is the document final?"
+  The same message says: "At the end a hash of the signed file, and nothing of its content, goes to a public time-stamp service, DigiCert's unless you name another."
 - **Checkpoints:** each message before it goes: the recipient, the subject, the text and the file, and "OK" sends that one.
   The bound pages before the seal.
   The final messages with the signed copy, again one by one.
@@ -40,9 +41,9 @@ What holds is what was sent, to whom, what came back from that account, and that
 
 | What | Used for |
 |---|---|
-| A mailbox that sends the requests and receives the replies: a mail tool the agent has, or the user's own mail program | Sending with an attachment; the sent copy and each reply as the raw message with its headers. Where the tool gives only the text, the user downloads the message ("Show original", then download, in Gmail; saving as .eml elsewhere). It is no signer's own address, since mail to oneself carries no result to test: someone with one mailbox sends from it and signs from a second address of theirs, a free one too |
+| A mailbox that sends the requests and receives the replies: a mail tool the agent has, or the user's own mail program | Sending with an attachment; the sent copy and each reply as the raw message with its headers. Where the tool gives only the text, the user downloads the message ("Show original", then download, in Gmail; saving as .eml elsewhere). It is no signer's own address, since mail to oneself carries no result to test |
 | A shell with Python 3 and, in it, pyHanko, PyMuPDF and Playwright, and Chrome or Edge | `scripts/signing.py` keeps the record, tests the replies, makes the certificate, seals and verifies. [record.md](references/record.md) says how it is run and what is done without it |
-| The network, once, for the seal | A public RFC 3161 time-stamp service. It receives a hash of the file and nothing of its content |
+| The network, once, for the seal | A public RFC 3161 time-stamp service |
 
 Check before the first message: `python signing.py check` tries the tools.
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.
@@ -99,7 +100,6 @@ Read [replies.md](references/replies.md) before this phase.
 Save the reply as a raw message and run `reply`: every test holds, or nobody has signed.
 
 - Exit 1: say which test failed and what to do, by replies.md "When a reply is refused".
-  The PDF sent back with a signature drawn on it is one of these: the sentence is the signature, and the signer is asked for it once, kindly.
   The signer is asked again (`ask --again` prints the text); a test is never set aside because the person is known.
 - Exit 3: the reply says more than the sentence, in its own words, in or under the quoted request, in its subject, its HTML version or a file.
   Read it as the other side would later: a condition, a change, a question or a date of its own makes it an answer and no signature, and goes to the user; a greeting or a signature block does not, and the command is run again with what the words say.
@@ -118,7 +118,7 @@ Where no other way exists, the certificate names the email alone, and the delive
 
 ### Phase 6: The other signers
 
-`ask`, `sent`, `reply` and `confirm` again for each, in the order of the record; `ask` refuses while someone before them has not signed.
+`ask`, `sent`, `reply` and `confirm` again for each, in the order of the record; `ask` and `sent` refuse while someone before them has not signed.
 A signer who does not answer is reminded once on the user's word, in the same thread (`ask --again`); the wait is said, with what is still open.
 
 ### Phase 7: Bind, look, seal, verify
