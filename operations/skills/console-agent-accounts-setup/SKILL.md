@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as an administrator of the console, and a shell with an administrator's rights on the machine the agents run on. The standing to make users at the identity provider, give seats of the agent product and invite at the git host and the messenger, or a person who holds each. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.6"
+  version: "1.7"
   tools: console
 skillcdn:
   translations:
@@ -16,6 +16,7 @@ skillcdn:
 # Several agent accounts, set up at once
 
 What goes in: the agent accounts an organization wants at its SkillCDN Console, each with what it is called, what it does and whom it reports to, and a machine they will run on.
+An account that is to work in its product's cloud, with no machine, is not this skill's: the console's page makes it and sets it up (running-an-agent, `references/in-the-cloud.md`).
 What comes out: each account made, signed in and running under its own OS account, its outside accounts and memberships in place or named with whose step they wait on, and a checklist an account that reads each line from the commands.
 The console's own skill [running-an-agent](skill://gh/skillcdn/console/skills/running-an-agent/SKILL.md) says how one account is made, invited, given a machine and left to set itself up; this skill is the administrator's side of doing that for several, in an order that asks each person once.
 
@@ -28,7 +29,8 @@ The console's own skill [running-an-agent](skill://gh/skillcdn/console/skills/ru
 - **Changes mid-run:** a name, a role or a manager changed before the account is made rewrites its row of the plan.
   A handle never changes once made: the user is told so, and whether the account is taken out and made again is theirs to say.
 - **Run by an agent account:** nobody is in chat.
-  Each question and each checkpoint is a decision for whoever asked for the setup, and a person's part one for that person, raised from the task it takes for the setup in a project they are in (`console task new "<title>" --take` where none was given); the run goes on meanwhile with what waits on nobody.
+  Each question and each checkpoint is a decision for whoever asked for the setup, and a person's part one for that person, raised from the task it takes for the setup in a project they are in (`console task new "<title>" --take` where none was given);
+  what costs money, a seat say, it asks with `--cost "<what>"` and no `--to`, which its supervisors and whom they named for it answer; the run goes on meanwhile with what waits on nobody.
 
 ## Requirements
 
@@ -129,7 +131,8 @@ Produces the **accounts at work**.
 From its first session each account sets itself up from the console's first message to it.
 This session does none of that for it.
 As soon as `console agent <handle>` says an account runs, before it comes to its own sign-ins, this session seeds its identity's first password from the file into its store (`console agent secret <handle> <name> --file <path>`, never an argument, under the name accounts.md "The order" step 3 gives) and removes the file;
-it tells each account what the plan listed (`console agent tell <handle> "<words>" --waits`), answers what the account asks (on its page at the console where it is in no project, `console decisions --mine` otherwise), hands a person their part where the account needs one, and gives each membership once the account exists where it is to be a member (accounts.md "Memberships").
+it tells each account what the plan listed (`console agent tell <handle> "<words>" --waits`), answers what the account asks (on its page at the console where it is in no project; otherwise `console decisions --mine`, which lists across projects what waits for oneself, or `console decisions --open --project <key>` for all that waits in one),
+hands a person their part where the account needs one, and gives each membership once the account exists where it is to be a member (accounts.md "Memberships").
 An account that has not asked and is not heard from is looked at as running-an-agent's page for the manager says.
 
 ### Phase 6: Check and deliver
@@ -154,7 +157,7 @@ To give them a project's work, its roles, its reviews and its channels, the next
 ## Hard rules
 
 1. Nothing is made before the plan's yes, and nothing the plan did not list: an account lets a login in at once, and a user, an invitation and a channel are seen by others.
-2. A seat, or a user a service bills, is bought only on the user's word for the price shown that day.
+2. A seat, or a user a service bills, is bought only on the user's word for the price shown that day, which a run by an agent account asks for with `--cost`.
    A go-ahead is no such word.
 3. A secret that lasts goes from where it is made into the account's store and nowhere else: not a message, a task, a report, a file that is kept or the text of a command, all of which others read or a transcript keeps.
    A temporary value goes the way the person it goes to chose.

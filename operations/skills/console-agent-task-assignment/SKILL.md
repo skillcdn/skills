@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as a member of the project who may change its tasks; a supervisor of the agent accounts for their allowance, and an owner of the project for its rules and its due days. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.3"
+  version: "1.4"
   tools: console
 skillcdn:
   translations:
@@ -74,7 +74,7 @@ Produces the **frame**, by reading alone:
 - Each agent account (`console agent <handle>`): how it stands, each window's share used and when it resets.
   Where the user supervises none of them, the sheet says the allowance was not read, and nothing is moved for it.
 - What each member has in hand: `console work --person <member>` for an administrator or an owner of the project, its reviews waiting counted apart from the work; else `console tasks --open` read by worker.
-- The tasks of the pass, each in full (`console task <n>`): what it asks, what it waits on, what it continues, who wrote it, its runs.
+- The tasks of the pass, each in full (`console task <n>`, and `--comments all` where it says that comments were left out): what it asks, what it waits on, what it continues, who wrote it, its runs.
 - The lane sheet, or with none the done tasks by category (`console tasks --state done --category <key>`), for which account made and which reviewed each kind, and how many each finished a day lately.
 
 A ready task whose worker is neither its lane's holder nor its understudy, and has nothing else in hand, may be taken at any moment.
@@ -136,7 +136,7 @@ Produces the **handover on each moved task**, in this order:
    Where the giver has stopped, write it from the task's record (its runs' reports, its comments, the lane's guide), headed as written from the record, with what could not be known listed as questions, which a tell that waits keeps for the giver's return (`--waits`).
 2. Read it against the seven parts.
    A part that is missing is asked for once, of the giver, or with the giver stopped of the person who turned results down in the lane; "what was turned down, and why" is never left empty: with nothing on record, it says so and names the person to ask.
-   Where the task names no budget for a tool that costs, the person who pays is asked before the worker changes.
+   Where the task names no budget for a tool that costs, the person who pays is asked before the worker changes; an agent account asks with `--cost "<what>"` and names nobody (roles.md "Each agent is told who decides what").
 3. Only then the worker changes: `console task edit <n> --worker <taker> --reviewer <reader>`, the reader as distribution.md "Wait or hand over" orders it, never the taker.
    One comment then tells the taker that the task is its own, with the handover above it: the change of worker wakes it only on a ready task whose due day, where it has one, has come, and tells it of nothing written before.
 4. The end of the handover is kept: the day and hour of the holder's reset stand in the comment and on the lane's row.

@@ -45,7 +45,8 @@ Operations does not stand between two members who can reach each other: a worker
 What operations passes on, it passes once it is settled, in one message that says what holds from now on, and where nothing is to be done at once as a word that waits (`console agent tell <handle> "<words>" --waits`, a supervisor's).
 It asks for an answer only where the answer changes what it does next.
 
-Where the other agents report to the operations account, it supervises them: it may tell, wake, stop and restart them, and it reports to a person in turn (`console agent new <handle> --manager <member>`, and `console manager` for whom an account reports to).
+Where the other agents report to the operations account, it supervises them: it may tell, wake, stop and restart them and change how they run (`console agent settings <handle>`, but for which secrets a session is handed, the account's own to say),
+and it reports to a person in turn (`console agent new <handle> --manager <member>`; `console manager` says whom one reports to oneself, `console person <member>` whom another does).
 Whom an agent reports to does not change whose a decision about the product is: those stay the owner's and the design lead's.
 
 ## Each agent is told who decides what
@@ -61,6 +62,11 @@ So the project's rules name, under "Who decides what", each kind of question wit
 
 A person is named by login, never by a title: a title is not an address a decision or a review can be sent to (`console ask --to <login>`, `--reviewer <login>`).
 A kind of question nobody was named for goes to the asking account's own manager, as the console's rules say, and the team sheet says so in a line, so that the gap is seen.
+
+What costs money or cannot be undone is asked another way: the account asks with `--cost "<what>"` and names nobody, and the console takes the answer of its supervisors alone, who are those above it and the administrators, and of whom they named for it (`costs` in its settings, a supervisor's to set: `console agent settings <handle> --set costs=+<login>`).
+Where its supervisors set `costs` to `itself`, what costs money is the account's own to decide, and what cannot be undone is asked all the same.
+The question waits for its manager and for whom `costs` names, as far as each may work in the project; a manager that is an agent account passes it on where it does not wait already for whom the sheet names (`console decision <id> --to <login>`, to one who may answer it).
+So whoever the sheet names for what costs is above each account or an administrator, or is named in its `costs` when the team is set up.
 
 ## A credential met in the work
 

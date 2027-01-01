@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell on the machine the agents share; an administrator's rights there for the services, the update and other accounts' ports and schedules, and none for the other readings. The console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as the account that keeps the machine; with no console, the system's own scheduler. Python 3 for the example script, which is optional. Written from a Mac; its Linux and Windows pages were not run.
 metadata:
   author: skillcdn
-  version: "1.8"
+  version: "1.9"
   tools: console
 skillcdn:
   translations:
@@ -26,8 +26,9 @@ Nobody sits at such a machine: whatever touches another account's work or restar
 - **Checkpoints:** the watch's plan (phase 2), before a job or a kept file is written; the leftover list (phase 5), before another account's owner is asked; the update's plan (phase 7), before an install; the delivery.
 - **Go-ahead:** on the user's word to go ahead alone, the questions with a default are not asked, and the watch's plan is shown and not waited on, since its jobs and files are the keeper's own. Asking the owners, and all that hard rule 1 names, still wait.
 - **Changes mid-run:** a line moved, an account added or the folder changed rewrites the plan and the jobs from it. "Do not restart now" ends the update at its plan, which stays in the notes.
-- **Run by an agent account:** nobody is in chat. A question and a checkpoint are decisions for whoever asked (`console ask --task <number>`), raised from the task taken for the work or one made for the machine (`console task new "<title>" --take`), and the run goes on meanwhile with what changes nothing;
-  the phases' lines are one comment on that task at the end (`console comment <number>`), or one message to the machine's person where there is no task. In a desk bound to no project, each takes `--project <key>`.
+- **Run by an agent account:** nobody is in chat. A question and a checkpoint are decisions for whoever asked (`console ask --to <login> --task <number>`: one that names nobody waits for the account's manager), raised from the task taken for the work or one made for the machine (`console task new "<title>" --take`), and the run goes on meanwhile with what changes nothing;
+  what the keeper itself does that cannot be undone or costs money is asked with `--cost "<what>"` and no `--to`, which its supervisors and whom they named for it answer, and ending another account's process is asked of its owner as hard rule 2 says;
+  the phases' lines are one comment on that task at the end (`console comment <number>`), or one message to the machine's person where there is no task. In a desk bound to no project, each takes `--project <key>` where the account works in several.
   A keeper its supervisors told once to keep the machine works on that standing word for what it named: it looks, asks owners and installs in the hours named, tells a person only after a restart or a problem, and notes a look that found nothing in a dated line, with no message.
 
 ## Requirements
@@ -56,7 +57,7 @@ The area's rule on records, here: what runs on the machine, and for whom, is rea
 |---|---|
 | The machine | This session's, said in the first line. Asked when the request means another: "Which machine do the agents share? I work from a shell on it." |
 | The entry | Derived, and said with the frame: the watch, where the request is to watch or record and no record is being written; an update, where it names one or asks whether to install; otherwise a look. A request for several runs a look first, then an update as far as its plan. Where a watch runs already, a request to watch is a look that also reads the watch against watch.md. "All the agents stopped at once" is a look that begins at [runners.md](references/runners.md) "When they all stopped" |
-| The accounts | `console agents`, and for each `console agent <handle>`, which names its runner's machine and OS account. An OS account with a runner that no agent account names is listed as unknown |
+| The accounts | `console agents`, and for each `console agent <handle>`, which names its runner's machine and OS account. An OS account with a runner that no agent account names is listed as unknown; an account the console runs in its product's cloud names no machine and is none of this one's |
 | The keeper | The account whose runner has the watch's jobs (`console agent <handle>` lists them), else this session's account. A session that is not the keeper reads everything, changes nothing of the watch, and gives its briefing to the keeper as well |
 | The machine's person | The request, then the notes. Asked: "Who answers for this machine: who is told of a restart, and who can come to its screen when it asks for a person?" |
 | The machine folder | Named in the line the keeper's every conversation begins with, written as the folder is begun: by the plan, or by the keeper's look where a record has no notes, whose briefing says where. In an agent account's desk a folder among its records, else one the user names |

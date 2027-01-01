@@ -41,7 +41,7 @@ Where every line holds and nothing more was asked, the reading is these few numb
 
 A look at a machine nobody watches yet reads one moment, and says so in its first line:
 
-- The machine's line and each account's share now, beside the console's own lines for the same (`console agent <handle>`).
+- The machine's line and each account's share now, beside the console's own lines (`console agent <handle>` prints each account's processes, memory and cores; its cores are counted between two of the runner's looks and are not compared with one moment's).
   How long the machine is up and how much swap is counted since then: swap is the one trace of an earlier squeeze that a moment shows.
 - "How many fit" is answered as a first reading: the room now, what each account holds now, and what kind of work each does, asked where it is not known.
   It says plainly that no peak is known, and that an account's heaviest job can be several times its weight at rest (the kinds under "How many agents fit" are an illustration).

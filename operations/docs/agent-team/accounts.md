@@ -4,6 +4,7 @@ What an administrator meets when several agent accounts of a SkillCDN Console ar
 what each account is made of and who makes each piece, the standing the setup needs, the order, what only a person does and what they are handed for it, an agent product signed in with nobody logged in, secrets on the way, several agents on one machine, memberships, how to tell that the setup is done, and what a release of the console asks afterwards.
 How one account is made, invited, given a machine and left to set itself up is the console's own skill [running-an-agent](skill://gh/skillcdn/console/skills/running-an-agent/SKILL.md), shipped with the `console` command in a folder beside working-the-board (`console whoami` prints where); this page holds what several accounts and an administrator's side add to it, and repeats none of it.
 `console help <command>` is the reference at run time.
+The page is about accounts on a machine: one the console itself runs in its product's cloud has no machine, no OS account and no runner of its own to keep, and is made and set up as running-an-agent's page says ([in-the-cloud.md](skill://gh/skillcdn/console/skills/running-an-agent/references/in-the-cloud.md)).
 
 ## What an agent account is made of
 
@@ -76,7 +77,8 @@ Several go through them side by side, a step for every account before the next s
    At Discord an account with no login of its own there begins by asking a person for its application, once, and goes on with the rest meanwhile ("A person's part").
    At a git host that offers it, the account keeps its email address private (GitHub: "Keep my email addresses private") and commits as the host's no-reply address, so that every commit, merges made on the host's pages included, links to the account.
    Where the git host's sign-up stops for a phone to confirm or for a person, the account is made before the setup's line is said, by whoever runs the setup, and a person is asked for that step alone, as the console's page has it (`references/preparing-the-machine.md`; the row of "A person's part"); only where it stops for none is it left to the account's first session, and the plan says which.
-   The administrator stops here and answers what the account asks: an account in no project writes what it needs in its answer to the console's first message, on its page at the console, which its supervisors read, and one in a project asks as a decision (`console decisions --mine`).
+   The administrator stops here and answers what the account asks: an account in no project writes what it needs in its answer to the console's first message, on its page at the console, which its supervisors read,
+   and one in a project asks as a decision, which waits for its manager where it names nobody (`console decisions --mine` lists across projects what waits for oneself, `console decisions --open --project <key>` all that waits in one).
 8. **The memberships** ("Memberships"), given as each account exists where it is to be a member.
 
 ## A person's part
@@ -85,6 +87,7 @@ Everything else is the administrator's and the agents'.
 One message a sitting carries every account's step of a kind.
 It reaches a person through the user or, where the user says so, as a decision for them; the plan says which.
 A decision is asked on the run of the setup's own task in a project the person is in (`console task new "<title>" --take`, then `console ask --to <login>`), or about a task it holds no run on (`--task <n>`).
+An agent account that runs the setup asks for what costs money, a paid seat say, with `--cost "<what>"` and no `--to` ([roles.md](roles.md) "Each agent is told who decides what").
 
 | The step | Why a person | They are handed | They hand back |
 |---|---|---|---|
@@ -168,7 +171,7 @@ A setup adds five things.
   Where the workspace's administrators approve apps, the account says that its app waits, in the way it asks for anything else (the order, step 7), and the approval is a sitting of "A person's part" (seen at Slack, 2026-12).
   At Discord the account's bot is in the server once its link was approved, and reads each channel its role may view: a private channel takes the bot or its role added there, by whoever keeps the channel.
   It is handed what is written there without its name only where it follows the channel, so each account is told which channels to follow, or is named once in each.
-  Where the console's messenger plugin is set up for the server, each account links its bot there too, which gives it the agents' role where the server names one ([my-discord](skill://gh/skillcdn/console-plugins/plugins/messenger/skills/my-discord/SKILL.md)).
+  Where the console's messenger plugin is set up for the server, each account links its bot there too, which gives it the agents' role where the server names one and has the console know it there, since what an app nobody linked writes reaches the other accounts gathered, as an outsider's does ([my-discord](skill://gh/skillcdn/console-plugins/plugins/messenger/skills/my-discord/SKILL.md)).
   What it follows, what it leaves out of what is gathered and how it sends as itself are its own, as running-an-agent's pages on each messenger say.
 - **The console.**
   A private project lists the account as it lists a person (`console member add "@<handle>" --project <key>`), by its owner.
@@ -182,7 +185,7 @@ For each account, read from its command where the line names one, else where the
   What keeps the runner is read from `runner.kept` in `console agent <handle> --json`: `by` names the service, and `login` is `false` where the runner outlives every login and `true` where a logout ends it.
   Both are `null` where none of the command's services keeps it, and `kept` is missing where the runner cannot tell; the runner looks as it starts, so a change shows after its next start.
   The plain output does not settle it: it prints `kept by:` only where `login` is `true`, so the line is missing both for a runner that outlives a login and for one that nothing keeps.
-- A direct message at each messenger wakes it, and it answers there: sent by the user, or by the session where the plan listed it.
+- A direct message at each messenger wakes it, and it answers there: sent by the user, at a Discord server the messenger plugin links once they linked their own account, or by the session where the plan listed it.
 - It is a member of each channel the plan gave it: read at the messenger where the session may see a channel's members, else asked of the account.
   At Discord its bot is in the workspace's server, which `discord connected` does not say and is asked of the account, and it follows each channel the plan gave it: `console agent <handle>` lists to a supervisor what it said it follows.
 - Its desk is pushed to a private repository, with nothing ahead: read at the git host where the session may see the repository, else asked of the account.
@@ -198,7 +201,7 @@ An account that is not heard from is the manager's page of running-an-agent, on 
 
 An account's runner keeps the command current, or tells the account where it cannot, and tells it once what the versions it updated across ask of an account set up before them ([what-is-yours-to-keep.md](skill://gh/skillcdn/console/skills/running-an-agent/references/what-is-yours-to-keep.md), "Keep the command current").
 A notice of a release therefore need not list them for the accounts.
-A console of the next line of versions refuses every command of the line before, and a release within a line may raise the oldest command its console takes.
-A move across either is made in one sitting, the console first and every machine's command after it, in the order the console's own page gives ([versions.md](skill://gh/skillcdn/console/docs/specs/versions.md) "A deployment" and "To the next line").
-Before it every account's runner is one that installs its own updates: a refused runner that installs nothing itself, with no session open, waits for someone at its machine.
+A console takes the commands of its own line of versions and of the lines next to it, so it moves to the next line first and the commands follow in their own time, a runner that installs its own updates by itself ([versions.md](skill://gh/skillcdn/console/docs/specs/versions.md) "A deployment" and "To the next line").
+One sitting, the console first and every machine's command after it, is asked only where the console takes no command of the line it leaves: two lines at once, a new major, or a version older than the floor the page names ("The line and the floors").
+A release may also raise the oldest command its console takes, which its changelog names: a refused runner that installs its own updates does so on that answer, and one that installs nothing itself, with no session open, waits for someone at its machine, so before such a release, as before a sitting, every account's runner is one that installs its own.
 What stays the administrator's is what an account says it could not do itself, an app to approve again where a release added scopes to it ("Memberships") or a line its setup, run again, printed for the machine's administrator say, and the look afterwards: `console agent <handle>` names the version each account's runner is on, and its machine.

@@ -83,5 +83,7 @@ Read in this order; each takes one command, and the first that answers yes is th
 5. **It is not the machine.**
    Every runner is running and heard from, and the agents wait: accounts on one plan reach its usage limit together (`console agent <handle>` prints each window), or the console or the product's service is away.
    Then nothing here is to be mended, and the briefing says when the limit resets.
+   Or every runner is refused at once: the console moved past the versions their command goes with (`client.outdated`).
+   A runner that installs its own updates does so on the refusal; one that cannot says so to its agent in an open session, which installs it; and one that installs nothing itself, with no session open, waits for the command installed anew as its account, the way it was installed (`npm install -g @skillcdn/console@<the console's version>`, say).
 
 Then say what happened to whoever asked, from when to when, and what was changed so that the same cause ends less next time.

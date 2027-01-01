@@ -10,8 +10,8 @@ The commands that read each number are on the page for the machine's system.
 Each runner tells its own agent once of a process of its account that has run for more than a day outside its session, and ends nothing.
 The console raises no alarm for a machine near its limits, and keeps no history of the numbers.
 For one moment the record below is not needed: read the console's lines.
-The console's Agents page shows an administrator each machine once, with how much of its memory each account on it holds.
-The watch adds what they lack: the numbers over time, a line that wakes someone, and a look across accounts that is more than their memory at one moment.
+The console's Agents page shows an administrator each machine once, its processor and its memory as meters, with each account's share of its cores and the memory it holds.
+The watch adds what they lack: the numbers over time, a line that wakes someone, and a look across accounts that is more than their cores and memory at one moment.
 
 ## What is sampled
 
@@ -140,7 +140,8 @@ The proof takes two turns, since the runner takes the jobs between them.
 Steps 1 to 3 change nothing on the machine and may come before the plan's yes.
 
 1. Make a scratch folder with the system's own command for one (`mktemp -d`), never a fixed name in the shared temporary folder, which another account may hold.
-   Write the script there as "Where it runs" says, run the sampler once into the folder and read the file: a row for each account, one for the rest, one for the machine, and numbers that agree with the console's lines for the same minute.
+   Write the script there as "Where it runs" says, run the sampler once into the folder and read the file: a row for each account, one for the rest, one for the machine, and memory and process counts that agree with the console's lines for the same minute;
+   the console's processor figure counts the work between two of the runner's looks, commands that ended among it, and is not compared with one moment's.
 2. Run the alarm on that folder with the disk line crossed on purpose (`--disk-free-pct 99`): it prints the disk's line.
    Whatever else it prints is a line really crossed now (swap over its line, a server three days old), and a finding of the frame.
    Run it again: nothing, and again: nothing.
@@ -148,9 +149,9 @@ Steps 1 to 3 change nothing on the machine and may come before the plan's yes.
 3. Run it once more with `--silent-min 0`: it says once that the sampler stopped, since the folder's last sample is minutes old.
    The memory, pressure and load lines need five samples that cross them, which cannot be made on purpose without slowing every agent: the delivery names them as not proven.
 4. After the yes: copy the script, add the two entries to `jobs`, write `notes.md` and `runs.json`, set a wake (`console agent wake me "read the watch's two jobs" --in 15 --key machine-watch`), and end the turn.
-   A wake kept for later has a name, `--key`, and a second one under the same name takes the first one's place: each wake of this skill carries its own.
+   A wake kept for later has a name, `--key`, and a second one under the same name takes the first one's place: each wake of this skill carries its own, and one raised once is refused under the name of one that comes again (`wake.comes_again`).
 5. In the turn that wake begins: `console agent <handle>` lists both jobs with a last run that ended well, the day's file has a row for each minute since, and no wake came from either.
-   Then the delivery, and the weekly look's wake (`console agent wake me "the week's look at <machine>: this skill's look, from <folder>/notes.md" --every <weekday> --at <HH:MM> --key machine-look`).
+   Then the delivery, and the weekly look's wake (`console agent wake me "the week's look at <machine>: this skill's look, from <folder>/notes.md" --every <day> --at <HH:MM> --key machine-look`: a day by its name, `monday` say, since `weekday` means each working day, at the hour the keeper's own day starts).
    It comes each week until it is taken away, and a session it reaches may know nothing but its words.
 
 ## The record of what runs

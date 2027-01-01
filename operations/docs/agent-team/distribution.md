@@ -118,7 +118,7 @@ The giver writes it on the task, as one comment, while it still has allowance to
    This is the part most often missing and the one a taker repeats: the giver knows it from memory, and no file holds it.
 4. **What is settled** and stays untouched.
 5. **What a piece costs,** what is left of a shared pool, and when to stop and ask: after two failed tries, say.
-   A taker spends within what the task allows, and asks the person who pays where it names no budget.
+   A taker spends within what the task allows, and where it names no budget asks before it spends, an agent account with `--cost` unless its supervisors left its costs to itself ([roles.md](roles.md) "Each agent is told who decides what").
 6. **Who speaks to the person** about the piece from now on: the taker alone.
 7. **Until when.**
 

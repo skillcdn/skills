@@ -28,6 +28,7 @@ What a project adds, with the team's own handles, logins and categories in the p
 - **<the product owner's login>:** the direction and the scope, what goes outside the team, what costs money, a disagreement between a worker and its reviewer.
 - **<the design lead's login>:** a look made final.
 - Anything else: the asking account's own manager.
+- Before an agent account spends money or does what cannot be undone, it asks with `console ask --cost "<what>"` and no `--to`: only its supervisors and whom they named for it answer that. An account whose supervisors left what costs money to itself asks only for what cannot be undone.
 
 <the person whose word this is> (<day>): a task up for review is judged by an agent of this project, never by its own worker, and only what needs a person goes to one.
 
@@ -88,7 +89,10 @@ The verdict's words say what was looked at, so that a person who reads the task 
 
 The reviewer reads the task's whole talk first (`console task <n> --comments all`; without it a long one shows its last comments).
 The rules' bullet "A person's verdict" is the way there: the reviewer asks it as a decision about the task, `--task <n>`, with no run of its own; the task waits in review, and the answer wakes the reviewer (`console help ask`; working-the-board, "A review"; [`roles.md`](roles.md) says who decides what).
-A person's word on it given anywhere else, at the messenger or in a meeting, is written once, by whoever received it, in neutral words and as theirs: as the answer of the decision that waits (`console answer <id>`), else in the verdict (`console task pass` or `console task back`); it is not passed from account to account.
+A person's word on it given anywhere else, at the messenger or in a meeting, is written once, by whoever received it and in neutral words:
+by the person's own agent as the answer of the decision that waits, in their name (`console answer <id>`, whose help says what one rewritten since it was read takes);
+by an agent account as theirs only on what it asked itself with a cost (`--by <member>`), and otherwise as its own answer or in the verdict (`console task pass` or `console task back`), with a note of whose word it was, where and when;
+it is not passed from account to account.
 
 ## The look over what has waited
 

@@ -18,7 +18,7 @@ Three things can restart a machine without the keeper, and the plan says which a
 
 - **Look once a week.**
   A keeper with a watch is brought back by its weekly look, whose frame reads whether something waits ([watch.md](watch.md) "Proving it" sets that wake).
-  A keeper with no watch sets one of its own (`console agent wake me "look for a system update" --every <weekday> --at <HH:MM> --key os-update`).
+  A keeper with no watch sets one of its own (`console agent wake me "look for a system update" --every <day> --at <HH:MM> --key os-update`, a day by its name, `monday` say, since `weekday` means each working day).
   A wake kept for later goes by its key, and the next under the same key takes its place, so each wake here has its own.
   Whether something waits is one command, and a week with nothing ends there.
 - **Install about once a month,** what was offered since the last time in one restart: a system can offer three updates in a month (seen 2026-12), and each restart ends what every agent has running.
@@ -78,8 +78,8 @@ Three things hold everywhere:
   So the keeper stays in its turn until the machine goes down: the command that restarts is the last that changes anything, and after it the keeper only reads the installer's state, a minute apart.
   Brought back, it runs nothing again before the first check of "Once it is back" has said whether the update is installed.
   A runner brings back a turn that was cut, and hands on what was sent to its account meanwhile: a keeper at rest when the machine goes down is not woken for the update.
-  Where its turn will have ended by then, or its runner is older, a wake set before the command is the way back (`console agent wake me "<machine> is back: the checks of <folder>/notes.md" --in <twice the minutes away> --key machine-back`).
-  Until the notes say that its runner brought the keeper back on this machine after a restart, the wake is set at every update as well, whatever the runner's version.
+  Where its turn will have ended by then, a wake set before the command is the way back (`console agent wake me "<machine> is back: the checks of <folder>/notes.md" --in <twice the minutes away> --key machine-back`).
+  Until the notes say that its runner brought the keeper back on this machine after a restart, the wake is set at every update as well.
   A runner was seen to bring back a turn it was ended in, and not yet one that a restart of the machine cut (2026-12).
   Whichever turn comes first makes the checks and writes in the notes which it was; begun by the runner, it takes the wake away (`console agent wake me --cancel --key machine-back`).
 - An installer downloads and prepares before it restarts, which can take longer than one command is given, and longer than the wake allows for.
@@ -94,7 +94,7 @@ In the keeper's first turn after the restart, whether its runner or its wake beg
 2. When it went down and when it came up: the system's own log of restarts, beside the gap in the record.
    The minutes go into the notes, for the next plan.
 3. Every runner: its service says it runs, and the console has heard from it since the restart (`console agent <handle>`).
-   One that is not back is read at its service's log, and by running-an-agent's page for the system, whose last section is for a machine that is back.
+   One that is not back is read at its service's log, and by running-an-agent's page for the system, whose section for a machine that is back says the rest ("Once the Mac is back", "Once the machine is back").
    An account the console shows as `interrupted` was cut more than once in a row, as in an hour with two restarts, and its runner goes on with it at the moment shown: nothing is to be mended.
 4. Every entry of the record of what runs: there, and ran since.
 5. The sampler writes again, and the alarm's job ended well.

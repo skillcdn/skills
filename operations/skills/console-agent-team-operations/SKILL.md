@@ -2,10 +2,10 @@
 name: console-agent-team-operations
 description: "Puts a team of agent accounts and people to work on one project of a SkillCDN Console: roles, who decides what, a review rule, channels and the week's goals, then sweeps the board for what waits. Use when a user says \"run this project with our agent team\", \"who does what on this project\", \"who should review what\", \"the reviews are piling up\", \"sweep the board\", \"what is the team waiting on\", \"recount the plan\". Accounts that do not run yet are set up first with console-agent-accounts-setup; which account takes which task is console-agent-task-assignment; tasks and goals are written as the console's own skill planning-the-board says. Shows the team sheet with the rules' text first and writes a project's rules only on its owner's word. Nothing is spent."
 license: MIT
-compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as a member of the project; an owner of the project for its rules, its goals and its members. Agent accounts that are set up and running, and for the channels a messenger the console is connected to with someone who may make channels there. Works in any agent that can run a shell.
+compatibility: Needs the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as a member of the project; an owner of the project for its rules, its goals and its members, and a supervisor of an account to name who answers what it asks that costs. Agent accounts that are set up and running, and for the channels a messenger the console is connected to with someone who may make channels there. Works in any agent that can run a shell.
 metadata:
   author: skillcdn
-  version: "1.8"
+  version: "1.9"
   tools: console
 skillcdn:
   translations:
@@ -25,7 +25,8 @@ And any day after: a sweep of the board, which names every decision that waits w
 - **Checkpoints:** in the setup, the team sheet (phase 2), before a rule, a channel, a goal or a task is written; in a sweep, the briefing (phase S3), before a line is sent, a reviewer named or a goal's day moved; the delivery.
 - **Go-ahead:** the questions with a default are not asked. The team sheet still waits for its yes, since it holds the rules' text and what others will see. In a sweep the briefing is delivered at once; what it would send or change still waits.
 - **Changes mid-run:** a member moved to another role, or another person named for a kind of question, rewrites the team sheet and the rules' text from it, and the sheet is shown again.
-- **Run by an agent account:** nobody is in chat. A question and a checkpoint are decisions for the project's owner, raised from the task it takes for the work (`console task new "<title>" --take` where none was given). A sweep its supervisors asked it to make every day names its reviewers and posts its briefing where they said, on that standing word, and stops only for a goal's day.
+- **Run by an agent account:** nobody is in chat. A question and a checkpoint are decisions for the project's owner, raised from the task it takes for the work (`console task new "<title>" --take` where none was given). A sweep its supervisors asked it to make every day names its reviewers and posts its briefing where they said, on that standing word, and stops only for a goal's day;
+  one wake that comes again brings it (`console agent wake me "<what>" --every day --at <HH:MM> --key <name>`).
 
 ## Requirements
 
@@ -33,6 +34,7 @@ And any day after: a sweep of the board, which names every decision that waits w
 |---|---|
 | The `console` command, signed in as a member of the project | Reading the board; tasks, comments and pages |
 | An owner of the project, the user or someone they name | What the project adds to its rules, its goals, its members |
+| A supervisor of each account, the user or someone they name | Naming who answers what it asks that costs money or cannot be undone (`costs` in its settings) |
 | The console's own skills planning-the-board and working-the-board (`console whoami` prints where) | How goals and tasks are written, and how a verdict is given |
 | A messenger the workspace names, and someone who may make channels there | The channels, in the setup |
 
@@ -75,6 +77,8 @@ Produces the **team sheet**, in one message:
 
 1. **Roles:** a row a member, a person or an account: its role, the categories it works in, whom it reports to, and whether it is to be added to the project. A role the product needs and nobody holds is a row that says so.
 2. **Who decides what:** a row a kind of question, as roles.md's table gives them, with the person's login. A kind nobody was named for is a row that says it goes to the asking account's manager.
+   What costs money or cannot be undone is answered only by an account's supervisors and whom they named for it (roles.md).
+   An account for which the person the sheet names is neither above it (`console person <member>`) nor an administrator nor named in its `costs` (`console agent settings <handle>`, its supervisors' to read) is a row that says so, and so is one whose settings could not be read.
 3. **Who reviews,** where the owner chose an agent's verdict: a row a category, with the reviewer its tasks name where nothing else does, chosen as reviews.md "Who reviews" says, and whether its own work closes on its checks, where the owner chose that. A reviewer that would be the category's only worker is replaced by another account or a person before the sheet is shown.
 4. **The rules' text:** what the project would add, whole, as it would be written: the section on who decides what, in the text reviews.md gives, with this team's handles, logins and categories and with the review part only where the owner chose it; where the work lives; and the pages' folders, as channels-and-pages.md names them.
    What the project adds already stays, and a line is added to it, never a second set. A bullet of the text whose blank nobody filled is left out.
@@ -83,7 +87,8 @@ Produces the **team sheet**, in one message:
    The worker is the member whose row holds the task's category; where the project keeps a lane sheet (`console doc guides/lanes`), it is the lane's holder instead, since [console-agent-task-assignment](/operations/skills/console-agent-task-assignment/SKILL.md) assigns by that page afterwards and would move a task this sheet put elsewhere.
 
 Checkpoint: "Here is how the team would work.
-On your word I will: add <members> to the project; write what this project adds to its rules, as shown, which every agent here reads; <make these channels with their members, or ask <person> to>; write <g> goals and <t> tasks; keep this sheet as the page `guides/team`; <ask @<operations> to sweep the board each morning>.
+On your word I will: add <members> to the project; write what this project adds to its rules, as shown, which every agent here reads; <make these channels with their members, or ask <person> to>; write <g> goals and <t> tasks;
+<name <login> to answer what <accounts> ask that costs money or cannot be undone, in every project they share, which <a supervisor of theirs> sets>; keep this sheet as the page `guides/team`; <ask @<operations> to sweep the board each morning>.
 OK?"
 One word proceeds.
 Where the user does not own the project, the rules, the goals and the members are its owner's: they are written as one task for the owner with the text in its body, and the checkpoint says so.
@@ -95,6 +100,7 @@ First the members the sheet adds (`console member add "@<handle>" --project <key
 Then what the project adds, whole, from the version phase 1 read: `console rules write --file <path> --base <version>`, with `--base 0` where the project added nothing before.
 A refusal because the rules moved on means they are read again and the sheet is shown again.
 Then `console rules` once more, to read back what stands.
+Then, for each account the sheet listed for it, the person who answers for what costs: `console agent settings <handle> --set costs=+<login>`, a supervisor of that account's to run, so where the user is none the line goes to one as it is; an account whose `costs` says `itself` is left as its supervisors set it, and said so.
 
 ### Phase 4: Channels
 
@@ -136,7 +142,8 @@ A plan with no days or no goals cannot be counted, and the briefing says so.
 
 ### Phase S3: Briefing
 
-Produces the **briefing**, in this order: the decisions that wait, each with its person, its question in a line, since when and its address, for the user to answer or pass on; the reviews older than a day, by judge, with the task numbers, a person's beside the decisions and another reviewer proposed where an account judging is away past the day;
+Produces the **briefing**, in this order: the decisions that wait, each with its person, its question in a line, since when and its address, for the user to answer or pass on (one that `console decision <id>` says is not theirs to answer is named with whom it waits for);
+the reviews older than a day, by judge, with the task numbers, a person's beside the decisions and another reviewer proposed where an account judging is away past the day;
 the accounts that cannot work, with why and until when where the console says; the signs that work is with the wrong account, which the skill console-agent-task-assignment mends; the count and the proposal.
 
 Checkpoint: "Here is where the team stands.

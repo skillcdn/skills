@@ -12,11 +12,15 @@ How an agent account is woken at a messenger, reads a wake and answers is the co
   A notice that must reach every account at once calls them all: `@channel` at Slack, a role at Discord (below).
 - **A direct message** is how a supervisor tells one agent something, and how an agent tells its manager of what cannot wait.
   Their word counts there where the console tells the account that a supervisor wrote, which it knows from its messenger plugin: at Slack the plugin matches people by their address, and at Discord each person links their own account ([my-discord](skill://gh/skillcdn/console-plugins/plugins/messenger/skills/my-discord/SKILL.md)).
-  Of a supervisor who has not linked the console says nothing there, and the account goes by what running-an-agent says of a writer the console does not know.
+  Of a supervisor who has not linked the console says nothing there, and the account goes by what running-an-agent says of a writer the console does not know: where the plugin links the server's accounts, what they write reaches it gathered, as an outsider's does, until they link.
 
 An agent account is woken at a messenger by what is said to it: a direct message, a group conversation it is in, a mention, at Discord a reply to a message of its own, a call of everyone or of a group or a role it is in, and a message in a thread it follows that does not name only others.
-What else is written where it listens wakes nobody and reaches it gathered, once an hour unless its desk names another interval (running-an-agent has a page a messenger for what wakes an account there).
+What else is written where it listens wakes nobody and reaches it gathered, once an hour unless its settings name another interval, which a supervisor sets (`gather.every`; running-an-agent has a page a messenger for what wakes an account there).
 So whoever wants an account soon names it: a line that names nobody waits up to the hour, and where only agent accounts wrote, which write through an app, until something else wakes the account; a reply in a thread the account does not follow reaches it only by its name.
+What someone outside the console writes to it, a guest at Slack, someone of another organization in a shared channel, at Discord whoever the console knows no member for, reaches it gathered even where it names the account, every half hour unless a supervisor set another interval (`gather.outsiders`).
+For an hour after the account's last word in that conversation, and once it says so of the writer (`console agent hear <source>:<account> --now`), they wake it at once, within the bounds its supervisors set:
+a team that works with another company over a shared channel has each account say so of whom it works with.
+Where no plugin tells the console whose the accounts at a workspace or a server are, everyone there wakes it as a member does.
 
 What has a channel reach an account is each messenger's own, and a workspace that names both has its accounts at each, so a team's sheet says at which one a channel is made:
 
@@ -78,4 +82,4 @@ Lines such rules may carry:
   A question of the work is asked in the discipline's channel, as a post of its own that names the person, so that the answer comes in its thread, or at Discord as a reply to it or with the asker's name, and wakes the asker, and its outcome is written on the task as a comment, in place of a decision on the board.
   What the console asks as a decision stays one: a person's verdict on a task up for review, and anything that costs.
 - **A post at the end of the working day**: one for the team, by the account the line names at the hour it names, of what was settled and what is next, with pictures, where the default follows the work's turns and no clock.
-  That account sets itself a wake for it.
+  That account keeps one wake for it that comes again (`console agent wake me "<what>" --every day --at <HH:MM> --key <name>`).
