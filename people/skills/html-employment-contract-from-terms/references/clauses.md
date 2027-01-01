@@ -1,6 +1,6 @@
 # Writing the clauses
 
-What the text of an employment document needs beyond what every text of the pack shares: plain sentences ([sentences.md](/docs/writing/sentences.md)), and nothing said for the organization's own ears ([outside-readers.md](/docs/writing/outside-readers.md), its first part).
+What the text of an employment document needs beyond what every text of the pack shares: plain words and one word for one thing ([readers.md](/docs/writing/readers.md)), plain sentences ([sentences.md](/docs/writing/sentences.md)), and nothing said for the organization's own ears ([outside-readers.md](/docs/writing/outside-readers.md), its first part).
 Read before the plan's wording and the draft.
 
 ## The plan's line for a clause
@@ -22,7 +22,7 @@ An earlier contract shows what was agreed and in which words; it is no proof tha
 - Only what was agreed.
   Left out: the reason for a term, how an amount was worked out, a comparison with the minimum wage, an account of a procedure the law already fixes, a feeling, a hope.
 - A term the law already fixes and that the parties do not change is not retold, unless the law asks that it be written there.
-- One thing has one name throughout a paper, and throughout the set where its papers speak alike (a letter says "you" where the agreement beside it says "Employee"): the same word for the company, the person, the pay, the day it starts, the confidential information.
+- One word for one thing holds across the set as well, where its papers speak alike (a letter says "you" where the agreement beside it says "Employee").
 - A period, a day or a share is written once, in one clause, and cited from the others.
   Two papers of the set that need the same period (the confidentiality after leaving) give the same one, or one points to the other.
 - An amount says of what, for what time and in which currency.

@@ -6,11 +6,11 @@ Many California acts start on 1 January: read each again after that day.
 
 ## Where it is read
 
-- `https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=<LAB, BPC, GOV, CIV>&sectionNum=<number>.` is the official text, with the act and the day each section took effect; it refuses a plain page reader, so it takes a browser the agent drives (not tried with a headless one).
+- `https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=<LAB, BPC, GOV, CIV>&sectionNum=<number>.` is the official text, with the act and the day each section took effect; it refuses a plain page reader, and met a headless browser with a check for robots (2027-01): one on a screen was not tried.
 - `https://california.public.law/codes/labor_code_section_<number>` (and `business_and_professions_code`, `government_code`, `civil_code`) is a full-text copy with the day it was verified; it refused after some dozens of pages in a row (429). `https://codes.findlaw.com/ca/` is another, a year behind at times.
 - `https://www.dir.ca.gov/dlse/` for the Labor Commissioner's forms, questions and answers, and the letter to employers on each year's new laws (`/DLSE/LCO-Letter-to-Employers-New-Laws-<year>.pdf`, read for 2027); `https://edd.ca.gov/en/payroll_taxes/required_notices_and_pamphlets/`; `https://calcivilrights.ca.gov/posters/`.
 
-Ask as well, with [us-federal.md](us-federal.md) "Settle first": the day the papers will be signed, since a contract made from 2027-01-01 falls under a rule of its own on paying back; when a sign-on bonus is paid; days worked at home and what the person pays for them.
+Ask as well, with [us-federal.md](us-federal.md) "Settle first": the day the papers will be signed, since a contract made from 2027-01-01 falls under a rule of its own on paying back; when a sign-on bonus is paid; days worked at home and what the person pays for them; whether the company's yearly revenue is over $25,000,000, or it deals in personal data.
 
 ## The rows
 
@@ -39,6 +39,7 @@ Ask as well, with [us-federal.md](us-federal.md) "Settle first": the day the pap
 | Disparagement, workplace facts | Government Code 12964.5 | A clause that limits talk about the workplace carries the statute's own sentence: "Nothing in this agreement prevents you from discussing or disclosing information about unlawful acts in the workplace, such as harassment or discrimination or any other conduct that you have reason to believe is unlawful." (as the Civil Rights Department quotes it, read in its PDF) |
 | Paying back on leaving | Business and Professions Code 16608, Labor Code 926 | From contracts of 2027-01-01: no debt, fee or fixed damages when the work ends. A sign-on bonus is paid back only under five conditions: an agreement of its own, five business days and the right to a lawyer, in proportion and without interest over two years at most, a choice to take it later, and a leaving that was the person's own or for misconduct |
 | Which law, which court | Labor Code 925 | Not another state's, for whoever lives and works here, unless their own lawyer negotiated it |
+| Staff's personal data | Civil Code 1798.100(a), 1798.140(d), (i), 1798.145(m) | A business with over $25,000,000 of yearly revenue (as adjusted; this year's figure not read), or one that buys, sells or shares the data of 100,000 people or earns half its revenue so, tells each person, by the time it collects, what it collects, why, whether it is sold or shared and how long it is kept. The exception for employees ended on 2023-01-01. It asks for a notice and for no consent (copy, 2027-01-01) |
 | Rights notice | Labor Code 1553, 1555 (SB 294) | A stand-alone notice at hire and every year, on the year's template, and the choice of an emergency contact |
 | Electronic signature | Civil Code 1633.5, 1633.7, 1633.9 | Holds where the parties agreed to deal so, which a paper form alone does not show: the agreement stands in the electronic reply itself |
 
@@ -61,6 +62,7 @@ The addresses change with the year: open each, look at its edition or its last d
 - Everyone, the state's: the Know Your Rights notice (`dir.ca.gov/dlse/Know-Your-Rights-Notice/`, which refused a page reader; `Know-Your-Rights-Notice-English.pdf` stands under it), the EDD pamphlets DE 2320, DE 2511 and DE 2515, form DE 4, the workers' compensation time-of-hire notice (`dir.ca.gov/dwc`), and the Civil Rights Department's sheet on sexual harassment.
 - Everyone, beside the state's: the city's notice where the city has one, the federal marketplace notice (us-federal.md), and the federal W-4 and I-9.
 - For the employer without a retirement plan: registering with the state's program, or claiming an exemption (Government Code 100032), from one eligible employee up; said to the user with the plan, since its days are the state's.
+- For an employer the row "Staff's personal data" reaches: its own notice of what it collects.
 - Whoever is not exempt: the notice of Labor Code 2810.5 (`dir.ca.gov/dlse/LC_2810.5_Notice.pdf`), on a form of its own beside the letter.
 
 ## Asked for, and what is possible

@@ -16,7 +16,7 @@ Without the helper the same content is written as HTML by hand, numbered and che
 | `numbering` | `article` (제1조, paragraphs 1. 2., sub-items 가. 나.; Korean), `section` (1., 1.1, (a); English, and a Korean notice, whose parts are then cited by their titles) or `none` (a letter: headings and paragraphs, and a mark that names a clause becomes its title) |
 | `density` | `normal`, `dense` or `compact`: another is tried when the signature stands alone on the last page, which the helper says with `--png`; where that does not help, `keep` the last clause and the signature together |
 | `signing` | `paper` or `electronic` |
-| `consents` | Each consent's key with `true`, `false`, or `null` until the person has answered |
+| `consents` | Each consent's key with `true`, `false`, or `null` until the person has answered: a final paper signed electronically stops on a `null`, and on paper both boxes print empty for the person's hand |
 | `signed` | Only for the filled copy: `{"company": "2027-03-02 13:58:41", "employee": "..."}`, the times the signing recorded, by the `as` of the signature block, written into a copy of this file; with no `--law`, since nothing is decided anew. The output is then `<file>-signed-fields.pdf` |
 | `style`, `font` | The house style where it is not the usual set (`{"usual": true, "forbidden": {"~": "tilde"}}`), and the organization's own typeface |
 
@@ -42,7 +42,7 @@ A cell is a string, `{"consent": "<key>"}`, or `{"text", "th": true, "span": [co
 | Mark | Becomes |
 |---|---|
 | `@wage@`, `@leave.payout@` | The number of the clause with that `key`, or of the paragraph `{"key": "payout", "text": ...}` in it; in Korean a paragraph of the same clause is written 제2항 alone. A clause of one paragraph gives it no number. A `key` is a letter and then letters, digits or `_`: `job_title`, no hyphen |
-| `[?start date]` | A value nobody has given yet, or a whole sentence the user is to confirm: marked in a draft, and stops a final render |
+| `[?start date]` | A value nobody has given yet, or a whole sentence the user is to confirm: marked in a draft, and stops a final render. Never `""` in its place: a cell beside its heading, a party's name or its row left empty stops a draft too |
 | `[_]` | A blank to write in by hand, on paper only |
 | `**words**` | Bold |
 

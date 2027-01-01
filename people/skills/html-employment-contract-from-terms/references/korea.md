@@ -24,8 +24,10 @@ Near a threshold, ask whether the representative or a registered officer is in t
 
 Ask as well, where the request leaves it open: the start and end of a day with the break, the paid weekly holiday, what the wage is made of and whether it is before tax, the payday and how it is paid,
 whether public holidays and annual leave are given where the law does not ask for them, the company's address and representative as registered, and what personal data is used beyond the contract (a photo, a staff list, a support program), who does the payroll, and whether staff data is kept with a service abroad.
+The payday, the public holidays, the leave, and with the company's questions the personal data, the payroll and the service abroad may wait for the plan.
 
-The plan settles, with a recommendation each: what an hour of overtime is paid at where 제56조 does not bind, since it changes the base pay; the pay period, a part month (the fixed overtime hours in it too), a payday that falls on a holiday, when overtime past the fixed hours is paid, and pay already received for days after the last one;
+The plan settles, with a recommendation each, which a go-ahead does not take where it sets pay, hours or leave:
+what an hour of overtime is paid at where 제56조 does not bind, since it changes the base pay; the pay period, a part month (the fixed overtime hours in it too), a payday that falls on a holiday, when overtime past the fixed hours is paid, and pay already received for days after the last one;
 absence together with the paid weekly holiday, as one question, since "only the hours missed are taken off" and "paid for whoever worked the whole week" cannot both stand;
 where leave is given without the law, on which day it arises and what becomes of unused days; and by when a probation is decided.
 
@@ -45,7 +47,7 @@ One contract with the confidentiality in it serves a small employer as well: the
 | Topic | Provision | What it decides |
 |---|---|---|
 | Terms in writing | 근로기준법 제17조, 시행령 제8조 | Wage items, how they are worked out and paid, contracted hours, holidays and annual leave go into a paper handed over (an electronic one counts); the place, the work and what 취업규칙 would cover are stated. Again whenever they change |
-| Fixed term, part time | 기간제 및 단시간근로자 보호 등에 관한 법률 (기간제법) 제4조, 제17조 | Six things in writing (term, hours and breaks, wage, holidays and leave, place and work, and for part time the days and the hours of each); past two years, counted from the day of joining over every contract, no fixed term |
+| Fixed term, part time | 기간제 및 단시간근로자 보호 등에 관한 법률 (기간제법) 제3조, 제4조, 제17조, 시행령 제2조, 별표 1 | From five employees up: six things in writing (term, hours and breaks, wage, holidays and leave, place and work, and for part time the days and the hours of each); past two years, counted from the day of joining over every contract, no fixed term. Under five the two years do not bind: "Under five employees" below (official text, 2027-01-01) |
 | Leaving in a term, working on after it | 민법 제661조, 제662조 | Within a term either side may end it for a compelling reason (부득이한 사유), and whoever caused that by fault owes the loss; no number of days' notice stands there. Whoever works on after the end unopposed goes on by the same terms (read in the copy) |
 | Under five employees | 근로기준법 시행령 별표 1 | Which articles bind the employer: read the annex itself, below |
 | Minimum wage | 최저임금법 제5조, 제6조 제4항, 시행령 제3조, the year's notice | 10,700 won an hour in 2027 (2,236,300 a month of 209 hours), 10,320 in 2026 (official page). Ten percent less only for a contract of a year or more, in the first three months of probation, and never for simple labor. Meal money (식대) paid each month counts in full since 2024 (부칙 제2조), and as pay fixed for the regular work into the ordinary wage (근로기준법 시행령 제6조): the helper's `--month` includes it, and the table shows it apart from the base |
@@ -71,6 +73,7 @@ One contract with the confidentiality in it serves a small employer as well: the
 
 By 별표 1 as read in the official PDF (개정 2026-12-07), these of the provisions a contract meets bind an employer of four or fewer, beside the general ones (제1조 to 제13조) and what protects the young, mothers and the injured: 제15조, 제17조, 제20조, 제23조 제2항, 제26조, 제35조 to 제45조, 제47조 to 제49조, 제54조, 제55조 제1항, 제63조.
 Not in the list: 제23조 제1항 (just cause), 제27조, 제50조, 제53조, 제55조 제2항, 제56조, 제60조, and the chapter on harassment at work (제76조의2, 제76조의3).
+기간제법 has an annex of its own, 별표 1 of its 시행령 (the official PDF, read 2027-01-01): it leaves out 제4조, so the two years do not bind, and keeps of 제17조 the term, breaks, wage, holidays, place and work; 근로기준법 제17조 asks for the hours at any size.
 The contract may still give what the law does not ask for (annual leave, public holidays, half again for overtime): then it is agreed, and owed.
 So the plan asks which of them the employer gives, and the clause is written as the employer's promise, with no article cited as if it applied.
 Say what changes when a fifth person joins: the rows whose `applies` turns to `yes`.
@@ -107,7 +110,15 @@ Say what changes when a fifth person joins: the rows whose `applies` turns to `y
 
 ## What the company does beside the papers
 
-Said at the delivery, those that apply: a copy of the contract handed over (제17조); a wage statement each month with the hours of overtime (제48조); the hours of overtime written down; the contract with the payroll firm and its name posted (개인정보 보호법 제26조); the four social insurances and the tax filings; from ten employees the work rules.
+Said at the delivery, those that apply; the provisions were read in the official text on 2027-01-01, the one on the payroll firm on 2026-12-30, and who is left out of an insurance by age, hours or size was not read:
+
+- A copy of the contract handed over (근로기준법 제17조 제2항).
+- A wage statement with each pay, which gives the hours of overtime where the pay depends on them (제48조 제2항, 시행령 제27조의2 제5호), and a wage ledger, which may leave the hours out under five employees (제48조 제1항, 시행령 제27조 제1항, 제3항).
+- The contract with the payroll firm, and its name posted (개인정보 보호법 제26조).
+- The four social insurances: the pension (국민연금법 제21조 제1항), health within 14 days of joining (국민건강보험법 제8조 제2항), employment insurance (고용보험법 제15조 제1항);
+  the business registers for employment and industrial accident insurance within 14 days of its start, and then reports each new employee by the 15th of the next month (고용산재보험료징수법 제11조 제1항, 제16조의10 제3항).
+- The income tax kept back from the pay, paid in by the 10th of the next month, or twice a year where the decree lets a small employer (소득세법 제127조 제1항 제4호, 제128조); the yearly tax filings were not read.
+- From ten employees, the work rules written and filed (근로기준법 제93조).
 
 ## Asked for, and not possible as asked
 
@@ -122,7 +133,7 @@ Said at the delivery, those that apply: a copy of the contract handed over (제1
 
 ## The next contract with the same person
 
-- The day of joining stays, and service counts from it, for leave, retirement pay and the two years of a fixed term; the new terms start on their own day.
+- The day of joining stays, and service counts from it, for leave, retirement pay and, from five employees up, the two years of a fixed term; the new terms start on their own day.
   Where the two years fill during the new term or at its end, the plan says so.
 - The new contract replaces the earlier one from that day, named by its date; wages and leave earned before are settled by the earlier one.
   The monthly leave of the first year lapses when that year ends (제60조 제7항), often near the day the new term starts: say it with the plan, so that what is left is used.

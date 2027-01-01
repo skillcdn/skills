@@ -32,7 +32,7 @@ In this order, stopping at the first that shows the provision's own text:
    `read` is `unconfirmed`, and `source` says where it was looked for.
 
 A search result is a pointer and never `original`, however exact its words look.
-A site that refuses a reader is not asked again in the run: take the next source.
+A site that refused the browser as well, or the page reader where there is no browser, is not asked again in the run: take the next source.
 Ask a site for one page at a time: several refused a batch.
 A page reader that gives an account in place of the text is asked for the sentence itself, or given yours to compare word by word; a PDF it cannot read is saved and read with a PDF library.
 
@@ -53,7 +53,7 @@ A page reader that gives an account in place of the text is asked for the senten
 | `effect` | What it does to the documents: what must be written, given, left out or kept |
 | `source` | The address the text was read at; for provisions on several pages each address, with a space between |
 | `read` | `original`, `copy`, `summary` or `unconfirmed` |
-| `checked` | The day it was read |
+| `checked` | The day it was read, or looked for, as `2027-02-20` |
 
 - A rule that does not apply gets a row too, with `applies` set to `no`: the person sees that it was looked at, and the helper stops a clause that rests on it.
 - One row for each thing that decides something in the papers, so that a clause can cite the one it stands on: an act that decides four things is four rows.

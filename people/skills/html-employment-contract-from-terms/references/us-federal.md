@@ -52,14 +52,16 @@ A term of a fixed length, or a promise to end only for cause, changes the offer 
 | Health plan | 42 U.S.C. 300gg-7 | A plan the employer has starts within 90 days |
 | Marketplace notice | 29 U.S.C. 218b | Owed in writing to every new employee, with or without a health plan: the Department of Labor's model, handed over beside the set (`dol.gov/agencies/ebsa`, "coverage options notice", one for employers with a plan and one for those without) |
 | Background check | 15 U.S.C. 1681b(b) | A disclosure in a paper of its own and a written consent before a report is bought |
+| Staff's personal data | 5 U.S.C. 552a(a)(1), (b); the state's rows | The Privacy Act, which asks for a consent before a record is passed on, speaks of federal agencies alone (official text, 2027-01-01), and no single federal law governs what private companies collect (Congressional Research Service R45631, 2019, summary): nothing read asks an employer for a consent to ordinary staff data. A state may ask for a notice, or for a consent to a fingerprint or a face: its page, or its acts on both |
 | Electronic signature | 15 U.S.C. 7001, 7003, 7006(5) | Not refused for being electronic; wills, family law and some notices are outside it. The state's act adds that the parties agreed to it |
 
 ## What no paper here carries
 
-- A clause of another country or state: no probation that changes rights by law, no allowance for a fixed number of overtime hours, no annual leave "under the act", no separate consent for ordinary staff data.
+- A clause of another country or state: no probation that changes rights by law, no allowance for a fixed number of overtime hours, no annual leave "under the act", no separate consent for ordinary staff data (the row "Staff's personal data").
   What the user wants of these is written as this employer's own promise or policy in this country's words, and a clause with no ground here is left out.
 - A promise by accident: "annual salary" with no word on at-will and pay periods (write what each payday brings, and the year's sum as what that comes to over a full year), "permanent", "as long as", a bonus with no word on who decides it.
-- A release of claims, a waiver of a right to file with an agency, a fine for leaving.
+- A release of claims, or a waiver of a right to file with an agency: on age claims a release does not reach what arises after it is signed, and none keeps the person from filing a charge (29 U.S.C. 626(f)(1)(C), (4), official text, 2027-01-01). For other claims the provision was not read.
+- A fine for leaving: pay the person has to give back does not count as paid, so it may not take them under the minimum or the overtime wage (29 CFR 531.35, copy, 2027-01-01). The rest is the state's.
 
 ## The next year with the same person
 

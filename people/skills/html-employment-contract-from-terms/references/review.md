@@ -8,7 +8,7 @@ The reader finds what the writer read past: a sentence that says the opposite, t
 Read the rendered pages, not the file, with the law table beside them:
 
 1. Each row that applies and asks for something in writing: where it stands. A missing one is written or handed over.
-2. Each amount and date: worked out again from the terms (month and year, hours and rate, the last day of a period).
+2. Each amount and date: there at all, the payday first, since the helper sees no gap inside a sentence ("paid on the of each month") or under a column's heading; then worked out again from the terms (month and year, hours and rate, the last day of a period).
 3. Each name, title, address and number: as the user gave it, the same in every paper.
 4. Each pair of clauses on one subject (leave and pay, payday and final pay, confidentiality in two papers), and each item of data that stands in two tables (a phone number needed for the contract and shown on a staff list): no contradiction.
 5. Each reference: it leads to the clause that says what is claimed of it.

@@ -11,7 +11,7 @@ What a provision says here was read on 2026-12-30, in the official text (current
 - The Administrative Code (TAC) in copy: `https://www.law.cornell.edu/regulations/texas/`.
 - The Texas Workforce Commission: `https://efte.twc.texas.gov` (its guide for employers, with `offers_of_employment.html`, `job_offer_letter.html` and `pay_agreements.html`), seen in a search summary alone, because its host did not resolve from abroad; the courts' site refuses readers from abroad too, so the at-will row may stay `summary`.
 
-Ask as well, with [us-federal.md](us-federal.md) "Settle first": whether the company carries workers' compensation coverage.
+Ask as well, with [us-federal.md](us-federal.md) "Settle first": whether the company carries workers' compensation coverage, and whether a time clock or a door takes a fingerprint or a face.
 
 ## The rows
 
@@ -29,6 +29,7 @@ Ask as well, with [us-federal.md](us-federal.md) "Settle first": whether the com
 | Unused leave, bonuses | 40 TAC 821.25, 821.26 | Owed as the agreement or the written policy says: say whether unused leave is paid at the end |
 | Not working for a competitor | Business and Commerce Code 15.50, 15.51 | It holds only as part of an otherwise enforceable agreement (the exchange of confidential information is the usual one), within a reasonable time, area and kind of work, no wider than the interest protected. A court narrows what is too wide, and may then give no damages for the time before. Health care practitioners have limits of their own since 2025-09-01 (enrolled bill, official) |
 | Inventions | None found | The federal rows and the agreement decide; what was made before is listed |
+| Staff's personal data | Business and Commerce Code 541.001(7), 503.001 (official text, 2027-01-01) | The state's privacy act leaves out whoever acts in an employment context. A fingerprint, a voiceprint, or a scan of an eye, a hand or a face is taken for a commercial purpose only after the person is told and consents, and destroyed within a year of its purpose's end: such a clock or door gets a consent of its own |
 | Workers' compensation | Labor Code 406.004, 406.005, 28 TAC 110.101 | A new employee is told in writing whether the employer has the coverage or not, and the same words are posted. An employer without it also tells the state every year |
 | Changing the pay | The agency's guide, `pay_agreements.html` (summary) | In writing, before the work it applies to, and never for time already worked |
 | New-hire report | Family Code 234.102, 42 U.S.C. 653a | The employer's own filing with the state, within 20 days: no clause |

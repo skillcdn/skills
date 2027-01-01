@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a web search or page reader, and a shell with Python 3 and a Chromium-family browser for the PDF (the helper uses Playwright from Python with the Chrome or Edge already installed); without them the papers are delivered as HTML to print. Works in any agent that can write files and run a shell.
 metadata:
   author: skillcdn
-  version: "1.0"
+  version: "1.1"
   tools: browser
 skillcdn:
   translations:
@@ -17,27 +17,26 @@ skillcdn:
 
 The terms of a job go in (who, what work, where, from when, for how much), with an earlier contract where there is one.
 Out come a law table, a plan that gives each clause its ground, and the papers that place uses as final PDFs: in Korea a contract with its privacy notice and consents, a pledge and a personnel card as asked; in the United States an offer letter and a confidentiality and invention assignment agreement.
-A filled-in form is wrong the day a law changes or the job is somewhere else, so this skill keeps no form and carries the way there.
+A filled-in form is wrong the day a law changes or the job is somewhere else, so this skill keeps no form.
 
 ## How the user is involved
 
-- **Questions:** one message at the start, and the run waits for it, for what the request and the records leave open of the frame and the terms: "Under which name and address does the company sign, and who signs for it, with which title?
-  Who is the person, by name, where will they work (country, state, city; at an office or from home), and from which day?
-  How many people does the company employ, part-timers counted, and is this person among them?
-  Is this a first contract, or the next one with someone who works for you already, and may I see the earlier one, or an offer already sent?
-  What will they do, in three or four parts?
-  What is the pay, per year, month or hour, what is in it, and on which day is it paid?
-  Which hours and days, which leave, a trial period or an end date?
-  What must stay secret, in three or four kinds?
-  Will the papers be signed by hand or by email, and on which day?"
-  The place's page adds what its law asks for.
-  Only the open ones are asked, here with no recommendation, since a term is never filled with what is usual; "not decided" is an answer, and stays open until the plan.
+- **Questions:** one message at the start, and the run waits for it, for what the request and the records leave open, in five groups, with a line that what is marked "(later)" may be answered when the plan is shown:
+  - Company: "Under which name and address does it sign, and who signs for it, with which title? How many people does it employ, part-timers counted, and is this person among them? On which day will the papers be signed? By hand or by email? (later)"
+  - Person: "Who is it, by name, where will they work (country, state, city; at an office or from home), and from which day?
+    Is this a first contract, or the next one with someone who works for you already, and may I see the earlier one, or an offer already sent?"
+  - Work: "What will they do, in three or four parts? What must stay secret, in three or four kinds? (later)"
+  - Pay: "How much, per year, month or hour, and what is in it? On which day is it paid? (later)"
+  - Hours: "Which hours and days, and is there a trial period or an end date? Which leave? (later)"
+
+  The place's page adds what its law asks for, each in its group.
+  Only the open ones are asked, with no recommendation, since a term is never filled with what is usual; "not decided" is an answer until the plan.
   A wish the law may not allow is named here in a line, with what the place's page says of it and that it will be read again; with a next contract, so is such a clause of the earlier one, beside what was understood of the terms that go on.
 - **Checkpoints:** two.
   The plan (phase 4): the law table, the clauses, what to decide with a recommendation each, what cannot be done as asked with what can.
   The preview (phase 6): the drafts, what the review found, the procedures to confirm, and the person's own details and consents still to be asked.
 - **Go-ahead:** when the user says to go ahead alone, the plan's recommendations stand and the preview is not waited for.
-  A missing term, a personal detail and a consent are still asked, and what the law does not allow stays out.
+  A missing term, a personal detail and a consent are still asked, and so is each recommendation that sets pay, hours, leave or how long the contract runs: one message with the plan, and the run waits for it. What the law does not allow stays out.
 - **Changes mid-run:** a changed place or number of employees re-enters at the law table; a changed term at the plan; a word at the draft.
   "Too much explanation" or "too many duties" is applied to every paper, not to the sentence named.
 
@@ -59,10 +58,10 @@ Links that start with `/` are files of the pack this skill is from: a copy of th
 |---|---|
 | The frame: the place of work, the employer and its number of employees, whose side the papers are written for, a first contract or the next, a term or none, signing by hand or electronically | The request, the records, else asked. The papers are the employer's unless the user is the person hired |
 | The terms: work, pay and its parts, hours, start, trial period, leave, benefits, what is to be kept secret | The user's word. An offer already sent or a job post is held against them, and a difference is shown |
-| The earlier contract | Asked for with a next contract: which terms go on, in which words, and what it promised. Its clauses go through the plan like new ones |
-| The person's own details and consents | The person, through the user, in phase 7. Not needed before |
+| The earlier contract | Asked for with a next contract: which terms go on, in which words, and what it promised. |
+| The person's own details and consents | The person, through the user, in phase 7. |
 | The papers wanted | The place's page says which set is usual; the user's wish decides |
-| Everything else | Derived and shown at the plan: exempt or not (United States), the set, the clauses, their order, the file names (`<year> <name> <paper>`), the folder (the person's or the hiring folder in the records; where there are none, one folder for this hire, named in the delivery) |
+| Everything else | Derived and shown at the plan: exempt from overtime or not (United States), the set, the clauses, their order, the file names (`<year> <name> <paper>`), the folder (the person's or the hiring folder in the records, else one for this hire, named in the delivery) |
 
 ## Workflow
 
@@ -79,7 +78,7 @@ Produces the **frame**, in a few lines.
 Settle it from the request, the records and the earlier contract.
 Read the page of the place, which says what to ask for there: [korea.md](references/korea.md), or [us-federal.md](references/us-federal.md) with [us-texas.md](references/us-texas.md) or [us-california.md](references/us-california.md), and no other.
 Where the request names no place, take the likeliest from its language and the records, read that page, and let the place be the first question.
-Then ask for what is missing in the one message, terms included, and wait for the answer.
+Then send the one message, and wait.
 A country or a state the skill has no page for is taken on as [law-table.md](references/law-table.md) "A place with no page here" says, and said now.
 
 ### Phase 2: Terms
@@ -92,7 +91,6 @@ A value nobody gave stays open under its name; a value two sources give differen
 Produces **`law.json`** and its printed table.
 Read [law-table.md](references/law-table.md) before this phase.
 Look up each topic of the place's page, today, in the version law-table.md "Which version" names, and write a row for each, those that do not apply included.
-Say how each was read, no better than it was.
 
 ### Phase 4: The plan
 
@@ -112,7 +110,6 @@ Produces the **document files** and the drafts, in the run's folder.
 Read [document-file.md](references/document-file.md) before this phase.
 Turn each `if` row that the user's answers settled into `yes` or `no` first.
 Write each paper as clauses.md says, with each clause's `basis`, each reference as a mark and each open value as `[?name]`, and render the set with `--law`, `--draft` and `--png`.
-The helper's lines on what no clause cites and on what rests on a summary go to the review.
 
 ### Phase 6: Review, and the preview
 
@@ -151,7 +148,7 @@ The employer's own working papers (the document files, the law table as `law.jso
 Deliver, first what the user does next: the papers, by path; how many are printed or what goes out, who signs each and in which order (whoever commits the employer first).
 Then what to hand over beside them and what the company does itself, by the place's page; what the user decided and what was derived; what was not confirmed, and what was changed after the last fresh reading; when the papers need another look (a law already passed, a number of employees at which the law changes, the end of a term).
 Where a day on which laws often start, such as 1 January, lies between the reading and the signing, offer to read those rows once more.
-Say in this message what hard rule 9 asks.
+Say what hard rule 9 asks, and last, where the run's folder is and what of the person and the pay it holds: it is deleted on the user's word.
 
 For signatures by email, [email-document-signing](/operations/skills/email-document-signing/SKILL.md) takes the PDFs with their numbers, each signer's name, role and address, and which of them marked consents in a paper.
 There the employer's responsible person replies first: with a signature, and on a paper only the employee signs, with an approval. Say so.
@@ -166,7 +163,7 @@ Read before the preview and before the delivery.
 | Each clause stands on a row that applies here or on the parties' agreement; what must be written is written; the amounts come out; the fresh reader's five lines are the terms | Accept |
 | A clause rests on a row read in a summary or not at all | Read it at another source. Failing that, no figure stands on it, and its wording stays only on the user's word, named in the delivery as unconfirmed |
 | A sentence explains, persuades or tells a story; a list of duties runs on; a table cell carries a remark | Redo the sentence in every paper |
-| A sentence only promises what the law already asks of the company, or more | Take it out, or leave it on the user's word ([clauses.md](references/clauses.md) "What the company promises") |
+| A sentence only promises what the law already asks of the company, or more | Take it out, or leave it on the user's word (clauses.md "What the company promises") |
 | A clause of another place, or of an earlier contract with no ground today | Take it out, and say so |
 | A value the user did not give stands in a paper as if they had | Redo from the terms list; ask |
 | The fresh reader understood a term otherwise than it was agreed | Redo the clause, whichever of the two is right |
@@ -191,5 +188,4 @@ Read before the preview and before the delivery.
 - **Ground** (`basis`): the rows a clause stands on, or the parties' own agreement.
 - **How a row was read**: `original`, `copy` (the full text on another site), `summary`, `unconfirmed`.
 - **Set**: the papers one hire gets; **next contract**: one with someone who works there already.
-- **Exempt**: in the United States, outside the overtime rules, by salary and duties together.
 - **Filled copy**: the signed paper rendered again with names and times in its signature fields.

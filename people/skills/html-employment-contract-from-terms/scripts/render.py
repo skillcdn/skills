@@ -7,11 +7,12 @@ Usage:  python render.py <document.json>... --law <law.json> [--out <folder>] [-
 
 - A document file (references/document-file.md gives its shape) holds the words. The helper numbers the clauses,
   turns every @key@ and @key.paragraph@ into the number it has today, and prints <file>.html and <file>.pdf.
-- It stops, with nothing written, on: a law table or a document of another shape than it reads; a mark it cannot read,
+- It stops, with nothing written, on: a law table or a document of another shape than it reads; a row of the table that
+  still holds a placeholder (<...>); a cell left empty beside its heading, or a party with no name; a mark it cannot read,
   or a reference to no clause; a clause with no basis; a basis that is not in the law table, that is the law of another
   place, or that the table says does not apply; a table whose last row is not the sum it says it is; a character outside
   the house style, but in a quoted law; Hangul in a document in English; a blank to fill by hand where the signing is
-  electronic; and, without --draft, a value still open ([?name]) or a consent nobody answered.
+  electronic; and, without --draft, a value still open ([?name]) or, where the signing is electronic, a consent nobody answered.
 - It then says what the review reads: the clauses that rest on a row nobody read in full or that depends on something,
   and the rows of the law table that apply and that no clause of the files given cites.
 - --draft lets open values and unanswered consents through, marked, with the word draft in the foot of each page.
@@ -23,6 +24,7 @@ Needs Python 3 alone for the checks and the HTML, and Playwright with an install
 """
 import argparse
 import collections
+import datetime
 import html
 import importlib.util
 import json
@@ -138,6 +140,13 @@ def read_json(path):
     return data
 
 
+def is_day(s):
+    try:
+        return bool(re.fullmatch(r"\d{4}-\d\d-\d\d", str(s)) and datetime.date.fromisoformat(s))
+    except ValueError:
+        return False
+
+
 def check_law(law, path):
     out, seen = [], set()
     if not isinstance(law.get("rows"), list) or not law["rows"] or not all(isinstance(r, dict) for r in law["rows"]):
@@ -147,6 +156,11 @@ def check_law(law, path):
         lacks = [k for k in LAW_KEYS if not str(row.get(k, "")).strip()]
         if lacks:
             out.append(f"{where}: no {', '.join(lacks)}" + (" (write 'not shown' where the source gives no day)" if "inForce" in lacks else ""))
+        for k in LAW_KEYS:
+            if re.match(r"\s*<(?!\s*\d)", str(row.get(k, ""))) or k == "source" and re.search("<[^<>]+>", str(row.get(k, ""))):
+                out.append(f"{where}: {k} is still the placeholder {row[k]}: write what the source shows")
+        if "checked" not in lacks and not is_day(row["checked"]):
+            out.append(f"{where}: checked is the day the text was read, as 2027-02-20, not {row['checked']}")
         if row.get("id") in seen:
             out.append(f"{where}: the id is used twice")
         seen.add(row.get("id"))
@@ -206,6 +220,8 @@ class Document:
     def shape(self):
         """A file of another shape prints something nobody wrote: each fault is said, and nothing is rendered."""
         d, text = self.d, lambda v: isinstance(v, str)
+        said = lambda v: text(v) and bool(v.strip())
+        empty = "is empty: write [?name] for an open value, [_] for a blank to fill by hand, or that there is none"
         for k in ("file", "place", "lang", "title", "blocks", "signing"):
             if not d.get(k):
                 self.bad(f"no {k}")
@@ -221,10 +237,15 @@ class Document:
         if text(d.get("file")) and re.search(r"[\\/]|\[\s*\?", d["file"]):
             self.bad("file: a name with no folder and no open value in it")
 
-        def cells(row, at):
-            for c in row if isinstance(row, list) else [None]:
+        def cells(row, at, heads=(), total=False):
+            label = None  # the heading the cell before this one is
+            for j, c in enumerate(row if isinstance(row, list) else [None]):
                 if not text(c) and not (isinstance(c, dict) and (text(c.get("consent")) or text(c.get("text", "")))):
                     self.bad(f"{at}: a row is a list of cells, each a string, a consent or a text with th or span")
+                words, head = (c.get("text", "") if isinstance(c, dict) else c), j in heads or isinstance(c, dict) and bool(c.get("th"))
+                if label and not total and not head and not said(words) and not (isinstance(c, dict) and "consent" in c):
+                    self.bad(f"{at}: the cell beside {label} {empty}")
+                label = words if head and said(words) else None
 
         def key(k, at):
             if not text(k) or not re.fullmatch(KEY, k):
@@ -278,8 +299,10 @@ class Document:
             elif kind == "table":
                 if not isinstance(v, dict) or not isinstance(v.get("rows"), list) or not v["rows"]:
                     return self.bad(f"{at}: a table has rows")
-                for row in v["rows"] + ([v["head"]] if v.get("head") else []):
-                    cells(row, at)
+                for i, row in enumerate(v["rows"]):
+                    cells(row, at, v.get("th") or (), v.get("sum") is not None and i == len(v["rows"]) - 1)
+                if v.get("head"):
+                    cells(v["head"], at)
                 if v.get("sum") is not None and not all(isinstance(r, list) and v["sum"] < len(r) for r in v["rows"]):
                     self.bad(f"{at}: sum names a column every row has, counted from 0")
             elif kind == "break" and v != "page":
@@ -287,12 +310,21 @@ class Document:
             elif kind == "confirm":
                 if not isinstance(v, dict) or not v.get("title") or not all(isinstance(r, list) and len(r) == 2 and all(map(text, r)) for r in v.get("rows") or [0]):
                     self.bad(f"{at}: confirm has a title and rows, each a clause and what it says")
+                else:
+                    for label, x in [("name", v.get("name", "-")), *v["rows"]]:
+                        if not said(x):
+                            self.bad(f"{at}: confirm, {label} {empty}")
             elif kind == "signature":
                 people = v.get("parties") if isinstance(v, dict) else None
                 if not people or not all(isinstance(p, dict) and all(text(p.get(k)) for k in ("as", "heading", "name")) for p in people):
                     self.bad(f"{at}: signature has parties, each with as, heading and name")
                 elif not all(isinstance(r, list) and len(r) == 2 for p in people for r in p.get("rows", [])):
                     self.bad(f"{at}: a party's rows are pairs, a label and what stands there")
+                else:
+                    for p in people:
+                        for label, x in [("name", p["name"]), *p.get("rows", [])]:
+                            if x is None or not str(x).strip():
+                                self.bad(f"{at}: {label} of {p['as']} {empty}")
 
         for i, b in enumerate(d["blocks"] if isinstance(d.get("blocks"), list) else [d.get("blocks")]):
             block(b, f"blocks[{i}]")
