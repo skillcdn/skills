@@ -227,7 +227,8 @@ It is the reference pack for the [SkillCDN Format](https://github.com/skillcdn/s
    Keep the rules that hold for you; change the rest.
 3. Read [AGENTS.md](AGENTS.md) as yours, rewrite its Project section and change what you want otherwise, since an agent follows the file it finds: as it stands, a private fork's skills keep its own know-how (its rule 2), and a fork's keeper judges alone what to add and change, in `AGENTS.md`, the manifests' rules, the check and CI as in the skills; the license and any spend stay yours to decide.
 4. Keep a license SkillCDN can pass on.
-   Under a license it does not recognize as permissive, a skill of a public repository is only described, with a link to its source.
+   Under a license it does not recognize as permissive, a skill of a public repository the deployment has not verified is only described, with a link to its source.
+   So is a skill that includes a shared page under such a license, and a license text that keeps the content to itself is read so whatever license it names for a part: `npx @skillcdn/cli@latest check` prints what each skill is served under.
 5. Keep the areas you need and delete the others, with their rows in "Skills" above and their READMEs in the catalog check of `.github/workflows/ci.yml`.
    A new area is a folder with a `SKILLCDN.md` and a `README.md`; the steps are in [guide/adding.md](guide/adding.md).
 6. Write your skills at `<area>/skills/<name>/`, following [guide/skill-authoring.md](guide/skill-authoring.md), or have an agent write them from work already done with the authoring skill in [`engineering/`](engineering/).
