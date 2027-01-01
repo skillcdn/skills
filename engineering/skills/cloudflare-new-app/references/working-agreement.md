@@ -5,7 +5,7 @@ This page says what a web app built by this skill puts into them, so that develo
 
 ## Where the project goes
 
-Phase 1 places the project's folder before the first message where `console whoami` named a project or the current folder is a member's desk or inside a git repository (`git rev-parse --show-toplevel` prints one),
+Phase 1 places the project's folder before the first message where `console whoami` named a project for this folder (not the projects it lists after `no project named here`) or the current folder is a member's desk or inside a git repository (`git rev-parse --show-toplevel` prints one),
 since the app needs a repository of its own (stack.md "Scaffold") and the setup at phase 5 puts it under a desk's `work/` and refuses one inside another bound checkout, and would stop there with the app built:
 
 | Found | The project's folder |
@@ -34,7 +34,7 @@ so that the setup writes the agreement whole and its last read measures it, the 
 and that the remote is the deploy skill's (`cloudflare-deploy` creates the repository and connects it before the first push), so that the setup commits nothing and pushes nothing.
 Its own stop is the console project: the one the app's work belongs to, which other repositories may share, or a new one.
 Where the user names a public repository only at the deploy skill's question, this run adds `.skillcdn-console.json` to `.gitignore` and amends the commit of phase 5 without it (`git rm --cached`) before the deploy skill commits or pushes, so that no pushed commit carries it.
-It returns the files of the layout, the check's continuous integration job, the board with the setup task taken, the collaborators its plan approved, and the setup task's number with its take's run id, on which this run reports, hands in and finishes ("After the launch").
+It returns the files of the layout, the check's continuous integration job, the board with the setup task taken, the collaborators its plan approved, and the setup task's number, which this run's report, hand-in and finish carry as `--task <number>` ("After the launch").
 
 Where the setup skill cannot be loaded, the files below are written as [layout.md](/engineering/docs/git/layout.md) and [agreement.md](/engineering/docs/git/agreement.md) say, read through the repository connection, and the delivery says that the console project was not made and how to make it (the setup skill's name and address).
 

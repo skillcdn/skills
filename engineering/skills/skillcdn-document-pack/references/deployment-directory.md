@@ -12,7 +12,7 @@ Without a working folder, stop and offer to make one.
 
 ## Who reads the pack
 
-The pack is private only where the deployment's operator made it so; making it private is asking the operator to.
+The pack is private where its own setting, its owner's or the deployment's default says so, and a setting is the operator's or an administrator's to make: making it private is asking one of them to.
 A private one is read with the token that publishes, or one the operator, the person's account page or `skillcdn login --url <origin> <address>` gives.
 Say so in the next message, so that the user knows how their agents will reach the pack.
 

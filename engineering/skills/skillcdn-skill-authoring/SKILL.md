@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git and Node.js in a checkout of the target repository, and the host's transcripts and memory where the user points to earlier sessions. The tool the new skill drives is needed for the test run. The example script needs Python; a transcript can be read without it. Works in any agent that can read files and run a shell.
 metadata:
   author: skillcdn
-  version: "1.11"
+  version: "1.12"
   tools: skillcdn
 skillcdn:
   translations:
@@ -27,7 +27,7 @@ The format is SkillCDN's and is not restated here; the conventions are the check
   Everything else is derived and shown.
 - **Checkpoints:** the design, before anything is written; the draft, after the dry read, before it is committed; every push, the first with the test plan and its cost, since a push to `main` reaches every reader of the pack; the delivery.
   Each is one short message in plain words, and "OK" continues.
-- **Go-ahead:** when the user says to go ahead alone, the draft checkpoint is skipped; every push and any spend are still confirmed.
+- **Go-ahead:** when the user says to go ahead alone, the draft is shown without a stop; every push and any spend are still confirmed.
 - **A keeper's standing word:** a keeper under one (named so by its console with nobody at the terminal, or by the checkout's agreement) answers the design and draft checkpoints itself, and pushes once the checks pass and a fresh dry read left nothing unfixed.
   A run that costs more than a model's time still waits for a person, as does what the agreement keeps for one and a new area unless it leaves manifests to the keeper.
 - **Changes mid-run:** applied from that point on.
@@ -155,7 +155,7 @@ Run it as a subagent where the host has one, with the brief testing.md gives; ot
 Fix each finding in the files; a finding about the format or about a manifest goes where testing.md says, never into the skill.
 No cost.
 
-Checkpoint, skipped on a go-ahead: the tree of the skill, the description, the check's last line, what the dry read found and what changed.
+Checkpoint, shown without a stop on a go-ahead: the tree of the skill, the description, the check's last line, what the dry read found and what changed.
 
 ### Phase 6: Fresh run
 
@@ -225,4 +225,4 @@ Notes the skills' users left for whoever keeps the pack, read together, are not 
 | Fold back | Changing the sentence a finding bears on, in the skill or in a shared page. |
 | Maintainer list | The short list at the end of a delivery of what had to be said beyond the files, for whoever keeps the skill. |
 | Family page | A page of the document set the skills of one tool family share. |
-| Go-ahead | The user's word that the draft checkpoint may be skipped; never a push or a spend. |
+| Go-ahead | The user's word that the draft is shown without a stop; never a push or a spend. |

@@ -104,6 +104,7 @@ A map is read by an agent before it searches, and shown as the folder's introduc
 A map under a document root is also a document of its own, found by its words: keep the line of a document to what the document's title and description say, not more, so that the map does not outrank the document it points to.
 A map is a document and carries front-matter as any other.
 One with more links than the indexer inspects in one file is named by the check (`reference_limit`), with the bound and the mend, which is to cut the set into subsets with a map each; that bound is the indexer's, far above the size at which a set already wants subsets for its reader.
+The same name marks a file whose links open inside one another so often that reading them takes more than four times its length: the links behind that bound are not inspected, and the mend is to close each link before the next one opens.
 The map at the root of the pack also points to the folders written in other languages, in a sentence, so that an agent reading the English map knows the Korean documents exist and how to search them.
 
 ## Manifests
@@ -134,22 +135,23 @@ A folder in another language carries a manifest with `language` and a descriptio
 Korean, Japanese and Chinese are matched by pairs of characters whatever it says (read, not run).
 
 The `license` decides what a deployment may pass on: a permissive license serves the documents in full; without one the pack is served in full with a provenance notice, to whoever the host lets see the repository;
-a restrictive one has the documents of a public repository described only, with a link to the source; a private repository is served in full whatever its license says, since its readers have it at the host already ([the format](skill://gh/skillcdn/skillcdn/docs/specs/skill-repo.md), "Licenses").
+a restrictive one, which a license text that keeps its content to itself is whatever license it names for a part, has the documents of a public repository described only, with a link to the source; a private repository is served in full whatever its license says, since its readers have it at the host already ([the format](skill://gh/skillcdn/skillcdn/docs/specs/skill-repo.md), "Licenses").
 The user chooses at the layout checkpoint, with this default: none for an organization's own documents in a private repository, which are served in full to the people the host shows the repository to, and a permissive license only where the user means to let anyone pass the text on, a repository with no remote taking the default of where it will be pushed;
 a restrictive license defeats a public pack, and is named as such.
 The example above carries `license: MIT` because it is a public pack.
 
 `search` keeps the documents out of a search the user does not want them in:
 `search: { meaning: false }` in a manifest keeps the documents it governs to the search by words, so that their text is never sent to the embedding model a deployment runs, and `search: { hub: false }` in the root manifest keeps the pack out of the search across every pack of the deployment, found at its own address alone;
-by default a pack is searched by meaning where the deployment offers it and found across packs.
-Offer both at the layout checkpoint, with the recommendation to keep the defaults unless the text must not reach a model the deployment runs; a private pack is in no search across packs, since that search covers public packs alone, so `hub` arises for a public pack only.
+by default a pack is searched by meaning where the deployment offers it and found across packs, and a deployment may embed only so much of a repository its operator does not list, the rest found by its words.
+Offer both at the layout checkpoint, with the recommendation to keep the defaults unless the text must not reach a model the deployment runs; a private repository is in no search across packs, since that search covers public ones alone, so `hub` arises for a public pack and for a pack of a deployment's own directory, where a private one is found by those who may read it.
 Write what the user chose.
 An index made from the chapters goes in a folder whose manifest sets `search: { meaning: false }`, so that it never outranks the text by meaning.
 
 ## What goes in a private repository, and what stays out
 
 - The repository's visibility decides who reads the pack: the host shows a private repository to its people alone, and SkillCDN serves it to them alone.
-  Material that is not for everyone (a secret, personal data, a customer's material) goes in a private repository, with its originals, and nothing is stripped from the text on the agent's own judgment; what looks secret or personal is pointed out at the layout checkpoint for the user to decide: keep it, leave it out of the text (the original keeps it), or make the repository private.
+  Material that is not for everyone (a secret, personal data, a customer's material) goes in a private repository, with its originals, and nothing is stripped from the text on the agent's own judgment; what looks secret or personal is pointed out at the layout checkpoint for the user to decide: keep it, leave it out of the text (the original keeps it), or make the repository private;
+  a secret is never kept in the text of a public repository, so the choice there is between the other two, and where it is left out of the text the original that holds it stays out of `sources/` too, its document naming it in words.
 - Drafts and older versions of a document that exists in a final form, unless the history is the point.
 - The front matter of a specification (its change history, its distribution list) where it would answer every search for an identifier first, since a change-history table names every one: offered at the layout checkpoint as a file of its own or left out, the original keeping it.
 - Page furniture: running headers and footers, page numbers, tables of contents the maps replace.

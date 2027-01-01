@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a checkout of the repository the skill lives in, with git and Node.js, the SkillCDN connection to that repository, and a way to start a fresh agent (a subagent tool, or a second session the user starts). The run of the skill under test needs that skill's own tools. Works in any agent that can read files, run a shell and call MCP tools.
 metadata:
   author: skillcdn
-  version: "1.15"
+  version: "1.16"
   tools: skillcdn
 skillcdn:
   include:
@@ -76,7 +76,7 @@ The findings, the plan and the run record are scratch files outside the reposito
 ### Phase 1: Frame
 
 Produces the **frame**: the skill, its address, the served commit against the checkout, what changed, the mode, the order and the request for the run.
-For a release review, read [release-review.md](references/release-review.md) first: the release is read before a skill is chosen, and the sentences it made stale, in every skill and shared page, are the findings (its steps 5 and 7 are done in phases 6 and 5).
+For a release review, read [release-review.md](references/release-review.md) first: the release is read before a skill is chosen, and the sentences it made stale, in every skill and shared page, are the findings (its step 6 is phase 2's, its step 7 is done in phase 5, and the list of its step 5 is given in phase 6's delivery).
 
 1. Find the skill: its directory, its `SKILL.md`, the manifests above it, the files its `skillcdn.include` lists and the pages its phases link.
    Its address is the repository's (`skillcdn.ai/gh/<owner>/<repo>`, from the root README or the git remote).

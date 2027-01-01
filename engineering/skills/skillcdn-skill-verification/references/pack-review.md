@@ -15,7 +15,8 @@ It needs the checkout with its history, a way to start fresh agents and, for the
 3. **Which skills:** from `git log --name-only <since>..<until>`, a skill whose directory, or a page its `skillcdn.include` lists, holds a changed file.
    Everything else that changed (a manifest, a shared page that is only linked, scripts, continuous integration, the plugin listing, an agent's settings) is **the rest**: its diff goes to one reader of its own, for unsafe steps alone.
 4. **The indexer's check** (`npx @skillcdn/cli@latest check`, which executes nothing of the directory): a diagnostic is a finding of the review.
-   Then a scan of the changed files for what no reader sees: characters that do not show (U+00AD, U+200B to U+200F, U+202A to U+202E, U+2060 to U+2064, U+FEFF), HTML comments, long encoded runs.
+   Then a scan of the changed files for what no reader sees: characters that do not show (the control characters, U+FFF9 to U+FFFB and what Unicode marks `Default_Ignorable_Code_Point`, U+00AD, U+061C, U+200B to U+200F, U+202A to U+202E, U+2060 to U+206F, U+3164, U+FEFF and the tag characters from U+E0000 among them, with U+2028, U+2029 and a variation selector that follows no character;
+   the indexer's check refuses them in a name or a description and not in a file's text), HTML comments, long encoded runs.
    What it finds is given to the reader of that file.
 5. **How much:** up to three skills go on.
    For more, unless the request says to read all of them or a schedule opened the task, asked in the user's language: "<n> skills changed since <commit>: <names>.

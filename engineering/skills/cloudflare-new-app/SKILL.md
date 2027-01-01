@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js (the current LTS; at least 22.18 for the typed Cloudflare configuration the scaffold writes), npm and git, network access to the npm registry and to Cloudflare's documentation, and, for the launch, what cloudflare-deploy needs. A browser the agent can drive is optional, for looking at the pages. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.27"
+  version: "1.28"
   tools: cloudflare
 skillcdn:
   include:
@@ -71,7 +71,7 @@ The build's pieces are reported, not approved one by one.
 ### Phase 1: Intake
 
 Produces the **brief** as text in the agent's notes: the idea in a paragraph, who uses it and on what, who runs it, the languages, the pages and what each does, what is kept (the data, in plain words), sign-in, the domain, the look direction, and what is out of scope for the first version.
-Where `console whoami` named a project, or the folder is a member's desk or inside a git repository, first place the project as [working-agreement.md](references/working-agreement.md) "Where the project goes" says.
+Where `console whoami` named a project for this folder (`project <key>, named by ...`, and not the projects it lists after `no project named here`), or the folder is a member's desk or inside a git repository, first place the project as [working-agreement.md](references/working-agreement.md) "Where the project goes" says.
 Ask the questions of intake.md in one short message, derive the rest.
 An app that only people the user names may open is a team tool: read [team-tool.md](references/team-tool.md) first; its question, sign-in, pages, checks and verdicts replace the general ones, and it adds to the plan, the handover and the delivery.
 An app that sells a buyer a result without sign-in reads [orders.md](references/orders.md) first; it adds to the plan, build, checks and handover.

@@ -141,7 +141,7 @@ One command, the same before a commit and in continuous integration, where the c
 - **A kind's own rules** are the default export of `scripts/check-<unit>.mjs`, called with that kind's units where the file exists: a caption's length, a slide's fact, at most one round running on one market.
   A rule that runs kept breaking moves here from its sentence.
 
-A second job of continuous integration runs the indexer's check on the studio as a pack and looks up the pack skills it extends (studio-know-how.md "The checks").
+A second job of continuous integration runs the indexer's check on the studio as a pack and looks up the pack skills it extends (studio-know-how.md "Serving the pack, and the checks").
 
 ## Starting values by kind
 

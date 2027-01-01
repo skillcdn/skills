@@ -4,7 +4,7 @@ How a repository of this pack is worked through a SkillCDN Console: which consol
 How a task is worked and how a board is planned are the console's to say, in what a take prints and in its own skills, [working-the-board](skill://gh/skillcdn/console/skills/working-the-board/SKILL.md) and [planning-the-board](skill://gh/skillcdn/console/skills/planning-the-board/SKILL.md), shipped with the command in folders beside each other (`console whoami` prints where;
 on the git host, `skills/` of `github.com/skillcdn/console`); this page says what a repository adds, with the commands in the order a setup runs them: who may do what, the project's pack and the binding among them.
 Read when a repository is set up or bound, and when a team wonders where something belongs.
-`console help <command>` is the reference at run time, with `console help <command> <form>` for one form of a command that has several (`task new`, `project edit`: a form's flags are on its own page alone), and every id and task number is read from what a command prints, never assumed, since other agents write on the same board.
+`console help <command>` is the reference at run time, with `console help <command> <form>` for one form of a command that has several (`task new`, `project edit`: the page of such a command lists each form, most with its flags, and a form's page says what each means), and every id and task number is read from what a command prints, never assumed, since other agents write on the same board.
 
 ## Which console
 
@@ -12,9 +12,9 @@ Read when a repository is set up or bound, and when a team wonders where somethi
 - The repository works in the console the user names, else the one `whoami` talks to.
   One that `console logins` lists is used with `--url <origin>` on each command until the checkout is bound; from then on the binding file names it.
   Only a console the list lacks takes a sign-in (`console login --url <origin>`), which the person approves on the console's own pages ("Without a console").
-- A command and its console go together within one minor line of versions, from the floor a release of it names.
-  A command refused as too old or too new ends with exit `4` and prints the command that updates whichever is behind: update the command and go on; where the console is the one behind, stop and tell the person.
-  `console whoami` prints both versions, and [the console's page on versions](skill://gh/skillcdn/console/docs/specs/versions.md) (`docs/specs/versions.md` of `github.com/skillcdn/console`) says the rest.
+- A command and its console go together where their minor lines of versions are the same or next to each other within one major, from the floor each names for the other.
+  A command refused as too old or too new ends with exit `4` and prints the way on: where that is `Update the command:`, run its line and go on; where the console is the one behind, which it says with `Install the console's version:`, stop and tell the person what was printed.
+  `console whoami` prints the version, both where they differ, and [the console's page on versions](skill://gh/skillcdn/console/docs/specs/versions.md) (`docs/specs/versions.md` of `github.com/skillcdn/console`) says the rest.
 
 ## Which project
 
@@ -63,11 +63,11 @@ Which pack that is, and whether this setup came from it:
 - Each teammate the user named is listed in a private project by its owner: `console member add <login> --project <key>`.
   The person must already be of the workspace (`console people` lists who is; `member.invalid_person` otherwise): one who is not is let in by an administrator first, which the plan names.
   In a project open to the workspace everyone is a member already.
-  An agent account is named by its handle where a command names a member (`--worker`, `--to`, `member add`), the at sign before it and in quotes, since PowerShell reads a bare one as its own (`"@<handle>"`); without the sign a word is read as a login first, and as a handle only where no login is spelled so (its help; read, not run).
+  An agent account is named by its handle where a command names a member (`--worker`, `--to`, `member add`), the at sign before it and in quotes, since PowerShell reads a bare one as its own (`"@<handle>"`); without the sign a word is read as a login first, and as a handle only where no login is spelled so (the console's `docs/specs/cli.md`; read, not run).
 - On the git host each teammate is a collaborator of a private repository, invited when the remote is made; the invitation waits for them to accept it.
 - Both are actions others see, listed one per line in the plan and made only on its word.
 - **Who is told of what.**
-  A person is not told of a task given to them until they turn that kind on (read, not run; `console notify` lists each kind, on or off).
+  A person is told, unless they turned the kind off, that somebody put them in a project (`added`), and not of a task given to them until they turn that kind on (read, not run; `console notify` lists each kind, on or off).
   So the delivery gives the user the number of a task given to someone and its page's address to pass on, since the agent writes to nobody unasked, and the command by which each person has the console tell them of it, run by themselves or on their own word: `console notify --on assigned`.
   A comment that names with `@` a person who may work in the project does tell them, unless they turned that kind or the project off (`mentioned`; read, not run): where the user wants someone told at once, the plan lists one comment on the task, `console comment <number> "@<login> <words>"`.
 
@@ -88,7 +88,7 @@ Which pack that is, and whether this setup came from it:
 - The agreement names the project by its key ("This repository works in the console project `<key>`"), so that the binding is checked against something that does not come from the binding itself.
   `console whoami` does the rest: it asks the console for the project, says what named it (`.skillcdn-console.json in <directory>`, `CONSOLE_PROJECT` or `--project`), and ends with `project.not_found` where the console has no such project for this person.
 - A checkout is bound right when `whoami` names the agreement's key, named by the checkout's own file; in a public repository, whose agreement names no key, when it names a project by the checkout's own file, and the key to bind to is the one the person gives.
-  Anything else (another key; the key named by a folder above the checkout or by `CONSOLE_PROJECT`; a refusal) is said to the person as `whoami` printed it, with the two things they can do: an owner of the project lists them in it, or the checkout is bound to the right key.
+  Anything else (another key; the key named by a folder above the checkout or by `CONSOLE_PROJECT`; a refusal that stays once an outdated command was updated by the line it prints) is said to the person as `whoami` printed it, with the two things they can do: an owner of the project lists them in it, or the checkout is bound to the right key.
   No board work is done until then.
   Where they name the key, or hand the choice back, the checkout is bound to the agreement's key (`console use <key>`), said at once and again at the end, and never to another: `--project` and `CONSOLE_PROJECT` are not used in a bound checkout, and a binding file is never copied from another repository.
 

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git, and the runtime of the stack the repository will hold (Node.js, Python, Go, Rust) where it holds code. The console command, signed in, for the console project (recommended; without it the repository tracks its work in a file). The git host's command (gh for GitHub), signed in, to create the remote and give teammates access. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.24"
+  version: "1.25"
   tools: git
 skillcdn:
   translations:
@@ -36,11 +36,11 @@ Before the first message, `gh auth status` (without the git host's command the u
 
 | `console whoami` | The run |
 |---|---|
-| Names no project | The usual start: go on. The role it prints says whether the user is an administrator |
+| Says `no project named here`, whatever projects it lists | The usual start: go on. The role it prints says whether the user is an administrator |
 | Names a project, named by the folder's own `.skillcdn-console.json` | The folder is bound already: that project is the repository's, shown in the plan instead of asked |
 | Names a project, named by a `.skillcdn-console.json` in a folder above or by `CONSOLE_PROJECT` | Say so in a line and stop: a repository is not set up inside another bound checkout, and the variable would bind the new one's commands |
 | Is refused | As the pack's rule on a console says |
-| No `console` command | Say what it is for and how to get it (console.md "Without a console"), and offer the route without a console, taken only on the user's word |
+| No `console` command, or `Not signed in`, with no `.skillcdn-console.json` in the folder | Say what it is for and how to get it or sign in (console.md "Without a console"), and offer the route without a console, taken only on the user's word |
 
 What every repository of this pack shares is the area's set [`engineering/docs/git/`](/engineering/docs/git/README.md), each page read before the phase that needs it:
 
@@ -149,7 +149,7 @@ what the product is and for whom, who works in it, the console project where the
 Nothing handed is asked again, a file the caller wrote is kept and completed, a check the caller wrote stands in for the stack's skeleton and the check of phase 4, and the plan here shows only the console project and the teammates, with the remote and its owner where the caller leaves them to this skill.
 Where the caller's request named the console project to bind, this repository's line in its rules and the next tasks there are part of that answer, and the plan is shown and passed.
 With nobody in the chat, a line still open is the setup task's first decision on the board: the files are written and committed meanwhile, and the run reports and hands the decision back instead of waiting on it.
-Where the caller keeps the remote, this skill ends after phase 4 with the files written, the check green and the board set, and gives the caller the collaborators its plan approved, for it to add, and the setup task's number and its take's run id, on which the caller reports, hands in and finishes; where it does not, the run goes on through phase 6.
+Where the caller keeps the remote, this skill ends after phase 4 with the files written, the check green and the board set, and gives the caller the collaborators its plan approved, for it to add, and the setup task's number, which the caller's report, hand-in and finish carry as `--task <number>`; where it does not, the run goes on through phase 6.
 
 ## Verdicts
 

@@ -5,7 +5,8 @@ The review covers every skill and shared page that states how the service behave
 Steps 1 to 5 are phase 1's, step 6 is phase 2's, and step 7 is done in phase 5.
 
 1. **Read the release**, the changelog entries between the two versions and the diff of the specifications and the author guides.
-   For SkillCDN: `packages/*/CHANGELOG.md` and `docs/specs/*.md` of its repository between the two tags, or the release notes on the git host.
+   For SkillCDN: the `CHANGELOG.md` at its repository's root, one list for its packages and the image, and `docs/specs/*.md` and `docs/guide/*.md` between the two tags, or the release notes on the git host.
+   An entry that takes something away opens with `Breaking:` and one that announces it with `Deprecated:`, read first; what a release keeps is its `docs/specs/stability.md`, and an older release is tagged by package and listed in each package's changelog.
    For the console: its package's changelog, `docs/specs/` with its folders, the pages of its skills (`skills/*/SKILL.md` and `skills/*/references/`), and among them `skills/working-the-board/references/the-sentence.md`, which holds the sentence a bound checkout carries; its rules change with its version and are read with `console rules`.
 2. **Run the released command over the checkout** where the service has one (`npx @skillcdn/cli@latest check`): a line, a note or a diagnostic it did not print before is the release as this pack meets it.
 3. **Find the sentences.**

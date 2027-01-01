@@ -13,7 +13,7 @@ What the agent thought on the way is not evidence; what the user saw and said is
 
 | In the context | On the sheet | It becomes |
 |---|---|---|
-| The user's first request for the job, in their words | `request` | The description's "Use when" and its first 200 characters; the inputs the user gave unasked |
+| The user's first request for the job, in their words | `request` | The description's "Use when" and its first sentence; the inputs the user gave unasked |
 | A question the agent asked, and the answer | `question` | An input the skill asks for, when the answer could not have been derived; a derivation rule, when it could |
 | A tool call that moved the job on | `step`, with the tool and the parameters that mattered | A step of a phase; the discovery instruction for each value it used |
 | The user correcting the agent, in their words | `correction`, with `times` | A hard rule when repeated or emphasized; a sentence in the phase otherwise |

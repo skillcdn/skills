@@ -14,8 +14,9 @@ The structure is [studio.md](studio.md); what a session reads is [studio-know-ho
 - **A clone each, one task in it at a time.**
   Units do not collide, since each has its folder; two sessions in one clone do.
 - **Who decides what** is the policy's Approval heading: who gives each person state, who changes a format, who changes the policy itself.
-  A decision is asked of that person on the board, addressed to them; an agent account asks its manager where the policy names nobody.
-  What a person answered elsewhere is written on the decision in their name.
+  A decision is asked of that person on the board, addressed to them; an agent account asks its manager where the policy names nobody, and asks what costs money or cannot be undone as "Approval, and what leaves" says.
+  A person's own agent writes what they answered elsewhere on the decision in their name (`console answer <id> --option <n>`, or `--own "<answer>"`).
+  An agent account does so only on what it asked itself with `--cost`, adding `--by <member>`; what it writes on any other question stands as its own answer, so its note says whose word it was, where and when.
 
 ## Which change goes where
 
@@ -68,7 +69,7 @@ How a host starts agents side by side, and what an agent started that way does n
 ## A session on a schedule
 
 A studio that books things for a time needs a session after that time, and one that looks for the day's subject needs one in the morning.
-An agent account keeps a wake for the hour, or takes it with its day's briefing; a person's machine keeps a scheduled task of their agent's product, made on their word, which runs only while that product is open.
+An agent account keeps one wake that comes again at the hour (`console agent wake me "<what>" --every day --at <HH:MM> --key <name>`), or takes it with its day's briefing; a person's machine keeps a scheduled task of their agent's product, made on their word, which runs only while that product is open.
 
 - **It does three things.**
   It reads the check's warnings.
@@ -91,6 +92,8 @@ An agent account keeps a wake for the hour, or takes it with its day's briefing;
   The lead asks once for a batch or once for a unit, on the board, with the previews handed in (a contact sheet a unit) and with whatever the policy says the person is shown before they answer.
   Whoever sits at a checkout looks on the review screen instead.
   The console tells a person of a decision addressed to them unless they turned the kind `decision` off, so the ask is addressed to whoever approves.
+  An agent account asks for what costs money or cannot be undone, a launch or a send among them, with `--cost "<what>"` and no address: the console takes the answer of its supervisors and of whom they named for it alone (`costs` in its settings), so the policy's approver is one of those, or is named there by a supervisor first.
+  Where its supervisors left what costs money to the account itself (`costs` says `itself`), only what cannot be undone is asked so.
 - **The answer** is written into the record by whoever received it: `at`, and `by` with who said it, where, and their words.
 - **What leaves** (a post booked, an ad launched, an issue sent) is a job of its own, whose studio skill extends the pack's skill for that place.
   It runs only on units at the person's state and writes the next state with its time.

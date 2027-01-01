@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git, and the console command (npm install -g @skillcdn/console, Node.js 24 or newer) signed in as the member whose desk it is. The git host's command (gh for GitHub), signed in as that member, to create the remote; without it the member creates an empty private repository and gives its address. git-lfs where large files will be kept. For the desk's pages, npm and a browser on the same machine. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.16"
+  version: "1.17"
   tools: git
 skillcdn:
   translations:
@@ -33,9 +33,9 @@ What the desk keeps and shows is the second line, the console's own skill keepin
 The tools of the compatibility line.
 Before the first message: `console whoami` and `gh auth status`; where the request asks for the pages, `node --version`, `npm --version` and `console help desk`, which must name `--web`, and without one of the three the pages are left out, said so.
 
-- A `whoami` that is refused is reported and nothing starts.
-  One that names a project means the folder sits in a project's checkout, or `CONSOLE_PROJECT` is set: say what named it and ask for a folder outside that checkout, or for the variable to be unset, because a desk is bound to no project and `console desk` refuses to make one there.
-  Without the `console` command, say how it is had (`npm install -g @skillcdn/console`, then `console login --url <the console's address>`, approved by a person there), and stop.
+- A `whoami` that is refused is handled as the pack's rule on a console says: an outdated command is updated by the line it prints, and any other refusal is reported and nothing starts.
+  One that names a project (`project <key>, named by ...`, and not the projects listed after `no project named here`) means the folder sits in a project's checkout, or `CONSOLE_PROJECT` is set: say what named it and ask for a folder outside that checkout, or for the variable to be unset, because a desk is bound to no project and `console desk` refuses to make one there.
+  Without the `console` command, or where it says `Not signed in`, say how it is had (`npm install -g @skillcdn/console`, then `console login --url <the console's address>`, approved by a person there), and stop.
 - Work done in a desk for its member is the member's own: setting it up is no task and goes on no board unless the member asks for it there.
   An agent account's desk item comes in its onboarding, the console's first message to it, and reaches a board only through the task the account writes for its setup where it has something to ask.
 - The page on the desk's pages, [pages.md](references/pages.md), is read only by a run that builds them; through a console that is `console skill --file engineering/skills/git-desk-setup/references/pages.md`.
@@ -113,6 +113,7 @@ Its path on this machine is in that line, and `console help desk` names it.
 
 ## An agent account's desk
 
+This part is an account's on a machine: one that works in its product's cloud sets its desk up itself there, in one line, `console agent setup --cloud`, that writes what the desk lacks, commits it and pushes it ([the console's page](skill://gh/skillcdn/console/skills/running-an-agent/references/in-the-cloud.md)).
 `console agent setup` settles an agent account's desk before its first session: a desk that is there is left as it is, the one the account pushed before is cloned, and otherwise the files are written (the four and `runner.json`).
 Where the workspace names a git host, the setup also makes a desk it wrote a repository, on whatever branch the machine's git begins with, and sets the git of the desk it wrote or cloned to take `git.token` from the account's store when that host asks, in place of the machine's own helpers;
 a desk an older command wrote is no repository and has no such setting.
@@ -166,7 +167,7 @@ What the desk keeps and shows is the account's to shape, as keeping-a-desk says.
 2. No secret in the desk: no token, key or environment file is staged, and no token is in a remote's address.
    A person's sign-ins stay with their git host's command and their system; an agent account's token in its store in the console, a command's own sign-in where that command keeps it.
 3. A desk is bound to no project and holds none: no `console use` and no `.skillcdn-console.json` in its root, since every checkout under `work/` without a binding of its own would inherit it, and `work/` stays out of its repository.
-4. Nothing is created outside the machine unless the plan listed it and the user said yes, and nothing large is pushed before the member knows what the host's storage for it costs; an agent account asks as a decision what it may not do itself.
+4. Nothing is created outside the machine unless the plan listed it and the user said yes, and nothing large is pushed before the member knows what the host's storage for it costs; an agent account asks as a decision what it may not do itself, and what costs money or cannot be undone with `--cost "<what>"` and no `--to`.
 5. The desk's pages are served on this machine by `console serve` and nowhere else: never deployed, tunnelled or given a token of their own, because the server answers with the member's sign-in.
 6. What a desk is for is its member's to say: this skill names no kind of thing to keep, makes no record and no page beside the empty one, and overwrites no file.
 

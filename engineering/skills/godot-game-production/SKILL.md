@@ -107,7 +107,7 @@ Checkpoint, skipped on a go-ahead: "This week ends with <what is seen>. <n> task
 Fixed first: <list>.
 Left for later: <list>.
 OK?"
-Then the tasks are written as the console's skill for planning says (`console whoami` names it), under the request's parent task, each naming its reviewer; on a console the week is a goal, whose day is the project owner's.
+Then the tasks are written as the console's skill for planning says ([planning-the-board](skill://gh/skillcdn/console/skills/planning-the-board/SKILL.md)), under the request's parent task, each naming its reviewer; on a console the week is a goal, whose day is the project owner's.
 
 ### Phase 5: Review and handover
 

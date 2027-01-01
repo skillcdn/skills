@@ -87,14 +87,15 @@ Each line below is given for a bound repository first, then for one without a co
 - **Where the work is tracked.**
   "This repository works in the console project `<key>`, which other repositories may share.
   `console whoami`, a session's first command, names `<key>`, named by this checkout's `.skillcdn-console.json`.
-  Anything else (another project, one named from outside this checkout, a refusal) means it is bound wrong: tell the person what it printed, whole, and do no board work until they fix it, name the key or leave it to you: then bind it to `<key>` (`console use <key>`), say so, and never to another key.
+  Anything else (another project, one named from outside this checkout, a refusal that is not mended by the line `Update the command:` prints) means it is bound wrong: tell the person what it printed, whole, and do no board work until they fix it, name the key or leave it to you: then bind it to `<key>` (`console use <key>`), say so, and never to another key.
   A task is worked here only when it is this repository's.
   Work asked for here with no task is looked for on the board first (`console tasks --search <word>`, one word a title would hold), else written and taken in one command as `console whoami` says, its number told; where the take fails, `console take <number>`, never a second task.
   What is next and open is on the board, in no file here; a `TODO` names its task, `TODO(#<number>)`."
   A public repository, whose binding file is not committed, names the key in no file either, since the key names the organization's project as the file names its console.
   Its line opens instead: "This repository is public, so no file in it names the console project its maintainers work in: `<key>` below is that project's key, which the person gives.
-  `console whoami`, the first command of a session, names the project this checkout's own `.skillcdn-console.json` binds it to; in a fresh checkout it names none: ask the person for the key (`console projects` lists theirs), run `console use <key>` once, and write the key into no file here.
-  A project named from outside this checkout, or a refusal, means it is bound wrong: tell the person what `console whoami` printed, whole, and do no board work until they name the key."
+  `console whoami`, the first command of a session, names the project this checkout's own `.skillcdn-console.json` binds it to; in a fresh checkout it says `no project named here` and mostly lists the keys of the person's projects (`console projects` has them all, with their names):
+  ask the person which is this repository's, run `console use <key>` once before any command of the board, and write the key into no file here.
+  A project named from outside this checkout, or a refusal that is not mended by the line `Update the command:` prints, means it is bound wrong: tell the person what `console whoami` printed, whole, and do no board work until they name the key."
   It then goes on from "A task is worked here only when it is this repository's."
   Without a console the whole line is: "This repository's work in progress, what is next and what is open is `docs/status.md`, rewritten at the end of every session."
 - **What goes where.**
@@ -160,7 +161,6 @@ Without a console, the paragraph names the pack the setup was read from (`gh/ski
 An agent reads it once in a conversation.
 A job of none of those kinds costs no search, which would only say that nothing matches closely, and an agent that has not read the kinds searches only where it expects a skill.
 The paragraph names neither the search nor what a board wants noted where no skill fits: the read says the first, and the console's rules the second.
-A command that refuses `--kinds` is older than the read, and is updated as the console asks of an old command.
 
 - **A line per skill that is this repository's** (the one that built it, the one that deploys it), under that paragraph, by the path of its `SKILL.md` in the pack and what it is for: "`engineering/skills/cloudflare-deploy/SKILL.md`, for anything on Cloudflare".
   The setup adds none for itself; a skill that built product code in the repository adds its own.

@@ -93,5 +93,6 @@ Each note the round answered is closed where it was kept, with what became of it
 Through a console, `console skill note <id> --done "<what changed, and where>"`, or `--drop "<why nothing was>"`, and one whose answer waits for a person as its skill for a keeper says; an issue a fork sent, by the commit that mends it; elsewhere, as the place has it.
 The outcome names the change and never repeats the note: a note's words, its people and its project stay where they were left, out of the repository, the commit and the outcome alike, and its subject too wherever the agreement does not keep the owner's own cases.
 
-The delivery, after the skill's own: each commit, with the notes it answered and the checks that ran; every note read, with its verdict in a few words; the notes that wait and for what; the questions before a person, each with the notes that ask for it counted; the maintainer list.
+The delivery, after the skill's own: each commit, with the notes it answered and the checks that ran; every note read, with its verdict in a few words; the notes that wait and for what; the questions before a person, each with the notes that ask for it counted;
+where the checkout's agreement has its keeper tell the pack this one came from of a fault anyone would meet, which were told there, or that there was none; the maintainer list.
 Where the checkout is bound to a console the round is a task there, as any work is, and the delivery is its last report.

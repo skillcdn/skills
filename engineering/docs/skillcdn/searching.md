@@ -6,7 +6,8 @@ How words are matched and results are ranked is SkillCDN's specification, not re
 ## What a search does
 
 - `search_repo` matches words, and meaning where the deployment embeds the pack.
-  The connection's instructions say which (`search_repo matches original words`, or words and meaning), and the line under a result's entries says how it was ranked: `Ranked by words and meaning.`; the same ending in `<n> of <m> documents embedded so far` while the pack is still being embedded, the rest found by their words;
+  The connection's instructions say which (`search_repo matches original words`, or words and meaning), and the line under a result's entries says how it was ranked: `Ranked by words and meaning.`; the same ending in `<n> of <m> documents embedded so far` while the pack is still being embedded,
+  or for as long as a bound of the deployment on what it embeds holds (read, not run), the rest found by their words;
   `Ranked by words alone this time` when the search by meaning did not answer; `Ranked by words alone: a query of numbers and names is matched as written.` for a query of identifiers.
   A result with no such line was ranked by words alone.
 - By words, any word of the query may match, and a word few documents hold decides more than one every document repeats.

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with git and Node.js in a checkout of the target repository, and whatever converts the user's formats on this machine, found at run time; for PDFs, Python 3.9 or newer with pdfplumber (and pypdfium2 for pictures) runs the skill's scripts; figures and scanned pages want a model that takes pictures, and one that takes none leaves them marked for a later run. Works in any agent that can read files and run a shell.
 metadata:
   author: skillcdn
-  version: "1.14"
+  version: "1.15"
   tools: skillcdn
 skillcdn:
   include:
@@ -80,6 +80,7 @@ Produces the **inventory**: every source with its format, size, language, the st
    read from the host's page of the repository (a private one carries the host's lock and label), from the host's own command where the shell has one (`gh repo view --json visibility` at GitHub), else from the user's word, which the checkpoint repeats; a repository with no remote has none yet, and where it is pushed decides.
    The layout checkpoint lists each item, and the user decides to keep it, to leave it out of the converted text (a line where it stood says that a passage was left out, never what it held; the original, which the pack still carries, keeps it), or to make the repository private;
    where the repository is private already, the choice is between the first two, and an original that holds a live credential is named on its own, since whether it goes into `sources/` is the user's word too: the recommendation is to keep it out, its document then naming it in words.
+   Where the repository is public, a secret is not kept (hard rule 2): the choice is between the other two, and the original that holds a secret left out of the text stays out of `sources/` too.
    Nothing is left out on the agent's own judgment.
 3. Note the language of each source, and where one source mixes languages.
 
@@ -99,7 +100,7 @@ Produces the **layout plan** by layout.md: the document sets, the file for each 
 
 Checkpoint, in plain words: the sets and what each holds, how many files, which documents are split and where, the maps, the originals and where each goes (which through LFS, each with its size against the owner's quota), the language of each folder, the license with its default, whether the documents stay out of the search by meaning or of the search across packs, with the recommendation;
 a Word file with tracked changes or comments, with the default (the changes accepted, the comments dropped, since the final text is what the document says and comments are editors' words that may name people);
-then what looks secret or personal, with the repository's visibility and the choices (keep it, leave it out of the text, make the repository private where it is not), and what the user may not mean.
+then what looks secret or personal, with the repository's visibility and the choices (keep it, which a public repository does not offer for a secret; leave it out of the text; make the repository private where it is not), and what the user may not mean.
 "OK" converts.
 
 ### Phase 3: Convert
@@ -169,7 +170,7 @@ A new edition of a source replaces its original in `sources/` under the same fil
    The pack holds what the sources say, as they say it; a figure's description says what is visible; what the converter lost is marked, never filled in.
 2. The repository's visibility decides who reads the pack, and the pack is faithful to its sources: nothing is left out of the text for being personal or secret on the agent's own judgment.
    What looks secret or personal is pointed out at the layout checkpoint with the repository's visibility, and the user chooses to keep it, to leave it out of the text, or to make the repository private;
-   a public repository holds nothing that is not for everyone, so a secret found in a source is never written into a public repository's text, and the choice there is between leaving it out of the text and making the repository private.
+   a public repository holds nothing that is not for everyone, so a secret found in a source is never written into a public repository's text, nor the original that holds it into its `sources/`, and the choice there is between leaving it out of the text and making the repository private.
 3. One file per document or chapter, never per page, each with a title and a description, and a map in every set.
 4. The language of a folder is declared in its manifest, and the words of titles, descriptions and headings are the words a reader would search with, in that language.
 5. The sources are left as they were, and only the pack is committed or published; scratch files stay out of it.
@@ -186,7 +187,7 @@ A new edition of a source replaces its original in `sources/` under the same fil
 | Chapter | A part of a long document, one file, with the heading path it came from. |
 | Section | The text under one heading, to the next heading: what a search names and an agent reads by its offset and limit. |
 | Source, original | The file a document was converted from, kept as it is in `sources/` of its set and named in the front-matter as a path; an export with no file is named in words. Listed and never searched; reached through the link a result gives. |
-| Visibility | Whether the git host shows the repository to everyone or to its people alone, or, in a deployment's own directory, whether its operator made the pack private; what decides who reads the pack. |
+| Visibility | Whether the git host shows the repository to everyone or to its people alone, or, in a deployment's own directory, whether the pack's setting, its owner's or the deployment's default makes it private; what decides who reads the pack. |
 | Inventory | The survey of the sources: formats, sizes, languages, structure, images, what stays out. |
 | Layout plan | The pack before it is made: sets, files, splits, maps, manifests, what stays out. |
 | Converter | What turns one format into Markdown on this machine, found at run time. |

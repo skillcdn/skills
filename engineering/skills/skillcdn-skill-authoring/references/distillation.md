@@ -141,7 +141,7 @@ Read the draft as a fresh agent, and fix:
 - A step a fresh agent must guess: an artifact used before it is named, a choice without its rule, a question without its wording.
 - A checkpoint that stops for nothing, or a spend without one.
 - A rule without its why, or in capitals.
-- The description's first 240 characters without the job, "Use when" missing anywhere in it, a phrase in another language than the pack's in it, or a `translations` description that says something else.
+- The description's first 160 characters without the job, "Use when" missing anywhere in it, a phrase in another language than the pack's in it, or a `translations` description that says something else.
 - A section of the skeleton missing: "How the user is involved" with its four bullets, "Verdicts" where the run set anything aside, a phase whose artifact is not named, a checkpoint whose message is not written.
 - The Requirements without their last sentence on where a route that lacks a linked file reads it, or with a paragraph that lists pages in its place.
 - No section in `docs/pack/jobs.md`, or a roadmap row without what stays untried.

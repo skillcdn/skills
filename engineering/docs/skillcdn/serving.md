@@ -28,9 +28,14 @@ A fork is served at its own address the same way ([the address](skill://gh/skill
 
 On the hosted service a push is indexed within about a minute and the time its index takes, a minute or a few, without anyone asking; a deployment that is not told of pushes looks the branch up again when a request finds its last look-up older than a minute (checked 2026-11).
 Read the mount route before a fresh run instead of assuming the push is served: about once a minute, from a background command or between other work, since a host may block a foreground sleep (Claude Code does, checked 2026-10).
-A `newest` that says `failed` names the code to fix; one that still says `indexing` after ten minutes is reported to the user.
+A `newest` that says `failed` names a code, and the code says what to do.
+`indexer.tree_truncated` (the tree's listing was cut short, or holds more manifests than the limit admits) stays failed for that commit until a new commit or a deployment with newer reading rules: the tree is cut down and pushed;
+`index.full` says the deployment gives the commit no index for now, and every request for the commit asks again: it is asked again some minutes later, since it may pass by itself, and one that stays is the operator's to mend;
+one that may pass with time (`indexer.body_gone`, a git host that could not be reached) is tried again when the commit is next asked for after its backoff (read, not run).
+Any other code, one that stays, and a `newest` that still says `indexing` after ten minutes are reported to the user.
 
 A commit is embedded for the search by meaning after it is served.
+A deployment bounds how much it embeds of a repository its operator does not list (with nothing set, 8 MiB of one repository in all, and in a day 32 MiB of one account's repositories; read, not run): a pack at a bound is served and found by its words as before, and by meaning in what was embedded of it, and its embedding stays `in_progress` for as long as the bound holds.
 What a fresh run waits for beside the served commit:
 
 - **Nothing**, where the run is told the skill, or finds it by its name or in words of its text.
@@ -77,13 +82,13 @@ Read in the report:
 |---|---|
 | `context: N bytes, read in P pages (rules R, instructions I, included C)`, under each skill | What an agent reads before it starts. Over 16,384 bytes of instructions and included files, one line more lists the included files with their sizes, the largest first: cut the body, or link from its phase a page not every run needs. |
 | `page N ends inside a table`, `a code block` or `a line longer than a page`, or `right after a heading or a line that opens what follows`, with the file and the line the next page begins at | A block an agent must read in one piece is shortened or split under a heading of its own: a page keeps a table or a code block whole up to 4,096 bytes. |
-| `extension: listed`, or `not listed (<reason>)` | Whether the skills extension answers the skill by its address, and why not. Whether a host shows it in its own list is the mount's to decide, by the 4,000 characters above: the line `Skills extension:` under the count of the skills says so for the root, and a folder within it is named when connected by its own address. Over it the skills are found through the tools; a description is not cut short for the list alone, since the search reads it. |
+| `extension: listed`, or `not listed (<reason>)` | Whether the skills extension answers the skill by its address, and why not. Whether a host shows it in its own list is the mount's to decide, by the 4,000 characters above: the line `Skills extension:` under the count of the skills says so for the root, and a folder within it is named when connected by its own address: where the root is over it, the line `Folders whose skills fit:` names the highest folders that fit and hold more than one skill, eight at most, each with its skills and characters counted, or says that none holds more than one and fits; a folder of one skill is not named, though it fits. Over it the skills are found through the tools; a description is not cut short for the list alone, since the search reads it. |
 | `shared pages returned with the skill, outside its directory:` | The pages of a `docs/` set the skill includes: a copy of its directory lacks them. |
 | `References to other packs:` | The files the pack links by skill URI. `check --references` asks the deployment whether each is there: one its pack does not have fails the check, and one that could not be asked about is `not known`. |
 | `The kinds of work it has skills for, ... (N of 1500 characters):` | A line a folder that holds skills, the first sentence of its description, as `skillcdn skills --kinds` and a console's `console skills --kinds` print them: an agent reads them once to tell whether a job has a skill here. A folder's first sentence names what its skills do today, and nothing that is only planned; over 1,500 characters the lines are cut to one length. |
 | `What a client is told on connect (N of 2000 characters ...)` | The connection instructions much as a client gets them, a little shorter than the service's, which names the pack by its address and says more of the search: the root description, the page to start at or else the README, a line per folder that describes itself, the way from a job to its skill and the documents by folder; beside the length, whether the lines say less in order to fit or some are left out. |
 | `Not served:` | The files no agent reaches, grouped by why: one meant for agents among them goes where the format serves it. |
-| `Index diagnostics:` and `Notes:` | A diagnostic (a link or a `start` that names no file, a fragment that names no section, a picture without words, a quotation of a derived document not found in its source) fails the check with exit `1`: fix it in the file it names. A note fails nothing. |
+| `Index diagnostics:` and `Notes:` | A diagnostic (a link or a `start` that names no file, a fragment that names no section, a picture without words, a quotation of a derived document not found in its source, a file whose links pass a bound) fails the check with exit `1`: fix it in the file it names. A note fails nothing. |
 
 More on a row, by its first cell:
 
