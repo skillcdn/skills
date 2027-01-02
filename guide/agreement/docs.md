@@ -59,4 +59,17 @@ A line break inside a paragraph is a space to every reader of Markdown, so the p
   What changes what a reader does stays in the cell, or the cell says that more is below: a row is read alone, and a cell that reads as complete is taken as complete.
   Where most cells would be paragraphs, write a list or a subsection a row in place of the table.
 - Not measured: front matter and fenced code, the files an agent is handed whole (their lines are counted), the license, and a skill's `assets/`, which are data.
-- To break many long paragraphs at once, use `scripts/check-doc-lines.mjs` of SkillCDN's repository, whose `reflow` writes a file only when it renders as it did; break a few by hand.
+- To break many long paragraphs at once, use the functions of `scripts/check-doc-lines.mjs` in [SkillCDN's repository](https://github.com/skillcdn/skillcdn); break a few by hand.
+  The script itself reads the files of its own checkout alone, so this is run in that checkout, after `pnpm install`, with the full paths of the pages to break, and writes a page only when it renders as it did:
+
+  ```sh
+  node --input-type=module -e '
+  import { readFileSync, writeFileSync } from "node:fs";
+  import { loadParser, reflow, rendersTheSame } from "./scripts/check-doc-lines.mjs";
+  const parse = await loadParser();
+  for (const file of process.argv.slice(1)) {
+    const before = readFileSync(file, "utf8");
+    const after = reflow(before, parse);
+    if (after !== before && rendersTheSame(before, after, parse)) writeFileSync(file, after);
+  }' <page> ...
+  ```
