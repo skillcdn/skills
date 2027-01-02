@@ -307,7 +307,15 @@ Every skill in the pack has a section here.
   A domain or a paid plan is bought only on your word for its price; without a domain it is live on a free address.
 - Skill: [`engineering/skills/cloudflare-new-app/`](/engineering/skills/cloudflare-new-app/SKILL.md)
 - Also asked as: "make a website for this idea", "a new web app with sign-in and a database", "build and launch this service", "a rota only our team can open".
-- Not this one when: the project exists and only needs to go live (the deploy below).
+- Not this one when: the project exists and only needs to go live (the deploy below); it is one page that everybody shares live, with no account (the live room below).
+
+### "Make a live page where anyone can ask and an AI answers in front of everyone."
+
+- You get: one page with no sign-up, where what a visitor writes and the answer appear for everybody at the same moment; the small program that runs the model on your own machine and opens no door there; names and contacts hidden, a card for somebody in danger, reports and a switch that closes the writing, all in code; tests that show nobody can tell two questions of one person;
+  a test room beside the real one, a check that wakes somebody when it stops, and the day's use counted against the free plan before launch.
+- Skill: [`engineering/skills/cloudflare-live-room/`](/engineering/skills/cloudflare-live-room/SKILL.md)
+- Also asked as: "a live Q&A page for our event", "a support wall where the answers are public", "a chat for our game's lobby", "a board on the big screen that people write to from their phones", "everyone on the page should see it at the same moment".
+- Not this one when: people sign in, or it has pages of their own (the new app above); the help is one customer's private matter (the reply under Support).
 
 ### "Put this project live on Cloudflare."
 

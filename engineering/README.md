@@ -23,6 +23,7 @@ The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/engineering` and instal
 |---|---|
 | [cloudflare-admin-dashboard](skills/cloudflare-admin-dashboard/SKILL.md) | Builds the operator's admin dashboard as a separate Cloudflare Worker that only the operator can open, bound to the project's own database. |
 | [cloudflare-deploy](skills/cloudflare-deploy/SKILL.md) | Puts a web project live on Cloudflare Workers and makes it deploy itself from then on. |
+| [cloudflare-live-room](skills/cloudflare-live-room/SKILL.md) | Builds and runs a live web room: one page where visitors with no account write and the answers of a language model appear for everybody at once, on Cloudflare. |
 | [cloudflare-new-app](skills/cloudflare-new-app/SKILL.md) | Builds a new web app from an idea and puts it live on Cloudflare. |
 | [folder-ongoing-work-setup](skills/folder-ongoing-work-setup/SKILL.md) | Sets up a working folder in which one person and an AI app keep a long piece of work going from session to session: a start page, the person's profile, a plan, a log and the work's own records. |
 | [git-desk-setup](skills/git-desk-setup/SKILL.md) | Sets up a member's own desk as a private git repository, committed and pushed to their own git account as <account>/desk. |
@@ -37,7 +38,7 @@ The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/engineering` and instal
 | [skillcdn-skill-verification](skills/skillcdn-skill-verification/SKILL.md) | Verifies a skill in a repository of the SkillCDN Format the way a user's agent will meet it. |
 | [stripe-payments](skills/stripe-payments/SKILL.md) | Takes payments on a web project with Stripe, from a sandbox to live money, with the agent doing every setup step a key allows. |
 
-15 skills.
+16 skills.
 <!-- /skillcdn:catalog -->
 
 Documents for this area are in [`docs/`](docs/README.md) next to this file, where SkillCDN discovers them by default:

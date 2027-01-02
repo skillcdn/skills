@@ -16,6 +16,7 @@ How a team makes a game is in [M12](m12-games.md).
 | "Hand over to the next session." What was decided and why, what is open, what the next session must know, recorded where the next agent looks first. | | engineering | git | candidate |
 | "Keep the project building as its tools move." Dependency and toolchain updates with the checks that prove them, one at a time, nothing merged on a green badge alone. | | engineering | The git host and the package manager | candidate |
 | "Build me an app for this and put it online." Its launch goes through `cloudflare-deploy` ([M5](m5-launch.md)). | [`cloudflare-new-app`](../../engineering/skills/cloudflare-new-app/) | engineering | Cloudflare | done |
+| "A live page where anyone can ask and an AI answers in front of everyone." Its launch goes through `cloudflare-deploy` ([M5](m5-launch.md)). | [`cloudflare-live-room`](../../engineering/skills/cloudflare-live-room/) | engineering | Cloudflare | next |
 | "Make these documents searchable for our agents." | [`skillcdn-document-pack`](../../engineering/skills/skillcdn-document-pack/) | engineering | SkillCDN | done |
 | "What does the handbook say about this?" | [`skillcdn-document-answer`](../../engineering/skills/skillcdn-document-answer/) | engineering | SkillCDN | done |
 
@@ -51,6 +52,10 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   At 1.27 its keeper followed the files for a Korean app that sells a result, with no account: the scaffold by `create-vinext-app` after C3's retirement, the typed configuration with a database and declared secrets, local migrations through `cf`, the dev server, the build and `cf deploy --prebuilt --dry-run`;
   the look, the pages, localization, the brand files and the agreement were not built (2026-12).
   Untried: a fresh agent's run on the `create-vinext-app` scaffold; a run with a design skill; a run with the provider's real keys; the steps after the launch (1.22); for a team tool, a fresh agent's run of the branch, the Google round trip with real keys, the launch through the deploy skill and "Anyone may look"; an app that sells a buyer a result, end to end.
+- `cloudflare-live-room` (1.0): no fresh agent has run it.
+  Its author built a question wall for a meetup from its files, with a stand-in for the model, and took it through phases 3 to 6 on one machine with no account (2027-01): the tests in Node.js, each guard broken once, the proof against `wrangler dev` with sleep, restarts, a lost helper and a swap, and two browser windows.
+  A fresh agent dry-read it; what it found in the text and the code was folded in and the proof run again, from the files of `scripts/` alone.
+  Untried: a fresh agent's run; the plan's count against a live day's figures; a real model behind the helper; the launch through the deploy skill, and a deploy on Cloudflare itself in the middle of an answer; the typed configuration; a room without a model; an object that calls the model itself; the service managers' restart; the health check waking a person; real phones.
 - `skillcdn-document-pack` (1.15): fresh runs reached the commit of a checked pack from six small sources as HTML, text, Markdown and CSV with a Korean folder (2026-10), and from a specification PDF with numbered sections and byte-layout tables, its originals kept and linked (2026-11).
   At 1.8 and 1.9 they reached it from three PDFs, one with a scanned page and one set in a fixed-width font, every page check at 100% (2026-12).
   At 1.12 the route for a model that takes no pictures was run by a model told that it takes none, to the commit on a synthetic PDF with two figures and a scanned page (2026-12); the scripts as 1.11 changed them were run by their author only.

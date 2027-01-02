@@ -1,0 +1,30 @@
+// In the project: wrangler.jsonc
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "meetup-wall",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/*", "!/*.js", "!/*.css", "!/*.svg", "!/*.png", "!/*.webp", "!/*.woff2"]
+  },
+  "exports": {
+    "Room": { "type": "durable-object", "storage": "sqlite" },
+    "Line": { "type": "durable-object", "storage": "sqlite" }
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOM", "class_name": "Room" },
+      { "name": "LINE", "class_name": "Line" }
+    ],
+    "code_update_strategy": { "mode": "deferred", "max_delay": 60 }
+  },
+  "kv_namespaces": [{ "binding": "TEXTS" }],
+  // "1" where all visitors share one network address: then a browser counts as one report, and not an address
+  "vars": { "VENUE": "" },
+  "version_metadata": { "binding": "VERSION" },
+  "secrets": { "required": ["HELPER_KEY", "MARK_KEY", "KEEPER_KEY"] },
+  "observability": { "enabled": false }
+}

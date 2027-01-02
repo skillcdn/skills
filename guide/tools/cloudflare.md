@@ -19,6 +19,7 @@ Account ids, zone ids, domains, Worker names and resource names in the set and t
 | `platform.md`: the runtime's limits, the configuration keys, bindings and secrets in code, the framework paths, the plans | The structure a new app gets, the pieces the build adds, the agreement it writes |
 | `automation.md`: what the token does with the command for each, what a person does once in the dashboard | The order of the phases, what each verifies, what fails and what to do (`references/resources.md`), and the stops |
 | `d1.md`: which queries D1 retries and what a write does for itself, light reads on a live database, a shell without `sqlite3` or `jq`, what its errors mean in the logs; `logs.md`: what the telemetry query returns and how events are counted | The data layer a new app gets (`references/stack.md`), the queries of the admin's panels and their tests |
+| `durable-objects.md`: how long state lasts, when an object sleeps, what a deploy does to one that runs, the class in both configurations, the numbers and their pages | The room itself: its rows, messages, helper, guards, proof and the code it starts from (`references/`, `scripts/`) |
 | `access.md`: what Access is, the one-time setup, protecting a Worker, verifying the token at the origin, service tokens, the token permissions | The admin's security design (`references/security.md`), its panels and its code |
 
 The test for a sentence: would it be true for the next skill of the family (a skill that moves a site to Cloudflare, one that adds a cron Worker, one that sets up email)?
@@ -26,7 +27,7 @@ Then it belongs in the set.
 A sentence that holds for one skill's phase stays in that skill's reference.
 
 The set sits in the area's `docs/` because the skills that include its pages are engineering skills, and it travels with the engineering mount and plugin.
-The deploy skill includes `automation.md` and reads `tokens.md` only when the token is missing or lacks a permission; the new-app skill includes `platform.md`; the admin skill reads `access.md` at its deploy; the rest is linked from the phase that reads it, and the indexer's check prints each skill's includes.
+The deploy skill includes `automation.md` and reads `tokens.md` only when the token is missing or lacks a permission; the new-app skill includes `platform.md`; the admin skill reads `access.md` at its deploy; the live room skill reads `durable-objects.md` at its plan; the rest is linked from the phase that reads it, and the indexer's check prints each skill's includes.
 A change to an included page changes the served digest of the skill that includes it: edit deliberately.
 `automation.md` is sections by topic, each table under the 4,096 bytes a page keeps whole: a skill names the section and the row, never "the first table".
 
@@ -37,6 +38,11 @@ A change to what the deploy skill asks at intake is mirrored in the new-app skil
 
 The new-app skill's path for a tool only named people open does not put Cloudflare Access before the whole Worker, the admin's way: a Worker closed until a person enables Access fails the deploy skill's first-deploy checks, and nothing opens it meanwhile, so that waits for a change to both skills.
 What the path takes from the admin is its list: kept as a secret, checked on every request, and closed when unset.
+
+## The live room's seam
+
+`cloudflare-live-room` builds one page that many people share, with no account, and hands its launch to the deploy skill, as the new-app skill does; an app that needs accounts and pages of its own and a room in it is built by the new-app skill, with this skill run in that project for the room.
+Its `scripts/` are the code of a room whose tests and proof held: a change to `references/room.md`, `helper.md` or `guards.md` that the code answers is made in both, and the proof is run again in a folder of its own before the change is pushed, with no account.
 
 ## The daily report's seam
 
@@ -60,6 +66,7 @@ The admin's data pages of other families (`engineering/docs/stripe/ledger.md`, `
 The method is that of every family ([skillcdn.md](skillcdn.md#testing)); what this one adds follows.
 
 The new-app skill is exercised by a fresh agent building a stand-in app from one request, its intake answered in one line each, through the plan and the look to a passing check.
+The live room skill is exercised by a room of another kind than the last one, built from its files with the stand-in for the model, and its proof against `wrangler dev`: no account, no model, no cost.
 The deploy skill is exercised by a fresh agent putting a project live on a throwaway Worker in the user's account, with a token the user supplies at the checkpoint, and deleting the resources afterwards, so that nothing of a run stays in the account and nothing that was there before is touched.
 The deletion is `wrangler delete`, `d1 delete`, `r2 bucket delete`, or `cf workers delete <name>`, `cf d1 delete <id>`, `cf r2 buckets delete <name>` on a typed project, each by the id or name the run created and after a list that shows nothing else carries it.
 A run that needs the account is a spend of the user's attention and possibly money (a domain, a plan) and is confirmed as such; a run to the token checkpoint costs nothing.

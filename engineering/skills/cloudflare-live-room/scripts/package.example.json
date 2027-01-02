@@ -1,0 +1,15 @@
+{
+  "name": "meetup-wall",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "types": "wrangler types src/env.d.ts",
+    "check": "tsc --noEmit && node --test \"test/*.test.ts\"",
+    "proof": "node proof/proof.mjs",
+    "dev": "wrangler dev --var VENUE:1"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "wrangler": "latest"
+  }
+}

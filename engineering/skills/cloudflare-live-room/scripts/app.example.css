@@ -1,0 +1,108 @@
+/* In the project: public/app.css */
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#1d2430, #e9edf5);
+  --soft: light-dark(#5a6577, #9aa6ba);
+  --line: light-dark(#dfe4ec, #2c3442);
+  --bg: light-dark(#f6f7fa, #12161d);
+  --card: light-dark(#fff, #1a202a);
+  --hot: light-dark(#0b62d6, #7fb2ff);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  font:
+    17px/1.5 system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+header,
+main,
+form {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px;
+}
+h1 {
+  font-size: 22px;
+  margin: 0;
+}
+header p {
+  margin: 4px 0 0;
+  color: var(--soft);
+}
+article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 0 0 12px;
+}
+article h2 {
+  font-size: 17px;
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+article p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+article.back {
+  border-color: var(--hot);
+}
+article button {
+  margin-top: 8px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+form {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+form div {
+  display: flex;
+  gap: 8px;
+}
+#state {
+  margin: 0 0 8px;
+  min-height: 1.5em;
+  color: var(--soft);
+}
+small {
+  color: var(--soft);
+  display: block;
+  margin-top: 8px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: inherit;
+}
+#send {
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--hot);
+  color: light-dark(#fff, #10151d);
+}

@@ -1,0 +1,21 @@
+<!-- In the project: public/index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Question wall</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="/icon.svg">
+<script src="/app.js" type="module"></script>
+</head>
+<body>
+<header><h1>Question wall</h1><p>Ask about tonight's talks. Everyone here sees the question and the answer.</p></header>
+<main id="wall" aria-live="polite"></main>
+<form id="form">
+  <p id="state" role="status"></p>
+  <div><input id="text" maxlength="300" autocomplete="off" placeholder="Your question" aria-label="Your question"><button id="send">Ask</button></div>
+  <small>No account. A model answers. A question stays for a day, or until you take it back.</small>
+</form>
+</body>
+</html>
