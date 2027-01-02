@@ -1,0 +1,30 @@
+{
+  "about": "An invented film of ten seconds. An anchor is a line's id (its start), id/2 (its second caption), id.end, a shot's name (its start) or 'film' (0), each with + or - seconds. Every field is in references/sound.md.",
+  "language": "en",
+  "font": "type/BlackHanSans-Regular.ttf",
+  "accent": "#ffe14a",
+  "lines": [
+    { "id": "rule", "say": "Yawn in this town, and you float.", "show": ["yawn in this town", "*and you float*"] },
+    { "id": "life", "say": "So everybody carries a rock.", "show": ["so everybody\n*carries a rock*"], "gap": 0.1 },
+    { "id": "baker", "say": "I had a coffee.", "show": ["“I had a coffee.”"], "kind": "quote", "gap": 0.2 },
+    { "id": "hero", "say": "That was decaf.", "show": ["“That was decaf.”"], "kind": "quote", "gap": 0.35 },
+    { "id": "name", "say": "Stayput coffee.", "show": [], "gap": 1.1 }
+  ],
+  "shots": [
+    { "shot": "yawn", "from": "film", "beats": { "yawn": "rule+0.1" } },
+    { "shot": "lift", "from": "rule/2-0.15", "beats": { "go": "rule/2" } },
+    { "shot": "rocks", "from": "life-0.08", "beats": { "tug": "life+0.6" } },
+    { "shot": "calm", "from": "baker-0.1" },
+    { "shot": "tell", "from": "hero-0.3", "beats": { "drop": "hero-0.25", "turn": "hero+0.3" } },
+    { "shot": "feet", "from": "hero.end+0.1", "beats": { "go": "hero.end+0.3" } },
+    { "shot": "end", "from": "name-0.12" }
+  ],
+  "end": "name.end+0.6",
+  "cards": [
+    { "kind": "title", "text": "the town where\n*a yawn lifts you*", "from": "film", "to": "end" },
+    { "kind": "title", "text": "drink up\n*stay down*", "from": "end" },
+    { "kind": "end", "text": "Stayput\n~never decaf~", "from": "end", "bottom": 1230 }
+  ],
+  "sounds": [["whoosh", "rule/2-0.3"], ["rise", "rule.end-0.15"], ["pop", "life"], ["ding", "baker.end"], ["whoosh", "hero-0.4"], ["rise", "feet+0.2"], ["pop", "end"]],
+  "music": [["dark", "film"], ["bright", "life"], ["silence", "hero-0.3"], ["bright", "end"]]
+}

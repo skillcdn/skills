@@ -5,6 +5,7 @@ One stage of the [roadmap](../roadmap.md): what each status means is said there.
 | Job | Skill | Area | Tool family | Status |
 |---|---|---|---|---|
 | "Make an ad for this product." | [`higgsfield-shorts-ad`](../../marketing/skills/higgsfield-shorts-ad/) | marketing | Higgsfield | done |
+| "Make one of those 'the town where ...' videos for our product." | [`html-block-town-shorts-ad`](../../marketing/skills/html-block-town-shorts-ad/) | marketing | Browser | done |
 | "Research the ads running for this keyword." | [`meta-ad-library-creative-research`](../../marketing/skills/meta-ad-library-creative-research/) | marketing | Meta Ad Library | done |
 | "Post this short to TikTok." With a trending sound where one fits, through the connected account. | | marketing | Higgsfield's TikTok tools | candidate |
 | "Connect Meta ads and run them." | [`meta-ads-setup`](../../engineering/skills/meta-ads-setup/) | engineering | Meta Marketing API | done |
@@ -26,6 +27,9 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   No version from 1.10 to 1.14 has been run, and none has spent: 1.11 and 1.13 were dry-read (2026-12).
   At 1.14 its keeper read its requirements, its model page and its tool notes with no server connected: the server's own public pages name the catalog, the video estimate, the balance, the generation and the wait as the skill does, and print no list of its tools (2026-12).
   Untried: the production phases, the concept directions offered from `web-concept-variations` on the chosen reference, that a fresh agent reads each phase's pages when it reaches the phase, what a job is charged against an estimate's quote, a preset's notice from an estimate, and the sheet a character model returns.
+- `html-block-town-shorts-ad` (1.0): a fresh agent made a 27-second Korean film of twenty-four shots from the skill's files alone, in about 25 minutes, nothing spent, with a local voice model and the product's real answer in it; its thirteen findings are in the files, and the example and its film ran again on the scripts as shipped (macOS, 2027-01).
+  Two films of some thirty seconds made by hand came before it, and their way of voices is in sound.md: a clip designed for each person and every line cloned from it, after lines made under acting directions and sped up were called awkward by the person who ordered them.
+  Untried: a person's ear on a film made by the files alone, a film drawn without a graphics core, Windows and Linux, and what any such film does to an audience.
 - `meta-ad-library-creative-research` (1.11): a fresh run on the US market reached the delivery, and one on the DE market, from a host with a shell and no browser tool, reached it by the page dump and ffmpeg (2026-10).
   A rerun at 1.5 read the reach of every shortlisted ad through the shell's scripted headless browser (2026-10).
   The last run was at 1.5: 1.7 was dry-read, and 1.8 to 1.10 had no run (2026-12).

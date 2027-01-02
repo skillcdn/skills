@@ -64,7 +64,7 @@ Keeping a codebase one that an agent can keep working in: its documents true to 
 
 ## M6: Promotion
 
-[The stage's rows](roadmap/m6-promotion.md): 9 done, 4 candidate.
+[The stage's rows](roadmap/m6-promotion.md): 10 done, 4 candidate.
 
 ## M7: Operations, support and data
 

@@ -39,6 +39,7 @@ Each line is a job the pack does end to end.
 |---|---|
 | **Marketing** | |
 | "Make an ad for this product." | A captioned vertical video ad built on your reference or on an ad that is running now, a still of every shot approved before any video is paid for, with the credits estimated before anything is generated. |
+| "Make one of those 'the town where ...' videos for our product." | A vertical story film of 20 to 40 seconds with block-style 3D people, one absurd rule and a twist, drawn and scored by code, its rule and lines approved first, its words checked by speech-to-text. |
 | "Research the ads running for this keyword." | The creatives that show proof of working in the Meta Ad Library, broken down into hook, angle, structure and offer, with directions for your own. |
 | "Make this week's batch of card news, and book the ones I approve." | Topics with sources, a post each made side by side and reviewed by an agent that made none of them, then each approved post booked on your Instagram and filed once it is live. |
 | **Design** | |
@@ -189,7 +190,7 @@ Through SkillCDN the rules in [SKILLCDN.md](SKILLCDN.md), the area's rules and t
 | Instagram | A reference account's public posts read signed out; your own account's posts booked in its web interface. | Nothing to read. Booking needs a browser signed in to your account, by you or by an agent account that holds its sign-in. |
 | Web | The open web read for a story, a market or the evidence behind advice: search, pages read in full, public statistics, app stores. | Nothing: a web search tool and a page reader or a driven browser. |
 | DART | The Korean Financial Supervisory Service's disclosure system, read for a company's audited figures. | Nothing for the public website; a free OpenDART key if you have one. |
-| Browser (HTML) | A Chromium-family browser that renders a page the agent wrote to PNG or PDF. | Nothing: an installed Chrome, Edge or Chromium. |
+| Browser (HTML) | A Chromium-family browser that renders a page the agent wrote to PNG, PDF or the frames of a film. | Nothing: an installed Chrome, Edge or Chromium. |
 | Email | A mailbox and its raw messages: the request sent, and each reply with what the receiving host found about its sender. | A mail tool of your agent's, or your own mail program and the messages saved as files. |
 | Figma | Figma Design and Figma Slides, written through the Figma MCP server. | The Figma MCP server, signed in to an account that can edit the file. |
 | Cloudflare | Workers with D1, R2, KV, custom domains, builds, the Registrar and mail. | A Cloudflare account and an API token you create with the steps the skills give. |

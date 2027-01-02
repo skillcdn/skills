@@ -13,7 +13,15 @@ Every skill in the pack has a section here.
   you accept a credit estimate before anything is generated, then approve the portraits and a still first frame of every shot before any video is paid for.
 - Skill: [`marketing/skills/higgsfield-shorts-ad/`](/marketing/skills/higgsfield-shorts-ad/SKILL.md)
 - Also asked as: "make a short video ad from this reference", "a promo or a commercial for TikTok, Reels or Shorts", "an ad like this one but for my product".
-- Not this one when: you want to see which ads others are running (the creative research below), or a story with no product in it (the short drama under Media).
+- Not this one when: you want to see which ads others are running (the creative research below), a little story of block-style 3D people drawn by code with no generator to pay (the next one), or a story with no product in it (the short drama under Media).
+
+### "Make one of those 'the town where ...' videos for our product."
+
+- You get: a vertical film of 20 to 40 seconds as an mp4 in 9:16 and 4:5, in which block-style 3D people act out a town's one absurd rule, somebody breaks it for the reason your product exists, and the end turns;
+  you approve the rule and the lines before it is drawn and hear two lines of each voice before the rest is made, every frame, effect and note is made by code, the cuts and the subtitles follow the voices, and nothing is spent unless you choose a paid voice.
+- Skill: [`marketing/skills/html-block-town-shorts-ad/`](/marketing/skills/html-block-town-shorts-ad/SKILL.md)
+- Also asked as: "a funny block-character short for Reels", "a 3D skit ad without paying for AI video", "an 'in this town' meme ad", "a little story ad with a twist", "make this film's cuts faster".
+- Not this one when: the ad is filmed or drawn by a video model, or follows a reference video (the ad above), or the story is an episode of a series (the short drama under Media).
 
 ### "Research the ads running for this keyword."
 

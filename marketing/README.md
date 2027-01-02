@@ -8,6 +8,7 @@
 </p>
 
 > **Ask your AI:** "Make an ad for this product."
+> · "Make one of those 'the town where ...' videos for our product."
 > · "Research the ads running for this keyword."
 > · "Book the posts I approved on our Instagram."
 
@@ -19,10 +20,11 @@ The area mounts alone at `skillcdn.ai/gh/skillcdn/skills/marketing` and installs
 | Skill | What it does |
 |---|---|
 | [higgsfield-shorts-ad](skills/higgsfield-shorts-ad/SKILL.md) | Makes a short-form vertical AI ad, promo or commercial on Higgsfield from a product link and a reference video, found among the ads running now when the user has none. |
+| [html-block-town-shorts-ad](skills/html-block-town-shorts-ad/SKILL.md) | Makes a vertical short ad of the "in this town" kind from a product and a message, block-style 3D people drawn by code acting out one absurd rule and a twist, as a finished mp4. |
 | [instagram-post-scheduling](skills/instagram-post-scheduling/SKILL.md) | Schedules approved Instagram posts (card news carousels of images and video slides with their captions) on the account's web interface, in a browser signed in to it. |
 | [meta-ad-library-creative-research](skills/meta-ad-library-creative-research/SKILL.md) | Researches ad creatives in the Meta Ad Library for a keyword, a product or a competitor by reading the public library with a browser, because its API leaves out most commercial ads. |
 
-3 skills.
+4 skills.
 <!-- /skillcdn:catalog -->
 
 The skills chain.
