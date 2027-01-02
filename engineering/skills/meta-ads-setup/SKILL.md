@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs a shell with Node.js, npm, git and curl in a checkout of the project, network access to graph.facebook.com, a Meta business portfolio with an ad account, a Page and the system user tokens the user creates, the project deployed with cloudflare-deploy (its address, its token file) for the live events and the domain, and finished creative files for the campaign phase. Works in any agent that can run a shell and write files.
 metadata:
   author: skillcdn
-  version: "1.8"
+  version: "1.9"
   tools: meta-marketing-api
 skillcdn:
   include:
@@ -49,6 +49,7 @@ The user never needs to know Ads Manager: every setting is derived from their an
 
 Check these before the first message, and on the live site the three addresses the app's switch to Live asks for.
 Without a token, give the steps of access.md and wait; the measurement phases need only the project and run first.
+Where the person would rather sign in once than make one, [connector.md](/engineering/docs/meta-marketing-api/connector.md) is the way for the campaign phase, with what it cannot do.
 Without a deployed address, wire the code and stop before phase 4: the domain cannot be verified and events of a local server are not sent.
 
 Links that start with `/` are files of the pack this skill is from: a copy of this directory, a plugin or a mount below the root that lacks one reads it through the pack's connection (`https://skillcdn.ai/gh/skillcdn/skills`) or at `github.com/skillcdn/skills`.

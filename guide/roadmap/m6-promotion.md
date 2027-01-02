@@ -32,7 +32,8 @@ What a fresh run reached and what no run has, a skill each, kept as [the roadmap
   At 1.10 its keeper proved the page-dump route on the KR market from a Mac with a shell: a keyword's first view, its most-recent sort, a date bound, an advertiser view and one ad by its id each gave a count and records, and nothing was read deeper (2026-12).
   1.11 has the deep read take a still's full-size address where its type is small, and in a driven browser the ad's own page, as the record's page now gives them; no run (2026-12).
   Untried: a KR run past the collection, and the deep read in a shell without ffmpeg.
-- `meta-ads-setup` (1.8): a fresh run wired a stand-in app without a token (2026-10): the pixel on public pages, the server events, attribution on the row and the order, the privacy switch, and the site deployed switched off.
+- `meta-ads-setup` (1.9): a fresh run wired a stand-in app without a token (2026-10): the pixel on public pages, the server events, attribution on the row and the order, the privacy switch, and the site deployed switched off.
+  Meta's official connector, the way without a token, was written from a campaign made, previewed, published and paused through it on a live account (2027-01); nothing was delivered yet, so its results side is not run.
   No version from 1.3 to 1.8 has had a fresh run: 1.6 was walked on paper against a ledger built locally, its one statement run on SQLite (2026-12).
   The ended hook of 1.7 runs that statement and was not run.
   1.8 takes the day a spend cap fills and the step that raises it, the account's own cap, Meta's own unit for an amount, the app's mode and the state of the root domain, from a fork's reports and a fresh reader's read of the change, held against Meta's pages with no call to an account (2026-12).
